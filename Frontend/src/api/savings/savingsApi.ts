@@ -1,24 +1,26 @@
-import { isRecord, requireThat } from "../apiGuards";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { isAiOverview, isRecord, requireThat } from "../apiGuards";
 import { API_ROUTES } from "../apiRoutes";
 import { requestJson } from "../httpClient";
 import type { SavingsRequestParams, SavingsResult } from "../../types/savings/savingsTypes";
 
-function parseSavingsResult(responseBody: unknown): SavingsResult {
+function parseSavingsResult(payload: unknown): SavingsResult {
   requireThat(
-    isRecord(responseBody) &&
-      responseBody.status === "success" &&
-      isRecord(responseBody.views) &&
-      isRecord(responseBody.views.original) &&
-      isRecord(responseBody.views.original.summary) &&
-      isRecord(responseBody.views.retail) &&
-      isRecord(responseBody.views.retail.summary),
+    isRecord(payload) &&
+      isRecord(payload.views) &&
+      isRecord(payload.views.original) &&
+      isRecord(payload.views.original.summary) &&
+      isRecord(payload.views.retail) &&
+      isRecord(payload.views.retail.summary) &&
+      isAiOverview(payload.ai_overview),
     "The server response did not contain a comparison."
   );
-  return responseBody as unknown as SavingsResult;
+  return payload as unknown as SavingsResult;
 }
 
 export function requestSavingsComparison(
   requestParams: SavingsRequestParams,
+  modelId: string,
   signal: AbortSignal
 ): Promise<SavingsResult> {
   return requestJson(API_ROUTES.savings, {
@@ -30,6 +32,7 @@ export function requestSavingsComparison(
       annual_interest_rate_pct: requestParams.annualInterestRatePct,
       compounding: requestParams.compounding,
       retail_charge_pct: requestParams.retailChargePct,
+      ...buildAiOverviewRequestFields(modelId),
     },
     signal,
     parseResult: parseSavingsResult,

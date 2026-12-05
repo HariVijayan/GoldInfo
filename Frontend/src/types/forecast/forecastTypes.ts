@@ -1,3 +1,4 @@
+import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 import type { PricePoint, PriceSeriesKey, PriceSeriesValues } from "../shared/priceSeriesTypes";
 
@@ -72,7 +73,6 @@ export type ForecastRetailView = {
 };
 
 export type ForecastResult = {
-  status: "success";
   run_id: string;
   generated_at: string;
   request: {
@@ -104,6 +104,7 @@ export type ForecastResult = {
   retail: ForecastRetailView;
   model: ForecastModelDetails;
   warnings: string[];
+  ai_overview: AiOverview;
   metadata: RunMetadata;
 };
 

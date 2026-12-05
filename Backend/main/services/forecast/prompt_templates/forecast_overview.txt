@@ -1,0 +1,18 @@
+Below are the finished results of a statistical gold price forecast. Every number was already calculated for you. Your job is to explain, in plain words, what matters most, for a reader who will not look at the statistics themselves.
+
+A forecast built only from past prices is a possible direction, not a promise, and the range shows how uncertain it is. This forecast looks {original.horizon_weeks|integer} weeks ahead, from {original.start_date|date} to {original.end_date|date}, in {original.forecast_detail} steps. Each end-of-period value comes with a {original.range_level_pct|integer}% range: the price is expected to stay inside it about {original.range_level_pct|integer} times out of 100.
+
+ORIGINAL VIEW (the international market price converted to rupees)
+Gold in US dollars per troy ounce is {original.gold_usd.latest|dollars} today. The forecast for the end of the period is {original.gold_usd.forecast_at_end|dollars}, a change of {original.gold_usd.change_pct|signed_percent}, with an expected range from {original.gold_usd.range_lower_at_end|dollars} to {original.gold_usd.range_upper_at_end|dollars}. [[The range is {original.gold_usd.range_width_pct_of_forecast|trimmed_percent} wide compared with the forecast.]]
+The exchange rate is {original.inr_per_usd.latest|number} rupees per US dollar today. The forecast for the end of the period is {original.inr_per_usd.forecast_at_end|number}, a change of {original.inr_per_usd.change_pct|signed_percent}, with an expected range from {original.inr_per_usd.range_lower_at_end|number} to {original.inr_per_usd.range_upper_at_end|number}.
+Gold in rupees per gram is {original.gold_inr_per_gram.latest|rupees} today. The forecast for the end of the period is {original.gold_inr_per_gram.forecast_at_end|rupees}, a change of {original.gold_inr_per_gram.change_pct|signed_percent}, with an expected range from {original.gold_inr_per_gram.range_lower_at_end|rupees} to {original.gold_inr_per_gram.range_upper_at_end|rupees}. [[The range is {original.gold_inr_per_gram.range_width_pct_of_forecast|trimmed_percent} wide compared with the forecast.]]
+Along the way, the highest forecast price per gram is {original.gram_path.highest_forecast_value|rupees} on {original.gram_path.highest_forecast_date|date}, and the lowest is {original.gram_path.lowest_forecast_value|rupees} on {original.gram_path.lowest_forecast_date|date}.
+
+RETAIL VIEW (gold in rupees per gram with a flat {retail_charge_pct|trimmed_percent} retail charge added, an approximation of what a buyer pays at a jeweller)
+The retail price is {retail.gold_inr_per_gram.latest|rupees} per gram today. The forecast for the end of the period is {retail.gold_inr_per_gram.forecast_at_end|rupees}, with an expected range from {retail.gold_inr_per_gram.range_lower_at_end|rupees} to {retail.gold_inr_per_gram.range_upper_at_end|rupees}. The percentage change is the same as in the original view. The highest forecast retail price is {retail.gram_path.highest_forecast_value|rupees} on {retail.gram_path.highest_forecast_date|date}, and the lowest is {retail.gram_path.lowest_forecast_value|rupees} on {retail.gram_path.lowest_forecast_date|date}.
+
+[[HOW RELIABLE THE METHOD HAS BEEN
+The method was tested on past data, starting from {original.backtest.origins_tested|integer} different past dates, and compared with the simplest possible guess: that the price will not change.
+{{each original.backtest.horizons}}
+- Looking {item.horizon} ahead, the method's average error was {item.model_error_pct|percent} and the no-change guess had an average error of {item.no_change_error_pct|percent}. Did the method do better than the no-change guess? {item.model_beats_no_change|yes_no}.
+{{end}}]]

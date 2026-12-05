@@ -1,24 +1,26 @@
-import { isRecord, requireThat } from "../apiGuards";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { isAiOverview, isRecord, requireThat } from "../apiGuards";
 import { API_ROUTES } from "../apiRoutes";
 import { requestJson } from "../httpClient";
 import type { MonthlyRequestParams, MonthlyResult } from "../../types/savingsMonthly/savingsMonthlyTypes";
 
-function parseMonthlyResult(responseBody: unknown): MonthlyResult {
+function parseMonthlyResult(payload: unknown): MonthlyResult {
   requireThat(
-    isRecord(responseBody) &&
-      responseBody.status === "success" &&
-      isRecord(responseBody.views) &&
-      isRecord(responseBody.views.original) &&
-      isRecord(responseBody.views.original.summary) &&
-      isRecord(responseBody.views.retail) &&
-      isRecord(responseBody.views.retail.summary),
+    isRecord(payload) &&
+      isRecord(payload.views) &&
+      isRecord(payload.views.original) &&
+      isRecord(payload.views.original.summary) &&
+      isRecord(payload.views.retail) &&
+      isRecord(payload.views.retail.summary) &&
+      isAiOverview(payload.ai_overview),
     "The server response did not contain a comparison."
   );
-  return responseBody as unknown as MonthlyResult;
+  return payload as unknown as MonthlyResult;
 }
 
 export function requestMonthlySavings(
   requestParams: MonthlyRequestParams,
+  modelId: string,
   signal: AbortSignal
 ): Promise<MonthlyResult> {
   return requestJson(API_ROUTES.savingsMonthly, {
@@ -30,6 +32,7 @@ export function requestMonthlySavings(
       compounding: requestParams.compounding,
       buy_rule: requestParams.buyRule,
       retail_charge_pct: requestParams.retailChargePct,
+      ...buildAiOverviewRequestFields(modelId),
     },
     signal,
     parseResult: parseMonthlyResult,

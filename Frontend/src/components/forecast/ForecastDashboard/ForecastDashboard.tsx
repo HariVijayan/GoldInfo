@@ -11,6 +11,8 @@ import {
   buildRangeWidthSeries,
   findForecastExtremes,
 } from "../../../utils/forecast/forecastDashboardModel";
+import { useRetailPricing } from "../../../hooks/shared/useRetailPricing";
+import { AiOverviewPanel } from "../../common/AiOverviewPanel";
 import { DashboardGrid } from "../../common/DashboardGrid";
 import { DashboardSection } from "../../common/DashboardSection";
 import { EndOfHorizonPanel } from "../EndOfHorizonPanel";
@@ -43,6 +45,7 @@ export function ForecastDashboard({
   historyWeeksShown,
   onSelectHistoryWeeks,
 }: ForecastDashboardProps) {
+  const { priceView } = useRetailPricing();
   const { forecast, history, data_summary: dataSummary } = forecastResult;
   const seriesOption = getPriceSeriesOption(selectedSeriesKey);
   const intervalPercent = Math.round(forecast.interval_level * 100);
@@ -87,6 +90,8 @@ export function ForecastDashboard({
 
   return (
     <DashboardGrid>
+      <AiOverviewPanel aiOverview={forecastResult.ai_overview} priceView={priceView} />
+
       <ForecastSeriesCards
         endOfHorizon={forecast.end_of_horizon}
         selectedSeriesKey={selectedSeriesKey}

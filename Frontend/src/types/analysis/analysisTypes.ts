@@ -1,3 +1,4 @@
+import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 
 export type AgentEvent = {
@@ -30,6 +31,36 @@ export type AnalysisMetrics = {
   period_end: string;
 };
 
+export type BuyingRating = "Best" | "Good" | "Okay" | "Bad" | "Terrible";
+
+/** Today's price against the average of one earlier window, with its plain label. */
+export type BuyingSignalWindow = {
+  /** The short key: 1W, 2W, 3W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y, 10Y or MAX. */
+  window: string;
+  /** The window in words, for example "1 month". */
+  label: string;
+  window_days: number;
+  observation_count: number;
+  average_price: number;
+  current_price: number;
+  /** Today's price against the average: negative means cheaper than usual. */
+  difference_pct: number;
+  direction: "cheaper" | "pricier" | "level";
+  rating: BuyingRating;
+  /** The finished sentence, ready to show. */
+  sentence: string;
+};
+
+export type BuyingSignal = {
+  unit: string;
+  latest_date: string;
+  current_price: number;
+  rating_scale: BuyingRating[];
+  /** The longest window the data covers; null when the data is too short for any. */
+  headline: BuyingSignalWindow | null;
+  windows: BuyingSignalWindow[];
+};
+
 export type DatasetMetadata = {
   name: string;
   source: string;
@@ -55,22 +86,22 @@ export type ProcessedGoldData = {
   metadata: Record<string, DatasetMetadata>;
 };
 
-/** The retail-priced twin of the analysis, interpretation, and INR datasets. */
+/** The retail-priced twin of the analysis and the INR datasets. */
 export type AnalysisRetailView = {
   retail_charge_pct: number;
   multiplier: number;
   analysis: AnalysisMetrics;
-  interpretation: string;
+  buying_signal: BuyingSignal;
   processed_data: Pick<ProcessedGoldData, "gold_inr_per_ounce" | "gold_inr_per_gram" | "metadata">;
 };
 
 export type AgentResult = {
   run_id: string;
-  request: { goal: string; period: string; [key: string]: unknown };
+  request: { period: string; [key: string]: unknown };
   analysis: AnalysisMetrics;
-  interpretation: string;
+  buying_signal: BuyingSignal;
+  ai_overview: AiOverview;
   processed_data: ProcessedGoldData | null;
   retail?: AnalysisRetailView | null;
   metadata?: RunMetadata;
-  status: "success" | "error";
 };

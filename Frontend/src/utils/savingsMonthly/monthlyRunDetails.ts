@@ -1,5 +1,6 @@
 import type { RunDetailItem } from "../../types/shared/artifactTypes";
 import type { MonthlyResult } from "../../types/savingsMonthly/savingsMonthlyTypes";
+import { buildAiOverviewDetailItem } from "../shared/aiOverviewDescription";
 import { formatLongDate } from "../shared/chartDates";
 import { formatRupees } from "../shared/formatters";
 import { describeInterest, formatPlainNumber, formatYears } from "../savingsShared/savingsFormatters";
@@ -31,5 +32,6 @@ export function buildMonthlyRunDetails(monthlyResult: MonthlyResult): RunDetailI
         ? `${monthlyResult.data_range.data_fetched_at} (saved copy)`
         : monthlyResult.data_range.data_fetched_at,
     },
+    buildAiOverviewDetailItem(monthlyResult.ai_overview),
   ];
 }

@@ -6,12 +6,14 @@ import { selectSavingsView } from "../../utils/savings/savingsPriceView";
 import { validateSavingsForm } from "../../utils/savings/savingsInputValidation";
 import { useSavingsDataRange } from "../savingsShared/useSavingsDataRange";
 import { useAbortableRun } from "../shared/useAbortableRun";
+import { useModelSelection } from "../shared/useModelSelection";
 import { useRerunOnRetailChargeChange } from "../shared/useRerunOnRetailChargeChange";
 import { useRetailPricing } from "../shared/useRetailPricing";
 
 /** Everything the Savings (Lumpsum) tab needs: its form, its run, and what to show. */
 export function useSavingsRun() {
   const { retailChargePct, priceView } = useRetailPricing();
+  const { selectedModelId } = useModelSelection();
   const [formValues, setFormValues] = useState<SavingsFormValues>(DEFAULT_SAVINGS_FORM_VALUES);
   const [formErrors, setFormErrors] = useState<SavingsFormErrors>({});
   const dataRange = useSavingsDataRange();
@@ -35,8 +37,8 @@ export function useSavingsRun() {
     setFormErrors(formCheck.errors);
     const requestParams = formCheck.requestParams;
     if (requestParams === null) return Promise.resolve();
-    return start(({ signal }) => requestSavingsComparison(requestParams, signal));
-  }, [start, formValues, dataRange.dataRange, retailChargePct]);
+    return start(({ signal }) => requestSavingsComparison(requestParams, selectedModelId, signal));
+  }, [start, formValues, dataRange.dataRange, retailChargePct, selectedModelId]);
 
   // The server sends both views; this only picks the one to show.
   const displayedResult = useMemo(

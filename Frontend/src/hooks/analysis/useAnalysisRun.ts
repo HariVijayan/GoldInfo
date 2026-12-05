@@ -61,7 +61,8 @@ export function useAnalysisRun() {
     setSelectedPeriod,
     selectedPeriodLabel,
     selectedModelId,
-    canAnalyze: !run.isRunning && selectedModelId !== "",
+    // The statistics never depend on a model, so a run is allowed without one.
+    canAnalyze: !run.isRunning,
     agentEvents,
     displayedResult,
     pricePoints,

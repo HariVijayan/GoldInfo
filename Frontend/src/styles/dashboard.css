@@ -30,26 +30,25 @@
   .chart-panel-sections { grid-template-columns: 1fr; }
 }
 
-/* The AI overview: the text flows in two columns where there is room. */
+/* The AI overview: the text uses the full width of the panel. */
 .ai-overview-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Full width of the panel, which itself spans both dashboard columns. Do not
+   use CSS columns here: a short overview is one paragraph, and an unsplittable
+   paragraph stays entirely in the first column, leaving the right one empty. */
 .ai-overview-text {
-  column-count: 2;
-  column-gap: 40px;
-  max-width: 150ch;
   font-size: 1rem;
   line-height: 1.65;
 }
 
-.ai-overview-text p { margin: 0 0 12px; break-inside: avoid; }
+.ai-overview-text p { margin: 0 0 12px; }
 .ai-overview-text p:last-child { margin-bottom: 0; }
+
+.ai-overview-notice { margin: 0; color: var(--color-ink-muted); line-height: 1.6; }
+.ai-overview-caution { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--color-border); font-size: 0.88rem; color: var(--color-ink-muted); }
 
 .badge-view { background: var(--color-gold-soft); color: var(--color-ink); }
 .badge-quiet { background: transparent; border: 1px solid var(--color-border); color: var(--color-ink-muted); }
-
-@media (max-width: 1000px) {
-  .ai-overview-text { column-count: 1; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }

@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { buildMonthlyTakeaways } from "../../../utils/savingsMonthly/monthlyTakeaways";
 import type { MonthlyViewedResult } from "../../../utils/savingsMonthly/monthlyPriceView";
+import { useRetailPricing } from "../../../hooks/shared/useRetailPricing";
+import { AiOverviewPanel } from "../../common/AiOverviewPanel";
 import { DashboardGrid } from "../../common/DashboardGrid";
 import { DashboardSection } from "../../common/DashboardSection";
 import { KeyFindingsPanel } from "../../common/KeyFindingsPanel";
@@ -18,12 +20,15 @@ import { YearEndTable } from "../YearEndTable";
  * the tables.
  */
 export function SavingsMonthlyDashboard({ monthlyResult }: { monthlyResult: MonthlyViewedResult }) {
+  const { priceView } = useRetailPricing();
   const timelinePoints = monthlyResult.timeline.points;
   const findings = useMemo(() => buildMonthlyTakeaways(monthlyResult), [monthlyResult]);
   const hasEnoughPoints = timelinePoints.length >= 2;
 
   return (
     <DashboardGrid>
+      <AiOverviewPanel aiOverview={monthlyResult.ai_overview} priceView={priceView} />
+
       <DashboardSection span="full">
         <MonthlyHero monthlyResult={monthlyResult} />
       </DashboardSection>
