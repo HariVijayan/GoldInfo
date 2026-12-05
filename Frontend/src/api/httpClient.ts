@@ -1,12 +1,25 @@
 import { ApiRequestError } from "./apiErrors";
-import { isRecord, readArtifactFiles } from "./apiGuards";
+import { describeFailure, readEnvelope, readFailureMetadata, readRequestId } from "./apiEnvelope";
+import { readArtifactFiles } from "./apiGuards";
 import { buildApiUrl, type ApiRoutePath } from "./apiRoutes";
 
-const DEFAULT_REQUEST_TIMEOUT_MS = 120_000;
+// A run waits for the statistics and then, when a model is available, for
+// the AI Overview. The wait must stay above the server's own model time limit
+// (GOLDINFO_MODEL_TIMEOUT_SECONDS in Backend/.env, 300 s by default), so it is
+// 330 s unless VITE_REQUEST_TIMEOUT_MS in Frontend/.env says otherwise.
+const FALLBACK_REQUEST_TIMEOUT_MS = 330_000;
+const MINIMUM_REQUEST_TIMEOUT_MS = 5_000;
+
+function resolveRequestTimeoutMs(configuredValue: unknown): number {
+  const parsedValue = Number(configuredValue);
+  return Number.isFinite(parsedValue) && parsedValue >= MINIMUM_REQUEST_TIMEOUT_MS
+    ? parsedValue
+    : FALLBACK_REQUEST_TIMEOUT_MS;
+}
+
+const DEFAULT_REQUEST_TIMEOUT_MS = resolveRequestTimeoutMs(import.meta.env.VITE_REQUEST_TIMEOUT_MS);
 const LOOKUP_REQUEST_TIMEOUT_MS = 15_000;
 export const STREAM_TIMEOUT_MS = 15 * 60_000;
-
-const MAXIMUM_ERROR_MESSAGE_LENGTH = 500;
 
 const NETWORK_ERROR_MESSAGE =
   "Could not reach the GoldInfo server. Check that the backend is running and that its address is correct.";
@@ -17,8 +30,8 @@ type RequestOptions<Result> = {
   /** The caller's signal: aborting it cancels the request silently. */
   signal: AbortSignal;
   timeoutMs?: number;
-  /** Turns the parsed JSON into the result, or throws if it is unusable. */
-  parseResult: (responseBody: unknown) => Result;
+  /** Turns the response's otherData (the feature payload) into the result, or throws if it is unusable. */
+  parseResult: (payload: unknown) => Result;
 };
 
 /**
@@ -48,15 +61,6 @@ function createRequestSignal(callerSignal: AbortSignal, timeoutMs: number) {
   };
 }
 
-/** The server's own message when it sent a usable one, else a generic line. */
-function readServerMessage(responseBody: unknown, httpStatus: number): string {
-  if (isRecord(responseBody) && typeof responseBody.message === "string") {
-    const trimmedMessage = responseBody.message.trim();
-    if (trimmedMessage) return trimmedMessage.slice(0, MAXIMUM_ERROR_MESSAGE_LENGTH);
-  }
-  return `The server returned an error (HTTP ${httpStatus}).`;
-}
-
 async function sendRequest(
   routePath: ApiRoutePath,
   method: "GET" | "POST",
@@ -82,10 +86,15 @@ async function failFromResponse(response: Response): Promise<never> {
   } catch {
     // The error body was not JSON: the generic message below is enough.
   }
-  throw new ApiRequestError("http", readServerMessage(responseBody, response.status), {
-    httpStatus: response.status,
-    artifactFiles: isRecord(responseBody) ? readArtifactFiles(responseBody.metadata) : [],
-  });
+  throw new ApiRequestError(
+    "http",
+    describeFailure(responseBody, `The server returned an error (HTTP ${response.status}).`),
+    {
+      httpStatus: response.status,
+      artifactFiles: readArtifactFiles(readFailureMetadata(responseBody)),
+      requestId: readRequestId(responseBody),
+    }
+  );
 }
 
 /** Runs a request and translates every failure into an ApiRequestError. */
@@ -141,14 +150,21 @@ export async function requestJson<Result>(
     }
 
     try {
-      return options.parseResult(responseBody);
+      const envelope = readEnvelope(responseBody);
+      if (!envelope.success) {
+        throw new Error(describeFailure(responseBody, "The server reported a failure."));
+      }
+      return options.parseResult(envelope.otherData);
     } catch (parseError) {
       throw new ApiRequestError(
         "invalid-response",
         parseError instanceof Error && parseError.message
           ? parseError.message
           : "The server response was not in the expected form.",
-        { artifactFiles: isRecord(responseBody) ? readArtifactFiles(responseBody.metadata) : [] }
+        {
+          artifactFiles: readArtifactFiles(readFailureMetadata(responseBody)),
+          requestId: readRequestId(responseBody),
+        }
       );
     }
   });

@@ -1,5 +1,6 @@
 import type { RunDetailItem } from "../../types/shared/artifactTypes";
 import type { SavingsResult } from "../../types/savings/savingsTypes";
+import { buildAiOverviewDetailItem } from "../shared/aiOverviewDescription";
 import { formatLongDate } from "../shared/chartDates";
 import { describeInterest, formatPlainNumber, formatYears } from "../savingsShared/savingsFormatters";
 
@@ -35,5 +36,6 @@ export function buildSavingsRunDetails(savingsResult: SavingsResult): RunDetailI
         ? `${savingsResult.data_range.data_fetched_at} (saved copy)`
         : savingsResult.data_range.data_fetched_at,
     },
+    buildAiOverviewDetailItem(savingsResult.ai_overview),
   ];
 }

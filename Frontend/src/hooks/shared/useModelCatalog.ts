@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { describeError } from "../../api/apiErrors";
 import { fetchModelCatalog } from "../../api/shared/modelCatalogApi";
+import { AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import type { ModelCatalog, ModelCatalogState } from "../../types/shared/modelTypes";
 
-/** Picks the previous choice if it still exists, else the server default. */
+/**
+ * Picks the previous choice if it still exists, else the server default.
+ * "No AI Overview" is not a model, so it is always kept.
+ */
 function chooseModelId(modelCatalog: ModelCatalog, previousModelId: string): string {
+  if (previousModelId === AI_OVERVIEW_OFF_VALUE) return previousModelId;
   const installedIds = modelCatalog.models.map((model) => model.model_id);
   if (previousModelId && installedIds.includes(previousModelId)) return previousModelId;
   if (installedIds.includes(modelCatalog.default_model_id)) return modelCatalog.default_model_id;

@@ -4,7 +4,7 @@
  *
  * To point the whole frontend at another server, change DEFAULT_API_BASE_URL
  * below, or set VITE_API_BASE_URL in a .env file (see .env.example). Nothing
- * else needs to change. Keep the paths identical to Backend/api_routes.py.
+ * else needs to change. Keep the paths identical to Backend/main/api/api_routes.py.
  */
 const DEFAULT_API_BASE_URL = "http://127.0.0.1:8000";
 

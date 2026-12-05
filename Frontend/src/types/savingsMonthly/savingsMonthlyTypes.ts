@@ -1,3 +1,4 @@
+import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 import type { PriceView } from "../shared/retailPricingTypes";
 import type { CompoundingMode, DatedValue, SavingsDataRange } from "../savingsShared/savingsSharedTypes";
@@ -121,7 +122,6 @@ export type MonthlySkippedMonth = {
 };
 
 export type MonthlyResult = {
-  status: "success";
   run_id: string;
   generated_at: string;
   request: {
@@ -136,10 +136,11 @@ export type MonthlyResult = {
     buy_window: string;
     retail_charge_pct: number;
   };
-  data_range: Omit<SavingsDataRange, "status">;
+  data_range: SavingsDataRange;
   views: Record<PriceView, MonthlyViewData>;
   skipped_months: MonthlySkippedMonth[];
   warnings: string[];
+  ai_overview: AiOverview;
   metadata: RunMetadata;
 };
 

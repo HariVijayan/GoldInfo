@@ -33,7 +33,7 @@ function SavingsView() {
       {run.isRunning && (
         <LoadingPanel
           title="Comparing gold and savings"
-          message="The first run downloads the full price history, which can take a few seconds. Later runs reuse it."
+          message="The first run downloads the full price history, which can take a few seconds. Then the AI Overview is written if a model is available."
         />
       )}
 

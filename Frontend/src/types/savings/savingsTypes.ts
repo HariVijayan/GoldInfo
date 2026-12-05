@@ -1,3 +1,4 @@
+import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 import type { PriceView } from "../shared/retailPricingTypes";
 import type { CompoundingMode, DatedValue, SavingsDataRange } from "../savingsShared/savingsSharedTypes";
@@ -117,7 +118,6 @@ export type SavingsViewData = {
 };
 
 export type SavingsResult = {
-  status: "success";
   run_id: string;
   generated_at: string;
   request: {
@@ -132,9 +132,10 @@ export type SavingsResult = {
     compounding: CompoundingMode;
     retail_charge_pct: number;
   };
-  data_range: Omit<SavingsDataRange, "status">;
+  data_range: SavingsDataRange;
   views: Record<PriceView, SavingsViewData>;
   warnings: string[];
+  ai_overview: AiOverview;
   metadata: RunMetadata;
 };
 

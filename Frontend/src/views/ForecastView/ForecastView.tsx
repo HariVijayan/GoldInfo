@@ -31,7 +31,7 @@ function ForecastView() {
       {run.isRunning && (
         <LoadingPanel
           title="Building the forecast"
-          message="Training the models on the full price history. This usually takes a few seconds."
+          message="Training the models on the full price history, then writing the AI Overview if a model is available. This can take a few seconds, longer with a larger model."
         />
       )}
 

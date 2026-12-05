@@ -1,3 +1,4 @@
+import type { AiOverview } from "../types/shared/aiOverviewTypes";
 import type { ArtifactFile } from "../types/shared/artifactTypes";
 
 export function isRecord(candidate: unknown): candidate is Record<string, unknown> {
@@ -11,6 +12,18 @@ export function isArtifactFile(candidate: unknown): candidate is ArtifactFile {
     typeof candidate.media_type === "string" &&
     typeof candidate.content === "string" &&
     typeof candidate.description === "string"
+  );
+}
+
+const AI_OVERVIEW_STATUSES = ["generated", "unavailable", "failed", "skipped"];
+
+/** True for the AI Overview block every result carries, generated or not. */
+export function isAiOverview(candidate: unknown): candidate is AiOverview {
+  return (
+    isRecord(candidate) &&
+    typeof candidate.status === "string" &&
+    AI_OVERVIEW_STATUSES.includes(candidate.status) &&
+    isRecord(candidate.views)
   );
 }
 

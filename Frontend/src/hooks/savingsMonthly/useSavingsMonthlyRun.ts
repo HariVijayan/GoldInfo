@@ -10,12 +10,14 @@ import { validateMonthlyForm } from "../../utils/savingsMonthly/savingsMonthlyIn
 import { selectMonthlyView } from "../../utils/savingsMonthly/monthlyPriceView";
 import { useSavingsDataRange } from "../savingsShared/useSavingsDataRange";
 import { useAbortableRun } from "../shared/useAbortableRun";
+import { useModelSelection } from "../shared/useModelSelection";
 import { useRerunOnRetailChargeChange } from "../shared/useRerunOnRetailChargeChange";
 import { useRetailPricing } from "../shared/useRetailPricing";
 
 /** Everything the Savings (Monthly) tab needs: its form, its run, and what to show. */
 export function useSavingsMonthlyRun() {
   const { retailChargePct, priceView } = useRetailPricing();
+  const { selectedModelId } = useModelSelection();
   const [formValues, setFormValues] = useState<MonthlyFormValues>(DEFAULT_MONTHLY_FORM_VALUES);
   const [formErrors, setFormErrors] = useState<MonthlyFormErrors>({});
   const dataRange = useSavingsDataRange();
@@ -39,8 +41,8 @@ export function useSavingsMonthlyRun() {
     setFormErrors(formCheck.errors);
     const requestParams = formCheck.requestParams;
     if (requestParams === null) return Promise.resolve();
-    return start(({ signal }) => requestMonthlySavings(requestParams, signal));
-  }, [start, formValues, dataRange.dataRange, retailChargePct]);
+    return start(({ signal }) => requestMonthlySavings(requestParams, selectedModelId, signal));
+  }, [start, formValues, dataRange.dataRange, retailChargePct, selectedModelId]);
 
   // The server sends both views; this only picks the one to show.
   const displayedResult = useMemo(

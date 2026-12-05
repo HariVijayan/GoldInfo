@@ -9,12 +9,14 @@ import {
 import type { ForecastFrequency, ForecastResult, ForecastSeriesKey } from "../../types/forecast/forecastTypes";
 import { applyForecastPriceView } from "../../utils/forecast/forecastPriceView";
 import { useAbortableRun } from "../shared/useAbortableRun";
+import { useModelSelection } from "../shared/useModelSelection";
 import { useRerunOnRetailChargeChange } from "../shared/useRerunOnRetailChargeChange";
 import { useRetailPricing } from "../shared/useRetailPricing";
 
 /** Everything the Forecast tab needs: its inputs, its run, and what to show. */
 export function useForecastRun() {
   const { retailChargePct, priceView } = useRetailPricing();
+  const { selectedModelId } = useModelSelection();
   const [horizonWeeks, setHorizonWeeks] = useState<number>(DEFAULT_FORECAST_HORIZON_WEEKS);
   const [frequency, setFrequency] = useState<ForecastFrequency>(DEFAULT_FORECAST_FREQUENCY);
   const [historyWeeksShown, setHistoryWeeksShown] = useState<number>(DEFAULT_HISTORY_SHOWN_WEEKS);
@@ -29,8 +31,8 @@ export function useForecastRun() {
   );
 
   const runForecast = useCallback(
-    () => start(({ signal }) => requestForecast(horizonWeeks, frequency, retailChargePct, signal)),
-    [start, horizonWeeks, frequency, retailChargePct]
+    () => start(({ signal }) => requestForecast(horizonWeeks, frequency, retailChargePct, selectedModelId, signal)),
+    [start, horizonWeeks, frequency, retailChargePct, selectedModelId]
   );
 
   useRerunOnRetailChargeChange(retailChargePct, run.hasResultOrRun, runForecast);

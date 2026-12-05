@@ -1,5 +1,6 @@
 import type { ForecastResult } from "../../types/forecast/forecastTypes";
 import type { RunDetailItem } from "../../types/shared/artifactTypes";
+import { buildAiOverviewDetailItem } from "../shared/aiOverviewDescription";
 import { formatLongDate } from "../shared/chartDates";
 
 export function buildForecastRunDetails(forecastResult: ForecastResult): RunDetailItem[] {
@@ -26,6 +27,7 @@ export function buildForecastRunDetails(forecastResult: ForecastResult): RunDeta
         forecastResult.data_summary.history_end
       )}`,
     },
-    { label: "Model", value: forecastResult.model.approach },
+    { label: "Forecast method", value: forecastResult.model.approach },
+    buildAiOverviewDetailItem(forecastResult.ai_overview),
   ];
 }

@@ -1,8 +1,9 @@
-import { DEFAULT_ANALYSIS_GOAL } from "../../config/analysis/analysisConfig";
 import type { AgentEvent, AgentResult } from "../../types/analysis/analysisTypes";
 import type { ArtifactFile } from "../../types/shared/artifactTypes";
 import { ApiRequestError } from "../apiErrors";
-import { isArtifactFile, isRecord } from "../apiGuards";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { describeFailure, readEnvelope, readFailureMetadata, readRequestId } from "../apiEnvelope";
+import { isAiOverview, isArtifactFile, isRecord, readArtifactFiles } from "../apiGuards";
 import { API_ROUTES } from "../apiRoutes";
 import { openEventStream } from "../httpClient";
 import { readServerSentEvents } from "./serverSentEvents";
@@ -16,22 +17,28 @@ function isAgentEvent(candidate: unknown): candidate is AgentEvent {
   return isRecord(candidate) && typeof candidate.type === "string" && typeof candidate.message === "string";
 }
 
+/** Reads the stream's closing "final" event: the standard success response. */
 function parseFinalResult(payload: unknown): AgentResult {
-  if (!isRecord(payload)) {
+  let result: Record<string, unknown>;
+  try {
+    const envelope = readEnvelope(payload);
+    if (!envelope.success) throw new Error();
+    result = envelope.otherData;
+  } catch {
     throw new ApiRequestError("stream", "The server sent an unreadable result.");
   }
-  if (payload.status === "error") {
-    throw new ApiRequestError(
-      "stream",
-      typeof payload.interpretation === "string" && payload.interpretation
-        ? payload.interpretation
-        : "Analysis failed."
-    );
-  }
-  if (!isRecord(payload.analysis) || typeof payload.interpretation !== "string") {
+  if (!isRecord(result.analysis) || !isRecord(result.buying_signal) || !isAiOverview(result.ai_overview)) {
     throw new ApiRequestError("stream", "The server response did not contain an analysis.");
   }
-  return payload as unknown as AgentResult;
+  return result as unknown as AgentResult;
+}
+
+/** Reads the stream's "error" event: the standard error response. */
+function buildStreamError(payload: unknown): ApiRequestError {
+  return new ApiRequestError("stream", describeFailure(payload, "Analysis failed."), {
+    artifactFiles: readArtifactFiles(readFailureMetadata(payload)),
+    requestId: readRequestId(payload),
+  });
 }
 
 export function streamGoldAnalysis(
@@ -42,10 +49,8 @@ export function streamGoldAnalysis(
   signal: AbortSignal
 ): Promise<AgentResult> {
   const requestBody = {
-    goal: DEFAULT_ANALYSIS_GOAL,
     period: periodValue,
-    // An empty id lets the server use its default model.
-    model: modelId || undefined,
+    ...buildAiOverviewRequestFields(modelId),
     retail_charge_pct: retailChargePct,
   };
 
@@ -60,12 +65,7 @@ export function streamGoldAnalysis(
       } else if (eventName === "final") {
         finalResult = parseFinalResult(payload);
       } else if (eventName === "error") {
-        throw new ApiRequestError(
-          "stream",
-          isRecord(payload) && typeof payload.message === "string" && payload.message
-            ? payload.message.slice(0, 500)
-            : "Analysis failed."
-        );
+        throw buildStreamError(payload);
       }
     });
 

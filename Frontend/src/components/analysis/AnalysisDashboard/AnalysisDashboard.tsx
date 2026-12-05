@@ -12,8 +12,9 @@ import { ChartEmptyMessage } from "../../common/ChartEmptyMessage";
 import { ChartPanel } from "../../common/ChartPanel";
 import { DashboardGrid } from "../../common/DashboardGrid";
 import { DashboardSection } from "../../common/DashboardSection";
-import { AiOverviewPanel } from "../AiOverviewPanel";
+import { AiOverviewPanel } from "../../common/AiOverviewPanel";
 import { AnalysisHero } from "../AnalysisHero";
+import { BuyingSignalPanel } from "../BuyingSignalPanel";
 import { ChartControlsBar } from "../ChartControlsBar";
 import { DailyMovesPanel } from "../DailyMovesPanel";
 import { IndexedComparisonPanel } from "../IndexedComparisonPanel";
@@ -37,7 +38,7 @@ type AnalysisDashboardProps = {
 
 /**
  * Result of the Historical analysis tab, top to bottom: the AI overview,
- * the headline price, the time range controls, every chart across both
+ * the headline price, the buying signal, the time range controls, every chart across both
  * columns, then the statistics in single columns.
  */
 export function AnalysisDashboard({
@@ -72,20 +73,17 @@ export function AnalysisDashboard({
       )} to ${formatLongDate(model.lastDate)}.`
     : "No price history in this response.";
 
-  const modelName = String(analysisResult.request.model ?? "");
   const hasEnoughObservations = model !== null && model.observationCount >= 2;
 
   return (
     <DashboardGrid>
-      <AiOverviewPanel
-        interpretation={analysisResult.interpretation}
-        viewLabel={priceView === "retail" ? "Retail" : "Original"}
-        modelName={modelName}
-      />
+      <AiOverviewPanel aiOverview={analysisResult.ai_overview} priceView={priceView} />
 
       <DashboardSection span="full">
         <AnalysisHero metrics={analysisResult.analysis} selectedPeriodLabel={selectedPeriodLabel} />
       </DashboardSection>
+
+      <BuyingSignalPanel buyingSignal={analysisResult.buying_signal} />
 
       <DashboardSection span="full">
         <ChartControlsBar

@@ -1,0 +1,16 @@
+Below are the finished results of a historical gold price analysis. Every number was already calculated for you. Your job is to explain, in plain words, what matters most, for a reader who will not look at the statistics themselves.
+
+Gold is priced in Indian rupees (INR) per gram. The analysis covers {original.period_description}: from {original.period_start|date} to {original.period_end|date}, {original.observation_count|integer} trading days in total.
+
+ORIGINAL VIEW (the international market price converted to rupees)
+The latest price, on {original.latest_observation_date|date}, is {original.latest_price|rupees} per gram. [[The trading day before it closed at {original.previous_price|rupees}, so the price moved {original.one_session_change_pct|signed_percent} in one session.]] [[Over the last 7 days the price moved {original.seven_day_change_pct|signed_percent}.]] [[Over the last 30 days the price moved {original.thirty_day_change_pct|signed_percent}.]]
+The highest price in this period was {original.historical_high|rupees} on {original.historical_high_date|date}, and the lowest was {original.historical_low|rupees} on {original.historical_low_date|date}. [[Today's price sits {original.range_position_pct|trimmed_percent} of the way up from the low to the high.]] [[It is {original.distance_below_high_pct|trimmed_percent} below the high.]]
+
+RETAIL VIEW (the original price plus a flat {retail_charge_pct|trimmed_percent} retail charge, an approximation of what a buyer pays at a jeweller)
+The latest retail price is {retail.latest_price|rupees} per gram. The retail high was {retail.historical_high|rupees} and the retail low was {retail.historical_low|rupees}. Every percentage above, and the position between the low and the high, is the same in the retail view; only the rupee prices differ.
+
+[[BUYING SIGNAL
+Today's price was compared with the average price over earlier periods, and each comparison was rated Best, Good, Okay, Bad or Terrible for buying gold. Best means today's price is clearly cheaper than that average; Terrible means it is clearly more expensive. The ratings and percentages are the same in both views. The longest comparison (the headline one) is the {buying_signal.headline_label} one.
+{{each buying_signal.windows}}
+- {item.sentence}
+{{end}}]]

@@ -1,10 +1,7 @@
-export const DEFAULT_ANALYSIS_GOAL =
-  "Analyze historical gold prices and describe the observed movement.";
-
 /**
- * The period is passed straight through to the market data provider, which
- * accepts "max" for the longest history it holds (the forecast pipeline
- * already relies on this).
+ * The backend accepts only a fixed list of periods (see
+ * SUPPORTED_HISTORY_PERIODS in Backend/main/services/analysis/analysis_service.py)
+ * and rejects anything else, so every value here must be on that list.
  */
 export const PERIOD_OPTIONS = [
   { label: "1 month", value: "1mo" },

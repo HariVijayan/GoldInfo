@@ -1,1 +1,7 @@
-*/__pycache__/*
+*/__pycache__/**
+**/__pycache__/*
+__pycache__/
+.vscode/*
+.pytest_cache/
+# Runtime logs: systemlog.txt (rotated) and the audit database.
+logs/
