@@ -1,10 +1,11 @@
 """
 What the Historical analysis hands to the language model.
 
-The statistics are already final (analysis_statistics.py, and the buying
-signal in analysis_buying_signal.py). They are only rounded here and then
-placed into the prompt template (prompt_templates/analysis_overview.txt); the
-model receives nothing it would have to work out.
+The statistics are already final (analysis_statistics.py). They are only
+rounded here and then placed into the prompt template
+(prompt_templates/analysis_overview.txt); the model receives nothing it would
+have to work out. The buying signal is deliberately not sent: it is shown on
+screen as its own panel and the user can change its benchmarks.
 """
 
 from __future__ import annotations
@@ -13,8 +14,8 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from main.core.llm.overview_prompts import OverviewSubject
-from main.core.llm.prompt_templates import load_prompt_template, render_prompt_template
-from main.services.shared.overview_figures import round_selected, round_tree
+from main.core.llm.overview_prompts import load_prompt_template, render_prompt_template
+from main.services.shared.overview_figures import round_selected
 from main.services.shared.retail_pricing import VIEW_ORIGINAL, VIEW_RETAIL
 
 TEMPLATE_PATH = Path(__file__).parent / "prompt_templates" / "analysis_overview.txt"
@@ -69,38 +70,15 @@ def _build_view_facts(analysis: Mapping[str, Any], period: str) -> dict[str, Any
     return facts
 
 
-def _build_buying_signal_facts(buying_signal: Mapping[str, Any]) -> dict[str, Any]:
-    headline = buying_signal.get("headline")
-    return {
-        "headline_label": headline["label"] if headline else None,
-        "windows": [
-            round_tree(
-                {
-                    "window": window["window"],
-                    "label": window["label"],
-                    "rating": window["rating"],
-                    "difference_pct": window["difference_pct"],
-                    "direction": window["direction"],
-                    "sentence": window["sentence"],
-                }
-            )
-            for window in buying_signal.get("windows", [])
-        ],
-    }
-
-
 def build_analysis_overview_facts(
     original_analysis: Mapping[str, Any],
     retail_analysis: Mapping[str, Any],
     period: str,
-    buying_signal: Mapping[str, Any],
-    retail_buying_signal: Mapping[str, Any],
 ) -> dict[str, dict[str, Any]]:
-    original_facts = _build_view_facts(original_analysis, period)
-    retail_facts = _build_view_facts(retail_analysis, period)
-    original_facts["buying_signal"] = _build_buying_signal_facts(buying_signal)
-    retail_facts["buying_signal"] = _build_buying_signal_facts(retail_buying_signal)
-    return {VIEW_ORIGINAL: original_facts, VIEW_RETAIL: retail_facts}
+    return {
+        VIEW_ORIGINAL: _build_view_facts(original_analysis, period),
+        VIEW_RETAIL: _build_view_facts(retail_analysis, period),
+    }
 
 
 def build_analysis_overview_subject(
@@ -111,7 +89,6 @@ def build_analysis_overview_subject(
         "original": facts_by_view[VIEW_ORIGINAL],
         "retail": facts_by_view[VIEW_RETAIL],
         "retail_charge_pct": retail_charge_pct,
-        "buying_signal": facts_by_view[VIEW_ORIGINAL]["buying_signal"],
     }
     return OverviewSubject(
         feature_name="analysis",

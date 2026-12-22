@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import { requestMonthlySavings } from "../../api/savingsMonthly/savingsMonthlyApi";
+import { streamMonthlySavings } from "../../api/savingsMonthly/savingsMonthlyApi";
 import { DEFAULT_MONTHLY_FORM_VALUES } from "../../config/savingsMonthly/savingsMonthlyConfig";
+import { AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import type {
   MonthlyFormErrors,
   MonthlyFormValues,
@@ -41,7 +42,14 @@ export function useSavingsMonthlyRun() {
     setFormErrors(formCheck.errors);
     const requestParams = formCheck.requestParams;
     if (requestParams === null) return Promise.resolve();
-    return start(({ signal }) => requestMonthlySavings(requestParams, selectedModelId, signal));
+    return start(({ signal, addArtifactFile, addAgentEvent }) =>
+      streamMonthlySavings(
+        requestParams,
+        selectedModelId,
+        { onStatusEvent: addAgentEvent, onArtifactFile: addArtifactFile },
+        signal
+      )
+    );
   }, [start, formValues, dataRange.dataRange, retailChargePct, selectedModelId]);
 
   // The server sends both views; this only picks the one to show.
@@ -52,5 +60,15 @@ export function useSavingsMonthlyRun() {
 
   useRerunOnRetailChargeChange(retailChargePct, run.hasResultOrRun, runComparison);
 
-  return { run, formValues, formErrors, changeFormValues, runComparison, dataRange, displayedResult };
+  return {
+    run,
+    formValues,
+    formErrors,
+    changeFormValues,
+    runComparison,
+    dataRange,
+    displayedResult,
+    // False when the user chose "No AI Overview": no model is checked or used.
+    aiOverviewEnabled: selectedModelId !== AI_OVERVIEW_OFF_VALUE,
+  };
 }

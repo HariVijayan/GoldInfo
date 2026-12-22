@@ -1,7 +1,7 @@
 import { COMPOUNDING_OPTIONS } from "../savingsShared/savingsSharedConfig";
 import type { BuyRule, MonthlyFormValues } from "../../types/savingsMonthly/savingsMonthlyTypes";
 
-/** Keep this limit identical to Backend/monthly_savings_service.py. */
+/** Keep this limit identical to Backend/main/services/savings_monthly/monthly_service.py. */
 export const MAXIMUM_MONTHLY_INVESTMENT_INR = 1_000_000_000;
 
 /** A recurring deposit adds interest to the balance, so "simple" is left out. */

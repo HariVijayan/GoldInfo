@@ -85,3 +85,18 @@ def test_turned_off_returns_the_comparison_without_checking_the_model(synthetic_
 
     assert result["views"]["original"]["summary"]["installment_count"] > 10
     assert result["ai_overview"]["status"] == "skipped"
+
+
+def test_the_monthly_comparison_reports_live_progress(synthetic_market, install_pipeline):
+    install_pipeline()
+    events = []
+
+    run_monthly_savings_comparison(start_date=date(2022, 1, 1), progress_handler=events.append)
+
+    kinds = [event.type for event in events]
+    messages = " | ".join(event.message for event in events)
+    assert kinds[0] == "START" and kinds[-1] == "INFO"
+    assert "monthly installments scheduled" in messages
+    assert "Valuing the gold and the recurring deposit" in messages
+    assert kinds.count("ARTIFACT") == 5
+    assert max(i for i, kind in enumerate(kinds) if kind == "STEP") < kinds.index("MODEL")

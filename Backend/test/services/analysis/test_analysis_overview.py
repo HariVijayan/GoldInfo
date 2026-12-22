@@ -1,6 +1,10 @@
-import pytest
-
-from main.core.llm.prompt_templates import load_prompt_template, render_prompt_template
+from main.core.config.settings import get_settings
+from main.core.llm.overview_prompts import (
+    build_combined_prompt,
+    build_system_message,
+    estimate_token_count,
+    load_prompt_template,
+)
 from main.services.analysis.analysis_overview import (
     TEMPLATE_PATH,
     build_analysis_overview_facts,
@@ -16,19 +20,10 @@ ANALYSIS = {
     "period_start": "2025-11-21", "period_end": "2026-11-20", "observation_count": 250,
     "seven_day_reference_date": "2026-11-13",
 }
-SIGNAL = {
-    "headline": {"label": "1 year"},
-    "windows": [
-        {"window": "1W", "label": "1 week", "rating": "Good", "difference_pct": -1.2345, "direction": "cheaper",
-         "sentence": "Compared to the previous 1 week, today's price is Good for buying gold as gold is 1.2% cheaper compared to the average of that period.",
-         "average_price": 5200.0},
-    ],
-}
-NO_SIGNAL = {"headline": None, "windows": []}
 
 
-def _facts(signal=SIGNAL):
-    return build_analysis_overview_facts(ANALYSIS, {**ANALYSIS, "latest_price": 5891.9}, "1y", signal, signal)
+def _facts():
+    return build_analysis_overview_facts(ANALYSIS, {**ANALYSIS, "latest_price": 5891.9}, "1y")
 
 
 def test_facts_are_rounded_final_numbers_for_both_views():
@@ -46,15 +41,6 @@ def test_facts_leave_out_reference_internals_the_model_does_not_need():
     assert "seven_day_reference_date" not in _facts()["original"]
 
 
-def test_buying_signal_facts_keep_the_sentences_and_round_the_gap():
-    window = _facts()["original"]["buying_signal"]["windows"][0]
-
-    assert window["rating"] == "Good" and window["difference_pct"] == -1.23
-    assert window["sentence"].startswith("Compared to the previous 1 week")
-    assert "average_price" not in window  # the sentence already says what matters
-    assert _facts()["original"]["buying_signal"]["headline_label"] == "1 year"
-
-
 def test_the_prompt_is_a_written_briefing_with_the_numbers_in_sentences():
     subject = build_analysis_overview_subject(_facts(), 12.5)
 
@@ -64,20 +50,22 @@ def test_the_prompt_is_a_written_briefing_with_the_numbers_in_sentences():
     assert "Over the last 7 days the price moved -1.23%." in prompt
     assert "flat 12.5% retail charge" in prompt
     assert "The latest retail price is 5,891.90 rupees per gram." in prompt
-    assert "- Compared to the previous 1 week" in prompt
     assert "None" not in prompt and "{" not in prompt and "[[" not in prompt
+
+
+def test_the_buying_signal_is_not_shared_with_the_model():
+    facts = _facts()
+    prompt = build_analysis_overview_subject(facts, 15).statistics_prompt
+
+    assert "buying_signal" not in str(facts)
+    assert "BUYING SIGNAL" not in prompt and "Best, Good, Okay" not in prompt and "Terrible" not in prompt
+    assert "buying" not in load_prompt_template(TEMPLATE_PATH).lower()
 
 
 def test_missing_statistics_drop_their_sentences_instead_of_saying_none():
     prompt = build_analysis_overview_subject(_facts(), 15).statistics_prompt
 
     assert "Over the last 30 days" not in prompt
-
-
-def test_without_a_buying_signal_that_whole_section_is_left_out():
-    prompt = build_analysis_overview_subject(_facts(NO_SIGNAL), 15).statistics_prompt
-
-    assert "BUYING SIGNAL" not in prompt and "Best, Good, Okay" not in prompt
 
 
 def test_the_template_file_exists_and_names_every_view():
@@ -87,12 +75,8 @@ def test_the_template_file_exists_and_names_every_view():
 
 
 def test_the_real_prompt_fits_the_small_model_budget(analysis_run_result):
-    from main.core.config.settings import get_settings
-    from main.core.llm.overview_prompts import build_combined_prompt, build_system_message, estimate_token_count
-
     facts = build_analysis_overview_facts(
-        analysis_run_result["analysis"], analysis_run_result["retail"]["analysis"], "1y",
-        analysis_run_result["buying_signal"], analysis_run_result["retail"]["buying_signal"],
+        analysis_run_result["analysis"], analysis_run_result["retail"]["analysis"], "1y"
     )
     prompt = build_combined_prompt(build_analysis_overview_subject(facts, 15))
 

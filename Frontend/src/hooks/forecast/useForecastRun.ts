@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
-import { requestForecast } from "../../api/forecast/forecastApi";
+import { streamForecast } from "../../api/forecast/forecastApi";
 import {
   DEFAULT_FORECAST_FREQUENCY,
   DEFAULT_FORECAST_HORIZON_WEEKS,
   DEFAULT_FORECAST_SERIES_KEY,
   DEFAULT_HISTORY_SHOWN_WEEKS,
 } from "../../config/forecast/forecastConfig";
+import { AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import type { ForecastFrequency, ForecastResult, ForecastSeriesKey } from "../../types/forecast/forecastTypes";
 import { applyForecastPriceView } from "../../utils/forecast/forecastPriceView";
 import { useAbortableRun } from "../shared/useAbortableRun";
@@ -31,7 +32,17 @@ export function useForecastRun() {
   );
 
   const runForecast = useCallback(
-    () => start(({ signal }) => requestForecast(horizonWeeks, frequency, retailChargePct, selectedModelId, signal)),
+    () =>
+      start(({ signal, addArtifactFile, addAgentEvent }) =>
+        streamForecast(
+          horizonWeeks,
+          frequency,
+          retailChargePct,
+          selectedModelId,
+          { onStatusEvent: addAgentEvent, onArtifactFile: addArtifactFile },
+          signal
+        )
+      ),
     [start, horizonWeeks, frequency, retailChargePct, selectedModelId]
   );
 
@@ -40,6 +51,8 @@ export function useForecastRun() {
   return {
     run,
     runForecast,
+    // False when the user chose "No AI Overview": no model is checked or used.
+    aiOverviewEnabled: selectedModelId !== AI_OVERVIEW_OFF_VALUE,
     horizonWeeks,
     setHorizonWeeks,
     frequency,

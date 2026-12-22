@@ -7,36 +7,30 @@ comparison gets a plain label: Best, Good, Okay, Bad or Terrible.
 
     difference = (today's price - average) / average
 
-A negative difference means gold is cheaper than usual for that window.
+A negative difference means gold is cheaper than usual for that window. The
+label comes from benchmarks, percentages the user can change:
 
-Why the label bands widen with the window
------------------------------------------
-A 2% gap from the one-week average is unusual; a 2% gap from the five-year
-average is nothing. Prices wander roughly with the square root of time, so
-each window's bands are measured in "typical swings" of that window:
+    Best      at least best_pct cheaper than the average
+    Good      at least good_pct cheaper (and not Best)
+    Okay      anything in between
+    Bad       at least bad_pct pricier
+    Terrible  at least terrible_pct pricier
 
-    typical swing of a window = 1% x square root of its length in weeks
-
-and the label depends on how many typical swings the price sits from the
-average:
-
-    Best      more than 1.0 swings below the average
-    Good      0.35 to 1.0 swings below
-    Okay      within 0.35 swings either side
-    Bad       0.35 to 1.0 swings above
-    Terrible  more than 1.0 swings above
-
-Both numbers are the constants below, so they are easy to tune. This is a
-descriptive comparison with past prices, not a prediction or advice.
+The default benchmarks come from the env file (APP_BUYING_SIGNAL_*). The
+backend labels every window with them and returns the differences, so the
+browser can relabel the same results with the user's own benchmarks without
+asking again. This is a descriptive comparison with past prices, not a
+prediction or advice.
 """
 
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from typing import Any, Sequence
 
 import pandas as pd
+
+from main.core.config.settings import BuyingBenchmarks, get_settings
 
 RATING_BEST = "Best"
 RATING_GOOD = "Good"
@@ -44,10 +38,6 @@ RATING_OKAY = "Okay"
 RATING_BAD = "Bad"
 RATING_TERRIBLE = "Terrible"
 RATING_SCALE = (RATING_BEST, RATING_GOOD, RATING_OKAY, RATING_BAD, RATING_TERRIBLE)
-
-TYPICAL_SWING_PCT_PER_SQRT_WEEK = 1.0
-OKAY_BAND_IN_SWINGS = 0.35
-GOOD_BAND_IN_SWINGS = 1.0
 
 # A window counts as covered when the data starts no more than this many days
 # after the window would begin. Absorbs weekends and holidays at the edge of
@@ -58,6 +48,11 @@ COVERAGE_TOLERANCE_DAYS = 7
 COVERAGE_TOLERANCE_SHARE_OF_WINDOW = 0.25
 
 MINIMUM_PRIOR_OBSERVATIONS = 2
+
+# A difference computed from two floats can miss a benchmark by a hair (a price
+# exactly 10% below the average may come out as 9.999999999999998). The label
+# comparison allows for that; the frontend uses the same tolerance.
+BENCHMARK_TOLERANCE_PCT = 1e-9
 
 # A difference smaller than this (in percent) is described as "about level".
 LEVEL_DIFFERENCE_PCT = 0.05
@@ -93,21 +88,19 @@ COMPARISON_WINDOWS = (
 MAX_WINDOW = ComparisonWindow(MAX_WINDOW_KEY, "full period")
 
 
-def rate_difference(difference_pct: float, window_days: int) -> str:
+def rate_difference(difference_pct: float, benchmarks: BuyingBenchmarks) -> str:
     """The label for a price that is difference_pct above (+) or below (-) the average."""
 
-    typical_swing_pct = TYPICAL_SWING_PCT_PER_SQRT_WEEK * math.sqrt(max(window_days, 1) / 7)
-    swings_from_average = difference_pct / typical_swing_pct
-
-    if swings_from_average <= -GOOD_BAND_IN_SWINGS:
+    tolerance = BENCHMARK_TOLERANCE_PCT
+    if -difference_pct + tolerance >= benchmarks.best_pct:
         return RATING_BEST
-    if swings_from_average <= -OKAY_BAND_IN_SWINGS:
+    if -difference_pct + tolerance >= benchmarks.good_pct:
         return RATING_GOOD
-    if swings_from_average < OKAY_BAND_IN_SWINGS:
-        return RATING_OKAY
-    if swings_from_average < GOOD_BAND_IN_SWINGS:
+    if difference_pct + tolerance >= benchmarks.terrible_pct:
+        return RATING_TERRIBLE
+    if difference_pct + tolerance >= benchmarks.bad_pct:
         return RATING_BAD
-    return RATING_TERRIBLE
+    return RATING_OKAY
 
 
 def describe_comparison(spoken_label: str, rating: str, difference_pct: float) -> tuple[str, str]:
@@ -144,6 +137,7 @@ def _build_window_result(
     prices: pd.Series,
     latest_date: pd.Timestamp,
     current_price: float,
+    benchmarks: BuyingBenchmarks,
 ) -> dict[str, Any] | None:
     first_date = prices.index[0]
     window_start = _window_start(latest_date, window, first_date)
@@ -166,7 +160,7 @@ def _build_window_result(
 
     difference_pct = (current_price - average_price) / average_price * 100
     window_days = max((latest_date - window_start).days, 1)
-    rating = rate_difference(difference_pct, window_days)
+    rating = rate_difference(difference_pct, benchmarks)
     direction, sentence = describe_comparison(window.spoken_label, rating, difference_pct)
 
     return {
@@ -186,12 +180,16 @@ def _build_window_result(
 def build_buying_signal(
     gram_price_rows: Sequence[dict[str, Any]],
     requested_period: str,
+    benchmarks: BuyingBenchmarks | None = None,
 ) -> dict[str, Any]:
     """
     Compare the latest price with the average of every earlier window the
     data covers. The headline is the longest such window: for a one-year
     analysis it is the previous year, for "max" it is the full history.
+    Labels use the given benchmarks, or the defaults from the settings.
     """
+
+    benchmarks = benchmarks or get_settings().buying_benchmarks
 
     if not gram_price_rows:
         raise ValueError("A buying signal needs at least one price.")
@@ -210,7 +208,7 @@ def build_buying_signal(
     window_results = [
         result
         for result in (
-            _build_window_result(window, prices, latest_date, current_price)
+            _build_window_result(window, prices, latest_date, current_price, benchmarks)
             for window in candidate_windows
         )
         if result is not None
@@ -221,6 +219,7 @@ def build_buying_signal(
         "latest_date": latest_date.date().isoformat(),
         "current_price": current_price,
         "rating_scale": list(RATING_SCALE),
+        "benchmarks": benchmarks.to_dict(),
         "headline": window_results[-1] if window_results else None,
         "windows": window_results,
     }

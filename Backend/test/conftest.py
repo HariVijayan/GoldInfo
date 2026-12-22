@@ -14,9 +14,9 @@ import tempfile
 # main.app builds the application when it is imported, which opens the log
 # files. Point them at a throwaway folder before any test module imports it,
 # so running the tests never writes into the project's own logs folder.
-os.environ.setdefault("GOLDINFO_LOG_DIRECTORY", tempfile.mkdtemp(prefix="goldinfo_test_logs_"))
+os.environ.setdefault("APP_LOG_DIRECTORY", tempfile.mkdtemp(prefix="app_test_logs_"))
 # The tests must never read the project's real Backend/.env.
-os.environ["GOLDINFO_ENV_FILE"] = os.path.join(tempfile.gettempdir(), "goldinfo_no_such_env_file")
+os.environ["APP_ENV_FILE"] = os.path.join(tempfile.gettempdir(), "app_no_such_env_file")
 
 import numpy as np
 import pandas as pd
@@ -24,7 +24,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from main.core.config import settings as settings_module
-from main.core.llm.pipelines.base import AvailableModel, ModelPipeline
+from main.core.llm.model_pipelines import AvailableModel, ModelPipeline
 from main.core.logging.system_logging import shutdown_system_logging
 from main.services.shared.market_history_cache import clear_market_history_cache
 
@@ -75,15 +75,17 @@ class ScriptedPipeline(ModelPipeline):
 
 @pytest.fixture(autouse=True)
 def isolated_runtime(tmp_path, monkeypatch):
-    monkeypatch.setenv("GOLDINFO_LOG_DIRECTORY", str(tmp_path / "logs"))
-    monkeypatch.setenv("GOLDINFO_ENV_FILE", str(tmp_path / "no_such_env_file"))
+    monkeypatch.setenv("APP_LOG_DIRECTORY", str(tmp_path / "logs"))
+    monkeypatch.setenv("APP_ENV_FILE", str(tmp_path / "no_such_env_file"))
     for variable_name in (
-        "GOLDINFO_DEFAULT_MODEL", "GOLDINFO_MODEL_TIMEOUT_SECONDS", "GOLDINFO_LOG_LEVEL",
-        "GOLDINFO_MODEL_CONTEXT_TOKENS", "GOLDINFO_MODEL_MAX_OUTPUT_TOKENS",
-        "GOLDINFO_MODEL_TEMPERATURE", "GOLDINFO_MODEL_KEEP_ALIVE", "GOLDINFO_PROMPT_TOKEN_BUDGET",
-        "GOLDINFO_LOG_MAX_BYTES", "GOLDINFO_LOG_BACKUP_COUNT", "GOLDINFO_AUDIT_LOG_ENABLED",
-        "GOLDINFO_CORS_ORIGINS", "GOLDINFO_MAX_REQUEST_BODY_BYTES",
-        "GOLDINFO_MARKET_CACHE_TTL_SECONDS",
+        "APP_DEFAULT_MODEL", "APP_MODEL_TIMEOUT_SECONDS", "APP_LOG_LEVEL",
+        "APP_MODEL_CONTEXT_TOKENS", "APP_MODEL_MAX_OUTPUT_TOKENS",
+        "APP_MODEL_TEMPERATURE", "APP_MODEL_KEEP_ALIVE", "APP_PROMPT_TOKEN_BUDGET",
+        "APP_LOG_MAX_BYTES", "APP_LOG_BACKUP_COUNT", "APP_PROJECT_NAME",
+        "APP_BUYING_SIGNAL_BEST_PCT", "APP_BUYING_SIGNAL_GOOD_PCT",
+        "APP_BUYING_SIGNAL_BAD_PCT", "APP_BUYING_SIGNAL_TERRIBLE_PCT",
+        "APP_CORS_ORIGINS", "APP_MAX_REQUEST_BODY_BYTES",
+        "APP_MARKET_CACHE_TTL_SECONDS",
     ):
         monkeypatch.delenv(variable_name, raising=False)
     settings_module.reset_settings_cache()
@@ -148,7 +150,7 @@ def api_client(synthetic_market, install_pipeline):
 
 def _run_with_synthetic_environment(tmp_path_factory, run):
     with pytest.MonkeyPatch.context() as session_patch:
-        session_patch.setenv("GOLDINFO_LOG_DIRECTORY", str(tmp_path_factory.mktemp("session_logs")))
+        session_patch.setenv("APP_LOG_DIRECTORY", str(tmp_path_factory.mktemp("session_logs")))
         settings_module.reset_settings_cache()
         clear_market_history_cache()
 

@@ -25,10 +25,13 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping
 
 from main.core.config.settings import get_settings
-from main.core.errors.application_errors import ModelPipelineError
+from main.core.errors.application_errors import InvalidModelResponseError, ModelPipelineError
 from main.core.llm.llm_gateway import check_llm_availability, generate_model_text
-from main.core.llm.overview_grounding import find_unverified_figures
-from main.core.llm.overview_parser import parse_sectioned_answer
+from main.core.llm.overview_text import (
+    clean_overview_text,
+    find_unverified_figures,
+    parse_sectioned_answer,
+)
 from main.core.llm.overview_prompts import (
     OverviewSubject,
     build_combined_prompt,
@@ -36,9 +39,9 @@ from main.core.llm.overview_prompts import (
     build_system_message,
     estimate_token_count,
 )
-from main.core.llm.pipelines.base import ModelPipeline
+from main.core.llm.model_pipelines import ModelPipeline
 
-logger = logging.getLogger("goldinfo.overview")
+logger = logging.getLogger("app.overview")
 
 OVERVIEW_STATUS_GENERATED = "generated"
 OVERVIEW_STATUS_UNAVAILABLE = "unavailable"
@@ -124,7 +127,10 @@ def _write_view_texts(
 
     parsed_views = parse_sectioned_answer(combined_answer, subject.view_names)
     if parsed_views is not None:
-        return parsed_views
+        # Markdown styling (bold, headings, bullets) is removed from every section.
+        cleaned_views = {name: clean_overview_text(text) for name, text in parsed_views.items()}
+        if all(cleaned_views.values()):
+            return cleaned_views
 
     report_progress(
         "WARNING",
@@ -134,7 +140,7 @@ def _write_view_texts(
 
     separate_views: dict[str, str] = {}
     for view_name in subject.view_names:
-        separate_views[view_name] = generate_model_text(
+        separate_answer = generate_model_text(
             pipeline,
             [
                 build_system_message(),
@@ -145,6 +151,12 @@ def _write_view_texts(
             ],
             purpose=f"{subject.feature_name} overview ({view_name} view)",
         )
+        cleaned_answer = clean_overview_text(separate_answer)
+        if not cleaned_answer:
+            raise InvalidModelResponseError(
+                f"Model '{pipeline.model_id}' returned no readable text for the {view_name} view."
+            )
+        separate_views[view_name] = cleaned_answer
     return separate_views
 
 

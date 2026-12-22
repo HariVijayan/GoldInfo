@@ -29,7 +29,7 @@ from typing import Any
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
-from main.core.logging.request_context import get_current_request_id
+from main.core.logging.system_logging import get_current_request_id
 
 RESPONSE_CODE_SUCCESS = "SUCCESS"
 

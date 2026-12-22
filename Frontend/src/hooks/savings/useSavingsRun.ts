@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import { requestSavingsComparison } from "../../api/savings/savingsApi";
+import { streamSavingsComparison } from "../../api/savings/savingsApi";
 import { DEFAULT_SAVINGS_FORM_VALUES } from "../../config/savings/savingsConfig";
+import { AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import type { SavingsFormErrors, SavingsFormValues, SavingsResult } from "../../types/savings/savingsTypes";
 import { selectSavingsView } from "../../utils/savings/savingsPriceView";
 import { validateSavingsForm } from "../../utils/savings/savingsInputValidation";
@@ -37,7 +38,14 @@ export function useSavingsRun() {
     setFormErrors(formCheck.errors);
     const requestParams = formCheck.requestParams;
     if (requestParams === null) return Promise.resolve();
-    return start(({ signal }) => requestSavingsComparison(requestParams, selectedModelId, signal));
+    return start(({ signal, addArtifactFile, addAgentEvent }) =>
+      streamSavingsComparison(
+        requestParams,
+        selectedModelId,
+        { onStatusEvent: addAgentEvent, onArtifactFile: addArtifactFile },
+        signal
+      )
+    );
   }, [start, formValues, dataRange.dataRange, retailChargePct, selectedModelId]);
 
   // The server sends both views; this only picks the one to show.
@@ -48,5 +56,15 @@ export function useSavingsRun() {
 
   useRerunOnRetailChargeChange(retailChargePct, run.hasResultOrRun, runComparison);
 
-  return { run, formValues, formErrors, changeFormValues, runComparison, dataRange, displayedResult };
+  return {
+    run,
+    formValues,
+    formErrors,
+    changeFormValues,
+    runComparison,
+    dataRange,
+    displayedResult,
+    // False when the user chose "No AI Overview": no model is checked or used.
+    aiOverviewEnabled: selectedModelId !== AI_OVERVIEW_OFF_VALUE,
+  };
 }

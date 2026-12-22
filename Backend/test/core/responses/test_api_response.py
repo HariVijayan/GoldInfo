@@ -1,6 +1,6 @@
 import json
 
-from main.core.logging.request_context import reset_current_request_id, set_current_request_id
+from main.core.logging.system_logging import reset_current_request_id, set_current_request_id
 from main.core.responses.api_response import (
     ErrorDetail,
     build_error_json_response,

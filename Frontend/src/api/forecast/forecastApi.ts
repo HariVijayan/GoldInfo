@@ -1,32 +1,34 @@
-import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
-import { isAiOverview, isRecord, requireThat } from "../apiGuards";
-import { API_ROUTES } from "../apiRoutes";
-import { requestJson } from "../httpClient";
 import type { ForecastFrequency, ForecastResult } from "../../types/forecast/forecastTypes";
+import { ApiRequestError } from "../apiErrors";
+import { isAiOverview, isRecord } from "../apiGuards";
+import { API_ROUTES } from "../apiRoutes";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { streamRun, type RunStreamHandlers } from "../shared/runStream";
 
-function parseForecastResult(payload: unknown): ForecastResult {
-  requireThat(
-    isRecord(payload) &&
-      isRecord(payload.forecast) &&
-      Array.isArray(payload.forecast.points) &&
-      isRecord(payload.history) &&
-      Array.isArray(payload.history.points) &&
-      isRecord(payload.retail) &&
-      isAiOverview(payload.ai_overview),
-    "The server response did not contain a forecast."
-  );
+function readForecastResult(payload: Record<string, unknown>): ForecastResult {
+  if (
+    !isRecord(payload.forecast) ||
+    !Array.isArray(payload.forecast.points) ||
+    !isRecord(payload.history) ||
+    !Array.isArray(payload.history.points) ||
+    !isRecord(payload.retail) ||
+    !isAiOverview(payload.ai_overview)
+  ) {
+    throw new ApiRequestError("stream", "The server response did not contain a forecast.");
+  }
   return payload as unknown as ForecastResult;
 }
 
-export function requestForecast(
+export function streamForecast(
   horizonWeeks: number,
   frequency: ForecastFrequency,
   retailChargePct: number,
   modelId: string,
+  handlers: RunStreamHandlers,
   signal: AbortSignal
 ): Promise<ForecastResult> {
-  return requestJson(API_ROUTES.forecast, {
-    method: "POST",
+  return streamRun({
+    route: API_ROUTES.forecastStream,
     body: {
       horizon_weeks: horizonWeeks,
       frequency,
@@ -34,6 +36,8 @@ export function requestForecast(
       ...buildAiOverviewRequestFields(modelId),
     },
     signal,
-    parseResult: parseForecastResult,
+    handlers,
+    runName: "The forecast",
+    readResult: readForecastResult,
   });
 }

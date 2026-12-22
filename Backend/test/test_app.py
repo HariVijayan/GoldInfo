@@ -19,27 +19,24 @@ def test_the_app_registers_every_route():
     } <= openapi_paths
 
 
-def test_startup_writes_systemlog_and_creates_the_audit_database(tmp_path):
+def test_startup_writes_the_system_log_with_the_project_name():
     settings = load_settings()
 
     with TestClient(create_app(settings)) as client:
         client.get("/api/health")
 
-    assert settings.system_log_path.exists()
-    assert "started" in settings.system_log_path.read_text(encoding="utf-8")
-    assert settings.audit_log_database_path.exists()
+    log_text = settings.system_log_path.read_text(encoding="utf-8")
+    assert "Gold Trends API 1.0.0 started" in log_text
+    assert "stopped" in log_text
 
 
-def test_the_audit_log_can_be_switched_off(monkeypatch):
-    monkeypatch.setenv("GOLDINFO_AUDIT_LOG_ENABLED", "false")
-    from main.core.config.settings import reset_settings_cache
-    reset_settings_cache()
+def test_there_is_no_audit_database_any_more():
     settings = load_settings()
 
     with TestClient(create_app(settings)) as client:
         client.get("/api/health")
 
-    assert not settings.audit_log_database_path.exists()
+    assert [path.name for path in settings.log_directory.iterdir()] == ["systemlog.txt"]
 
 
 def test_cors_allows_the_frontend_origin_and_refuses_others(api_client):
@@ -57,10 +54,10 @@ def test_an_oversized_request_is_refused_before_reaching_a_route(api_client):
     assert response.json()["success"] is False
 
 
-def test_the_full_flow_logs_inputs_and_audits_the_request(api_client):
+def test_the_full_flow_logs_the_inputs_with_the_request_id(api_client):
     response = api_client.post("/api/savings", json={"start_date": "2018-01-01"})
     settings = load_settings()
-    for handler in logging.getLogger("goldinfo").handlers:
+    for handler in logging.getLogger("app").handlers:
         handler.flush()
     log_text = settings.system_log_path.read_text(encoding="utf-8")
 

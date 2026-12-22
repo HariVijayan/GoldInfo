@@ -3,12 +3,20 @@ Central application settings.
 
 Every tunable value is read here, once, so the rest of the code never calls
 os.environ directly. Values come from real environment variables, else from
-the Backend/.env file (see env_file_loader.py), else from the defaults below.
-A missing or malformed value falls back to its default and is reported in
-the system log; a bad setting must never stop the server from starting.
+the Backend/.env file, else from the defaults below. A missing or malformed
+value falls back to its default and is reported in the system log; a bad
+setting must never stop the server from starting.
 
 The variables are documented, with their meaning and defaults, in
-Backend/.env itself. GOLDINFO_ENV_FILE points to a different env file.
+Backend/.env itself. APP_ENV_FILE points to a different env file.
+
+The .env file
+-------------
+One NAME=value per line. Blank lines and lines starting with # are ignored.
+Values may be wrapped in single or double quotes, and an unquoted value may
+end with a comment ( # like this). Precedence, highest first: real
+environment variables (set in the shell or by the host), the .env file, the
+defaults in this module. A missing or unreadable .env file is not an error.
 """
 
 from __future__ import annotations
@@ -19,19 +27,17 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import MutableMapping
 
-from main.core.config.env_file_loader import apply_env_file
+logger = logging.getLogger("app.settings")
 
-logger = logging.getLogger("goldinfo.settings")
-
-APPLICATION_TITLE = "GoldInfo API"
+DEFAULT_PROJECT_NAME = "Gold Trends"
 APPLICATION_DESCRIPTION = "Local gold price analysis API"
 APPLICATION_VERSION = "1.0.0"
 
 BACKEND_ROOT_DIRECTORY = Path(__file__).resolve().parents[3]
 
 SYSTEM_LOG_FILE_NAME = "systemlog.txt"
-AUDIT_LOG_DATABASE_FILE_NAME = "auditlog.sqlite3"
 
 VALID_LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
@@ -52,40 +58,92 @@ DEFAULT_PROMPT_TOKEN_BUDGET = 4000
 DEFAULT_MARKET_CACHE_TTL_SECONDS = 15 * 60
 MAXIMUM_MODEL_TEMPERATURE = 2.0
 
-ENV_FILE_PATH = "GOLDINFO_ENV_FILE"
-ENV_DEFAULT_MODEL = "GOLDINFO_DEFAULT_MODEL"
-ENV_MODEL_TIMEOUT_SECONDS = "GOLDINFO_MODEL_TIMEOUT_SECONDS"
-ENV_MODEL_CONTEXT_TOKENS = "GOLDINFO_MODEL_CONTEXT_TOKENS"
-ENV_MODEL_MAX_OUTPUT_TOKENS = "GOLDINFO_MODEL_MAX_OUTPUT_TOKENS"
-ENV_MODEL_TEMPERATURE = "GOLDINFO_MODEL_TEMPERATURE"
-ENV_MODEL_KEEP_ALIVE = "GOLDINFO_MODEL_KEEP_ALIVE"
-ENV_PROMPT_TOKEN_BUDGET = "GOLDINFO_PROMPT_TOKEN_BUDGET"
-ENV_LOG_DIRECTORY = "GOLDINFO_LOG_DIRECTORY"
-ENV_LOG_LEVEL = "GOLDINFO_LOG_LEVEL"
-ENV_LOG_MAX_BYTES = "GOLDINFO_LOG_MAX_BYTES"
-ENV_LOG_BACKUP_COUNT = "GOLDINFO_LOG_BACKUP_COUNT"
-ENV_AUDIT_LOG_ENABLED = "GOLDINFO_AUDIT_LOG_ENABLED"
-ENV_CORS_ORIGINS = "GOLDINFO_CORS_ORIGINS"
-ENV_MAX_REQUEST_BODY_BYTES = "GOLDINFO_MAX_REQUEST_BODY_BYTES"
-ENV_MARKET_CACHE_TTL_SECONDS = "GOLDINFO_MARKET_CACHE_TTL_SECONDS"
+# Buying signal: how far (in percent) today's price must sit from an earlier
+# average to earn each label. The frontend lets the user change them.
+DEFAULT_BUYING_BEST_PCT = 10.0
+DEFAULT_BUYING_GOOD_PCT = 3.0
+DEFAULT_BUYING_BAD_PCT = 3.0
+DEFAULT_BUYING_TERRIBLE_PCT = 10.0
 
-_TRUE_TEXT_VALUES = {"1", "true", "yes", "on"}
-_FALSE_TEXT_VALUES = {"0", "false", "no", "off"}
+ENV_FILE_PATH = "APP_ENV_FILE"
+ENV_PROJECT_NAME = "APP_PROJECT_NAME"
+ENV_DEFAULT_MODEL = "APP_DEFAULT_MODEL"
+ENV_MODEL_TIMEOUT_SECONDS = "APP_MODEL_TIMEOUT_SECONDS"
+ENV_MODEL_CONTEXT_TOKENS = "APP_MODEL_CONTEXT_TOKENS"
+ENV_MODEL_MAX_OUTPUT_TOKENS = "APP_MODEL_MAX_OUTPUT_TOKENS"
+ENV_MODEL_TEMPERATURE = "APP_MODEL_TEMPERATURE"
+ENV_MODEL_KEEP_ALIVE = "APP_MODEL_KEEP_ALIVE"
+ENV_PROMPT_TOKEN_BUDGET = "APP_PROMPT_TOKEN_BUDGET"
+ENV_LOG_DIRECTORY = "APP_LOG_DIRECTORY"
+ENV_LOG_LEVEL = "APP_LOG_LEVEL"
+ENV_LOG_MAX_BYTES = "APP_LOG_MAX_BYTES"
+ENV_LOG_BACKUP_COUNT = "APP_LOG_BACKUP_COUNT"
+ENV_CORS_ORIGINS = "APP_CORS_ORIGINS"
+ENV_MAX_REQUEST_BODY_BYTES = "APP_MAX_REQUEST_BODY_BYTES"
+ENV_MARKET_CACHE_TTL_SECONDS = "APP_MARKET_CACHE_TTL_SECONDS"
+ENV_BUYING_BEST_PCT = "APP_BUYING_SIGNAL_BEST_PCT"
+ENV_BUYING_GOOD_PCT = "APP_BUYING_SIGNAL_GOOD_PCT"
+ENV_BUYING_BAD_PCT = "APP_BUYING_SIGNAL_BAD_PCT"
+ENV_BUYING_TERRIBLE_PCT = "APP_BUYING_SIGNAL_TERRIBLE_PCT"
+
+_KEY_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_INLINE_COMMENT_PATTERN = re.compile(r"\s+#.*$")
+
+
+@dataclass(frozen=True)
+class BuyingBenchmarks:
+    """
+    Percent distance of today's price from an earlier average, per label.
+
+    Best      at least best_pct cheaper than the average
+    Good      at least good_pct cheaper (and not Best)
+    Okay      anything between Good and Bad
+    Bad       at least bad_pct pricier
+    Terrible  at least terrible_pct pricier
+    """
+
+    best_pct: float
+    good_pct: float
+    bad_pct: float
+    terrible_pct: float
+
+    def to_dict(self) -> dict[str, float]:
+        return {
+            "best_pct": self.best_pct,
+            "good_pct": self.good_pct,
+            "bad_pct": self.bad_pct,
+            "terrible_pct": self.terrible_pct,
+        }
+
+
+DEFAULT_BUYING_BENCHMARKS = BuyingBenchmarks(
+    best_pct=DEFAULT_BUYING_BEST_PCT,
+    good_pct=DEFAULT_BUYING_GOOD_PCT,
+    bad_pct=DEFAULT_BUYING_BAD_PCT,
+    terrible_pct=DEFAULT_BUYING_TERRIBLE_PCT,
+)
+
+
+def are_benchmarks_consistent(benchmarks: BuyingBenchmarks) -> bool:
+    """All positive, and the milder label never needs more than the stronger one."""
+
+    return (
+        0 < benchmarks.good_pct <= benchmarks.best_pct
+        and 0 < benchmarks.bad_pct <= benchmarks.terrible_pct
+    )
 
 
 @dataclass(frozen=True)
 class Settings:
-    application_title: str
+    project_name: str
     application_description: str
     application_version: str
     allowed_cors_origins: tuple[str, ...]
     log_directory: Path
     system_log_file_name: str
-    audit_log_database_file_name: str
     log_level: str
     log_file_maximum_bytes: int
     log_file_backup_count: int
-    audit_log_enabled: bool
     maximum_request_body_bytes: int
     configured_default_model_id: str | None
     model_timeout_seconds: float
@@ -95,16 +153,88 @@ class Settings:
     model_keep_alive: str
     prompt_token_budget: int
     market_cache_ttl_seconds: float
+    buying_benchmarks: BuyingBenchmarks
     # The env file the values came from, or None when there is none.
     env_file_path: Path | None = None
+
+    @property
+    def application_title(self) -> str:
+        return f"{self.project_name} API"
 
     @property
     def system_log_path(self) -> Path:
         return self.log_directory / self.system_log_file_name
 
-    @property
-    def audit_log_database_path(self) -> Path:
-        return self.log_directory / self.audit_log_database_file_name
+
+# ---------------------------------------------------------------------------
+# The .env file
+# ---------------------------------------------------------------------------
+
+
+def _parse_env_value(raw_value: str) -> str:
+    stripped_value = raw_value.strip()
+    if len(stripped_value) >= 2 and stripped_value[0] == stripped_value[-1] and stripped_value[0] in "\"'":
+        return stripped_value[1:-1]
+    return _INLINE_COMMENT_PATTERN.sub("", stripped_value).strip()
+
+
+def parse_env_file_text(file_text: str) -> dict[str, str]:
+    """The NAME=value pairs of an env file's text. Malformed lines are skipped."""
+
+    parsed_values: dict[str, str] = {}
+    for line_number, raw_line in enumerate(file_text.splitlines(), start=1):
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line.removeprefix("export ").lstrip()
+
+        key, separator, raw_value = line.partition("=")
+        key = key.strip()
+        if not separator or not _KEY_PATTERN.match(key):
+            logger.warning("Ignoring line %d of the env file: not NAME=value", line_number)
+            continue
+        parsed_values[key] = _parse_env_value(raw_value)
+    return parsed_values
+
+
+def apply_env_file(
+    env_file_path: Path,
+    environment: MutableMapping[str, str] | None = None,
+) -> list[str]:
+    """
+    Put the file's values into the environment, never replacing a variable
+    that is already set. Returns the names that were applied.
+    """
+
+    target_environment = os.environ if environment is None else environment
+
+    try:
+        file_text = env_file_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return []
+    except (OSError, UnicodeDecodeError) as exc:
+        logger.warning("Could not read the env file %s: %s", env_file_path, exc)
+        return []
+
+    applied_names: list[str] = []
+    for name, value in parse_env_file_text(file_text).items():
+        if name not in target_environment:
+            target_environment[name] = value
+            applied_names.append(name)
+    return applied_names
+
+
+def _resolve_env_file_path() -> Path:
+    raw_value = os.environ.get(ENV_FILE_PATH)
+    if raw_value and raw_value.strip():
+        return Path(raw_value.strip()).expanduser().resolve()
+    return BACKEND_ROOT_DIRECTORY / ".env"
+
+
+# ---------------------------------------------------------------------------
+# Reading single values
+# ---------------------------------------------------------------------------
 
 
 def _read_positive_number(
@@ -174,33 +304,6 @@ def _read_keep_alive() -> str:
     return DEFAULT_MODEL_KEEP_ALIVE
 
 
-def _resolve_env_file_path() -> Path:
-    raw_value = os.environ.get(ENV_FILE_PATH)
-    if raw_value and raw_value.strip():
-        return Path(raw_value.strip()).expanduser().resolve()
-    return BACKEND_ROOT_DIRECTORY / ".env"
-
-
-def _read_boolean(variable_name: str, default_value: bool) -> bool:
-    raw_value = os.environ.get(variable_name)
-    if raw_value is None or not raw_value.strip():
-        return default_value
-
-    normalized_value = raw_value.strip().lower()
-    if normalized_value in _TRUE_TEXT_VALUES:
-        return True
-    if normalized_value in _FALSE_TEXT_VALUES:
-        return False
-
-    logger.warning(
-        "Ignoring invalid %s value %r, using %s",
-        variable_name,
-        raw_value,
-        default_value,
-    )
-    return default_value
-
-
 def _read_log_level() -> str:
     raw_value = os.environ.get(ENV_LOG_LEVEL, DEFAULT_LOG_LEVEL).strip().upper()
     if raw_value in VALID_LOG_LEVELS:
@@ -238,6 +341,35 @@ def _read_log_directory() -> Path:
     return Path(raw_value.strip()).expanduser().resolve()
 
 
+def _read_project_name() -> str:
+    raw_value = os.environ.get(ENV_PROJECT_NAME, "").strip()
+    return raw_value or DEFAULT_PROJECT_NAME
+
+
+def _read_buying_benchmarks() -> BuyingBenchmarks:
+    benchmarks = BuyingBenchmarks(
+        best_pct=float(_read_positive_number(ENV_BUYING_BEST_PCT, DEFAULT_BUYING_BEST_PCT)),
+        good_pct=float(_read_positive_number(ENV_BUYING_GOOD_PCT, DEFAULT_BUYING_GOOD_PCT)),
+        bad_pct=float(_read_positive_number(ENV_BUYING_BAD_PCT, DEFAULT_BUYING_BAD_PCT)),
+        terrible_pct=float(
+            _read_positive_number(ENV_BUYING_TERRIBLE_PCT, DEFAULT_BUYING_TERRIBLE_PCT)
+        ),
+    )
+    if not are_benchmarks_consistent(benchmarks):
+        logger.warning(
+            "The buying signal benchmarks %s are inconsistent (Good must not "
+            "exceed Best, and Bad must not exceed Terrible). Using the defaults.",
+            benchmarks.to_dict(),
+        )
+        return DEFAULT_BUYING_BENCHMARKS
+    return benchmarks
+
+
+# ---------------------------------------------------------------------------
+# Loading
+# ---------------------------------------------------------------------------
+
+
 def load_settings() -> Settings:
     env_file_path = _resolve_env_file_path()
     apply_env_file(env_file_path)
@@ -245,13 +377,12 @@ def load_settings() -> Settings:
     configured_model_id = os.environ.get(ENV_DEFAULT_MODEL)
 
     return Settings(
-        application_title=APPLICATION_TITLE,
+        project_name=_read_project_name(),
         application_description=APPLICATION_DESCRIPTION,
         application_version=APPLICATION_VERSION,
         allowed_cors_origins=_read_cors_origins(),
         log_directory=_read_log_directory(),
         system_log_file_name=SYSTEM_LOG_FILE_NAME,
-        audit_log_database_file_name=AUDIT_LOG_DATABASE_FILE_NAME,
         log_level=_read_log_level(),
         log_file_maximum_bytes=int(
             _read_positive_number(
@@ -263,7 +394,6 @@ def load_settings() -> Settings:
                 ENV_LOG_BACKUP_COUNT, DEFAULT_LOG_FILE_BACKUP_COUNT, as_integer=True
             )
         ),
-        audit_log_enabled=_read_boolean(ENV_AUDIT_LOG_ENABLED, True),
         maximum_request_body_bytes=int(
             _read_positive_number(
                 ENV_MAX_REQUEST_BODY_BYTES,
@@ -303,6 +433,7 @@ def load_settings() -> Settings:
                 ENV_MARKET_CACHE_TTL_SECONDS, DEFAULT_MARKET_CACHE_TTL_SECONDS
             )
         ),
+        buying_benchmarks=_read_buying_benchmarks(),
         env_file_path=env_file_path if env_file_path.is_file() else None,
     )
 

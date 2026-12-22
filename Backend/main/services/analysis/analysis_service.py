@@ -36,19 +36,16 @@ from main.services.analysis.analysis_artifacts import (
     build_gold_inr_per_ounce_retail_artifact,
 )
 from main.services.analysis.analysis_buying_signal import build_buying_signal
-from main.services.analysis.analysis_events import (
-    ProgressHandler,
-    create_progress_event,
-)
+from main.services.shared.run_progress import ProgressHandler, RunProgress
 from main.services.analysis.analysis_overview import (
     build_analysis_overview_facts,
     build_analysis_overview_subject,
 )
 from main.services.analysis.analysis_statistics import analyze_gold_history
-from main.services.shared.artifact_files import ArtifactFile, build_run_metadata
+from main.services.shared.artifact_files import ArtifactFile
 from main.services.shared.conversion import convert_gold_history
 from main.services.shared.market_data import get_gold_history, get_usd_inr_history
-from main.services.shared.market_dataset_artifacts import (
+from main.services.shared.artifact_files import (
     build_gold_inr_per_gram_artifact,
     build_gold_inr_per_ounce_artifact,
     build_gold_usd_per_gram_artifact,
@@ -62,7 +59,7 @@ from main.services.shared.retail_pricing import (
     validate_retail_charge_pct,
 )
 
-logger = logging.getLogger("goldinfo.analysis")
+logger = logging.getLogger("app.analysis")
 
 # The periods the market data provider understands.
 SUPPORTED_HISTORY_PERIODS = (
@@ -93,33 +90,18 @@ class _AnalysisRun:
     retail_charge_pct: float
     requested_model_id: str | None
     ai_overview_enabled: bool
-    progress_handler: ProgressHandler | None
-    run_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    progress: RunProgress
     started_at: str = field(default_factory=lambda: datetime.now().isoformat())
-    artifact_files: dict[str, ArtifactFile] = field(default_factory=dict)
+
+    @property
+    def run_id(self) -> str:
+        return self.progress.run_id
 
     def emit(self, event_type: str, message: str, artifact: ArtifactFile | None = None) -> None:
-        logger.info("run=%s %s %s", self.run_id, event_type, message)
-        if self.progress_handler is None:
-            return
-        try:
-            self.progress_handler(
-                create_progress_event(
-                    event_type, message, dict(artifact) if artifact else None
-                )
-            )
-        except Exception:  # noqa: BLE001 - a listener must not break the run
-            logger.exception("run=%s progress listener failed", self.run_id)
+        self.progress.emit(event_type, message, artifact)
 
     def keep(self, artifact: ArtifactFile, message: str | None = None) -> None:
-        self.artifact_files[artifact["filename"]] = artifact
-        row_count = artifact["row_count"]
-        default_message = (
-            f"Prepared {artifact['filename']} ({row_count} rows)"
-            if row_count is not None
-            else f"Prepared {artifact['filename']}"
-        )
-        self.emit("ARTIFACT", message or default_message, artifact)
+        self.progress.keep(artifact, message)
 
     def request_parameters(self) -> dict[str, Any]:
         return {
@@ -292,7 +274,7 @@ def _keep_report(run: _AnalysisRun, processed: dict[str, Any], ai_overview: dict
 def _execute_analysis(run: _AnalysisRun) -> dict[str, Any]:
     run.emit(
         "START",
-        f"GoldInfo analysis started (period={run.period}, "
+        f"Historical analysis started (period={run.period}, "
         f"retail charge +{run.retail_charge_pct:g}%)",
     )
 
@@ -300,11 +282,7 @@ def _execute_analysis(run: _AnalysisRun) -> dict[str, Any]:
     _keep_report(run, processed, ai_overview=None)
 
     overview_facts = build_analysis_overview_facts(
-        processed["analysis"],
-        processed["retail_analysis"],
-        run.period,
-        processed["buying_signal"],
-        processed["retail_buying_signal"],
+        processed["analysis"], processed["retail_analysis"], run.period
     )
     overview = generate_ai_overview(
         build_analysis_overview_subject(overview_facts, run.retail_charge_pct),
@@ -335,7 +313,7 @@ def _execute_analysis(run: _AnalysisRun) -> dict[str, Any]:
             "processed_data": processed["retail_data"],
         },
         "ai_overview": ai_overview,
-        "metadata": build_run_metadata(run.artifact_files),
+        "metadata": run.progress.metadata(),
     }
 
 
@@ -361,7 +339,7 @@ def run_analysis(
         retail_charge_pct=retail_charge_pct,
         requested_model_id=model_id,
         ai_overview_enabled=ai_overview_enabled,
-        progress_handler=progress_handler,
+        progress=RunProgress(uuid.uuid4().hex, progress_handler),
     )
     logger.info(
         "run=%s analysis requested period=%s retail_charge=%s model=%s "
@@ -376,7 +354,7 @@ def run_analysis(
     try:
         return _execute_analysis(run)
     except ApplicationError as exc:
-        exc.run_metadata = build_run_metadata(run.artifact_files)
+        exc.run_metadata = run.progress.metadata()
         raise
     except Exception as exc:
         logger.exception("run=%s unexpected analysis failure", run.run_id)
@@ -385,5 +363,5 @@ def run_analysis(
             "error. Details were written to the server log.",
             http_status_code=500,
         )
-        error.run_metadata = build_run_metadata(run.artifact_files)
+        error.run_metadata = run.progress.metadata()
         raise error from exc

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiRequestError, describeError } from "../../api/apiErrors";
 import type { ArtifactFile, RunMetadata } from "../../types/shared/artifactTypes";
-import type { RunStatus } from "../../types/shared/runTypes";
+import type { AgentEvent, RunStatus } from "../../types/shared/runTypes";
 import { upsertArtifactFile } from "../../utils/shared/artifactFiles";
 
 type RunContext = {
@@ -9,10 +9,12 @@ type RunContext = {
   signal: AbortSignal;
   /** For runs that deliver files while they work. */
   addArtifactFile: (artifactFile: ArtifactFile) => void;
+  /** For runs that report their steps while they work ("Agent progress"). */
+  addAgentEvent: (agentEvent: AgentEvent) => void;
 };
 
 /**
- * One request-driven run: its status, result, error message, and files.
+ * One request-driven run: its status, result, error message, steps, and files.
  *
  * Starting a run cancels the one before it, so a slow old answer can never
  * overwrite a newer one. The run is also cancelled when the screen goes away.
@@ -23,6 +25,7 @@ export function useAbortableRun<Result extends { metadata?: RunMetadata }>() {
   const [result, setResult] = useState<Result | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [artifactFiles, setArtifactFiles] = useState<ArtifactFile[]>([]);
+  const [agentEvents, setAgentEvents] = useState<AgentEvent[]>([]);
   const activeController = useRef<AbortController | null>(null);
 
   useEffect(() => () => activeController.current?.abort(), []);
@@ -36,12 +39,14 @@ export function useAbortableRun<Result extends { metadata?: RunMetadata }>() {
     setResult(null);
     setErrorMessage("");
     setArtifactFiles([]);
+    setAgentEvents([]);
 
     try {
       const runResult = await execute({
         signal: controller.signal,
         addArtifactFile: (artifactFile) =>
           setArtifactFiles((currentFiles) => upsertArtifactFile(currentFiles, artifactFile)),
+        addAgentEvent: (agentEvent) => setAgentEvents((currentEvents) => [...currentEvents, agentEvent]),
       });
       if (controller.signal.aborted) return;
 
@@ -65,6 +70,7 @@ export function useAbortableRun<Result extends { metadata?: RunMetadata }>() {
     result,
     errorMessage,
     artifactFiles,
+    agentEvents,
     isRunning: status === "running",
     /** True when there is a result on screen or one is on its way. */
     hasResultOrRun: status === "success" || status === "running",

@@ -1,24 +1,24 @@
-# GoldInfo backend
+# Backend
 
-FastAPI service behind the GoldInfo app. It downloads gold and USD/INR history, calculates every statistic in Python, and (optionally) asks a local Ollama model to write an **AI Overview** from the finished numbers.
+FastAPI service behind the app. It downloads gold and USD/INR history, calculates every statistic in Python, and (optionally) asks a local Ollama model to write an **AI Overview** from the finished numbers. The project name comes from `APP_PROJECT_NAME` in `.env`.
 
 ## Run
 
-From this folder:
+From the project folder one level up, `./start.sh` does everything. By hand, from this folder:
 
 ```
 pip install -r requirements.txt
-uvicorn main.app:app --reload
+python -m uvicorn main.app:app --reload
 ```
 
 Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 
-## The request flow (every tab)
+## The request flow (every function)
 
 ```
 request arrives
   -> input validated and logged
-  -> data downloaded and ALL statistics calculated      (Python only)
+  -> data downloaded and ALL statistics calculated      (Python only, steps reported live)
   -> did the user turn the AI Overview off?
        yes -> statistics returned, ai_overview.status = "skipped"   (no model is even checked)
        no  -> is an AI model available?                              (checked only now)
@@ -26,15 +26,15 @@ request arrives
                 no  -> statistics returned, ai_overview.status = "unavailable"
 ```
 
-The header dropdown's "No AI Overview" choice sends `ai_overview_enabled: false`. Every request body also accepts `model` (the chosen model; absent means the server default).
+Every function has two endpoints: a plain one (`POST /api/forecast`) and a live one (`POST /api/forecast/stream`, server-sent events). The frontend uses the live ones, so every function shows **Agent progress** while it works: each step, each file as it is produced, and the AI Overview steps. Events are `status`, `artifact`, then `final` (the standard success response) or `error` (the standard error response).
+
+The header dropdown's "No AI Overview" choice sends `ai_overview_enabled: false`. Every request body also accepts `model` (absent means `APP_DEFAULT_MODEL`).
 
 The model never fetches data, calls tools or calculates. Its failure (stopped Ollama, timeout, bad answer) never fails the request: the response carries `ai_overview.status` of `generated`, `unavailable`, `failed` or `skipped`, with a reason.
 
-After writing, every number in the overview is compared with the statistics it was given. Numbers that match nothing are listed in `ai_overview.grounding.unverified_figures` and written to the system log (the screen shows a generic "can be wrong, verify" note instead).
-
 ## How the prompt is built
 
-Each tab has one prompt template, a plain text briefing written in sentences with placeholders for the finished statistics:
+Each function has one prompt template, a plain text briefing written in sentences with placeholders for the finished statistics:
 
 ```
 services/analysis/prompt_templates/analysis_overview.txt
@@ -43,41 +43,54 @@ services/savings/prompt_templates/savings_overview.txt
 services/savings_monthly/prompt_templates/savings_monthly_overview.txt
 ```
 
-Once the statistics are final they are rounded, then poured into the template (`core/llm/prompt_templates.py`), so the model reads "The latest price is 5,123.46 rupees per gram." and not `latest_price: 5123.456`. Nothing is dropped; the template tells the model to pick the two or three facts that matter for the values it sees. Edit a template and restart; no code changes are needed.
+Once the statistics are final they are rounded, then poured into the template (the engine is in `core/llm/overview_prompts.py`), so the model reads "The latest price is 5,123.46 rupees per gram." and not `latest_price: 5123.456`. Nothing is dropped; the template tells the model to pick the two or three facts that matter for the values it sees. Edit a template and restart; no code changes are needed. The buying signal is not sent to the model.
 
-Template syntax: `{path.to.value|format}` (formats: `rupees dollars number integer percent signed_percent trimmed_percent grams date yes_no text`), `[[an optional sentence {x}]]` (dropped when any value inside is missing), and `{{each path.to.list}} ... {{end}}` for lists. A wrong placeholder raises an error, and the tests render every template against a real result, so a typo cannot ship.
+Template syntax: `{path.to.value|format}` (formats: `rupees dollars number integer percent signed_percent trimmed_percent grams date yes_no text`), `[[an optional sentence {x}]]` (dropped when any value inside is missing), and `{{each path.to.list}} ... {{end}}` for lists. A wrong placeholder raises an error, and the tests render every template against a real result.
 
-A prompt is estimated to be about 1,250 to 1,500 tokens today. The context window is always sent explicitly (`GOLDINFO_MODEL_CONTEXT_TOKENS`) because Ollama silently cuts a prompt that does not fit its small default, and the answer length is capped (`GOLDINFO_MODEL_MAX_OUTPUT_TOKENS`), so a small model cannot ramble until the timeout. A prompt over `GOLDINFO_PROMPT_TOKEN_BUDGET` is logged as a warning.
+A prompt is about 1,250 to 1,500 tokens. The context window is always sent explicitly (`APP_MODEL_CONTEXT_TOKENS`) because Ollama silently cuts a prompt that does not fit its small default, and the answer length is capped (`APP_MODEL_MAX_OUTPUT_TOKENS`). A prompt over `APP_PROMPT_TOKEN_BUDGET` is logged as a warning.
+
+**The answer is cleaned.** Small models answer in markdown (`**bold**`, `### headings`, bullet lists) even when told not to. `clean_overview_text` (in `core/llm/overview_text.py`) strips headings, bold and italics, code marks, links, tables, quotes, bullets and emoji, turns list items into sentences, and joins the lines of each paragraph. The system prompt also asks for plain text. After writing, every number in the overview is compared with the statistics it was given; numbers that match nothing are written to the system log.
 
 ## Buying signal (Historical analysis)
 
-`services/analysis/analysis_buying_signal.py` compares today's price with the average of each earlier window (1W, 2W, 3W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y, 10Y, and MAX when the period is max) that the downloaded data covers, and labels each Best, Good, Okay, Bad or Terrible. The bands widen with the square root of the window length (a 2% gap is big against a week and tiny against five years); the two constants that control it are at the top of that file. It is also part of the overview prompt.
+`services/analysis/analysis_buying_signal.py` compares today's price with the average of each earlier window (1W, 2W, 3W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y, 10Y, and MAX when the period is max) that the downloaded data covers, and labels each Best, Good, Okay, Bad or Terrible by benchmark percentages:
+
+| Label | Rule | Default (`.env`) |
+| --- | --- | --- |
+| Best | at least this much cheaper than the average | `APP_BUYING_SIGNAL_BEST_PCT=10` |
+| Good | at least this much cheaper | `APP_BUYING_SIGNAL_GOOD_PCT=3` |
+| Okay | anything in between | |
+| Bad | at least this much pricier | `APP_BUYING_SIGNAL_BAD_PCT=3` |
+| Terrible | at least this much pricier | `APP_BUYING_SIGNAL_TERRIBLE_PCT=10` |
+
+The response carries the gap for every window and the benchmarks used, so the frontend lets the user type their own and relabels the results in the browser without a new request. Good must not exceed Best and Bad must not exceed Terrible, or all four fall back to the defaults.
 
 ## Layout
 
 ```
 main/
   app.py                  wiring only: settings, logging, middleware, handlers, routers
-  api/                    everything URL related, one folder per tab (mirrors the frontend api/)
+  api/                    everything URL related, one folder per function (mirrors the frontend)
     api_routes.py         the central registry of every path
-    shared/               health, model list, request fields used by several tabs
+    shared/               system_router (health, models), request_fields, run_event_stream
     analysis/ forecast/ savings/ savings_monthly/
-                          router + request schema (+ the live stream for analysis)
-  core/                   generic infrastructure, nothing tab specific
-    config/               settings.py: every setting, read once; env_file_loader.py reads Backend/.env
+                          one router file each: request body, plain endpoint, live stream
+  core/                   generic infrastructure, nothing function specific
+    config/               settings.py: every setting, read once, plus the .env reader
     errors/               application_errors.py (all expected failures) and
                           exception_handlers.py (the one global handler)
     responses/            api_response.py: the standard response format
-    logging/              systemlog.txt, request logging middleware, audit database
+    logging/              system_logging.py (systemlog.txt and the request id),
+                          request_logging_middleware.py (logs every input)
     llm/                  llm_gateway.py (the single door to the model),
-                          the overview service, prompts, prompt_templates.py (the
-                          template engine), parser, grounding check,
-                          pipelines/ (provider code: Ollama)
-  services/               the work, one folder per tab plus shared/
-    shared/               market data, conversion, retail pricing, cache, artifact helpers
+                          ai_overview_service.py, overview_prompts.py (rules and the
+                          template engine), overview_text.py (cleaning, parsing, figure check),
+                          model_pipelines.py (provider contract, Ollama, model discovery)
+  services/               the work, one folder per function plus shared/
+    shared/               market data, conversion, retail pricing, cache, artifact files, run progress
     analysis/ forecast/ savings/ savings_monthly/
                           calculations, artifacts (files), overview facts, the service,
-                          prompt_templates/ (the text template for that tab)
+                          prompt_templates/ (the text template for that function)
 test/                     same folders as main/, one test_<name>.py per file
   live_smoke/             scripts for a RUNNING server (manual, not collected by pytest)
 ```
@@ -101,18 +114,17 @@ On failure `success` is false, `errors` lists `code`, `message` and (when one in
 
 ## Logging
 
-* `logs/systemlog.txt`: operational log (rotating, 5 MB x 5 files). Every request writes an `INPUT` line (method, path, sanitized inputs) before any work and a `RESPONSE` line with status and duration. Every line carries `req=<requestId>`, which is also returned as the `X-Request-ID` header. Secrets in inputs are redacted.
-* `logs/auditlog.sqlite3`: one row per request (route, inputs, status, duration, client), queryable later. Failures to write never affect a request.
+`logs/systemlog.txt` is the operational log (rotating, 5 MB x 5 files). Every request writes an `INPUT` line (method, path, sanitized inputs) before any work and a `RESPONSE` line with status and duration. Every line carries `req=<requestId>`, which is also returned as the `X-Request-ID` header. Secrets in inputs are redacted, and every model call is logged with its purpose, size and duration (`APP_LOG_LEVEL=DEBUG` also logs the full prompt and answer).
 
 ## Settings: the .env file
 
-Everything tunable lives in `Backend/.env`, one documented `NAME=value` per line: the model's timeout, context window, answer length, temperature and keep-alive, the prompt budget, market cache time, CORS origins, request size limit and logging. Edit, save, restart.
+Everything tunable lives in `Backend/.env`, one documented `NAME=value` per line: the project name, the model's timeout, context window, answer length, temperature and keep-alive, the prompt budget, the buying signal benchmarks, market cache time, CORS origins, request size limit and logging. Edit, save, restart.
 
-Real environment variables win over the file, and the file wins over the built-in defaults. A missing or invalid value falls back to its default with a warning in the system log. `GOLDINFO_ENV_FILE` points to a different file. Keep `GOLDINFO_MODEL_TIMEOUT_SECONDS` below the frontend wait (`VITE_REQUEST_TIMEOUT_MS` in `Frontend/.env`, 330000 by default).
+Real environment variables win over the file, and the file wins over the built-in defaults. A missing or invalid value falls back to its default with a warning in the system log. `APP_ENV_FILE` points to a different file. Keep `APP_MODEL_TIMEOUT_SECONDS` below the frontend wait (`VITE_REQUEST_TIMEOUT_MS` in `Frontend/.env`).
 
-## Adding an overview to a new tab
+## Adding an overview to a new function
 
-1. In the tab's `services/<tab>/` folder write `prompt_templates/<tab>_overview.txt`, the briefing with placeholders.
-2. Write `<tab>_overview.py`: a function that selects and rounds the final numbers into facts per view, and one that fills the template into an `OverviewSubject`.
-3. After the tab's processing, call `generate_ai_overview(subject, facts_by_view, model_id, enabled=ai_overview_enabled)` and put `overview.to_dict()` in the result as `ai_overview`.
-4. Add `model` and `ai_overview_enabled` to the request schema using `model_id_field()` and `ai_overview_enabled_field()`.
+1. In the function's `services/<name>/` folder write `prompt_templates/<name>_overview.txt`, the briefing with placeholders.
+2. Write `<name>_overview.py`: a function that selects and rounds the final numbers into facts per view, and one that fills the template into an `OverviewSubject`.
+3. After the function's processing, call `generate_ai_overview(subject, facts_by_view, model_id, report_progress=progress.emit, enabled=ai_overview_enabled)` and put `overview.to_dict()` in the result as `ai_overview`.
+4. Add `model` and `ai_overview_enabled` to the request schema using `model_id_field()` and `ai_overview_enabled_field()`, and a live endpoint with `build_event_stream_response`.

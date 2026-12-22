@@ -1,6 +1,6 @@
 import type { SavingsFormValues } from "../../types/savings/savingsTypes";
 
-/** Keep these limits identical to the ones in Backend/savings_service.py. */
+/** Keep these limits identical to the ones in Backend/main/services/savings/savings_service.py. */
 export const MAXIMUM_GOLD_GRAMS = 1_000_000;
 export const MAXIMUM_INR_SAVINGS_AMOUNT = 1_000_000_000_000;
 

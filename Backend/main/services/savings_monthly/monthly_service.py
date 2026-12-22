@@ -34,7 +34,7 @@ from main.services.savings_monthly.monthly_overview import (
     build_monthly_overview_facts,
     build_monthly_overview_subject,
 )
-from main.services.shared.artifact_files import ArtifactFile, build_run_metadata
+from main.services.shared.run_progress import ProgressHandler, RunProgress
 from main.services.shared.market_history_cache import (
     GOLD_INR_PER_GRAM_COLUMN,
     get_aligned_market_history,
@@ -75,7 +75,7 @@ from main.services.savings.savings_service import (
     find_start_position,
 )
 
-logger = logging.getLogger("goldinfo.savings_monthly")
+logger = logging.getLogger("app.savings_monthly")
 
 DEFAULT_MONTHLY_INVESTMENT_INR = 5_000.0
 MAXIMUM_MONTHLY_INVESTMENT_INR = 1_000_000_000.0
@@ -362,14 +362,21 @@ def _execute_monthly_comparison(
     retail_charge_pct: float,
     requested_model_id: str | None,
     ai_overview_enabled: bool,
-    artifact_files: dict[str, ArtifactFile],
+    progress: RunProgress,
 ) -> dict[str, Any]:
     _validate_inputs(
         monthly_investment_inr, annual_interest_rate_pct, compounding, buy_rule
     )
 
+    progress.emit("STEP", "Loading the maximum gold and USD/INR price history")
     history = get_aligned_market_history()
     frame = history.aligned_frame
+    progress.emit(
+        "SUCCESS",
+        f"Price history ready: {len(frame)} daily observations from "
+        f"{frame.index[0].date().isoformat()} to {frame.index[-1].date().isoformat()}"
+        + (" (a saved copy, the refresh failed)" if history.is_stale else ""),
+    )
     warnings: list[str] = []
 
     start_position = find_start_position(frame, requested_start_date, warnings)
@@ -377,6 +384,7 @@ def _execute_monthly_comparison(
     first_allowed_date = window_frame.index[0]
     last_available_date = window_frame.index[-1]
 
+    progress.emit("STEP", f"Choosing the monthly buying days ({buy_rule.replace('_', ' ')})")
     schedule, skipped_months = build_installment_schedule(
         window_frame[GOLD_INR_PER_GRAM_COLUMN],
         first_allowed_date,
@@ -392,6 +400,12 @@ def _execute_monthly_comparison(
             field="start_date",
         )
 
+    progress.emit(
+        "SUCCESS",
+        f"{len(schedule)} monthly installments scheduled"
+        + (f", {len(skipped_months)} month(s) left out" if skipped_months else ""),
+    )
+    progress.emit("STEP", "Valuing the gold and the recurring deposit (original and retail views)")
     annual_rate = annual_interest_rate_pct / 100
     shared_arguments = {
         "schedule": schedule,
@@ -407,6 +421,8 @@ def _execute_monthly_comparison(
             **shared_arguments,
         ),
     }
+
+    progress.emit("SUCCESS", "Comparison calculated")
 
     if history.is_stale:
         warnings.insert(
@@ -447,16 +463,17 @@ def _execute_monthly_comparison(
         for view_name, view in views.items():
             rows = view[points_key] if points_key == "installments" else view["timeline"]["points"]
             artifact = build_artifact(rows, view_name)
-            artifact_files[artifact["filename"]] = artifact
+            progress.keep(artifact)
 
     # All processing is finished. Only now is the AI model checked, and the
     # comparison is returned whether or not an overview could be written.
-    logger.info("run=%s statistics final, requesting the AI overview", run_id)
+    progress.emit("SUCCESS", "All statistics are final")
     overview_facts = build_monthly_overview_facts(views, request_echo, skipped_months)
     overview = generate_ai_overview(
         build_monthly_overview_subject(overview_facts, retail_charge_pct),
         overview_facts,
         requested_model_id,
+        report_progress=progress.emit,
         enabled=ai_overview_enabled,
     )
     ai_overview = overview.to_dict()
@@ -469,8 +486,9 @@ def _execute_monthly_comparison(
         warnings=warnings,
         ai_overview=ai_overview,
     )
-    artifact_files[report_artifact["filename"]] = report_artifact
+    progress.keep(report_artifact)
 
+    progress.emit("INFO", "Monthly savings comparison completed.")
     logger.info(
         "run=%s monthly savings complete installments=%d amount=%s rule=%s "
         "retail_charge=%s leader original=%s retail=%s",
@@ -492,7 +510,7 @@ def _execute_monthly_comparison(
         "skipped_months": skipped_months,
         "warnings": warnings,
         "ai_overview": ai_overview,
-        "metadata": build_run_metadata(artifact_files),
+        "metadata": progress.metadata(),
     }
 
 
@@ -505,6 +523,7 @@ def run_monthly_savings_comparison(
     retail_charge_pct: float = DEFAULT_RETAIL_CHARGE_PCT,
     model_id: str | None = None,
     ai_overview_enabled: bool = True,
+    progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
     try:
         retail_charge_pct = validate_retail_charge_pct(retail_charge_pct)
@@ -512,7 +531,7 @@ def run_monthly_savings_comparison(
         raise InputValidationError(str(exc), field="retail_charge_pct") from exc
 
     run_id = str(uuid4())
-    artifact_files: dict[str, ArtifactFile] = {}
+    progress = RunProgress(run_id, progress_handler)
     logger.info(
         "run=%s monthly savings requested start=%s amount=%s rate=%s "
         "compounding=%s buy_rule=%s retail_charge=%s model=%s ai_overview=%s",
@@ -527,6 +546,12 @@ def run_monthly_savings_comparison(
         "on" if ai_overview_enabled else "off",
     )
 
+    progress.emit(
+        "START",
+        f"Monthly savings comparison started (start {start_date or 'oldest available date'}, "
+        f"retail charge +{retail_charge_pct:g}%)",
+    )
+
     try:
         return _execute_monthly_comparison(
             run_id,
@@ -538,10 +563,10 @@ def run_monthly_savings_comparison(
             retail_charge_pct,
             model_id,
             ai_overview_enabled,
-            artifact_files,
+            progress,
         )
     except ApplicationError as exc:
-        exc.run_metadata = build_run_metadata(artifact_files)
+        exc.run_metadata = progress.metadata()
         raise
     except Exception as exc:
         logger.exception("run=%s unexpected monthly savings failure", run_id)
@@ -550,5 +575,5 @@ def run_monthly_savings_comparison(
             "error. Details were written to the server log.",
             http_status_code=500,
         )
-        error.run_metadata = build_run_metadata(artifact_files)
+        error.run_metadata = progress.metadata()
         raise error from exc

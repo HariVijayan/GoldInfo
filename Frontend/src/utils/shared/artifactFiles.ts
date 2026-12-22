@@ -1,9 +1,10 @@
+import { PROJECT_SLUG } from "../../config/shared/projectConfig";
 import type { ArtifactFile } from "../../types/shared/artifactTypes";
 
 /** The only kinds of file the server produces. Anything else is saved as plain text. */
 const ALLOWED_MEDIA_TYPES = new Set(["text/csv", "text/plain"]);
 const ALLOWED_EXTENSIONS = new Set(["csv", "txt"]);
-const FALLBACK_FILE_NAME = "goldinfo-download.txt";
+const FALLBACK_FILE_NAME = `${PROJECT_SLUG}-download.txt`;
 const MAXIMUM_FILE_NAME_LENGTH = 100;
 
 export function upsertArtifactFile(currentFiles: ArtifactFile[], incomingFile: ArtifactFile): ArtifactFile[] {

@@ -1,5 +1,4 @@
-"""
-Request logging middleware.
+"""Request logging middleware, and the redaction it uses.
 
 For every HTTP request it:
 
@@ -9,10 +8,14 @@ For every HTTP request it:
    writes the INPUT line (method, path, query, sanitized body) to the system
    log before any work starts, so even invalid inputs are on record,
 3. adds basic security headers to every response,
-4. writes the RESPONSE line with status and duration, and stores one row in
-   the audit database,
+4. writes the RESPONSE line with status and duration,
 5. answers a bug nobody handled with the standard 500 response, so the
    caller always receives the response format and the request id.
+
+Inputs are logged so that any result can be traced back to what was asked.
+Secrets must never reach a log file, long values must not flood it, and the
+result must stay valid JSON-like data, which is what sanitize_for_logging is
+for.
 
 It is a plain ASGI middleware, so streaming responses are not buffered.
 """
@@ -22,35 +25,112 @@ from __future__ import annotations
 import json
 import logging
 import time
-from datetime import datetime, timezone
 from typing import Any, Awaitable, Callable
 from urllib.parse import parse_qs
 
-import anyio
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from main.core.errors.exception_handlers import describe_exception
-from main.core.logging.audit_log_store import AuditLogStore, AuditRecord
-from main.core.logging.request_context import (
+from main.core.logging.system_logging import (
     choose_request_id,
     reset_current_request_id,
     set_current_request_id,
 )
-from main.core.logging.sensitive_data import format_for_logging, sanitize_for_logging
 from main.core.responses.api_response import build_error_json_response
 
-logger = logging.getLogger("goldinfo.request")
+
+REDACTED_TEXT = "***redacted***"
+
+
+SENSITIVE_KEY_FRAGMENTS = (
+    "password",
+    "passwd",
+    "secret",
+    "token",
+    "authorization",
+    "api_key",
+    "apikey",
+    "cookie",
+    "credential",
+)
+
+
+MAXIMUM_STRING_CHARACTERS = 500
+
+
+MAXIMUM_LIST_ITEMS = 50
+
+
+MAXIMUM_DEPTH = 6
+
+
+def is_sensitive_key(key_name: object) -> bool:
+    lowered_key = str(key_name).lower()
+    return any(fragment in lowered_key for fragment in SENSITIVE_KEY_FRAGMENTS)
+
+
+def sanitize_for_logging(value: Any, depth: int = 0) -> Any:
+    """Redact secrets and shorten anything large. Never raises."""
+
+    if depth > MAXIMUM_DEPTH:
+        return "...(nested too deeply)"
+
+    if isinstance(value, dict):
+        return {
+            str(key): (
+                REDACTED_TEXT
+                if is_sensitive_key(key)
+                else sanitize_for_logging(item, depth + 1)
+            )
+            for key, item in value.items()
+        }
+
+    if isinstance(value, (list, tuple)):
+        shortened_items = [
+            sanitize_for_logging(item, depth + 1)
+            for item in value[:MAXIMUM_LIST_ITEMS]
+        ]
+        if len(value) > MAXIMUM_LIST_ITEMS:
+            shortened_items.append(f"...({len(value) - MAXIMUM_LIST_ITEMS} more)")
+        return shortened_items
+
+    if isinstance(value, str):
+        if len(value) > MAXIMUM_STRING_CHARACTERS:
+            return f"{value[:MAXIMUM_STRING_CHARACTERS]}...({len(value)} characters)"
+        return value
+
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+
+    return str(value)[:MAXIMUM_STRING_CHARACTERS]
+
+
+def format_for_logging(value: Any) -> str:
+    """Compact single-line text of the sanitized value."""
+
+    try:
+        return json.dumps(
+            sanitize_for_logging(value), separators=(",", ":"), ensure_ascii=False
+        )
+    except (TypeError, ValueError):
+        return REDACTED_TEXT
+
+
+logger = logging.getLogger("app.request")
+
 
 REQUEST_ID_HEADER_NAME = "x-request-id"
+
 
 SECURITY_HEADERS = {
     "x-content-type-options": "nosniff",
     "x-frame-options": "DENY",
     "referrer-policy": "no-referrer",
 }
+
 
 NO_INPUT_TEXT = "-"
 
@@ -64,11 +144,9 @@ class RequestLoggingMiddleware:
         self,
         app: ASGIApp,
         maximum_request_body_bytes: int,
-        audit_log_store: AuditLogStore | None = None,
     ) -> None:
         self.app = app
         self._maximum_request_body_bytes = maximum_request_body_bytes
-        self._audit_log_store = audit_log_store
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -83,7 +161,6 @@ class RequestLoggingMiddleware:
         route_path = scope["path"]
         query_string = scope.get("query_string", b"").decode("latin-1")
         client_address = (scope.get("client") or ("unknown", 0))[0]
-        user_agent = request_headers.get("user-agent", "")
 
         response_status = {"code": 500, "has_started": False}
 
@@ -149,22 +226,6 @@ class RequestLoggingMiddleware:
                 route_path,
                 response_status["code"],
                 duration_ms,
-            )
-            await self._write_audit_record(
-                AuditRecord(
-                    request_id=request_id,
-                    occurred_at=datetime.now(timezone.utc).isoformat(
-                        timespec="seconds"
-                    ),
-                    http_method=http_method,
-                    route_path=route_path,
-                    query_string=query_string,
-                    client_address=client_address,
-                    user_agent=user_agent,
-                    request_inputs=request_inputs_text,
-                    status_code=response_status["code"],
-                    duration_ms=round(duration_ms, 1),
-                )
             )
             reset_current_request_id(request_id_token)
 
@@ -235,13 +296,3 @@ class RequestLoggingMiddleware:
         if not described_inputs:
             return NO_INPUT_TEXT
         return format_for_logging(sanitize_for_logging(described_inputs))
-
-    async def _write_audit_record(self, audit_record: AuditRecord) -> None:
-        if self._audit_log_store is None:
-            return
-        try:
-            await anyio.to_thread.run_sync(
-                self._audit_log_store.record_request, audit_record
-            )
-        except Exception:  # noqa: BLE001 - auditing must never break a request
-            logger.exception("Could not store the audit record")

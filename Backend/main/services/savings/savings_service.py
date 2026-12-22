@@ -30,7 +30,7 @@ from main.services.savings.savings_overview import (
     build_savings_overview_facts,
     build_savings_overview_subject,
 )
-from main.services.shared.artifact_files import ArtifactFile, build_run_metadata
+from main.services.shared.run_progress import ProgressHandler, RunProgress
 from main.services.shared.market_history_cache import (
     GOLD_INR_PER_GRAM_COLUMN,
     get_aligned_market_history,
@@ -64,7 +64,7 @@ from main.services.savings.savings_calculations import (
     to_percent,
 )
 
-logger = logging.getLogger("goldinfo.savings")
+logger = logging.getLogger("app.savings")
 
 DEFAULT_GOLD_GRAMS = 1.0
 DEFAULT_ANNUAL_INTEREST_RATE_PCT = 6.5
@@ -391,14 +391,21 @@ def _execute_savings_comparison(
     retail_charge_pct: float,
     requested_model_id: str | None,
     ai_overview_enabled: bool,
-    artifact_files: dict[str, ArtifactFile],
+    progress: RunProgress,
 ) -> dict[str, Any]:
     _validate_inputs(
         gold_grams, inr_savings_amount, annual_interest_rate_pct, compounding
     )
 
+    progress.emit("STEP", "Loading the maximum gold and USD/INR price history")
     history = get_aligned_market_history()
     frame = history.aligned_frame
+    progress.emit(
+        "SUCCESS",
+        f"Price history ready: {len(frame)} daily observations from "
+        f"{frame.index[0].date().isoformat()} to {frame.index[-1].date().isoformat()}"
+        + (" (a saved copy, the refresh failed)" if history.is_stale else ""),
+    )
     warnings: list[str] = []
 
     start_position = find_start_position(frame, requested_start_date, warnings)
@@ -418,6 +425,11 @@ def _execute_savings_comparison(
     holding_years = holding_days / DAYS_PER_YEAR
     annual_rate = annual_interest_rate_pct / 100
 
+    progress.emit(
+        "STEP",
+        f"Valuing the gold and the savings account day by day from "
+        f"{effective_start_date.date().isoformat()} (original and retail views)",
+    )
     shared_arguments = {
         "window_frame": window_frame,
         "gold_grams": gold_grams,
@@ -436,6 +448,8 @@ def _execute_savings_comparison(
             **shared_arguments,
         ),
     }
+
+    progress.emit("SUCCESS", f"Comparison calculated over {holding_years:.1f} years")
 
     if inr_savings_amount is not None and not all(
         view["summary"]["same_budget"] for view in views.values()
@@ -484,16 +498,17 @@ def _execute_savings_comparison(
         timeline_artifact = build_savings_timeline_artifact(
             view["timeline"]["points"], view_name
         )
-        artifact_files[timeline_artifact["filename"]] = timeline_artifact
+        progress.keep(timeline_artifact)
 
     # All processing is finished. Only now is the AI model checked, and the
     # comparison is returned whether or not an overview could be written.
-    logger.info("run=%s statistics final, requesting the AI overview", run_id)
+    progress.emit("SUCCESS", "All statistics are final")
     overview_facts = build_savings_overview_facts(views, request_echo)
     overview = generate_ai_overview(
         build_savings_overview_subject(overview_facts, retail_charge_pct),
         overview_facts,
         requested_model_id,
+        report_progress=progress.emit,
         enabled=ai_overview_enabled,
     )
     ai_overview = overview.to_dict()
@@ -505,8 +520,9 @@ def _execute_savings_comparison(
         warnings=warnings,
         ai_overview=ai_overview,
     )
-    artifact_files[report_artifact["filename"]] = report_artifact
+    progress.keep(report_artifact)
 
+    progress.emit("INFO", "Savings comparison completed.")
     logger.info(
         "run=%s savings comparison complete start=%s years=%.2f "
         "retail_charge=%s leader original=%s retail=%s",
@@ -526,7 +542,7 @@ def _execute_savings_comparison(
         "views": views,
         "warnings": warnings,
         "ai_overview": ai_overview,
-        "metadata": build_run_metadata(artifact_files),
+        "metadata": progress.metadata(),
     }
 
 
@@ -539,6 +555,7 @@ def run_savings_comparison(
     retail_charge_pct: float = DEFAULT_RETAIL_CHARGE_PCT,
     model_id: str | None = None,
     ai_overview_enabled: bool = True,
+    progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
     try:
         retail_charge_pct = validate_retail_charge_pct(retail_charge_pct)
@@ -546,7 +563,7 @@ def run_savings_comparison(
         raise InputValidationError(str(exc), field="retail_charge_pct") from exc
 
     run_id = str(uuid4())
-    artifact_files: dict[str, ArtifactFile] = {}
+    progress = RunProgress(run_id, progress_handler)
     logger.info(
         "run=%s savings comparison requested start=%s grams=%s amount=%s "
         "rate=%s compounding=%s retail_charge=%s model=%s ai_overview=%s",
@@ -561,6 +578,12 @@ def run_savings_comparison(
         "on" if ai_overview_enabled else "off",
     )
 
+    progress.emit(
+        "START",
+        f"Savings comparison started (start {start_date or 'oldest available date'}, "
+        f"retail charge +{retail_charge_pct:g}%)",
+    )
+
     try:
         return _execute_savings_comparison(
             run_id,
@@ -572,10 +595,10 @@ def run_savings_comparison(
             retail_charge_pct,
             model_id,
             ai_overview_enabled,
-            artifact_files,
+            progress,
         )
     except ApplicationError as exc:
-        exc.run_metadata = build_run_metadata(artifact_files)
+        exc.run_metadata = progress.metadata()
         raise
     except Exception as exc:
         logger.exception("run=%s unexpected savings failure", run_id)
@@ -584,5 +607,5 @@ def run_savings_comparison(
             "error. Details were written to the server log.",
             http_status_code=500,
         )
-        error.run_metadata = build_run_metadata(artifact_files)
+        error.run_metadata = progress.metadata()
         raise error from exc

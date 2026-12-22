@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { streamGoldAnalysis } from "../../api/analysis/analysisApi";
 import { DEFAULT_PERIOD_VALUE, PERIOD_OPTIONS } from "../../config/analysis/analysisConfig";
-import type { AgentEvent, AgentResult } from "../../types/analysis/analysisTypes";
+import type { AgentResult } from "../../types/analysis/analysisTypes";
 import { applyAnalysisPriceView } from "../../utils/analysis/analysisPriceView";
 import { buildHistoricalPricePoints } from "../../utils/analysis/historicalPriceData";
 import { useAbortableRun } from "../shared/useAbortableRun";
@@ -9,13 +9,13 @@ import { useModelSelection } from "../shared/useModelSelection";
 import { useRerunOnRetailChargeChange } from "../shared/useRerunOnRetailChargeChange";
 import { useRetailPricing } from "../shared/useRetailPricing";
 import { useAnalysisChartState } from "./useAnalysisChartState";
+import { useBuyingBenchmarks } from "./useBuyingBenchmarks";
 
 /** Everything the Historical analysis tab needs: its inputs, its run, and what to show. */
 export function useAnalysisRun() {
   const { retailChargePct, priceView } = useRetailPricing();
   const { selectedModelId } = useModelSelection();
   const [selectedPeriod, setSelectedPeriod] = useState<string>(DEFAULT_PERIOD_VALUE);
-  const [agentEvents, setAgentEvents] = useState<AgentEvent[]>([]);
   const run = useAbortableRun<AgentResult>();
 
   // The server sends both views; this only picks the one to show.
@@ -28,21 +28,18 @@ export function useAnalysisRun() {
     [displayedResult]
   );
   const chart = useAnalysisChartState(pricePoints);
+  const buyingBenchmarks = useBuyingBenchmarks(run.result?.buying_signal.benchmarks ?? null);
   const { resetRange } = chart;
   const { start } = run;
 
   const runAnalysis = useCallback(() => {
-    setAgentEvents([]);
     resetRange();
-    return start(({ signal, addArtifactFile }) =>
+    return start(({ signal, addArtifactFile, addAgentEvent }) =>
       streamGoldAnalysis(
         selectedPeriod,
         selectedModelId,
         retailChargePct,
-        {
-          onStatusEvent: (agentEvent) => setAgentEvents((currentEvents) => [...currentEvents, agentEvent]),
-          onArtifactFile: addArtifactFile,
-        },
+        { onStatusEvent: addAgentEvent, onArtifactFile: addArtifactFile },
         signal
       )
     );
@@ -63,8 +60,8 @@ export function useAnalysisRun() {
     selectedModelId,
     // The statistics never depend on a model, so a run is allowed without one.
     canAnalyze: !run.isRunning,
-    agentEvents,
     displayedResult,
+    buyingBenchmarks,
     pricePoints,
     chart,
   };

@@ -1,30 +1,32 @@
-import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
-import { isAiOverview, isRecord, requireThat } from "../apiGuards";
-import { API_ROUTES } from "../apiRoutes";
-import { requestJson } from "../httpClient";
 import type { SavingsRequestParams, SavingsResult } from "../../types/savings/savingsTypes";
+import { ApiRequestError } from "../apiErrors";
+import { isAiOverview, isRecord } from "../apiGuards";
+import { API_ROUTES } from "../apiRoutes";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { streamRun, type RunStreamHandlers } from "../shared/runStream";
 
-function parseSavingsResult(payload: unknown): SavingsResult {
-  requireThat(
-    isRecord(payload) &&
-      isRecord(payload.views) &&
-      isRecord(payload.views.original) &&
-      isRecord(payload.views.original.summary) &&
-      isRecord(payload.views.retail) &&
-      isRecord(payload.views.retail.summary) &&
-      isAiOverview(payload.ai_overview),
-    "The server response did not contain a comparison."
-  );
+function readSavingsResult(payload: Record<string, unknown>): SavingsResult {
+  if (
+    !isRecord(payload.views) ||
+    !isRecord(payload.views.original) ||
+    !isRecord(payload.views.original.summary) ||
+    !isRecord(payload.views.retail) ||
+    !isRecord(payload.views.retail.summary) ||
+    !isAiOverview(payload.ai_overview)
+  ) {
+    throw new ApiRequestError("stream", "The server response did not contain a comparison.");
+  }
   return payload as unknown as SavingsResult;
 }
 
-export function requestSavingsComparison(
+export function streamSavingsComparison(
   requestParams: SavingsRequestParams,
   modelId: string,
+  handlers: RunStreamHandlers,
   signal: AbortSignal
 ): Promise<SavingsResult> {
-  return requestJson(API_ROUTES.savings, {
-    method: "POST",
+  return streamRun({
+    route: API_ROUTES.savingsStream,
     body: {
       start_date: requestParams.startDate,
       gold_grams: requestParams.goldGrams,
@@ -35,6 +37,8 @@ export function requestSavingsComparison(
       ...buildAiOverviewRequestFields(modelId),
     },
     signal,
-    parseResult: parseSavingsResult,
+    handlers,
+    runName: "The comparison",
+    readResult: readSavingsResult,
   });
 }
