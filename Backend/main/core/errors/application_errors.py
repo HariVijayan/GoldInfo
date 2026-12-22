@@ -78,9 +78,16 @@ class DataProcessingError(ApplicationError):
 
 
 class AnalysisError(ApplicationError):
-    """The Historical analysis run could not be completed."""
+    """The Price analysis run could not be completed."""
 
     default_error_code = "ANALYSIS_FAILED"
+    default_http_status_code = 502
+
+
+class TrendAnalysisError(ApplicationError):
+    """The Trend analysis run could not be completed."""
+
+    default_error_code = "TREND_ANALYSIS_FAILED"
     default_http_status_code = 502
 
 

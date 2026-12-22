@@ -1,4 +1,4 @@
-"""Artifacts specific to the Historical analysis: retail datasets and report."""
+"""Artifacts specific to the Price analysis: retail datasets and report."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-/** Tunable settings for the indicators drawn on the historical analysis tab. */
+/** Tunable settings for the indicators drawn on the price analysis tab. */
 export const SHORT_MOVING_AVERAGE_WINDOW = 50;
 export const LONG_MOVING_AVERAGE_WINDOW = 200;
 

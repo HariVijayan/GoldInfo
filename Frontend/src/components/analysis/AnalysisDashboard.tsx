@@ -37,7 +37,7 @@ type AnalysisDashboardProps = {
 };
 
 /**
- * Result of the Historical analysis tab, top to bottom: the AI overview,
+ * Result of the Price analysis tab, top to bottom: the AI overview,
  * the headline price, the buying signal, the time range controls, every chart across both
  * columns, then the statistics in single columns.
  */

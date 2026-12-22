@@ -60,6 +60,13 @@ MAXIMUM_MODEL_TEMPERATURE = 2.0
 
 # Buying signal: how far (in percent) today's price must sit from an earlier
 # average to earn each label. The frontend lets the user change them.
+DEFAULT_TREND_THRESHOLD_PCT = 3.0
+DEFAULT_TREND_ROLLING_WINDOW = 3
+DEFAULT_TREND_REVERSAL_RATIO = 0.35
+DEFAULT_TREND_RELEVANCE_THRESHOLD = 0.50
+DEFAULT_TREND_MAX_PERIODS = 12
+DEFAULT_NEWS_TIMEOUT_SECONDS = 10.0
+
 DEFAULT_BUYING_BEST_PCT = 10.0
 DEFAULT_BUYING_GOOD_PCT = 3.0
 DEFAULT_BUYING_BAD_PCT = 3.0
@@ -81,6 +88,12 @@ ENV_LOG_BACKUP_COUNT = "APP_LOG_BACKUP_COUNT"
 ENV_CORS_ORIGINS = "APP_CORS_ORIGINS"
 ENV_MAX_REQUEST_BODY_BYTES = "APP_MAX_REQUEST_BODY_BYTES"
 ENV_MARKET_CACHE_TTL_SECONDS = "APP_MARKET_CACHE_TTL_SECONDS"
+ENV_TREND_THRESHOLD_PCT = "APP_TREND_DEFAULT_THRESHOLD_PCT"
+ENV_TREND_ROLLING_WINDOW = "APP_TREND_ROLLING_WINDOW"
+ENV_TREND_REVERSAL_RATIO = "APP_TREND_REVERSAL_RATIO"
+ENV_TREND_RELEVANCE_THRESHOLD = "APP_TREND_RELEVANCE_THRESHOLD"
+ENV_TREND_MAX_PERIODS = "APP_TREND_MAX_PERIODS"
+ENV_NEWS_TIMEOUT_SECONDS = "APP_NEWS_TIMEOUT_SECONDS"
 ENV_BUYING_BEST_PCT = "APP_BUYING_SIGNAL_BEST_PCT"
 ENV_BUYING_GOOD_PCT = "APP_BUYING_SIGNAL_GOOD_PCT"
 ENV_BUYING_BAD_PCT = "APP_BUYING_SIGNAL_BAD_PCT"
@@ -154,6 +167,12 @@ class Settings:
     prompt_token_budget: int
     market_cache_ttl_seconds: float
     buying_benchmarks: BuyingBenchmarks
+    trend_default_threshold_pct: float
+    trend_rolling_window: int
+    trend_reversal_ratio: float
+    trend_relevance_threshold: float
+    trend_max_periods: int
+    news_timeout_seconds: float
     # The env file the values came from, or None when there is none.
     env_file_path: Path | None = None
 
@@ -434,6 +453,24 @@ def load_settings() -> Settings:
             )
         ),
         buying_benchmarks=_read_buying_benchmarks(),
+        trend_default_threshold_pct=float(
+            _read_positive_number(ENV_TREND_THRESHOLD_PCT, DEFAULT_TREND_THRESHOLD_PCT)
+        ),
+        trend_rolling_window=int(
+            _read_positive_number(ENV_TREND_ROLLING_WINDOW, DEFAULT_TREND_ROLLING_WINDOW)
+        ),
+        trend_reversal_ratio=float(
+            _read_positive_number(ENV_TREND_REVERSAL_RATIO, DEFAULT_TREND_REVERSAL_RATIO)
+        ),
+        trend_relevance_threshold=float(
+            _read_positive_number(ENV_TREND_RELEVANCE_THRESHOLD, DEFAULT_TREND_RELEVANCE_THRESHOLD)
+        ),
+        trend_max_periods=int(
+            _read_positive_number(ENV_TREND_MAX_PERIODS, DEFAULT_TREND_MAX_PERIODS)
+        ),
+        news_timeout_seconds=float(
+            _read_positive_number(ENV_NEWS_TIMEOUT_SECONDS, DEFAULT_NEWS_TIMEOUT_SECONDS)
+        ),
         env_file_path=env_file_path if env_file_path.is_file() else None,
     )
 

@@ -1,5 +1,5 @@
 """
-What the Historical analysis hands to the language model.
+What the Price analysis hands to the language model.
 
 The statistics are already final (analysis_statistics.py). They are only
 rounded here and then placed into the prompt template

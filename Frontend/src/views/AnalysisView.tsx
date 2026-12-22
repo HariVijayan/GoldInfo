@@ -9,14 +9,14 @@ import { useAnalysisRun } from "../hooks/analysis/useAnalysisRun";
 import { useCollapseWhenResultArrives } from "../hooks/shared/useCollapseWhenResultArrives";
 import { buildAnalysisRunDetails } from "../utils/analysis/analysisRunDetails";
 
-/** The Historical analysis tab: procedure, inputs, agent progress, then the result. */
+/** The Price analysis tab: procedure, inputs, agent progress, then the result. */
 function AnalysisView() {
   const analysis = useAnalysisRun();
   const { run, displayedResult } = analysis;
   const procedure = useCollapseWhenResultArrives(run.status === "success");
 
   return (
-    <ErrorBoundary sectionName="Historical Analysis">
+    <ErrorBoundary sectionName="Price Analysis">
       <ProcedurePanel featureId="analysis" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} />
 
       <AnalysisControls

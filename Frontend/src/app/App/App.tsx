@@ -18,7 +18,7 @@ import { FEATURE_VIEWS } from "./featureViews";
 
 /**
  * The page, top to bottom: the fixed header, the price view notice, the
- * four feature tabs, the open tab, and the footer.
+ * five feature tabs, the open tab, and the footer.
  *
  * A tab is created the first time it is opened and then kept (hidden when
  * another tab is shown), so what you entered and the result you got are

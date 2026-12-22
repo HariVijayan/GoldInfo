@@ -15,6 +15,9 @@ ROUTE_MODELS = f"{API_PREFIX}/models"
 ROUTE_ANALYZE = f"{API_PREFIX}/analyze"
 ROUTE_ANALYZE_STREAM = f"{API_PREFIX}/analyze/stream"
 
+ROUTE_TREND = f"{API_PREFIX}/trend"
+ROUTE_TREND_STREAM = f"{API_PREFIX}/trend/stream"
+
 ROUTE_FORECAST = f"{API_PREFIX}/forecast"
 ROUTE_FORECAST_STREAM = f"{API_PREFIX}/forecast/stream"
 

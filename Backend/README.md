@@ -51,7 +51,7 @@ A prompt is about 1,250 to 1,500 tokens. The context window is always sent expli
 
 **The answer is cleaned.** Small models answer in markdown (`**bold**`, `### headings`, bullet lists) even when told not to. `clean_overview_text` (in `core/llm/overview_text.py`) strips headings, bold and italics, code marks, links, tables, quotes, bullets and emoji, turns list items into sentences, and joins the lines of each paragraph. The system prompt also asks for plain text. After writing, every number in the overview is compared with the statistics it was given; numbers that match nothing are written to the system log.
 
-## Buying signal (Historical analysis)
+## Buying signal (Price analysis)
 
 `services/analysis/analysis_buying_signal.py` compares today's price with the average of each earlier window (1W, 2W, 3W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y, 10Y, and MAX when the period is max) that the downloaded data covers, and labels each Best, Good, Okay, Bad or Terrible by benchmark percentages:
 
@@ -128,3 +128,14 @@ Real environment variables win over the file, and the file wins over the built-i
 2. Write `<name>_overview.py`: a function that selects and rounds the final numbers into facts per view, and one that fills the template into an `OverviewSubject`.
 3. After the function's processing, call `generate_ai_overview(subject, facts_by_view, model_id, report_progress=progress.emit, enabled=ai_overview_enabled)` and put `overview.to_dict()` in the result as `ai_overview`.
 4. Add `model` and `ai_overview_enabled` to the request schema using `model_id_field()` and `ai_overview_enabled_field()`, and a live endpoint with `build_event_stream_response`.
+
+## Trend analysis
+
+`POST /api/trend` and `/api/trend/stream`: `period`, optional `threshold_pct` (0.5 to 25), `model`, `ai_overview_enabled`.
+
+1. INR-per-gram prices are smoothed with a rolling average. A trend ends when the average turns back by `APP_TREND_REVERSAL_RATIO` of the threshold.
+2. The turn is snapped to the real high or low (the inference date). A trend that has not turned yet is not reported.
+3. Google News RSS is searched for each period. Headlines are scored by a small local classifier (`services/trend/headline_relevance.py`), trained at first use from `training_data/headlines.csv`. Add labelled rows there to improve it.
+4. The confidence is a relevance estimate, not proof that the story caused the move.
+
+The `APP_TREND_*` and `APP_NEWS_TIMEOUT_SECONDS` settings are explained in `.env`.

@@ -239,7 +239,7 @@ def generate_ai_overview(
     report(
         "MODEL",
         f"Asking '{pipeline.model_id}' to summarize the final statistics "
-        "(original and retail views in one request).",
+        + ("(original and retail views in one request)." if len(subject.view_names) > 1 else "(one request)."),
     )
 
     try:
