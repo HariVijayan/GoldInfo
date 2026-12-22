@@ -1,38 +1,101 @@
-"""Savings (Monthly) endpoint."""
+"""Savings (Monthly) endpoints: the request body, one plain request and one live stream.
+"""
 
 from __future__ import annotations
 
-from fastapi import APIRouter
-from fastapi.responses import JSONResponse
+from datetime import date
+from typing import Literal
 
-from main.api.api_routes import ROUTE_SAVINGS_MONTHLY
-from main.api.savings_monthly.savings_monthly_schemas import MonthlySavingsRequest
+from fastapi import APIRouter
+from fastapi.responses import JSONResponse, StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from main.api.api_routes import ROUTE_SAVINGS_MONTHLY, ROUTE_SAVINGS_MONTHLY_STREAM
+from main.api.shared.request_fields import (
+    ai_overview_enabled_field,
+    model_id_field,
+    retail_charge_field,
+)
+from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
+from main.services.savings.savings_calculations import SUPPORTED_COMPOUNDING_MODES
+from main.services.savings.savings_service import (
+    DEFAULT_ANNUAL_INTEREST_RATE_PCT,
+    DEFAULT_COMPOUNDING,
+    MAXIMUM_ANNUAL_INTEREST_RATE_PCT,
+)
+from main.services.savings_monthly.monthly_calculations import SUPPORTED_BUY_RULES
 from main.services.savings_monthly.monthly_service import (
+    DEFAULT_BUY_RULE,
+    DEFAULT_MONTHLY_INVESTMENT_INR,
+    MAXIMUM_MONTHLY_INVESTMENT_INR,
     run_monthly_savings_comparison,
 )
+from main.services.shared.run_progress import ProgressHandler
+
+
+class MonthlySavingsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # None means the oldest date with data.
+    start_date: date | None = None
+
+    monthly_investment_inr: float = Field(
+        default=DEFAULT_MONTHLY_INVESTMENT_INR,
+        gt=0,
+        le=MAXIMUM_MONTHLY_INVESTMENT_INR,
+        allow_inf_nan=False,
+    )
+
+    annual_interest_rate_pct: float = Field(
+        default=DEFAULT_ANNUAL_INTEREST_RATE_PCT,
+        ge=0,
+        le=MAXIMUM_ANNUAL_INTEREST_RATE_PCT,
+        allow_inf_nan=False,
+    )
+
+    compounding: Literal[SUPPORTED_COMPOUNDING_MODES] = DEFAULT_COMPOUNDING  # type: ignore[valid-type]
+    buy_rule: Literal[SUPPORTED_BUY_RULES] = DEFAULT_BUY_RULE  # type: ignore[valid-type]
+    retail_charge_pct: float = retail_charge_field()
+    model: str | None = model_id_field()
+    ai_overview_enabled: bool = ai_overview_enabled_field()
+
 
 router = APIRouter(tags=["savings-monthly"])
 
 
-@router.post(ROUTE_SAVINGS_MONTHLY)
-def create_monthly_savings_comparison(
-    request: MonthlySavingsRequest | None = None,
-) -> JSONResponse:
-    monthly_request = request or MonthlySavingsRequest()
+MONTHLY_MESSAGE = "Monthly savings comparison generated."
 
-    result = run_monthly_savings_comparison(
-        start_date=monthly_request.start_date,
-        monthly_investment_inr=monthly_request.monthly_investment_inr,
-        annual_interest_rate_pct=monthly_request.annual_interest_rate_pct,
-        compounding=monthly_request.compounding,
-        buy_rule=monthly_request.buy_rule,
-        retail_charge_pct=monthly_request.retail_charge_pct,
-        model_id=monthly_request.model,
-        ai_overview_enabled=monthly_request.ai_overview_enabled,
+
+MONTHLY_CODE = "MONTHLY_SAVINGS_COMPARISON_GENERATED"
+
+
+def _run(request: MonthlySavingsRequest, progress_handler: ProgressHandler | None = None) -> dict:
+    return run_monthly_savings_comparison(
+        start_date=request.start_date,
+        monthly_investment_inr=request.monthly_investment_inr,
+        annual_interest_rate_pct=request.annual_interest_rate_pct,
+        compounding=request.compounding,
+        buy_rule=request.buy_rule,
+        retail_charge_pct=request.retail_charge_pct,
+        model_id=request.model,
+        ai_overview_enabled=request.ai_overview_enabled,
+        progress_handler=progress_handler,
     )
+
+
+@router.post(ROUTE_SAVINGS_MONTHLY)
+def create_monthly_savings_comparison(request: MonthlySavingsRequest | None = None) -> JSONResponse:
     return build_success_json_response(
-        message="Monthly savings comparison generated.",
-        code="MONTHLY_SAVINGS_COMPARISON_GENERATED",
-        other_data=result,
+        message=MONTHLY_MESSAGE, code=MONTHLY_CODE, other_data=_run(request or MonthlySavingsRequest())
+    )
+
+
+@router.post(ROUTE_SAVINGS_MONTHLY_STREAM)
+async def create_monthly_savings_comparison_stream(
+    request: MonthlySavingsRequest | None = None,
+) -> StreamingResponse:
+    monthly_request = request or MonthlySavingsRequest()
+    return build_event_stream_response(
+        lambda progress_handler: _run(monthly_request, progress_handler), MONTHLY_MESSAGE, MONTHLY_CODE
     )

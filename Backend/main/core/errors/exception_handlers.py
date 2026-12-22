@@ -24,7 +24,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from main.core.errors.application_errors import ApplicationError
-from main.core.logging.request_context import get_current_request_id
+from main.core.logging.system_logging import get_current_request_id
 from main.core.responses.api_response import (
     ErrorDetail,
     build_error_json_response,
@@ -32,7 +32,7 @@ from main.core.responses.api_response import (
     empty_run_metadata,
 )
 
-logger = logging.getLogger("goldinfo.errors")
+logger = logging.getLogger("app.errors")
 
 INTERNAL_ERROR_CODE = "INTERNAL_SERVER_ERROR"
 VALIDATION_ERROR_CODE = "REQUEST_VALIDATION_FAILED"

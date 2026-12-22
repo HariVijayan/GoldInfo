@@ -94,3 +94,30 @@ def test_turned_off_returns_the_forecast_without_checking_the_model(synthetic_ma
     assert len(result["forecast"]["points"]) == 4
     assert result["ai_overview"]["status"] == "skipped"
     assert "Turned off for this run." in result["metadata"]["files"][-1]["content"]
+
+
+def test_the_forecast_reports_live_progress_in_order(synthetic_market, install_pipeline):
+    install_pipeline()
+    events = []
+
+    run_forecast(horizon_weeks=4, frequency="weekly", progress_handler=events.append)
+
+    kinds = [event.type for event in events]
+    messages = " | ".join(event.message for event in events)
+    assert kinds[0] == "START" and kinds[-1] == "INFO"
+    assert "Retrieving the maximum gold and USD/INR price history" in messages
+    assert "Training the weekly forecasting models" in messages
+    assert "Testing the method on past data" in messages
+    assert kinds.count("ARTIFACT") == 9  # every file is announced as it is produced
+    # processing finishes before the AI model is even checked
+    assert max(i for i, kind in enumerate(kinds) if kind == "STEP") < kinds.index("MODEL")
+
+
+def test_turned_off_the_forecast_reports_that_no_model_was_checked(synthetic_market, monkeypatch):
+    monkeypatch.setattr("main.core.llm.llm_gateway.resolve_pipeline", lambda model_id: (_ for _ in ()).throw(AssertionError("no model check")))
+    events = []
+
+    run_forecast(horizon_weeks=4, ai_overview_enabled=False, progress_handler=events.append)
+
+    assert not any(event.type == "MODEL" for event in events)
+    assert any("turned off" in event.message for event in events)

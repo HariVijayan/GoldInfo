@@ -1,6 +1,6 @@
 import type { CompoundingMode } from "../../types/savingsShared/savingsSharedTypes";
 
-/** Keep this limit identical to Backend/savings_service.py. */
+/** Keep this limit identical to Backend/main/services/savings/savings_service.py. */
 export const MAXIMUM_ANNUAL_INTEREST_RATE_PCT = 50;
 
 export const COMPOUNDING_OPTIONS: { value: CompoundingMode; label: string }[] = [

@@ -1,14 +1,6 @@
 import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 
-export type AgentEvent = {
-  type: string;
-  message: string;
-  timestamp?: string;
-};
-
-export type AnalysisState = "idle" | "running" | "success" | "error";
-
 export type AnalysisMetrics = {
   unit: string;
   latest_price: number;
@@ -33,6 +25,21 @@ export type AnalysisMetrics = {
 
 export type BuyingRating = "Best" | "Good" | "Okay" | "Bad" | "Terrible";
 
+/**
+ * How far (in percent) today's price must sit from an earlier average to earn
+ * each label. Okay is everything between Good and Bad.
+ */
+export type BuyingBenchmarks = {
+  /** At least this much cheaper than the average. */
+  best_pct: number;
+  /** At least this much cheaper than the average (and not Best). */
+  good_pct: number;
+  /** At least this much pricier than the average. */
+  bad_pct: number;
+  /** At least this much pricier than the average (and Bad or worse). */
+  terrible_pct: number;
+};
+
 /** Today's price against the average of one earlier window, with its plain label. */
 export type BuyingSignalWindow = {
   /** The short key: 1W, 2W, 3W, 1M, 2M, 3M, 6M, 9M, 1Y, 2Y, 3Y, 5Y, 10Y or MAX. */
@@ -56,6 +63,8 @@ export type BuyingSignal = {
   latest_date: string;
   current_price: number;
   rating_scale: BuyingRating[];
+  /** The benchmarks the server used (its defaults); the screen may relabel with the user's own. */
+  benchmarks: BuyingBenchmarks;
   /** The longest window the data covers; null when the data is too short for any. */
   headline: BuyingSignalWindow | null;
   windows: BuyingSignalWindow[];

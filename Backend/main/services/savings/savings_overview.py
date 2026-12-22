@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from main.core.llm.overview_prompts import OverviewSubject
-from main.core.llm.prompt_templates import load_prompt_template, render_prompt_template
+from main.core.llm.overview_prompts import load_prompt_template, render_prompt_template
 from main.services.shared.overview_figures import round_tree
 from main.services.shared.retail_pricing import VIEW_ORIGINAL, VIEW_RETAIL
 

@@ -1,2 +1,7 @@
 */__pycache__/*
 .vscode/*
+
+# Written by start.sh: process ids, logs and install stamps.
+.run/
+# The backend virtual environment created by start.sh.
+Backend/.venv/

@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
 
-import pandas as pd
 import pytest
 
 from main.core.errors.application_errors import MarketDataUnavailableError
@@ -21,7 +20,7 @@ def test_history_is_downloaded_once_and_reused(synthetic_market):
 
 
 def test_an_expired_copy_is_downloaded_again(synthetic_market, monkeypatch):
-    monkeypatch.setenv("GOLDINFO_MARKET_CACHE_TTL_SECONDS", "60")
+    monkeypatch.setenv("APP_MARKET_CACHE_TTL_SECONDS", "60")
     from main.core.config.settings import reset_settings_cache
     reset_settings_cache()
     cache.get_aligned_market_history()

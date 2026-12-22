@@ -11,6 +11,7 @@ from main.services.shared.artifact_files import (
     append_mapping_lines,
     build_ai_overview_report_lines,
     build_csv_artifact,
+    build_report_title,
 )
 
 FILENAME_FORECAST_REPORT = "forecast_report.txt"
@@ -113,8 +114,7 @@ def build_forecast_report_artifact(
     ai_overview: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
     lines: list[str] = [
-        "GOLDINFO FORECAST REPORT",
-        "========================",
+        *build_report_title("FORECAST REPORT"),
         f"Run ID: {run_id}",
         f"Report generated: {datetime.now().isoformat(timespec='seconds')}",
         "",

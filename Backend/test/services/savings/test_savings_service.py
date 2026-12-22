@@ -130,3 +130,30 @@ def test_turned_off_returns_the_comparison_without_checking_the_model(synthetic_
 
     assert result["views"]["original"]["summary"]["gold"]["grams"] == 1.0
     assert result["ai_overview"]["status"] == "skipped"
+
+
+def test_the_comparison_reports_live_progress(synthetic_market, install_pipeline):
+    install_pipeline()
+    events = []
+
+    run_savings_comparison(start_date=date(2018, 1, 1), progress_handler=events.append)
+
+    kinds = [event.type for event in events]
+    messages = " | ".join(event.message for event in events)
+    assert kinds[0] == "START" and kinds[-1] == "INFO"
+    assert "Loading the maximum gold and USD/INR price history" in messages
+    assert "Valuing the gold and the savings account day by day" in messages
+    assert kinds.count("ARTIFACT") == 3
+    assert max(i for i, kind in enumerate(kinds) if kind == "STEP") < kinds.index("MODEL")
+
+
+def test_a_failed_comparison_still_carries_the_files_reported_so_far(synthetic_market):
+    events = []
+
+    try:
+        run_savings_comparison(start_date=date(2026, 11, 20), progress_handler=events.append)
+    except InputValidationError as error:
+        assert error.run_metadata["file_count"] == 0
+    else:
+        raise AssertionError("expected a validation error")
+    assert events[0].type == "START"

@@ -25,7 +25,7 @@ from main.core.errors.application_errors import MarketDataUnavailableError
 from main.services.shared.conversion import TROY_OUNCE_GRAMS, convert_gold_history
 from main.services.shared.market_data import get_gold_history, get_usd_inr_history
 
-logger = logging.getLogger("goldinfo.market_cache")
+logger = logging.getLogger("app.market_cache")
 
 HISTORY_PERIOD = "max"
 

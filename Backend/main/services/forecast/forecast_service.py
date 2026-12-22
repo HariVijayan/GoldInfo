@@ -30,8 +30,7 @@ from main.services.forecast.forecast_overview import (
     build_forecast_overview_facts,
     build_forecast_overview_subject,
 )
-from main.services.shared.artifact_files import ArtifactFile, build_run_metadata
-from main.services.shared.market_dataset_artifacts import (
+from main.services.shared.artifact_files import (
     build_gold_inr_per_gram_artifact,
     build_gold_inr_per_ounce_artifact,
     build_gold_usd_per_gram_artifact,
@@ -39,6 +38,7 @@ from main.services.shared.market_dataset_artifacts import (
     build_usd_inr_artifact,
 )
 from main.services.shared.conversion import TROY_OUNCE_GRAMS, convert_gold_history
+from main.services.shared.run_progress import ProgressHandler, RunProgress
 from main.services.forecast.forecasting_models import (
     FREQUENCY_PROFILES,
     INTERVAL_LEVEL,
@@ -57,7 +57,7 @@ from main.services.shared.retail_pricing import (
     validate_retail_charge_pct,
 )
 
-logger = logging.getLogger("goldinfo.forecast")
+logger = logging.getLogger("app.forecast")
 
 HISTORY_PERIOD = "max"
 DEFAULT_FORECAST_HORIZON_WEEKS = 52
@@ -150,15 +150,14 @@ def _execute_forecast(
     retail_charge_pct: float,
     requested_model_id: str | None,
     ai_overview_enabled: bool,
-    artifact_files: dict[str, ArtifactFile],
+    progress: RunProgress,
 ) -> dict[str, Any]:
-    def keep(artifact: ArtifactFile) -> None:
-        artifact_files[artifact["filename"]] = artifact
+    keep = progress.keep
 
     steps = horizon_weeks * profile.steps_per_week
 
     # 1. Retrieve the maximum history Yahoo Finance offers.
-    logger.info("run=%s retrieving maximum history", run_id)
+    progress.emit("STEP", "Retrieving the maximum gold and USD/INR price history")
     try:
         gold_history = get_gold_history(period=HISTORY_PERIOD)
         usd_inr_history = get_usd_inr_history(period=HISTORY_PERIOD)
@@ -167,12 +166,17 @@ def _execute_forecast(
             f"Market data retrieval failed: {exc}"
         ) from exc
 
+    progress.emit(
+        "SUCCESS",
+        f"Price history retrieved: {len(gold_history['observations'])} gold and "
+        f"{len(usd_inr_history['observations'])} USD/INR observations",
+    )
     keep(build_gold_usd_per_ounce_artifact(gold_history))
     keep(build_gold_usd_per_gram_artifact(gold_history))
     keep(build_usd_inr_artifact(usd_inr_history))
 
     # 2. Convert and align (same logic as the analysis flow).
-    logger.info("run=%s converting and aligning", run_id)
+    progress.emit("STEP", "Converting and aligning gold and USD/INR data")
     try:
         converted_data = convert_gold_history(
             gold_history=gold_history,
@@ -182,10 +186,15 @@ def _execute_forecast(
     except (ValueError, RuntimeError) as exc:
         raise ForecastError(f"Data conversion failed: {exc}") from exc
 
+    progress.emit(
+        "SUCCESS",
+        f"Aligned {len(converted_data['gold_inr_per_gram'])} daily observations",
+    )
     keep(build_gold_inr_per_ounce_artifact(converted_data))
     keep(build_gold_inr_per_gram_artifact(converted_data))
 
     # 3. Training data at the requested frequency.
+    progress.emit("STEP", f"Building the {profile.name} training data")
     training_frame = _build_training_frame(converted_data, profile)
     training_rows = [
         {
@@ -194,6 +203,7 @@ def _execute_forecast(
         }
         for period_end, row in training_frame.iterrows()
     ]
+    progress.emit("SUCCESS", f"Training data ready: {len(training_rows)} {profile.name} observations")
     keep(build_forecast_training_artifact(training_rows, SERIES_KEYS, profile.name))
 
     gold_prices = training_frame[GOLD_USD_KEY].to_numpy()
@@ -202,11 +212,9 @@ def _execute_forecast(
     fx_log_prices = np.log(fx_prices)
 
     # 4. Train and forecast the two market series, derive INR per gram.
-    logger.info(
-        "run=%s training %s models on %d observations",
-        run_id,
-        profile.name,
-        len(training_frame),
+    progress.emit(
+        "STEP",
+        f"Training the {profile.name} forecasting models on {len(training_frame)} observations",
     )
     gold_model = fit_series_model(gold_log_prices, profile)
     fx_model = fit_series_model(fx_log_prices, profile)
@@ -295,15 +303,25 @@ def _execute_forecast(
         GOLD_INR_GRAM_KEY,
     )
 
+    progress.emit("SUCCESS", f"Forecast calculated for {steps} {profile.name} steps")
+
     # 6. Backtest. A failure here must not discard the forecast.
-    logger.info("run=%s running walk-forward backtest", run_id)
+    progress.emit("STEP", "Testing the method on past data (walk-forward backtest)")
     try:
         backtest = run_walk_forward_backtest(
             gold_prices, fx_prices, TROY_OUNCE_GRAMS, profile
         )
     except Exception:
         logger.exception("run=%s backtest failed", run_id)
+        progress.emit("WARNING", "The backtest failed. The forecast is still shown without it.")
         backtest = None
+    else:
+        progress.emit(
+            "SUCCESS",
+            "Backtest finished"
+            if backtest is not None
+            else "Not enough history for a backtest at this frequency",
+        )
 
     warnings = list(STATIC_CAVEATS)
     warnings.append(
@@ -401,7 +419,7 @@ def _execute_forecast(
 
     # All processing is finished. Only now is the AI model checked, and the
     # forecast is returned whether or not an overview could be written.
-    logger.info("run=%s statistics final, requesting the AI overview", run_id)
+    progress.emit("SUCCESS", "All statistics are final")
     overview_facts = build_forecast_overview_facts(
         request_parameters=request_parameters,
         forecast=forecast_section,
@@ -412,6 +430,7 @@ def _execute_forecast(
         build_forecast_overview_subject(overview_facts, retail_charge_pct),
         overview_facts,
         requested_model_id,
+        report_progress=progress.emit,
         enabled=ai_overview_enabled,
     )
     ai_overview = overview.to_dict()
@@ -429,7 +448,7 @@ def _execute_forecast(
         )
     )
 
-    logger.info("run=%s forecast complete", run_id)
+    progress.emit("INFO", "Forecast completed.")
 
     return {
         "run_id": run_id,
@@ -442,7 +461,7 @@ def _execute_forecast(
         "model": model_details,
         "warnings": warnings,
         "ai_overview": ai_overview,
-        "metadata": build_run_metadata(artifact_files),
+        "metadata": progress.metadata(),
     }
 
 
@@ -452,6 +471,7 @@ def run_forecast(
     retail_charge_pct: float = DEFAULT_RETAIL_CHARGE_PCT,
     model_id: str | None = None,
     ai_overview_enabled: bool = True,
+    progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
     if not 1 <= horizon_weeks <= MAXIMUM_FORECAST_HORIZON_WEEKS:
         raise InputValidationError(
@@ -472,7 +492,7 @@ def run_forecast(
 
     profile = FREQUENCY_PROFILES[frequency]
     run_id = str(uuid4())
-    artifact_files: dict[str, ArtifactFile] = {}
+    progress = RunProgress(run_id, progress_handler)
     logger.info(
         "run=%s forecast requested horizon_weeks=%s frequency=%s "
         "retail_charge=%s model=%s ai_overview=%s",
@@ -484,6 +504,12 @@ def run_forecast(
         "on" if ai_overview_enabled else "off",
     )
 
+    progress.emit(
+        "START",
+        f"Forecast started ({horizon_weeks} weeks, {frequency} steps, "
+        f"retail charge +{format_charge_label(retail_charge_pct)}%)",
+    )
+
     try:
         return _execute_forecast(
             run_id,
@@ -492,10 +518,10 @@ def run_forecast(
             retail_charge_pct,
             model_id,
             ai_overview_enabled,
-            artifact_files,
+            progress,
         )
     except ApplicationError as exc:
-        exc.run_metadata = build_run_metadata(artifact_files)
+        exc.run_metadata = progress.metadata()
         raise
     except Exception as exc:
         logger.exception("run=%s unexpected forecast failure", run_id)
@@ -504,5 +530,5 @@ def run_forecast(
             "error. Details were written to the server log.",
             http_status_code=500,
         )
-        error.run_metadata = build_run_metadata(artifact_files)
+        error.run_metadata = progress.metadata()
         raise error from exc

@@ -8,9 +8,3 @@ The highest price in this period was {original.historical_high|rupees} on {origi
 
 RETAIL VIEW (the original price plus a flat {retail_charge_pct|trimmed_percent} retail charge, an approximation of what a buyer pays at a jeweller)
 The latest retail price is {retail.latest_price|rupees} per gram. The retail high was {retail.historical_high|rupees} and the retail low was {retail.historical_low|rupees}. Every percentage above, and the position between the low and the high, is the same in the retail view; only the rupee prices differ.
-
-[[BUYING SIGNAL
-Today's price was compared with the average price over earlier periods, and each comparison was rated Best, Good, Okay, Bad or Terrible for buying gold. Best means today's price is clearly cheaper than that average; Terrible means it is clearly more expensive. The ratings and percentages are the same in both views. The longest comparison (the headline one) is the {buying_signal.headline_label} one.
-{{each buying_signal.windows}}
-- {item.sentence}
-{{end}}]]

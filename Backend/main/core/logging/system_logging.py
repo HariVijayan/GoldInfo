@@ -1,34 +1,80 @@
-"""
-System log: the operational record of the server.
+"""System log, and the id of the request being served.
 
-Everything under the "goldinfo" logger name is written to systemlog.txt (and
-to the console). The file rotates by size and keeps a fixed number of old
-files, so it can never fill the disk. Every line carries the request id, so
-all lines of one request can be found with a single search.
+The system log is the operational record of the server. Everything under the
+"app" logger name is written to systemlog.txt (and to the console). The file
+rotates by size and keeps a fixed number of old files, so it can never fill
+the disk. Every line carries the request id, so all lines of one request can
+be found with a single search. The log holds startup, warnings, failures,
+timings, and the inputs of every request.
 
-This is the *operational* log: startup, warnings, failures, timings, and the
-inputs of every request. The per-request audit trail that can be queried
-later lives in the audit database (audit_log_store.py).
+The request id lives in a context variable, so it is available anywhere
+without being passed around: the request logging middleware sets it, and the
+log formatter and the response builders read it.
 """
 
 from __future__ import annotations
 
+from contextvars import ContextVar, Token
 import logging
-import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+import re
+import sys
+import uuid
 
 from main.core.config.settings import Settings
-from main.core.logging.request_context import get_current_request_id
 
-ROOT_LOGGER_NAME = "goldinfo"
+
+NO_REQUEST_ID = "-"
+
+
+# What a caller-supplied X-Request-ID may look like. Anything else is replaced.
+_ACCEPTED_REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
+
+
+_current_request_id: ContextVar[str] = ContextVar(
+    "app_request_id", default=NO_REQUEST_ID
+)
+
+
+def generate_request_id() -> str:
+    return uuid.uuid4().hex
+
+
+def choose_request_id(caller_supplied_request_id: str | None) -> str:
+    """Keep a well-formed id from the caller, otherwise make a new one."""
+
+    if caller_supplied_request_id and _ACCEPTED_REQUEST_ID_PATTERN.match(
+        caller_supplied_request_id
+    ):
+        return caller_supplied_request_id
+    return generate_request_id()
+
+
+def get_current_request_id() -> str:
+    return _current_request_id.get()
+
+
+def set_current_request_id(request_id: str) -> Token[str]:
+    return _current_request_id.set(request_id)
+
+
+def reset_current_request_id(token: Token[str]) -> None:
+    _current_request_id.reset(token)
+
+
+ROOT_LOGGER_NAME = "app"
+
 
 LOG_LINE_FORMAT = (
     "%(asctime)s | %(levelname)-8s | %(name)s | req=%(request_id)s | %(message)s"
 )
 
-_FILE_HANDLER_MARKER = "_goldinfo_system_file_handler"
-_CONSOLE_HANDLER_MARKER = "_goldinfo_console_handler"
+
+_FILE_HANDLER_MARKER = "_app_system_file_handler"
+
+
+_CONSOLE_HANDLER_MARKER = "_app_console_handler"
 
 
 class RequestIdFilter(logging.Filter):
@@ -39,7 +85,7 @@ class RequestIdFilter(logging.Filter):
         return True
 
 
-def _remove_goldinfo_handlers(root_logger: logging.Logger) -> None:
+def _remove_app_handlers(root_logger: logging.Logger) -> None:
     for existing_handler in list(root_logger.handlers):
         if getattr(existing_handler, _FILE_HANDLER_MARKER, False) or getattr(
             existing_handler, _CONSOLE_HANDLER_MARKER, False
@@ -61,7 +107,7 @@ def configure_system_logging(settings: Settings) -> Path | None:
     root_logger = logging.getLogger(ROOT_LOGGER_NAME)
     root_logger.setLevel(settings.log_level)
     root_logger.propagate = False
-    _remove_goldinfo_handlers(root_logger)
+    _remove_app_handlers(root_logger)
 
     formatter = logging.Formatter(LOG_LINE_FORMAT)
     request_id_filter = RequestIdFilter()
@@ -97,4 +143,4 @@ def configure_system_logging(settings: Settings) -> Path | None:
 
 
 def shutdown_system_logging() -> None:
-    _remove_goldinfo_handlers(logging.getLogger(ROOT_LOGGER_NAME))
+    _remove_app_handlers(logging.getLogger(ROOT_LOGGER_NAME))

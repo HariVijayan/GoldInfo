@@ -10,6 +10,7 @@ from main.services.shared.artifact_files import (
     ArtifactFile,
     build_ai_overview_report_lines,
     build_csv_artifact,
+    build_report_title,
     format_report_value,
 )
 from main.services.shared.conversion import TROY_OUNCE_GRAMS
@@ -63,8 +64,7 @@ def build_analysis_report_artifact(
     buying_signal: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
     lines: list[str] = [
-        "GOLDINFO ANALYSIS REPORT",
-        "========================",
+        *build_report_title("ANALYSIS REPORT"),
         f"Run ID: {run_id}",
         f"Run started: {run_started_at}",
         f"Report generated: {datetime.now().isoformat(timespec='seconds')}",

@@ -20,10 +20,10 @@ from dataclasses import dataclass
 from typing import Any
 
 from main.core.errors.application_errors import ModelPipelineError
-from main.core.llm.pipelines.base import ModelPipeline
-from main.core.llm.pipelines.registry import resolve_pipeline
+from main.core.llm.model_pipelines import ModelPipeline
+from main.core.llm.model_pipelines import resolve_pipeline
 
-logger = logging.getLogger("goldinfo.llm")
+logger = logging.getLogger("app.llm")
 
 UNEXPECTED_AVAILABILITY_MESSAGE = (
     "The AI model could not be reached because of an unexpected problem."

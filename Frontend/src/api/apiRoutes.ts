@@ -38,9 +38,12 @@ export const API_ROUTES = {
   analyze: "/api/analyze",
   analyzeStream: "/api/analyze/stream",
   forecast: "/api/forecast",
+  forecastStream: "/api/forecast/stream",
   savings: "/api/savings",
+  savingsStream: "/api/savings/stream",
   savingsDataRange: "/api/savings/data-range",
   savingsMonthly: "/api/savings/monthly",
+  savingsMonthlyStream: "/api/savings/monthly/stream",
 } as const;
 
 export type ApiRoutePath = (typeof API_ROUTES)[keyof typeof API_ROUTES];

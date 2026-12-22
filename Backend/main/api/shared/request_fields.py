@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
-from main.core.llm.pipelines.registry import MODEL_ID_PATTERN
+from main.core.llm.model_pipelines import MODEL_ID_PATTERN
 from main.services.shared.retail_pricing import (
     DEFAULT_RETAIL_CHARGE_PCT,
     MAXIMUM_RETAIL_CHARGE_PCT,

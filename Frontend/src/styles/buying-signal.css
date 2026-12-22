@@ -64,3 +64,66 @@
 @media (max-width: 600px) {
   .buying-signal-headline { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+
+/* The benchmark boxes: what counts as Best, Good, Bad or Terrible. */
+.benchmark-panel {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.benchmark-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.benchmark-heading h3 { margin: 0; font-size: 1rem; }
+
+.benchmark-fields {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 10px 24px;
+}
+
+.benchmark-field {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.benchmark-field label { display: flex; align-items: center; gap: 8px; }
+.benchmark-lead,
+.benchmark-tail { color: var(--color-ink-muted); font-size: 0.9rem; }
+
+.benchmark-input-group { display: inline-flex; align-items: center; gap: 4px; }
+
+.benchmark-input {
+  width: 5.5rem;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-input[aria-invalid="true"] { border-color: var(--color-negative); }
+
+.benchmark-okay { margin: 12px 0 0; color: var(--color-ink-muted); font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .benchmark-fields { grid-template-columns: 1fr; }
+  .benchmark-field { grid-template-columns: auto 1fr; }
+  .benchmark-tail { grid-column: 1 / -1; }
+}
+
+.benchmark-heading .secondary-button { margin-top: 0; padding: 6px 14px; }

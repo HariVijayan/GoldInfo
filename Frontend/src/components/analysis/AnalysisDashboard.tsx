@@ -1,0 +1,130 @@
+import { useMemo } from "react";
+
+import { getPriceSeriesOption } from "../../config/shared/priceSeriesConfig";
+import { useRetailPricing } from "../../hooks/shared/useRetailPricing";
+import type { AnalysisChartScope } from "../../types/analysis/analysisChartTypes";
+import type { AgentResult } from "../../types/analysis/analysisTypes";
+import type { ChartRangeKey } from "../../types/shared/chartTypes";
+import type { PricePoint, PriceSeriesKey } from "../../types/shared/priceSeriesTypes";
+import type { BuyingBenchmarkControls } from "../../hooks/analysis/useBuyingBenchmarks";
+import { buildAnalysisDashboardModel } from "../../utils/analysis/analysisDashboardModel";
+import { formatLongDate } from "../../utils/shared/chartDates";
+import { describeChartRange, getChartRangeOption } from "../../utils/shared/chartRange";
+import { AiOverviewPanel } from "../common/AiOverviewPanel";
+import { ChartEmptyMessage, ChartPanel } from "../common/ChartParts";
+import { DashboardGrid, DashboardSection } from "../common/DashboardLayout";
+import { AnalysisHero } from "./AnalysisHero";
+import { BuyingSignalPanel } from "./BuyingSignalPanel";
+import { ChartControlsBar } from "./ChartControlsBar";
+import { DailyMovesPanel } from "./DailyMovesPanel";
+import { FetchedDataStatistics } from "./FetchedDataStatistics";
+import { IndexedComparisonPanel } from "./IndexedComparisonPanel";
+import { PeriodChangePanel } from "./PeriodChangePanel";
+import { PriceHistoryPanel } from "./PriceHistoryPanel";
+import { RoughRidePanel } from "./RoughRidePanel";
+import { SeasonalityPanel } from "./SeasonalityPanel";
+
+type AnalysisDashboardProps = {
+  analysisResult: AgentResult;
+  pricePoints: PricePoint[];
+  selectedPeriodLabel: string;
+  selectedSeriesKey: PriceSeriesKey;
+  onSelectSeries: (seriesKey: PriceSeriesKey) => void;
+  selectedRangeKey: ChartRangeKey;
+  onSelectRange: (rangeKey: ChartRangeKey) => void;
+  coveredRangeKeys: ReadonlySet<ChartRangeKey>;
+  buyingBenchmarks: BuyingBenchmarkControls;
+};
+
+/**
+ * Result of the Historical analysis tab, top to bottom: the AI overview,
+ * the headline price, the buying signal, the time range controls, every chart across both
+ * columns, then the statistics in single columns.
+ */
+export function AnalysisDashboard({
+  analysisResult,
+  pricePoints,
+  selectedPeriodLabel,
+  selectedSeriesKey,
+  onSelectSeries,
+  selectedRangeKey,
+  onSelectRange,
+  coveredRangeKeys,
+  buyingBenchmarks,
+}: AnalysisDashboardProps) {
+  const { priceView } = useRetailPricing();
+  const seriesOption = getPriceSeriesOption(selectedSeriesKey);
+  const rangeOption = getChartRangeOption(selectedRangeKey);
+  const rangePhrase = describeChartRange(rangeOption);
+
+  const model = useMemo(
+    () => buildAnalysisDashboardModel(pricePoints, selectedSeriesKey, rangeOption),
+    [pricePoints, selectedSeriesKey, rangeOption]
+  );
+
+  const scope: AnalysisChartScope = {
+    seriesOption,
+    rangePhrase,
+    seriesAndRange: `${seriesOption.shortLabel}, ${rangePhrase}`,
+  };
+
+  const coverageCaption = model
+    ? `${model.observationCount.toLocaleString("en-IN")} observations from ${formatLongDate(
+        model.firstDate
+      )} to ${formatLongDate(model.lastDate)}.`
+    : "No price history in this response.";
+
+  const hasEnoughObservations = model !== null && model.observationCount >= 2;
+
+  return (
+    <DashboardGrid>
+      <AiOverviewPanel aiOverview={analysisResult.ai_overview} priceView={priceView} />
+
+      <DashboardSection span="full">
+        <AnalysisHero metrics={analysisResult.analysis} selectedPeriodLabel={selectedPeriodLabel} />
+      </DashboardSection>
+
+      <BuyingSignalPanel buyingSignal={analysisResult.buying_signal} benchmarkControls={buyingBenchmarks} />
+
+      <DashboardSection span="full">
+        <ChartControlsBar
+          selectedSeriesKey={selectedSeriesKey}
+          onSelectSeries={onSelectSeries}
+          selectedRangeKey={selectedRangeKey}
+          onSelectRange={onSelectRange}
+          coveredRangeKeys={coveredRangeKeys}
+          coverageCaption={coverageCaption}
+        />
+      </DashboardSection>
+
+      {model === null || !hasEnoughObservations ? (
+        <ChartPanel title="Charts">
+          <ChartEmptyMessage
+            message={
+              model === null
+                ? "The server response did not include price history, so charts are unavailable."
+                : "This range holds fewer than two observations. Choose a longer range."
+            }
+          />
+        </ChartPanel>
+      ) : (
+        <>
+          <PriceHistoryPanel model={model} scope={scope} />
+          <IndexedComparisonPanel model={model} scope={scope} />
+          <RoughRidePanel model={model} scope={scope} />
+          <PeriodChangePanel model={model} scope={scope} />
+          <DailyMovesPanel model={model} scope={scope} />
+          <SeasonalityPanel model={model} scope={scope} />
+        </>
+      )}
+
+      <FetchedDataStatistics
+        metrics={analysisResult.analysis}
+        model={model}
+        hasEnoughObservations={hasEnoughObservations}
+        rangePhrase={rangePhrase}
+        seriesLabel={seriesOption.shortLabel}
+      />
+    </DashboardGrid>
+  );
+}

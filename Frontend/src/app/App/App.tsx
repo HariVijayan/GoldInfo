@@ -1,11 +1,11 @@
 import { Suspense, useState } from "react";
-import { LoadingPanel } from "../../components/common/LoadingPanel";
-import { AppFooter } from "../../components/layout/AppFooter";
-import { AppHeader } from "../../components/layout/AppHeader";
+import { LoadingPanel } from "../../components/common/StatusPanels";
+import { AppFooter } from "../../components/layout/AppShell";
+import { AppHeader } from "../../components/layout/AppShell";
 import { ErrorBoundary } from "../../components/layout/ErrorBoundary";
-import { FeatureTabs } from "../../components/layout/FeatureTabs";
-import { PriceViewNotice } from "../../components/layout/PriceViewNotice";
-import { SkipLink } from "../../components/layout/SkipLink";
+import { FeatureTabs } from "../../components/layout/AppShell";
+import { PriceViewNotice } from "../../components/layout/AppShell";
+import { SkipLink } from "../../components/layout/AppShell";
 import {
   DEFAULT_FEATURE_ID,
   FEATURE_OPTIONS,

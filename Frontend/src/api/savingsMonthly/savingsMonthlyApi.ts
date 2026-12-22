@@ -1,30 +1,32 @@
-import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
-import { isAiOverview, isRecord, requireThat } from "../apiGuards";
-import { API_ROUTES } from "../apiRoutes";
-import { requestJson } from "../httpClient";
 import type { MonthlyRequestParams, MonthlyResult } from "../../types/savingsMonthly/savingsMonthlyTypes";
+import { ApiRequestError } from "../apiErrors";
+import { isAiOverview, isRecord } from "../apiGuards";
+import { API_ROUTES } from "../apiRoutes";
+import { buildAiOverviewRequestFields } from "../shared/aiOverviewRequest";
+import { streamRun, type RunStreamHandlers } from "../shared/runStream";
 
-function parseMonthlyResult(payload: unknown): MonthlyResult {
-  requireThat(
-    isRecord(payload) &&
-      isRecord(payload.views) &&
-      isRecord(payload.views.original) &&
-      isRecord(payload.views.original.summary) &&
-      isRecord(payload.views.retail) &&
-      isRecord(payload.views.retail.summary) &&
-      isAiOverview(payload.ai_overview),
-    "The server response did not contain a comparison."
-  );
+function readMonthlyResult(payload: Record<string, unknown>): MonthlyResult {
+  if (
+    !isRecord(payload.views) ||
+    !isRecord(payload.views.original) ||
+    !isRecord(payload.views.original.summary) ||
+    !isRecord(payload.views.retail) ||
+    !isRecord(payload.views.retail.summary) ||
+    !isAiOverview(payload.ai_overview)
+  ) {
+    throw new ApiRequestError("stream", "The server response did not contain a comparison.");
+  }
   return payload as unknown as MonthlyResult;
 }
 
-export function requestMonthlySavings(
+export function streamMonthlySavings(
   requestParams: MonthlyRequestParams,
   modelId: string,
+  handlers: RunStreamHandlers,
   signal: AbortSignal
 ): Promise<MonthlyResult> {
-  return requestJson(API_ROUTES.savingsMonthly, {
-    method: "POST",
+  return streamRun({
+    route: API_ROUTES.savingsMonthlyStream,
     body: {
       start_date: requestParams.startDate,
       monthly_investment_inr: requestParams.monthlyInvestmentInr,
@@ -35,6 +37,8 @@ export function requestMonthlySavings(
       ...buildAiOverviewRequestFields(modelId),
     },
     signal,
-    parseResult: parseMonthlyResult,
+    handlers,
+    runName: "The comparison",
+    readResult: readMonthlyResult,
   });
 }

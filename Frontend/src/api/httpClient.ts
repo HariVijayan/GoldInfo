@@ -1,3 +1,4 @@
+import { PROJECT_NAME } from "../config/shared/projectConfig";
 import { ApiRequestError } from "./apiErrors";
 import { describeFailure, readEnvelope, readFailureMetadata, readRequestId } from "./apiEnvelope";
 import { readArtifactFiles } from "./apiGuards";
@@ -5,9 +6,10 @@ import { buildApiUrl, type ApiRoutePath } from "./apiRoutes";
 
 // A run waits for the statistics and then, when a model is available, for
 // the AI Overview. The wait must stay above the server's own model time limit
-// (GOLDINFO_MODEL_TIMEOUT_SECONDS in Backend/.env, 300 s by default), so it is
-// 330 s unless VITE_REQUEST_TIMEOUT_MS in Frontend/.env says otherwise.
-const FALLBACK_REQUEST_TIMEOUT_MS = 330_000;
+// (APP_MODEL_TIMEOUT_SECONDS in Backend/.env, 300 s by default) plus the time
+// the statistics take, so it is 15 minutes unless VITE_REQUEST_TIMEOUT_MS in
+// Frontend/.env says otherwise.
+const FALLBACK_REQUEST_TIMEOUT_MS = 15 * 60_000;
 const MINIMUM_REQUEST_TIMEOUT_MS = 5_000;
 
 function resolveRequestTimeoutMs(configuredValue: unknown): number {
@@ -19,10 +21,9 @@ function resolveRequestTimeoutMs(configuredValue: unknown): number {
 
 const DEFAULT_REQUEST_TIMEOUT_MS = resolveRequestTimeoutMs(import.meta.env.VITE_REQUEST_TIMEOUT_MS);
 const LOOKUP_REQUEST_TIMEOUT_MS = 15_000;
-export const STREAM_TIMEOUT_MS = 15 * 60_000;
+export const STREAM_TIMEOUT_MS = DEFAULT_REQUEST_TIMEOUT_MS;
 
-const NETWORK_ERROR_MESSAGE =
-  "Could not reach the GoldInfo server. Check that the backend is running and that its address is correct.";
+const NETWORK_ERROR_MESSAGE = `Could not reach the ${PROJECT_NAME} server. Check that the backend is running and that its address is correct.`;
 
 type RequestOptions<Result> = {
   method?: "GET" | "POST";

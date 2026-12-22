@@ -11,6 +11,7 @@ from main.services.shared.artifact_files import (
     append_mapping_lines,
     build_ai_overview_report_lines,
     build_csv_artifact,
+    build_report_title,
     format_report_value,
 )
 
@@ -60,8 +61,7 @@ def build_savings_report_artifact(
     ai_overview: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
     lines: list[str] = [
-        "GOLDINFO SAVINGS COMPARISON REPORT",
-        "==================================",
+        *build_report_title("SAVINGS COMPARISON REPORT"),
         f"Run ID: {run_id}",
         f"Report generated: {datetime.now().isoformat(timespec='seconds')}",
         "",

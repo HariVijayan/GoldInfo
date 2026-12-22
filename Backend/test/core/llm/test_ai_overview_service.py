@@ -96,7 +96,7 @@ def test_a_prompt_over_the_budget_is_logged_as_a_warning_and_still_sent(install_
     from main.core.config.settings import load_settings, reset_settings_cache
     from main.core.logging.system_logging import ROOT_LOGGER_NAME, configure_system_logging
 
-    monkeypatch.setenv("GOLDINFO_PROMPT_TOKEN_BUDGET", "5")
+    monkeypatch.setenv("APP_PROMPT_TOKEN_BUDGET", "5")
     reset_settings_cache()
     log_path = configure_system_logging(load_settings())
     pipeline = install_pipeline(reply=GOOD_REPLY)

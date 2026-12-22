@@ -158,3 +158,27 @@ def test_turned_off_returns_the_statistics_without_checking_the_model(synthetic_
     assert any("turned off" in event.message for event in events)
     report = next(f for f in result["metadata"]["files"] if f["filename"] == "analysis.txt")
     assert "Turned off for this run." in report["content"]
+
+
+def test_the_result_carries_the_default_benchmarks_for_the_screen(analysis_run_result):
+    for signal in (analysis_run_result["buying_signal"], analysis_run_result["retail"]["buying_signal"]):
+        assert signal["benchmarks"] == {"best_pct": 10.0, "good_pct": 3.0, "bad_pct": 3.0, "terrible_pct": 10.0}
+
+
+def test_the_buying_signal_never_reaches_the_model(synthetic_market, install_pipeline):
+    pipeline = install_pipeline()
+
+    run_analysis("1y")
+
+    sent_text = " ".join(message["content"] for message in pipeline.received_messages[0])
+    assert "Terrible" not in sent_text and "buying signal" not in sent_text.lower()
+
+
+def test_the_run_reports_a_start_and_a_finish(synthetic_market, install_pipeline):
+    install_pipeline()
+    events = []
+
+    run_analysis("6mo", progress_handler=events.append)
+
+    assert events[0].type == "START" and events[0].message.startswith("Historical analysis started")
+    assert events[-1].type == "INFO" and events[-1].message == "Analysis completed."

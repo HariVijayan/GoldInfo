@@ -5,7 +5,7 @@ from typing import TypedDict
 import pandas as pd
 import yfinance as yf
 
-logger = logging.getLogger("goldinfo.market_data")
+logger = logging.getLogger("app.market_data")
 
 GOLD_TICKER = "GC=F"
 USD_INR_TICKER = "INR=X"
