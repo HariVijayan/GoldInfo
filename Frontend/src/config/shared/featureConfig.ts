@@ -1,7 +1,8 @@
 import type { FeatureId } from "../../types/shared/featureTypes";
 
 export const FEATURE_OPTIONS: { id: FeatureId; label: string }[] = [
-  { id: "analysis", label: "Historical Analysis" },
+  { id: "analysis", label: "Price Analysis" },
+  { id: "trend", label: "Trend Analysis" },
   { id: "savings", label: "Savings (Lumpsum)" },
   { id: "savings-monthly", label: "Savings (Monthly)" },
   { id: "forecast", label: "Forecast" },

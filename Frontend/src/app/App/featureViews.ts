@@ -7,6 +7,7 @@ import type { FeatureId } from "../../types/shared/featureTypes";
  */
 export const FEATURE_VIEWS: Record<FeatureId, LazyExoticComponent<ComponentType>> = {
   analysis: lazy(() => import("../../views/AnalysisView")),
+  trend: lazy(() => import("../../views/TrendView")),
   forecast: lazy(() => import("../../views/ForecastView")),
   savings: lazy(() => import("../../views/SavingsView")),
   "savings-monthly": lazy(() => import("../../views/SavingsMonthlyView")),

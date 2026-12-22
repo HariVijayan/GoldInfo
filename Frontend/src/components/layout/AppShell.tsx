@@ -59,7 +59,7 @@ type FeatureTabsProps = {
   onSelectFeature: (featureId: FeatureId) => void;
 };
 
-/** The four features, as tabs. */
+/** The five features, as tabs. */
 export function FeatureTabs({ activeFeatureId, onSelectFeature }: FeatureTabsProps) {
   return (
     <div className="tab-list view-tabs" role="tablist" aria-label="Features">
@@ -84,6 +84,7 @@ export function FeatureTabs({ activeFeatureId, onSelectFeature }: FeatureTabsPro
 /** What the Retail view means on each tab. The percentage is added when shown. */
 const RETAIL_MEANING: Record<FeatureId, string> = {
   analysis: "INR gold prices, statistics and the AI overview include the retail charge. USD prices and USD/INR are unchanged.",
+  trend: "Trend prices include the retail charge. Trend dates, percentage moves and headlines are the same in both views.",
   forecast: "INR per gram prices, ranges and history include the retail charge. Percentage changes, USD prices and USD/INR are unchanged.",
   savings: "Gold is bought at the retail price and valued at the original price, the way a buyer-back roughly pays.",
   "savings-monthly": "Each month's gold is bought at the retail price and valued at the original price. The RD is unaffected.",

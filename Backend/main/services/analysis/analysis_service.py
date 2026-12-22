@@ -1,5 +1,5 @@
 """
-Historical analysis orchestration.
+Price analysis orchestration.
 
 Order of work (the AI model never decides or performs any step):
 
@@ -274,7 +274,7 @@ def _keep_report(run: _AnalysisRun, processed: dict[str, Any], ai_overview: dict
 def _execute_analysis(run: _AnalysisRun) -> dict[str, Any]:
     run.emit(
         "START",
-        f"Historical analysis started (period={run.period}, "
+        f"Price analysis started (period={run.period}, "
         f"retail charge +{run.retail_charge_pct:g}%)",
     )
 

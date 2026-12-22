@@ -1,0 +1,23 @@
+.trend-summary { margin: 0; color: var(--color-ink-muted); }
+
+.trend-move { font-weight: 600; font-variant-numeric: tabular-nums; }
+.trend-move-spike { color: var(--color-positive); }
+.trend-move-fall { color: var(--color-negative); }
+
+.trend-facts, .trend-empty { margin: 0 0 12px; max-width: 80ch; line-height: 1.6; }
+.trend-empty { color: var(--color-ink-muted); }
+
+.trend-articles { list-style: none; margin: 0; padding: 0; }
+.trend-articles li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+.trend-articles a { color: var(--color-ink); font-weight: 500; overflow-wrap: anywhere; }
+.trend-article-source { margin: 4px 0 0; font-size: 0.85rem; color: var(--color-ink-muted); }
+
+.trend-confidence { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.8rem; color: var(--color-ink-muted); }
+.trend-confidence strong { font-size: 1.1rem; color: var(--color-ink); }
+.trend-confidence meter { width: 100%; }

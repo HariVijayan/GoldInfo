@@ -25,6 +25,7 @@ from main.api.savings_monthly.savings_monthly_router import (
     router as savings_monthly_router,
 )
 from main.api.shared.system_router import router as system_router
+from main.api.trend.trend_router import router as trend_router
 from main.core.config.settings import Settings, get_settings
 from main.core.errors.exception_handlers import register_exception_handlers
 from main.core.logging.request_logging_middleware import RequestLoggingMiddleware
@@ -82,6 +83,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     for router in (
         system_router,
         analysis_router,
+        trend_router,
         forecast_router,
         savings_router,
         savings_monthly_router,

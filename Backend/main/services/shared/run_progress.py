@@ -1,7 +1,7 @@
 """
 Progress of a run, shown live on screen as "Agent progress".
 
-Every tab (Historical analysis, Forecast, both Savings comparisons) reports
+Every tab (Price analysis, Forecast, both Savings comparisons) reports
 what it is doing as it works: each step, each file produced, and the AI
 Overview steps. The live endpoints stream these events to the browser; the
 plain endpoints ignore them. Each event is also written to the system log,

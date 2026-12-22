@@ -11,7 +11,7 @@ import { useRetailPricing } from "../shared/useRetailPricing";
 import { useAnalysisChartState } from "./useAnalysisChartState";
 import { useBuyingBenchmarks } from "./useBuyingBenchmarks";
 
-/** Everything the Historical analysis tab needs: its inputs, its run, and what to show. */
+/** Everything the Price analysis tab needs: its inputs, its run, and what to show. */
 export function useAnalysisRun() {
   const { retailChargePct, priceView } = useRetailPricing();
   const { selectedModelId } = useModelSelection();

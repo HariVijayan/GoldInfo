@@ -86,6 +86,8 @@ def isolated_runtime(tmp_path, monkeypatch):
         "APP_BUYING_SIGNAL_BAD_PCT", "APP_BUYING_SIGNAL_TERRIBLE_PCT",
         "APP_CORS_ORIGINS", "APP_MAX_REQUEST_BODY_BYTES",
         "APP_MARKET_CACHE_TTL_SECONDS",
+        "APP_TREND_DEFAULT_THRESHOLD_PCT", "APP_TREND_ROLLING_WINDOW", "APP_TREND_REVERSAL_RATIO",
+        "APP_TREND_RELEVANCE_THRESHOLD", "APP_TREND_MAX_PERIODS", "APP_NEWS_TIMEOUT_SECONDS",
     ):
         monkeypatch.delenv(variable_name, raising=False)
     settings_module.reset_settings_cache()

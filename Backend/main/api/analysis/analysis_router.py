@@ -1,4 +1,4 @@
-"""Historical analysis endpoints: the request body, one plain request and one live stream.
+"""Price analysis endpoints: the request body, one plain request and one live stream.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class AnalysisRequest(BaseModel):
 router = APIRouter(tags=["analysis"])
 
 
-ANALYSIS_MESSAGE = "Historical analysis generated."
+ANALYSIS_MESSAGE = "Price analysis generated."
 
 
 ANALYSIS_CODE = "ANALYSIS_GENERATED"

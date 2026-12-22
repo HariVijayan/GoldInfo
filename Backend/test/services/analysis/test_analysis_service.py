@@ -180,5 +180,5 @@ def test_the_run_reports_a_start_and_a_finish(synthetic_market, install_pipeline
 
     run_analysis("6mo", progress_handler=events.append)
 
-    assert events[0].type == "START" and events[0].message.startswith("Historical analysis started")
+    assert events[0].type == "START" and events[0].message.startswith("Price analysis started")
     assert events[-1].type == "INFO" and events[-1].message == "Analysis completed."

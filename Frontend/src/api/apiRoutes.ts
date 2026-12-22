@@ -37,6 +37,7 @@ export const API_ROUTES = {
   models: "/api/models",
   analyze: "/api/analyze",
   analyzeStream: "/api/analyze/stream",
+  trendStream: "/api/trend/stream",
   forecast: "/api/forecast",
   forecastStream: "/api/forecast/stream",
   savings: "/api/savings",
