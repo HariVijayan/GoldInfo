@@ -37,18 +37,19 @@ export const PROCEDURE_CONTENT: Record<FeatureId, ProcedureContent> = {
   trend: {
     purpose: "Find the sharp rises and falls in the rupee gold price over a period you choose, and see what the news said at the time.",
     goesIn: [
-      "A history period.",
-      "Optionally, the smallest move in percent that counts as a spike or fall. Leave it empty to use the server default.",
+      "A history period, or your own start and end dates. Only prices inside that range are used.",
+      "Optionally, separate percentages for spikes and falls. Empty uses the server default.",
+      "Which trends to show (highest % difference, last or first) and how many of each, 1 to 25.",
     ],
     steps: [
       "Convert gold prices to rupees per gram and smooth them with a short rolling average.",
-      "Mark the day a rise or fall turned. That day is the inference date, and the days leading up to it are the trend period.",
+      "Mark the day each rise or fall turned. A trend runs from where it started to that peak or low.",
       "Search Google News for each trend period and score every headline with a small local model.",
       "If an AI model is available, write one overview from the trend periods and their top headlines.",
     ],
     comesOut: [
-      "Up to 12 of the largest spikes and falls, newest first.",
-      "Up to 5 headlines for each, with confidence, date, publisher and link. A headline shows what was reported, not a proven cause.",
+      "Spikes and falls on separate tabs, sortable by date or % difference.",
+      "Up to 5 headlines for each, ordered by date, with confidence, publisher and link. A headline shows what was reported, not a proven cause.",
     ],
   },
   forecast: {

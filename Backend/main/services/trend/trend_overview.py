@@ -11,30 +11,46 @@ from main.services.shared.retail_pricing import VIEW_ORIGINAL
 
 TEMPLATE_PATH = Path(__file__).parent / "prompt_templates" / "trend_overview.txt"
 
-# The largest moves only, so the prompt stays inside a small model's context.
-MAXIMUM_PERIODS_IN_PROMPT = 8
+# The largest moves of each direction only, to fit a small model's context.
+MAXIMUM_PER_DIRECTION_IN_PROMPT = 4
+
+
+def _largest(periods: list[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    return sorted(periods, key=lambda item: abs(item["move_pct"]), reverse=True)[:MAXIMUM_PER_DIRECTION_IN_PROMPT]
 
 
 def build_trend_overview_facts(
-    periods: list[Mapping[str, Any]], history_period: str, threshold_pct: float
+    spikes: list[Mapping[str, Any]],
+    falls: list[Mapping[str, Any]],
+    history_period: str | None,
+    data_start: str,
+    data_end: str,
+    spike_threshold_pct: float,
+    fall_threshold_pct: float,
 ) -> dict[str, Any]:
-    largest = sorted(periods, key=lambda item: abs(item["move_pct"]), reverse=True)
-    chosen = sorted(largest[:MAXIMUM_PERIODS_IN_PROMPT], key=lambda item: item["inference_date"])
-    facts = [
-        {
-            "direction": item["direction"],
-            "trend_start_date": item["trend_start_date"],
-            "inference_date": item["inference_date"],
-            "trend_sessions": item["trend_sessions"],
-            "move_pct": item["move_pct"],
-            # Articles arrive sorted, so the first has the highest confidence.
-            "headline": item["articles"][0]["title"].replace('"', "'") if item["articles"] else None,
-        }
-        for item in chosen
-    ]
+    chosen = sorted(_largest(spikes) + _largest(falls), key=lambda item: item["inference_date"])
+    facts = []
+    for item in chosen:
+        # Headlines are listed by date, so the most confident one has to be picked.
+        best = max(item["articles"], key=lambda article: article["confidence_pct"], default=None)
+        facts.append(
+            {
+                "direction": item["direction"],
+                "trend_start_date": item["trend_start_date"],
+                "inference_date": item["inference_date"],
+                "trend_sessions": item["trend_sessions"],
+                "move_pct": item["move_pct"],
+                "headline": best["title"].replace('"', "'") if best else None,
+            }
+        )
     return {
-        "period_description": PERIOD_DESCRIPTIONS.get(history_period, history_period),
-        "threshold_pct": threshold_pct,
+        "period_description": (
+            PERIOD_DESCRIPTIONS.get(history_period, history_period)
+            if history_period
+            else f"{data_start} to {data_end}"
+        ),
+        "spike_threshold_pct": spike_threshold_pct,
+        "fall_threshold_pct": fall_threshold_pct,
         "period_count": len(facts),
         "periods": facts,
     }

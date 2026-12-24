@@ -1,6 +1,19 @@
 import type { AiOverview } from "../shared/aiOverviewTypes";
 import type { RunMetadata } from "../shared/artifactTypes";
 
+export type TrendSelection = "largest" | "latest" | "earliest";
+
+/** The request body, as the backend names its fields. An absent field means the default. */
+export type TrendRequestFields = {
+  period?: string;
+  start_date?: string;
+  end_date?: string;
+  spike_threshold_pct?: number;
+  fall_threshold_pct?: number;
+  selection: TrendSelection;
+  limit?: number;
+};
+
 export type TrendArticle = {
   title: string;
   link: string;
@@ -25,11 +38,19 @@ export type TrendPeriod = {
 
 export type TrendResult = {
   run_id: string;
-  request: { period: string; threshold_pct: number; relevance_threshold_pct: number };
+  request: {
+    spike_threshold_pct: number;
+    fall_threshold_pct: number;
+    selection: TrendSelection;
+    limit: number;
+    relevance_threshold_pct: number;
+  };
   data_start: string;
   data_end: string;
-  periods_found: number;
-  periods: TrendPeriod[];
+  spikes_found: number;
+  falls_found: number;
+  spikes: TrendPeriod[];
+  falls: TrendPeriod[];
   ai_overview: AiOverview;
   metadata?: RunMetadata;
 };
