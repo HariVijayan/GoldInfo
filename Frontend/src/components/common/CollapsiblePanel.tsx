@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 type CollapsiblePanelProps = {
   /** Stable prefix used to link the toggle button to its content. */
   panelId: string;
-  title: string;
+  title: ReactNode;
   /** Short text shown on the right of the header, useful while collapsed. */
   summary?: string;
   statusBadge?: ReactNode;

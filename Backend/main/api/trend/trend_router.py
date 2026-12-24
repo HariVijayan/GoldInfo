@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter
@@ -14,9 +15,10 @@ from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
 from main.services.analysis.analysis_service import SUPPORTED_HISTORY_PERIODS
 from main.services.shared.run_progress import ProgressHandler
+from main.core.config.settings import MAXIMUM_TREND_LIMIT
 from main.services.trend.trend_service import (
-    MAXIMUM_THRESHOLD_PCT,
-    MINIMUM_THRESHOLD_PCT,
+    SELECTION_LARGEST,
+    SUPPORTED_SELECTIONS,
     run_trend_analysis,
 )
 
@@ -27,11 +29,15 @@ TREND_CODE = "TREND_ANALYSIS_GENERATED"
 class TrendRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    period: Literal[SUPPORTED_HISTORY_PERIODS]  # type: ignore[valid-type]
-    # None selects the server default (APP_TREND_DEFAULT_THRESHOLD_PCT).
-    threshold_pct: float | None = Field(
-        default=None, ge=MINIMUM_THRESHOLD_PCT, le=MAXIMUM_THRESHOLD_PCT, allow_inf_nan=False
-    )
+    # Send a period, or a start and/or end date. An empty date means oldest or latest.
+    period: Literal[SUPPORTED_HISTORY_PERIODS] | None = None  # type: ignore[valid-type]
+    start_date: date | None = None
+    end_date: date | None = None
+    # None selects the server defaults.
+    spike_threshold_pct: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    fall_threshold_pct: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    selection: Literal[SUPPORTED_SELECTIONS] = SELECTION_LARGEST  # type: ignore[valid-type]
+    limit: int | None = Field(default=None, ge=1, le=MAXIMUM_TREND_LIMIT)
     model: str | None = model_id_field()
     ai_overview_enabled: bool = ai_overview_enabled_field()
 
@@ -41,10 +47,8 @@ router = APIRouter(tags=["trend"])
 
 def _run(request: TrendRequest, progress_handler: ProgressHandler | None = None) -> dict:
     return run_trend_analysis(
-        period=request.period,
-        threshold_pct=request.threshold_pct,
+        **request.model_dump(exclude={"model"}),
         model_id=request.model,
-        ai_overview_enabled=request.ai_overview_enabled,
         progress_handler=progress_handler,
     )
 

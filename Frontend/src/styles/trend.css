@@ -21,3 +21,29 @@
 .trend-confidence { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.8rem; color: var(--color-ink-muted); }
 .trend-confidence strong { font-size: 1.1rem; color: var(--color-ink); }
 .trend-confidence meter { width: 100%; }
+
+.trend-controls, .trend-controls-footer { display: flex; gap: 16px; }
+.trend-controls { flex-direction: column; }
+.trend-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.trend-controls-footer { flex-wrap: wrap; align-items: center; justify-content: space-between; }
+
+.trend-range { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 16px; text-align: left; }
+.trend-endpoint { display: flex; flex-direction: column; }
+.trend-price { font-size: 0.85rem; font-weight: 400; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.trend-to { font-weight: 400; color: var(--color-ink-muted); }
+.trend-list .collapsible-toggle .trend-move { margin-left: auto; padding-left: 8px; white-space: nowrap; }
+
+.trend-publisher { color: var(--color-series-usd); font-weight: 600; }
+
+.trend-info { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--color-ink-muted); }
+.trend-info-button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: italic 600 0.9rem var(--font-display);
+  cursor: pointer;
+}
+.trend-info-text { flex-basis: 100%; margin: 0 0 8px; text-align: right; line-height: 1.5; }

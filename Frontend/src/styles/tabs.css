@@ -1,4 +1,4 @@
-.view-tabs { margin-bottom: 0; }
+.view-tabs { margin-bottom: 0; flex-wrap: wrap; }
 
 .view { display: flex; flex-direction: column; gap: 16px; }
 
