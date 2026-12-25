@@ -1,3 +1,4 @@
+import { TrendingDown, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { TREND_SORT_OPTIONS, type TrendSortKey } from "../../config/trend/trendConfig";
 import type { TrendPeriod, TrendResult } from "../../types/trend/trendTypes";
@@ -48,7 +49,7 @@ export function TrendResults({ result, priceMultiplier }: { result: TrendResult;
             aria-controls={`trend-list-${tab.direction}`}
             className="tab-button"
             onClick={() => setActiveDirection(tab.direction)}
-          >{tv(tab.label)}{" "}({tv(tab.periods.length)})
+          >{tab.direction === "spike" ? <TrendingUp aria-hidden="true" /> : <TrendingDown aria-hidden="true" />}{tv(tab.label)}{" "}({tv(tab.periods.length)})
           </button>
         ))}</div><ChoiceGroup label={tr("TrendResults.sortBy")} options={TREND_SORT_OPTIONS} value={sortKey} onChange={setSortKey} />{/* Both lists stay mounted, so opened cards stay open when switching tabs or sorting. */}{tabs.map((tab) => {
         // The most recent trend starts open, whatever the sort order.

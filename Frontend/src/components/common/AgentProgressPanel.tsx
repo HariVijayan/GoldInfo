@@ -1,9 +1,11 @@
 /**
  * Agent progress, shared by every function: the live steps of a run.
  */
+import { Activity } from "lucide-react";
 import { useState } from "react";
 
 import type { AgentEvent, RunStatus } from "../../types/shared/runTypes";
+import { RunSkeleton } from "./RunSkeleton";
 import { CollapsiblePanel } from "./CollapsiblePanel";
 import { RunProgressBar } from "./RunProgressBar";
 import { translateOr, tr, tv, useLanguage } from "../../i18n/translate";
@@ -54,9 +56,10 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
     isRunning || runSeconds === null ? stepCountLabel : tr("AgentProgressPanel.stepsInSeconds", [stepCountLabel, runSeconds]);
 
   return (
+    <>
     <CollapsiblePanel
       panelId={`${featureId}-agent-progress`}
-      title={tr("AgentProgressPanel.agentProgress")}
+      title={<span className="panel-title"><Activity aria-hidden="true" />{tr("AgentProgressPanel.agentProgress")}</span>}
       summary={summary}
       statusBadge={
         <>
@@ -81,5 +84,7 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
             ><span className="timeline-type">{tv(agentEvent.type)}</span><span className="timeline-message">{translateOr(agentEvent.message, "fallback.step")}</span></li>
           );
         })}</ol></CollapsiblePanel>
+    {isRunning && <RunSkeleton />}
+    </>
   );
 }

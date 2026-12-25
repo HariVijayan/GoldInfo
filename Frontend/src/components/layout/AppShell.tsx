@@ -1,6 +1,9 @@
 /**
  * The frame around every function: skip link, header, function tabs, price view notice and footer.
  */
+import { HeaderMenu } from "./HeaderMenu";
+import { useMediaQuery } from "../../hooks/shared/useMediaQuery";
+import { FEATURE_ICONS } from "../../config/shared/featureIcons";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelect } from "./LanguageSelect";
 import { GOLD_LABEL } from "../../config/shared/displayLabels";
@@ -19,10 +22,18 @@ import { tv, trx, tr, useLanguage } from "../../i18n/translate";
  */
 export function AppHeader() {
   useLanguage();
+  // Narrower than this, the controls cannot share one row with the name.
+  const isCompact = useMediaQuery("(max-width: 1099px)");
+  const controls = (
+    <>
+      <ThemeToggle />
+      <LanguageSelect id="header-language" />
+      <ModelSelector />
+      <RetailPricingControls />
+    </>
+  );
   return (
-    <header className="app-header"><div className="container app-header-inner"><div className="app-header-brand"><h1>{tv(PROJECT_NAME)}</h1><p>{trx("AppShell.trendsInRupees", [tv(GOLD_LABEL)])}</p></div><div className="app-header-controls"><ThemeToggle />
-          <LanguageSelect id="header-language" />
-          <ModelSelector /><RetailPricingControls /></div></div></header>
+    <header className="app-header"><div className="container app-header-inner"><div className="app-header-brand"><h1>{tv(PROJECT_NAME)}</h1><p>{trx("AppShell.trendsInRupees", [tv(GOLD_LABEL)])}</p></div>{isCompact ? <HeaderMenu>{controls}</HeaderMenu> : <div className="app-header-controls">{controls}</div>}</div></header>
   );
 }
 
@@ -43,7 +54,9 @@ type FeatureTabsProps = {
 export function FeatureTabs({ activeFeatureId, onSelectFeature }: FeatureTabsProps) {
   useLanguage();
   return (
-    <div className="tab-list view-tabs" role="tablist" aria-label={tr("AppShell.features")}>{FEATURE_OPTIONS.map((feature) => (
+    <div className="tab-list view-tabs" role="tablist" aria-label={tr("AppShell.features")}>{FEATURE_OPTIONS.map((feature) => {
+        const Icon = FEATURE_ICONS[feature.id];
+        return (
         <button
           key={feature.id}
           type="button"
@@ -53,8 +66,9 @@ export function FeatureTabs({ activeFeatureId, onSelectFeature }: FeatureTabsPro
           aria-controls={featurePanelId(feature.id)}
           className="tab-button"
           onClick={() => onSelectFeature(feature.id)}
-        >{tv(feature.label)}</button>
-      ))}</div>
+        ><Icon aria-hidden="true" />{tv(feature.label)}</button>
+        );
+      })}</div>
   );
 }
 

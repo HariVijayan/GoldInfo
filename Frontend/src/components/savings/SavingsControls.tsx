@@ -1,3 +1,4 @@
+import { Scale } from "lucide-react";
 import type { FormEvent } from "react";
 
 import { COMPOUNDING_OPTIONS } from "../../config/savingsShared/savingsSharedConfig";
@@ -94,6 +95,6 @@ export function SavingsControls({
           value={formValues.compounding}
           onChange={(compounding) => onChangeValues({ compounding })}
           disabled={isRunning}
-        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}>{tv(isRunning ? "Comparing…" : "Compare savings")}</button></div></form>
+        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}><Scale aria-hidden="true" />{tv(isRunning ? "Comparing…" : "Compare savings")}</button></div></form>
   );
 }

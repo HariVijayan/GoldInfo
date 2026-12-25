@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { PERIOD_OPTIONS } from "../../config/analysis/analysisConfig";
 import { ChoiceGroup } from "../common/FormControls";
 import { tr, tv, useLanguage } from "../../i18n/translate";
@@ -20,6 +21,6 @@ export function AnalysisControls({ selectedPeriod, onSelectPeriod, isRunning, ca
           value={selectedPeriod}
           onChange={onSelectPeriod}
           disabled={isRunning}
-        /></div><button type="button" className="primary-button" onClick={onAnalyze} disabled={!canAnalyze}>{tv(isRunning ? "Analyzing…" : "Analyze")}</button></section>
+        /></div><button type="button" className="primary-button" onClick={onAnalyze} disabled={!canAnalyze}><Search aria-hidden="true" />{tv(isRunning ? "Analyzing…" : "Analyze")}</button></section>
   );
 }

@@ -1,6 +1,7 @@
 /**
  * Procedure, shared by every function: what the tab does, step by step.
  */
+import { ListChecks } from "lucide-react";
 import { PROCEDURE_CONTENT } from "../../config/procedure/procedureContent";
 import { FEATURE_OPTIONS } from "../../config/shared/featureConfig";
 import type { FeatureId } from "../../types/shared/featureTypes";
@@ -22,7 +23,7 @@ export function ProcedurePanel({ featureId, isExpanded, onToggle }: ProcedurePan
   return (
     <CollapsiblePanel
       panelId={`procedure-${featureId}`}
-      title={tr("ProcedurePanel.procedure")}
+      title={<span className="panel-title"><ListChecks aria-hidden="true" />{tr("ProcedurePanel.procedure")}</span>}
       summary={featureLabel}
       isExpanded={isExpanded}
       onToggle={onToggle}

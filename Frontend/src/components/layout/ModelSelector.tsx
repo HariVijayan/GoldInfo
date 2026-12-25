@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { AI_OVERVIEW_OFF_LABEL, AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import { useModelSelection } from "../../hooks/shared/useModelSelection";
 import type { AvailableModel } from "../../types/shared/modelTypes";
@@ -59,8 +60,7 @@ export function ModelSelector() {
             onClick={reloadCatalog}
             aria-label={tr("ModelSelector.refreshTheModelList")}
             title={tr("ModelSelector.refreshTheModelList")}
-          >↻
-          </button>
+          ><RefreshCw aria-hidden="true" /></button>
         )}</div>{statusMessage && (
         <small className="field-hint field-hint-error" role="alert">{tv(statusMessage)}</small>
       )}</div>

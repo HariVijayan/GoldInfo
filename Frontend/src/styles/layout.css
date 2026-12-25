@@ -1,0 +1,103 @@
+/*
+ * How things share the width on every screen, plus the header drawer and the
+ * light animations. Imported last, so it refines the feature styles.
+ */
+
+/* Nothing may force the page wider than the screen. */
+.view, .view > *, .dashboard-grid > *, .field-grid > * { min-width: 0; }
+.panel { overflow-wrap: anywhere; }
+.field-grid { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.savings-compare { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.trend-fields { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
+select { max-width: 100%; text-overflow: ellipsis; }
+
+/* Tabs take the whole row, evenly. */
+.tab-list { gap: 0; }
+.tab-button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.tab-button svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Choices and the action button fill their row. */
+.period-picker { flex: 1 1 260px; justify-content: space-between; }
+.period-option { flex: 1 1 auto; }
+.header-field .period-picker { flex-basis: auto; }
+.controls > .chart-toolbar-group, .controls > .control-groups, .controls > .primary-button,
+.savings-form-footer > .primary-button, .trend-controls-footer > * { flex: 1 1 100%; }
+.control-groups > * { flex: 1 1 280px; min-width: 0; }
+.primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+button svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* Panel titles with icons. */
+.panel-title { display: inline-flex; align-items: center; gap: 8px; }
+.panel-title svg, h2 > svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--color-gold); vertical-align: -3px; margin-right: 6px; }
+.panel-title svg { margin-right: 0; }
+.trend-articles a svg { width: 13px; height: 13px; margin-left: 4px; }
+
+/* The skip link stays fully out of view until it has keyboard focus. */
+.skip-link { top: 8px; transform: translateY(calc(-100% - 16px)); white-space: nowrap; }
+.skip-link:focus { top: 8px; transform: none; }
+
+/* Header: one row. Compact screens keep the name and a menu button, pinned. */
+.app-header-inner { align-items: center; }
+.menu-button { display: inline-flex; padding: 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-panel); color: var(--color-ink); cursor: pointer; }
+.menu-button svg { width: 22px; height: 22px; }
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 75vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-page);
+  color: var(--color-ink);
+  overflow-y: auto;
+}
+.drawer[open] { animation: slide-in 220ms ease-out; }
+.drawer::backdrop { background: rgb(0 0 0 / 0.45); backdrop-filter: blur(3px); }
+.drawer-body { display: flex; flex-direction: column; align-items: stretch; gap: 18px; min-height: 100%; padding: 16px; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.drawer-header h2 { font-size: 1.1rem; }
+.drawer .theme-toggle { display: flex; }
+.drawer .theme-toggle button { flex: 1; }
+.drawer .model-selector, .drawer .retail-charge-field { width: 100%; max-width: none; min-width: 0; flex: none; }
+.drawer .retail-controls { flex-direction: column; align-items: stretch; }
+.drawer .retail-controls > * { width: 100%; }
+body:has(.drawer[open]) { overflow: hidden; }
+
+@media (max-width: 1099px) {
+  .app-header { position: sticky; top: 0; }
+  .app-header-inner { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+  html { scroll-padding-top: 76px; }
+}
+
+@media (max-width: 700px) {
+  .view-tabs { flex-wrap: wrap; }
+  .view-tabs .tab-button { flex: 1 1 30%; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 8px 4px; font-size: 0.8rem; }
+  .collapsible-toggle { flex-wrap: wrap; }
+  .run-progress { flex: 1 1 100%; }
+  .run-progress progress { flex: 1; width: auto; }
+}
+
+@media (max-width: 420px) {
+  .trend-articles li { grid-template-columns: 1fr; }
+  .trend-confidence { flex-direction: row; align-items: center; gap: 8px; }
+}
+
+/* Animations: opacity and transform only, and none for people who ask for less motion. */
+.view > *, .trend-list > * { animation: rise-in 260ms ease-out both; }
+.run-skeleton { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.skeleton { height: 96px; border-radius: 12px; background: var(--color-gold-soft); animation: pulse 1.2s ease-in-out infinite alternate; }
+.skeleton-wide { grid-column: 1 / -1; height: 140px; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes pulse { from { opacity: 0.35; } to { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* Line the theme switch up with the fields, which carry a label above. */
+.app-header-controls .theme-toggle { margin-top: 17px; }
