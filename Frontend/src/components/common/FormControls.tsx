@@ -2,6 +2,7 @@
  * Form controls shared by every function's controls: a choice group and a text field.
  */
 import { type ChangeEvent, useId } from "react";
+import { tv, useLanguage } from "../../i18n/translate";
 
 type ChoiceOption<Value extends string | number> = { value: Value; label: string };
 
@@ -24,16 +25,16 @@ export function ChoiceGroup<Value extends string | number>({
   onChange,
   disabled = false,
 }: ChoiceGroupProps<Value>) {
+  useLanguage();
   const labelId = useId();
 
   const group = (
     <div
       role="radiogroup"
-      aria-label={label ? undefined : ariaLabel}
+      aria-label={tv(label ? undefined : ariaLabel)}
       aria-labelledby={label ? labelId : undefined}
       className="period-picker"
-    >
-      {options.map((option) => (
+    >{options.map((option) => (
         <button
           key={option.value}
           type="button"
@@ -42,22 +43,14 @@ export function ChoiceGroup<Value extends string | number>({
           className="period-option"
           disabled={disabled}
           onClick={() => onChange(option.value)}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
+        >{tv(option.label)}</button>
+      ))}</div>
   );
 
   if (!label) return group;
 
   return (
-    <div className="chart-toolbar-group">
-      <span className="chart-toolbar-label" id={labelId}>
-        {label}
-      </span>
-      {group}
-    </div>
+    <div className="chart-toolbar-group"><span className="chart-toolbar-label" id={labelId}>{tv(label)}</span>{tv(group)}</div>
   );
 }
 
@@ -80,29 +73,22 @@ type FormTextFieldProps = {
 
 /** A labelled input with a hint that turns into an error message. */
 export function FormTextField({ fieldName, idPrefix, label, hint, error, ...inputProps }: FormTextFieldProps) {
+  useLanguage();
   const inputId = `${idPrefix}-${fieldName}`;
   const hintId = `${inputId}-hint`;
 
   return (
-    <div className="field">
-      <label className="field-label" htmlFor={inputId}>
-        {label}
-      </label>
-      <input
+    <div className="field"><label className="field-label" htmlFor={inputId}>{tv(label)}</label><input
         id={inputId}
         className="field-input"
         aria-invalid={error ? true : undefined}
         aria-describedby={hintId}
         autoComplete="off"
         {...inputProps}
-      />
-      <small
+      /><small
         id={hintId}
         className={error ? "field-hint field-hint-error" : "field-hint"}
         role={error ? "alert" : undefined}
-      >
-        {error ?? hint}
-      </small>
-    </div>
+      >{tv(error ?? hint)}</small></div>
   );
 }

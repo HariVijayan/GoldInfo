@@ -1,6 +1,6 @@
 import { Suspense, useState } from "react";
 import { LoadingPanel } from "../../components/common/StatusPanels";
-import { AppFooter } from "../../components/layout/AppShell";
+import { DisclaimerOverlay } from "../../components/layout/DisclaimerOverlay";
 import { AppHeader } from "../../components/layout/AppShell";
 import { ErrorBoundary } from "../../components/layout/ErrorBoundary";
 import { FeatureTabs } from "../../components/layout/AppShell";
@@ -15,6 +15,7 @@ import {
 import type { FeatureId } from "../../types/shared/featureTypes";
 import { AppProviders } from "../AppProviders";
 import { FEATURE_VIEWS } from "./featureViews";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 /**
  * The page, top to bottom: the fixed header, the price view notice, the
@@ -25,6 +26,8 @@ import { FEATURE_VIEWS } from "./featureViews";
  * still there when you come back.
  */
 function App() {
+  const [hasAccepted, setHasAccepted] = useState(false);
+  useLanguage();
   const [activeFeatureId, setActiveFeatureId] = useState<FeatureId>(DEFAULT_FEATURE_ID);
   const [openedFeatureIds, setOpenedFeatureIds] = useState<ReadonlySet<FeatureId>>(
     () => new Set([DEFAULT_FEATURE_ID])
@@ -36,15 +39,10 @@ function App() {
   };
 
   return (
-    <AppProviders>
-      <SkipLink />
-      <AppHeader />
-
-      <main id="main-content" className="container app-main" tabIndex={-1}>
-        <PriceViewNotice featureId={activeFeatureId} />
-        <FeatureTabs activeFeatureId={activeFeatureId} onSelectFeature={selectFeature} />
-
-        {FEATURE_OPTIONS.filter((feature) => openedFeatureIds.has(feature.id)).map((feature) => {
+    <AppProviders>{!hasAccepted && <DisclaimerOverlay onAccept={() => setHasAccepted(true)} />}
+      {/* Nothing behind the notice can be clicked or focused until it is accepted. */}
+      <div inert={!hasAccepted}>
+      <SkipLink /><AppHeader /><main id="main-content" className="container app-main" tabIndex={-1}><PriceViewNotice /><FeatureTabs activeFeatureId={activeFeatureId} onSelectFeature={selectFeature} />{FEATURE_OPTIONS.filter((feature) => openedFeatureIds.has(feature.id)).map((feature) => {
           const FeatureView = FEATURE_VIEWS[feature.id];
           return (
             <div
@@ -54,19 +52,9 @@ function App() {
               id={featurePanelId(feature.id)}
               aria-labelledby={featureTabId(feature.id)}
               hidden={activeFeatureId !== feature.id}
-            >
-              <ErrorBoundary sectionName={feature.label}>
-                <Suspense fallback={<LoadingPanel title={`Loading ${feature.label}`} message="One moment." />}>
-                  <FeatureView />
-                </Suspense>
-              </ErrorBoundary>
-            </div>
+            ><ErrorBoundary sectionName={tv(feature.label)}><Suspense fallback={<LoadingPanel title={tr("App.loading", [feature.label])} message={tr("App.oneMoment")} />}><FeatureView /></Suspense></ErrorBoundary></div>
           );
-        })}
-      </main>
-
-      <AppFooter />
-    </AppProviders>
+        })}</main>      </div></AppProviders>
   );
 }
 

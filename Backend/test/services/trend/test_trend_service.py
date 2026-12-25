@@ -47,7 +47,8 @@ def test_a_news_outage_still_returns_the_trends(synthetic_market, monkeypatch):
 
 
 @pytest.mark.parametrize("arguments", [
-    {"period": "1y", "spike_threshold_pct": 0},
+    {"period": "1y", "spike_threshold_pct": 0.4},
+    {"period": "1y", "fall_threshold_pct": 51},
     {"period": "1y", "limit": 26},
     {"period": "1y", "start_date": date(2020, 1, 1)},
     {"start_date": date(2021, 1, 1), "end_date": date(2020, 1, 1)},

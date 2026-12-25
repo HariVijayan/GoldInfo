@@ -8,18 +8,17 @@ import { SavingsDashboard } from "../components/savings/SavingsDashboard";
 import { useCollapseWhenResultArrives } from "../hooks/shared/useCollapseWhenResultArrives";
 import { useSavingsRun } from "../hooks/savings/useSavingsRun";
 import { buildSavingsRunDetails } from "../utils/savings/savingsRunDetails";
+import { tr, useLanguage } from "../i18n/translate";
 
 /** The Savings (Lumpsum) tab: procedure, form, agent progress, then the result. */
 function SavingsView() {
+  useLanguage();
   const savings = useSavingsRun();
   const { run, displayedResult } = savings;
   const procedure = useCollapseWhenResultArrives(run.status === "success");
 
   return (
-    <ErrorBoundary sectionName="Savings (Lumpsum)">
-      <ProcedurePanel featureId="savings" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} />
-
-      <SavingsControls
+    <ErrorBoundary sectionName={tr("tabs.savingsLumpsum")}><ProcedurePanel featureId="savings" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} /><SavingsControls
         formValues={savings.formValues}
         formErrors={savings.formErrors}
         onChangeValues={savings.changeFormValues}
@@ -28,36 +27,25 @@ function SavingsView() {
         onRetryDataRange={savings.dataRange.retry}
         isRunning={run.isRunning}
         onSubmit={savings.runComparison}
-      />
-
-      <AgentProgressPanel featureId="savings" agentEvents={run.agentEvents} runStatus={run.status} />
-
-      {run.isRunning && (
+      /><AgentProgressPanel featureId="savings" agentEvents={run.agentEvents} runStatus={run.status} />{run.isRunning && (
         <LoadingPanel
-          title="Comparing gold and savings"
+          title={tr("SavingsView.comparingGoldAndSavings")}
           message={
             savings.aiOverviewEnabled
-              ? "The first run downloads the full price history, which can take a few seconds. Then the AI Overview is written if a model is available."
-              : "The first run downloads the full price history, which can take a few seconds. Later runs reuse it."
+              ? tr("common.theFirstRunDownloadsThe")
+              : tr("common.theFirstRunDownloadsThe2")
           }
         />
-      )}
-
-      {run.status === "error" && (
-        <ErrorPanel title="Comparison failed" message={run.errorMessage} onRetry={savings.runComparison} />
-      )}
-
-      {run.status === "success" && displayedResult && <SavingsDashboard savingsResult={displayedResult} />}
-
-      {run.artifactFiles.length > 0 && (
+      )}{run.status === "error" && (
+        <ErrorPanel title={tr("common.comparisonFailed")} message={run.errorMessage} onRetry={savings.runComparison} />
+      )}{run.status === "success" && displayedResult && <SavingsDashboard savingsResult={displayedResult} />}{run.artifactFiles.length > 0 && (
         <MetadataPanel
           panelId="savings-metadata"
           artifactFiles={run.artifactFiles}
           runDetails={run.result ? buildSavingsRunDetails(run.result) : null}
           isRunning={run.isRunning}
         />
-      )}
-    </ErrorBoundary>
+      )}</ErrorBoundary>
   );
 }
 

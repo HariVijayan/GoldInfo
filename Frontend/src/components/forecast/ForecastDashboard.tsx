@@ -17,6 +17,7 @@ import { PeriodChangesPanel } from "./PeriodChangesPanel";
 import { ProjectedPathsPanel } from "./ProjectedPathsPanel";
 import { RangeLandingPanel } from "./RangeLandingPanel";
 import { RangeWidthPanel } from "./RangeWidthPanel";
+import { useLanguage } from "../../i18n/translate";
 
 type ForecastDashboardProps = {
   forecastResult: ForecastResult;
@@ -38,6 +39,7 @@ export function ForecastDashboard({
   historyWeeksShown,
   onSelectHistoryWeeks,
 }: ForecastDashboardProps) {
+  useLanguage();
   const { priceView } = useRetailPricing();
   const { forecast, history, data_summary: dataSummary } = forecastResult;
   const seriesOption = getPriceSeriesOption(selectedSeriesKey);
@@ -82,16 +84,11 @@ export function ForecastDashboard({
   );
 
   return (
-    <DashboardGrid>
-      <AiOverviewPanel aiOverview={forecastResult.ai_overview} priceView={priceView} />
-
-      <ForecastSeriesCards
+    <DashboardGrid><AiOverviewPanel aiOverview={forecastResult.ai_overview} priceView={priceView} /><ForecastSeriesCards
         endOfHorizon={forecast.end_of_horizon}
         selectedSeriesKey={selectedSeriesKey}
         onSelectSeries={onSelectSeries}
-      />
-
-      <ForecastMainChartPanel
+      /><ForecastMainChartPanel
         seriesOption={seriesOption}
         chartModel={chartModel}
         intervalPercent={intervalPercent}
@@ -105,27 +102,19 @@ export function ForecastDashboard({
           observationsUsed: dataSummary.observations_used,
           historyStart: dataSummary.history_start,
         }}
-      />
-
-      <ProjectedPathsPanel indexedPath={indexedPath} anchorDate={anchorDate} />
-      <RangeWidthPanel
+      /><ProjectedPathsPanel indexedPath={indexedPath} anchorDate={anchorDate} /><RangeWidthPanel
         seriesOption={seriesOption}
         rangeWidthSeries={rangeWidthSeries}
         intervalPercent={intervalPercent}
-      />
-      <RangeLandingPanel
+      /><RangeLandingPanel
         rangeBarModels={rangeBarModels}
         intervalPercent={intervalPercent}
         endDate={forecast.end_date}
-      />
-      <EndOfHorizonPanel bars={endOfHorizonBars} endDate={forecast.end_date} />
-      <PeriodChangesPanel
+      /><EndOfHorizonPanel bars={endOfHorizonBars} endDate={forecast.end_date} /><PeriodChangesPanel
         seriesOption={seriesOption}
         granularity={periodChanges.granularity}
         bars={periodChanges.bars}
-      />
-
-      <ForecastSummaryPanel
+      /><ForecastSummaryPanel
         seriesOption={seriesOption}
         latestValue={selectedSummary.latest}
         anchorDate={anchorDate}
@@ -138,11 +127,6 @@ export function ForecastDashboard({
         frequency={forecast.frequency}
         historyStart={dataSummary.history_start}
         intervalPercent={intervalPercent}
-      />
-
-      <DashboardSection span="full">
-        <ForecastTable forecastPoints={forecast.points} frequency={forecast.frequency} />
-      </DashboardSection>
-    </DashboardGrid>
+      /><DashboardSection span="full"><ForecastTable forecastPoints={forecast.points} frequency={forecast.frequency} /></DashboardSection></DashboardGrid>
   );
 }

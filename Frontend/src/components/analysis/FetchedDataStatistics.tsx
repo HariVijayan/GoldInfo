@@ -7,58 +7,53 @@ import type { AnalysisDashboardModel } from "../../utils/analysis/analysisDashbo
 import { calculatePercentChange, formatDate, formatPercent, formatRupees, formatShare, getChangeTone } from "../../utils/shared/formatters";
 import { ChartPanel } from "../common/ChartParts";
 import { DashboardSection, MetricCard } from "../common/DashboardLayout";
+import { tr, useLanguage } from "../../i18n/translate";
 
 function KeyMetricsGrid({ metrics }: { metrics: AnalysisMetrics }) {
+  useLanguage();
   const aboveHistoricalLowPct = calculatePercentChange(metrics.latest_price, metrics.historical_low);
 
   return (
-    <section className="metrics-grid" aria-label="Key metrics">
-      <MetricCard
+    <section className="metrics-grid" aria-label={tr("FetchedDataStatistics.keyMetrics")}><MetricCard
         metricTitle="1-session change"
         metricValue={formatPercent(metrics.one_session_change_pct)}
         metricCaption={
           metrics.previous_observation_date
-            ? `vs ${formatDate(metrics.previous_observation_date)}`
+            ? tr("FetchedDataStatistics.vs", [formatDate(metrics.previous_observation_date)])
             : undefined
         }
         changeTone={getChangeTone(metrics.one_session_change_pct)}
-      />
-      <MetricCard
+      /><MetricCard
         metricTitle="7-day change"
         metricValue={formatPercent(metrics.seven_day_change_pct)}
         metricCaption={
           metrics.seven_day_reference_date
-            ? `vs ${formatDate(metrics.seven_day_reference_date)}`
+            ? tr("FetchedDataStatistics.vs", [formatDate(metrics.seven_day_reference_date)])
             : undefined
         }
         changeTone={getChangeTone(metrics.seven_day_change_pct)}
-      />
-      <MetricCard
+      /><MetricCard
         metricTitle="30-day change"
         metricValue={formatPercent(metrics.thirty_day_change_pct)}
         metricCaption={
           metrics.thirty_day_reference_date
-            ? `vs ${formatDate(metrics.thirty_day_reference_date)}`
+            ? tr("FetchedDataStatistics.vs", [formatDate(metrics.thirty_day_reference_date)])
             : undefined
         }
         changeTone={getChangeTone(metrics.thirty_day_change_pct)}
-      />
-      <MetricCard
+      /><MetricCard
         metricTitle="Previous price"
         metricValue={formatRupees(metrics.previous_price)}
         metricCaption={formatDate(metrics.previous_observation_date)}
-      />
-      <MetricCard
+      /><MetricCard
         metricTitle="Below historical high"
         metricValue={formatShare(metrics.distance_below_high_pct, 2)}
         metricCaption={formatDate(metrics.historical_high_date)}
-      />
-      <MetricCard
+      /><MetricCard
         metricTitle="Above historical low"
         metricValue={formatShare(aboveHistoricalLowPct, 2)}
         metricCaption={formatDate(metrics.historical_low_date)}
-      />
-    </section>
+      /></section>
   );
 }
 
@@ -69,50 +64,42 @@ type WindowStatisticsPanelProps = {
 };
 
 function WindowStatisticsPanel({ title, subtitle, model }: WindowStatisticsPanelProps) {
+  useLanguage();
   const { statistics, directionCounts } = model;
   const changeCount = directionCounts.up + directionCounts.down + directionCounts.flat;
 
   return (
-    <ChartPanel title={title} subtitle={subtitle} span="single">
-      <div className="metrics-grid metrics-grid-compact">
-        <MetricCard
+    <ChartPanel title={title} subtitle={subtitle} span="single"><div className="metrics-grid metrics-grid-compact"><MetricCard
           metricTitle="Change over range"
           metricValue={formatPercent(statistics.changePct)}
-          metricCaption={`${formatDate(model.firstDate)} to ${formatDate(model.lastDate)}`}
+          metricCaption={tr("common.to", [formatDate(model.firstDate), formatDate(model.lastDate)])}
           changeTone={getChangeTone(statistics.changePct)}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Volatility"
           metricValue={formatShare(statistics.annualisedVolatilityPct, 1)}
-          metricCaption={`Annualised, ${TRADING_PERIODS_PER_YEAR} trading days`}
-        />
-        <MetricCard
+          metricCaption={tr("FetchedDataStatistics.annualisedTradingDays", [TRADING_PERIODS_PER_YEAR])}
+        /><MetricCard
           metricTitle="Deepest drawdown"
           metricValue={formatPercent(statistics.maximumDrawdownPct)}
           metricCaption={
-            statistics.maximumDrawdownDate ? formatDate(statistics.maximumDrawdownDate) : "No decline"
+            statistics.maximumDrawdownDate ? formatDate(statistics.maximumDrawdownDate) : tr("FetchedDataStatistics.noDecline")
           }
           changeTone={getChangeTone(statistics.maximumDrawdownPct)}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Days that rose"
           metricValue={formatShare(statistics.upDayShare, 0)}
-          metricCaption={`${directionCounts.up} of ${changeCount} days`}
-        />
-        <MetricCard
+          metricCaption={tr("FetchedDataStatistics.ofDays", [directionCounts.up, changeCount])}
+        /><MetricCard
           metricTitle="Best day"
           metricValue={formatPercent(statistics.bestDay?.value)}
           metricCaption={statistics.bestDay ? formatDate(statistics.bestDay.date) : undefined}
           changeTone={getChangeTone(statistics.bestDay?.value)}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Worst day"
           metricValue={formatPercent(statistics.worstDay?.value)}
           metricCaption={statistics.worstDay ? formatDate(statistics.worstDay.date) : undefined}
           changeTone={getChangeTone(statistics.worstDay?.value)}
-        />
-      </div>
-    </ChartPanel>
+        /></div></ChartPanel>
   );
 }
 
@@ -137,15 +124,10 @@ export function FetchedDataStatistics({
   rangePhrase,
   seriesLabel,
 }: FetchedDataStatisticsProps) {
+  useLanguage();
   return (
-    <>
-      <DashboardSection span="single">
-        <KeyMetricsGrid metrics={metrics} />
-      </DashboardSection>
-
-      {model !== null && hasEnoughObservations && (
-        <WindowStatisticsPanel title={`Statistics for ${rangePhrase}`} subtitle={seriesLabel} model={model} />
-      )}
-    </>
+    <><DashboardSection span="single"><KeyMetricsGrid metrics={metrics} /></DashboardSection>{model !== null && hasEnoughObservations && (
+        <WindowStatisticsPanel title={tr("FetchedDataStatistics.statisticsFor", [rangePhrase])} subtitle={seriesLabel} model={model} />
+      )}</>
   );
 }

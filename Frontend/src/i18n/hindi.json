@@ -1,0 +1,465 @@
+{
+  "tabs": {
+    "priceAnalysis": "मूल्य विश्लेषण",
+    "trendAnalysis": "प्रवृत्ति विश्लेषण",
+    "savingsLumpsum": "बचत (एकमुश्त)",
+    "savingsMonthly": "बचत (मासिक)",
+    "forecast": "पूर्वानुमान"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "एक अनपेक्षित त्रुटि हुई।"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} सर्वर तक नहीं पहुँच सके। जाँचें कि बैकएंड चल रहा है और पता सही है।",
+    "theServerReturnedAnError": "सर्वर ने त्रुटि लौटाई (HTTP {0})।",
+    "theServerTookTooLong": "सर्वर ने बहुत देर लगाई। कृपया फिर कोशिश करें।"
+  },
+  "runStream": {
+    "endedBeforeAResultWas": "{0} परिणाम मिलने से पहले रुक गया। कृपया फिर कोशिश करें।"
+  },
+  "App": {
+    "loading": "{0} लोड हो रहा है",
+    "oneMoment": "एक क्षण रुकें।"
+  },
+  "AnalysisControls": {
+    "analysisSettings": "विश्लेषण सेटिंग",
+    "analyze": "विश्लेषण करें"
+  },
+  "common": {
+    "historyPeriod": "इतिहास अवधि",
+    "analyzing": "विश्लेषण हो रहा है…",
+    "buyingSignal": "खरीद संकेत",
+    "show": "दिखाएँ",
+    "rose": "बढ़ा",
+    "fell": "गिरा",
+    "weekly": "साप्ताहिक",
+    "monthly": "मासिक",
+    "yearly": "वार्षिक",
+    "original": "मूल",
+    "retail": "खुदरा",
+    "aiOverview": "AI सारांश",
+    "notAvailable": "उपलब्ध नहीं",
+    "tryAgain": "फिर कोशिश करें",
+    "detail": "विवरण",
+    "daily": "दैनिक",
+    "startDate": "आरंभ तारीख",
+    "emptyUsesTheOldestDate2": "खाली छोड़ने पर सबसे पुरानी तारीख।",
+    "comparing": "तुलना हो रही है…",
+    "valueOverTime": "समय के साथ मूल्य",
+    "inrSavings": "रुपया बचत",
+    "result": "परिणाम",
+    "keyStatistics": "मुख्य आँकड़े",
+    "days": "{0} दिन",
+    "year": "वर्ष",
+    "gold": "सोना",
+    "savings": "बचत",
+    "paidIn": "जमा राशि",
+    "1Month": "1 महीना",
+    "3Months": "3 महीने",
+    "6Months": "6 महीने",
+    "1Year": "1 साल",
+    "2Years": "2 साल",
+    "5Years": "5 साल",
+    "10Years": "10 साल",
+    "good": "अच्छा",
+    "3Years": "3 साल",
+    "chooseAValidDate": "मान्य तारीख चुनें।",
+    "comparisonFailed": "तुलना विफल",
+    "aYearToMatchGold": "सोने की बराबरी के लिए, सालाना",
+    "runId": "रन ID",
+    "retailCharge": "खुदरा शुल्क"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} से {2} तक {0} अवलोकन।",
+    "charts": "चार्ट",
+    "thisRangeHoldsFewerThan": "इस सीमा में दो से कम अवलोकन हैं। लंबी सीमा चुनें।"
+  },
+  "AnalysisHero": {
+    "latestPrice": "नवीनतम मूल्य",
+    "positionWithinHistoricalRange": "ऐतिहासिक सीमा में स्थिति",
+    "low": "निम्न",
+    "high": "उच्च",
+    "latestPriceIn": "{1} में नवीनतम {0} भाव, {2}",
+    "selectedDataCoversToAcross": "{0} चुना गया। {1} से {2} तक {3} अवलोकन।",
+    "tradingAtOfTheWay": "इस अवधि की सीमा में भाव {0} ऊपर है।"
+  },
+  "BuyingSignalPanel": {
+    "yourBenchmarks": "आपके मानदंड",
+    "defaultBenchmarks": "डिफ़ॉल्ट मानदंड",
+    "resetToDefaults": "डिफ़ॉल्ट पर लौटें",
+    "comparisonWithEachEarlierPeriod": "हर पिछली अवधि से तुलना"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "चार्ट फ़िल्टर",
+    "timeRange": "समय सीमा",
+    "chartRange": "चार्ट सीमा: {0}"
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "दैनिक उतार-चढ़ाव",
+    "spreadOfDailyChanges": "दैनिक बदलावों का फैलाव",
+    "howManyDaysFellInto": "हर आकार के बदलाव में कितने दिन रहे। अधिकतर दिन शून्य के पास रहते हैं।",
+    "upDaysAndDownDays": "बढ़त और गिरावट के दिन",
+    "unchanged": "अपरिवर्तित"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "मुख्य आँकड़े",
+    "annualisedTradingDays": "वार्षिक आधार, {0} कारोबारी दिन",
+    "ofDays": "{1} में से {0} दिन",
+    "statisticsFor": "{0} के आँकड़े"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "सफ़र कितना उतार-चढ़ाव भरा रहा",
+    "drawdown": "शिखर से गिरावट",
+    "volatility": "अस्थिरता",
+    "bothChartsShareTheSame": "{0}। दोनों चार्ट की तारीखें समान हैं।",
+    "howFarThePriceSat": "भाव पिछले शिखर से कितना नीचे रहा। सबसे गहरा: {0}।",
+    "annualisedMeasuredOverARolling": "{0} दिन की चल अवधि पर, वार्षिक आधार।"
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "कैलेंडर माह के अनुसार औसत बदलाव",
+    "showsWhetherSomeMonthsTend": "{0}। दिखाता है कि कुछ महीने अधिक मज़बूत रहते हैं या नहीं।"
+  },
+  "AgentProgressPanel": {
+    "agentProgress": "कार्य प्रगति",
+    "working": "जारी है",
+    "failed": "विफल",
+    "complete": "पूर्ण",
+    "inS": "{0}, {1} सेकंड में",
+    "stepCount": "चरण: {0}",
+    "stepsInSeconds": "{0}, {1} सेकंड"
+  },
+  "AiOverviewPanel": {
+    "theStatisticsBelowAreComplete": "{0} नीचे के आँकड़े पूरे हैं और इस पर निर्भर नहीं हैं।",
+    "prices": "{0} मूल्य"
+  },
+  "DashboardLayout": {
+    "keyFindings": "मुख्य निष्कर्ष"
+  },
+  "MetadataPanel": {
+    "metadata": "मेटाडेटा",
+    "runDetails": "रन विवरण",
+    "download": "{0} डाउनलोड करें",
+    "download2": "डाउनलोड",
+    "downloadable": "डाउनलोड योग्य: {0} {1}",
+    "files": "फ़ाइलें ({0})"
+  },
+  "ProcedurePanel": {
+    "procedure": "प्रक्रिया",
+    "whatGoesIn": "क्या देना होता है",
+    "howItWorks": "यह कैसे काम करता है",
+    "whatComesOut": "क्या मिलता है"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "अंत तक अपेक्षित बदलाव"
+  },
+  "ForecastControls": {
+    "forecastSettings": "पूर्वानुमान सेटिंग",
+    "lookAhead": "कितना आगे",
+    "forecasting": "पूर्वानुमान बन रहा है…",
+    "generateForecast": "पूर्वानुमान बनाएँ"
+  },
+  "ForecastMainChartPanel": {
+    "historyShown": "दिखाया गया इतिहास",
+    "latestData": "नवीनतम डेटा",
+    "actual2": "वास्तविक"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "पूर्वानुमान सार"
+  },
+  "ForecastTable": {
+    "day": "दिन",
+    "week": "सप्ताह",
+    "date": "तारीख"
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "अनुमानित रास्ते, साथ-साथ"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "हर मूल्य कहाँ पहुँच सकता है"
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "सीमा कैसे चौड़ी होती है"
+  },
+  "AppShell": {
+    "trendsInRupees": "रुपये में {0} के रुझान",
+    "skipToMainContent": "मुख्य सामग्री पर जाएँ",
+    "retailPrices": "खुदरा मूल्य (+{0}%)",
+    "originalPrices": "मूल मूल्य",
+    "features": "सुविधाएँ"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "कुछ गड़बड़ हुई",
+    "theSectionCouldNotBe": "{0} भाग दिखाया नहीं जा सका।"
+  },
+  "ModelSelector": {
+    "theAiOverviewIsOff": "AI सारांश बंद है। हर टैब केवल आँकड़े दिखाता है।",
+    "aiModel": "AI मॉडल",
+    "loadingModels": "मॉडल लोड हो रहे हैं…",
+    "noModelAvailable": "कोई मॉडल उपलब्ध नहीं",
+    "refreshTheModelList": "मॉडल सूची ताज़ा करें"
+  },
+  "RetailPricingControls": {
+    "retailCharge": "खुदरा शुल्क (%)",
+    "pricesShown": "दिखाए गए मूल्य"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "रुपये में सोना क्यों बढ़ा"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "बचत पर सोने की बढ़त"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "क्या शुरू करने की तारीख मायने रखती है?"
+  },
+  "SavingsControls": {
+    "savingsSettings": "बचत सेटिंग",
+    "goldBoughtGrams": "खरीदा गया सोना (ग्राम)",
+    "inrSavings": "रुपया बचत ({0})",
+    "interestRateAYear": "ब्याज दर (% सालाना)",
+    "interestAdded": "ब्याज जुड़ता है",
+    "compareSavings": "बचत की तुलना करें"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "साल-दर-साल"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "साल-दर-साल तालिका"
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "प्रति ग्राम आपकी औसत लागत",
+    "marketPrice": "बाज़ार मूल्य"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD पर सोने की बढ़त"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "हर किस्त",
+    "month": "महीना",
+    "grams": "ग्राम"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "मासिक बचत सेटिंग",
+    "monthlyInvestment": "मासिक निवेश ({0})",
+    "rdInterestRateAYear": "RD ब्याज दर (% सालाना)",
+    "compareMonthlySavings": "मासिक बचत की तुलना करें"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "वर्षांत झलक"
+  },
+  "SavingsFormParts": {
+    "retry": "फिर कोशिश करें",
+    "quickRates": "त्वरित दरें"
+  },
+  "ConfidenceInfo": {
+    "confidence": "विश्वास स्कोर",
+    "whatIsTheConfidenceScore": "विश्वास स्कोर क्या है?",
+    "howLikelyTheHeadlineIs": "यह संभावना कि शीर्षक इस दिशा में सोने के भाव के बदलाव के बारे में है। एक छोटा स्थानीय मॉडल शब्दों से आँकता है। इससे साबित नहीं होता कि वही खबर कारण थी। {0}% से कम वाले शीर्षक नहीं दिखाए जाते।"
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "प्रवृत्ति विश्लेषण सेटिंग",
+    "emptyUsesTheOldestDate": "खाली होने पर सबसे पुरानी तारीख।",
+    "endDate": "समाप्ति तारीख",
+    "emptyUsesTheLatestDate": "खाली होने पर नवीनतम तारीख।",
+    "smallestSpike": "न्यूनतम उछाल (%)",
+    "emptyUsesTheDefault": "खाली होने पर डिफ़ॉल्ट।",
+    "smallestFall": "न्यूनतम गिरावट (%)",
+    "howManyOfEach": "हर प्रकार के कितने",
+    "1To25SpikesAnd": "1 से 25 उछाल, और उतनी ही गिरावटें।",
+    "analyzeTrends": "रुझान विश्लेषण करें"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "इस अवधि के लिए कोई प्रासंगिक जानकारी नहीं मिली।",
+    "googleNewsCouldNotBe": "इस अवधि के लिए Google News नहीं खुल सका। दोबारा चलाएँ।",
+    "to": "से",
+    "overSessionPricesArePer": "{1} कारोबारी सत्रों में {0}। मूल्य प्रति ग्राम हैं।",
+    "relevanceConfidence": "प्रासंगिकता विश्वास"
+  },
+  "TrendResults": {
+    "spikes": "उछाल",
+    "falls": "गिरावट",
+    "sortBy": "क्रम",
+    "noCompletedOfOrMore": "इन तारीखों में {1}% या अधिक का कोई {0} पूरा नहीं हुआ। छोटा प्रतिशत या लंबी सीमा आज़माएँ।",
+    "showingOfSOfOr": "{3}% या अधिक वाले {1} में से {0} दिखाए जा रहे हैं ({2})।"
+  },
+  "analysisConfig": {
+    "max": "अधिकतम"
+  },
+  "buyingSignalConfig": {
+    "atLeast": "कम से कम"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "चुनी अवधि में रुपये में प्रति ग्राम सोने का भाव कैसे चला, देखें; AI मॉडल उपलब्ध हो तो छोटा सारांश भी।",
+    "aHistoryPeriodFrom1": "1 महीने से लेकर उपलब्ध सबसे लंबी अवधि तक।",
+    "theRetailChargeAndThe": "खुदरा शुल्क और AI मॉडल (या सारांश नहीं), दोनों ऊपर हेडर में।",
+    "downloadGoldFuturesPricesUs": "सोने के वायदा भाव (डॉलर प्रति ट्रॉय औंस) और USD–INR विनिमय दर डाउनलोड करना।",
+    "lineUpTheDatesThen": "तारीखें मिलाकर रुपये प्रति ग्राम में बदलना।",
+    "calculateTheStatisticsLatestPrice": "नवीनतम भाव, बदलाव, उच्च-निम्न आदि आँकड़े मूल और खुदरा दोनों भावों पर निकालना।",
+    "compareTodaySPriceWith": "आज के भाव की पिछली अवधियों के औसत से तुलना करके 'सर्वोत्तम' से 'बहुत खराब' तक का लेबल देना।",
+    "onlyAfterAllOfThat": "उसके बाद ही AI मॉडल हो तो तैयार आँकड़ों से सारांश लिखा जाता है। मॉडल न हो तब भी सभी आँकड़े मिलते हैं।",
+    "anAiOverviewInPlain": "मॉडल उपलब्ध हो तो सरल भाषा में AI सारांश।",
+    "aBuyingSignalWhetherToday": "खरीद संकेत: पिछली अवधियों के मुकाबले आज का भाव कैसा है।",
+    "chartsForPriceWhatMoved": "भाव, गिरावट, अस्थिरता, बदलाव और मौसमी रुझान के चार्ट।",
+    "keyStatisticsAndDownloadableFiles": "मुख्य आँकड़े और डाउनलोड करने योग्य फ़ाइलें।",
+    "findTheSharpRisesAnd": "चुनी अवधि में सोने के तेज़ उछाल और गिरावट खोजें और देखें कि तब खबरों में क्या था।",
+    "aHistoryPeriodOrYour": "एक अवधि, या अपनी आरंभ और समाप्ति तारीख। केवल उसी सीमा के भाव लिए जाते हैं।",
+    "optionallySeparatePercentagesForSpikes": "उछाल और गिरावट के अलग-अलग प्रतिशत (वैकल्पिक)।",
+    "whichTrendsToShowHighest": "कौन से रुझान दिखें और हर प्रकार के कितने (1–25)।",
+    "convertGoldPricesToRupees": "भाव को रुपये प्रति ग्राम में बदलकर चल औसत से समतल करना।",
+    "markTheDayEachRise": "हर उछाल या गिरावट के पलटने का दिन चिह्नित करना।",
+    "searchGoogleNewsForEach": "हर अवधि के लिए Google News खोजकर शीर्षकों को स्थानीय मॉडल से आँकना।",
+    "ifAnAiModelIs": "AI मॉडल हो तो रुझानों और प्रमुख शीर्षकों से एक सारांश लिखा जाता है।",
+    "spikesAndFallsOnSeparate": "उछाल और गिरावट अलग टैब में; तारीख या % से क्रम बदलें।",
+    "upTo5HeadlinesFor": "हर रुझान के 5 तक शीर्षक, तारीख के क्रम में, स्कोर, प्रकाशक और लिंक के साथ।",
+    "lookAtWhereGoldIn": "आने वाले हफ़्तों में सोना और विनिमय दर किधर जा सकते हैं, अनिश्चितता की सीमा के साथ देखें। यह वादा नहीं है।",
+    "howFarAheadToLook": "कितने हफ़्ते आगे देखना है।",
+    "howDetailedTheForecastIs": "दैनिक या साप्ताहिक बिंदु।",
+    "downloadTheFullPriceHistory": "सोने और विनिमय दर का पूरा इतिहास डाउनलोड करना।",
+    "trainAStatisticalModelOn": "हर श्रृंखला पर उसके हाल के बदलावों से सांख्यिकीय मॉडल प्रशिक्षित करना।",
+    "testTheMethodOnPast": "पुराने डेटा पर तरीके को परखना और त्रुटि दर्ज करना।",
+    "comparePuttingAOneTime": "एकमुश्त सोना खरीदने और उतनी रकम ब्याज वाले खाते में रखने की तुलना।",
+    "aStartDateInThe": "बीती कोई आरंभ तारीख।",
+    "compareInvestingTheSameAmount": "हर महीने समान रकम सोने में लगाने और आवर्ती जमा (RD) में डालने की तुलना।"
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "1 से 10 तारीख का सबसे सस्ता दिन",
+    "firstTradingDay": "पहला कारोबारी दिन"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "तिमाही",
+    "simpleNoCompounding": "साधारण ब्याज"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI सारांश नहीं (केवल आँकड़े)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 सप्ताह",
+    "2Weeks": "2 सप्ताह",
+    "2Months": "2 महीने"
+  },
+  "trendConfig": {
+    "custom": "कस्टम",
+    "highestDifference": "सबसे अधिक % अंतर",
+    "lastTrends": "आखिरी रुझान",
+    "firstTrends": "पहले रुझान",
+    "newestFirst": "नए पहले",
+    "oldestFirst": "पुराने पहले",
+    "highest": "अधिक %",
+    "lowest": "कम %"
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 से बड़ी संख्या डालें या खाली छोड़ें।",
+    "pickAStartDateAn": "आरंभ तारीख, समाप्ति तारीख या अवधि चुनें।",
+    "theEndDateMustBe": "समाप्ति तारीख आरंभ तारीख के बाद होनी चाहिए।",
+    "enterAWholeNumberFrom": "1 से {0} तक पूर्ण संख्या डालें।"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} से {1} तक की संख्या डालें।"
+  },
+  "AnalysisView": {
+    "analysisFailed": "विश्लेषण विफल"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "पूर्वानुमान बन रहा है",
+    "forecastFailed": "पूर्वानुमान विफल"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "प्रवृत्ति विश्लेषण विफल"
+  },
+  "progress": {
+    "retrievingGoldFuturesHistoryPeriod": "सोने का भाव इतिहास लाया जा रहा है (period={0})",
+    "goldHistoryRetrievedObservationsLatest": "सोने का इतिहास मिला: {0} अवलोकन, नवीनतम तारीख={1}",
+    "retrievingUsdInrExchangeRate": "USD/INR इतिहास लाया जा रहा है (period={0})",
+    "usdInrHistoryRetrievedObservations": "USD/INR इतिहास मिला: {0} अवलोकन, नवीनतम तारीख={1}",
+    "convertingAndAligningGoldAnd": "सोना और USD/INR डेटा मिलाया जा रहा है",
+    "goldAndUsdInrData": "डेटा मिल गया: {0} अवलोकन",
+    "calculatingDescriptiveStatisticsFromInr": "आँकड़े निकाले जा रहे हैं",
+    "comparingTodaySPriceWith": "आज के भाव की पिछली अवधियों के औसत से तुलना",
+    "analysisCompleted": "विश्लेषण पूरा हुआ।",
+    "retrievingTheMaximumGoldAnd": "पूरा भाव इतिहास लाया जा रहा है",
+    "alignedDailyObservations": "{0} दैनिक अवलोकन मिलाए गए",
+    "trainingTheForecastingModelsOn": "{1} अवलोकनों पर {0} मॉडल प्रशिक्षित हो रहे हैं",
+    "testingTheMethodOnPast": "पुराने डेटा पर तरीका परखा जा रहा है",
+    "forecastCompleted": "पूर्वानुमान पूरा हुआ।",
+    "savingsComparisonCompleted": "बचत तुलना पूरी हुई।",
+    "comparisonCalculated": "तुलना की गणना हो गई",
+    "monthlySavingsComparisonCompleted": "मासिक बचत तुलना पूरी हुई।",
+    "retrievingGoldAndUsdInr": "सोना और USD/INR इतिहास लाया जा रहा है ({0})",
+    "inrPerGramObservationsReady": "{0} अवलोकन तैयार",
+    "trendAnalysisStartedSpikeFall": "प्रवृत्ति विश्लेषण शुरू ({0}, उछाल {1}%, गिरावट {2}%)",
+    "foundSpikeSAndFall": "{0} उछाल और {1} गिरावट मिलीं; {2} ली जा रही हैं",
+    "trendAnalysisCompleted": "प्रवृत्ति विश्लेषण पूरा हुआ।",
+    "searchingTheNewsAndScoring": "{0} अवधियों के लिए खबरें खोजी और आँकी जा रही हैं",
+    "newsCouldNotBeRetrieved": "{0} अवधियों की खबरें नहीं मिल सकीं"
+  },
+  "errors": {
+    "couldNotReachOllamaMake": "Ollama तक नहीं पहुँच सके। जाँचें कि वह चल रहा है।",
+    "theAnalysisCouldNotBe": "आंतरिक त्रुटि के कारण विश्लेषण पूरा नहीं हो सका।",
+    "thereAreNoPricesBetween": "उन तारीखों के बीच कोई भाव नहीं है।",
+    "marketDataCouldNotBe": "बाज़ार डेटा नहीं मिल सका। {0}"
+  },
+  "SavingsHero": {
+    "boughtFor": "{0}{1} में खरीदा"
+  },
+  "displayLabels": {
+    "24kGold": "24K सोना"
+  },
+  "language": {
+    "label": "भाषा"
+  },
+  "disclaimer": {
+    "lead": "शुरू करने से पहले इसे पढ़ें। यह हर स्क्रीन पर लागू है।",
+    "purpose": "यह ऐप केवल सोने के भाव का रुझान समझने के लिए है। यह वित्तीय सलाह नहीं है।",
+    "accuracy": "दिखाए गए भाव सटीक नहीं हैं। ये अंतरराष्ट्रीय वायदा भाव और विनिमय दर से बने अनुमान हैं। सटीक अंकों पर नहीं, रुझान की दिशा पर भरोसा करें और इन्हें प्रमाण न मानें।",
+    "original": "मूल भाव: डॉलर में सोने का भाव रुपये प्रति ग्राम में बदला हुआ, बिना खुदरा शुल्क।",
+    "retail": "खुदरा भाव: मूल भाव में एक तय प्रतिशत जोड़कर, जिसे आप बदल सकते हैं। असली खुदरा भाव आयात शुल्क, ढुलाई, कर और विक्रेता शुल्क के साथ बदलता है।",
+    "views": "खुदरा दृश्य में रुपये वाले सोने के भाव में शुल्क जुड़ता है; डॉलर भाव, विनिमय दर और प्रतिशत बदलाव नहीं बदलते। बचत तुलना में सोना खुदरा भाव पर खरीदा और मूल भाव पर आँका जाता है; बचत खाता या RD पर असर नहीं।",
+    "estimates": "खरीद संकेत केवल पुराने भावों से तुलना करता है और पूर्वानुमान एक संभावित सीमा दिखाता है। इनमें से किसी पर पक्का भरोसा न करें।",
+    "ai": "AI सारांश और समाचार शीर्षक गलत हो सकते हैं, और शीर्षक से यह साबित नहीं होता कि भाव उसी कारण बदला। ये मूल भाषा में ही रहते हैं।",
+    "accept": "मैं समझ गया/गई"
+  },
+  "metrics": {
+    "m0": "जमा की गई रकम",
+    "m1": "RD को चाहिए दर",
+    "m2": "सोने बनाम RD की वृद्धि",
+    "m3": "जिन महीनों में सोना RD से आगे रहा",
+    "m4": "जितने दिन सोना आगे रहा",
+    "m5": "सबसे सस्ती खरीद",
+    "m6": "सबसे महँगी खरीद",
+    "m7": "नवीनतम वास्तविक",
+    "m8": "सबसे ऊँचा पूर्वानुमान",
+    "m9": "सबसे निचला पूर्वानुमान",
+    "m10": "पूर्वानुमान की लंबाई",
+    "m11": "प्रशिक्षण डेटा",
+    "m12": "1 सत्र का बदलाव",
+    "m13": "7 दिन का बदलाव",
+    "m14": "30 दिन का बदलाव",
+    "m15": "पिछला भाव",
+    "m16": "ऐतिहासिक उच्च से नीचे",
+    "m17": "ऐतिहासिक निम्न से ऊपर",
+    "m18": "पूरी सीमा का बदलाव",
+    "m19": "सबसे गहरी गिरावट",
+    "m20": "बढ़त वाले दिन",
+    "m21": "सबसे अच्छा दिन",
+    "m22": "सबसे खराब दिन",
+    "m23": "चुकाया खुदरा शुल्क",
+    "m24": "सोने की अस्थिरता",
+    "m25": "अर्जित ब्याज",
+    "m26": "सोने का सबसे ऊँचा मूल्य",
+    "m27": "सोने का सबसे निचला मूल्य",
+    "m28": "अपेक्षित बदलाव",
+    "m29": "सीमा की चौड़ाई",
+    "m30": "शिखर से नीचे",
+    "m31": "औसत बदलाव"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} भाव किससे बदला",
+    "everyLineStartsAt100": "हर रेखा सीमा की शुरुआत में 100 से शुरू होती है ({0})। रुपये का सोना, डॉलर भाव और विनिमय दर दोनों के साथ चलता है।"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} बदलाव",
+    "greenBarsRoseRedBars": "{0}। हरी पट्टी बढ़त, लाल गिरावट।"
+  },
+  "PriceHistoryPanel": {
+    "dailyClosingPriceOver": "{0} में दैनिक बंद भाव।"
+  }
+}

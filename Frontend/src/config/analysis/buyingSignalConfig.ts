@@ -13,7 +13,7 @@ export const BUYING_SIGNAL_EXPLANATION =
   "Each label compares today's price with the average price of an earlier period. Best and Good mean today's price is " +
   "cheaper than that average by at least the benchmark percentage; Bad and Terrible mean it is more expensive by at " +
   "least the benchmark; Okay is everything in between. Change the benchmarks to what you consider best or terrible and " +
-  "the labels update at once. This compares with past prices only. It is not a prediction or advice.";
+  "the labels update at once.";
 
 export const BENCHMARK_FIELDS = [
   { key: "best_pct", label: "Best", lead: "at least", tail: "cheaper than the average" },

@@ -8,18 +8,17 @@ import { SavingsMonthlyDashboard } from "../components/savingsMonthly/SavingsMon
 import { useCollapseWhenResultArrives } from "../hooks/shared/useCollapseWhenResultArrives";
 import { useSavingsMonthlyRun } from "../hooks/savingsMonthly/useSavingsMonthlyRun";
 import { buildMonthlyRunDetails } from "../utils/savingsMonthly/monthlyRunDetails";
+import { tr, useLanguage } from "../i18n/translate";
 
 /** The Savings (Monthly) tab: procedure, form, agent progress, then the result. */
 function SavingsMonthlyView() {
+  useLanguage();
   const monthly = useSavingsMonthlyRun();
   const { run, displayedResult } = monthly;
   const procedure = useCollapseWhenResultArrives(run.status === "success");
 
   return (
-    <ErrorBoundary sectionName="Savings (Monthly)">
-      <ProcedurePanel featureId="savings-monthly" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} />
-
-      <MonthlyControls
+    <ErrorBoundary sectionName={tr("tabs.savingsMonthly")}><ProcedurePanel featureId="savings-monthly" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} /><MonthlyControls
         formValues={monthly.formValues}
         formErrors={monthly.formErrors}
         onChangeValues={monthly.changeFormValues}
@@ -28,36 +27,25 @@ function SavingsMonthlyView() {
         onRetryDataRange={monthly.dataRange.retry}
         isRunning={run.isRunning}
         onSubmit={monthly.runComparison}
-      />
-
-      <AgentProgressPanel featureId="savings-monthly" agentEvents={run.agentEvents} runStatus={run.status} />
-
-      {run.isRunning && (
+      /><AgentProgressPanel featureId="savings-monthly" agentEvents={run.agentEvents} runStatus={run.status} />{run.isRunning && (
         <LoadingPanel
-          title="Comparing monthly gold and RD"
+          title={tr("SavingsMonthlyView.comparingMonthlyGoldAndRd")}
           message={
             monthly.aiOverviewEnabled
-              ? "The first run downloads the full price history, which can take a few seconds. Then the AI Overview is written if a model is available."
-              : "The first run downloads the full price history, which can take a few seconds. Later runs reuse it."
+              ? tr("common.theFirstRunDownloadsThe")
+              : tr("common.theFirstRunDownloadsThe2")
           }
         />
-      )}
-
-      {run.status === "error" && (
-        <ErrorPanel title="Comparison failed" message={run.errorMessage} onRetry={monthly.runComparison} />
-      )}
-
-      {run.status === "success" && displayedResult && <SavingsMonthlyDashboard monthlyResult={displayedResult} />}
-
-      {run.artifactFiles.length > 0 && (
+      )}{run.status === "error" && (
+        <ErrorPanel title={tr("common.comparisonFailed")} message={run.errorMessage} onRetry={monthly.runComparison} />
+      )}{run.status === "success" && displayedResult && <SavingsMonthlyDashboard monthlyResult={displayedResult} />}{run.artifactFiles.length > 0 && (
         <MetadataPanel
           panelId="monthly-metadata"
           artifactFiles={run.artifactFiles}
           runDetails={run.result ? buildMonthlyRunDetails(run.result) : null}
           isRunning={run.isRunning}
         />
-      )}
-    </ErrorBoundary>
+      )}</ErrorBoundary>
   );
 }
 

@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import type { AgentEvent, RunStatus } from "../../types/shared/runTypes";
 import { CollapsiblePanel } from "./CollapsiblePanel";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 type AgentProgressPanelProps = {
   /** Which function this belongs to, so each one's panel has its own id. */
@@ -30,6 +31,7 @@ function calculateRunSeconds(agentEvents: AgentEvent[]): number | null {
 }
 
 export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentProgressPanelProps) {
+  useLanguage();
   const [isExpanded, setIsExpanded] = useState(shouldBeExpandedFor(runStatus));
   const [previousRunStatus, setPreviousRunStatus] = useState(runStatus);
 
@@ -46,41 +48,34 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
 
   const isRunning = runStatus === "running";
   const runSeconds = calculateRunSeconds(agentEvents);
-  const stepCountLabel = `${agentEvents.length} ${agentEvents.length === 1 ? "step" : "steps"}`;
+  const stepCountLabel = tr("AgentProgressPanel.stepCount", [agentEvents.length]);
   const summary =
-    isRunning || runSeconds === null ? stepCountLabel : `${stepCountLabel} in ${runSeconds}s`;
+    isRunning || runSeconds === null ? stepCountLabel : tr("AgentProgressPanel.stepsInSeconds", [stepCountLabel, runSeconds]);
 
   return (
     <CollapsiblePanel
       panelId={`${featureId}-agent-progress`}
-      title="Agent progress"
+      title={tr("AgentProgressPanel.agentProgress")}
       summary={summary}
       statusBadge={
         isRunning ? (
-          <span className="badge badge-running">Working</span>
+          <span className="badge badge-running">{tr("AgentProgressPanel.working")}</span>
         ) : runStatus === "error" ? (
-          <span className="badge badge-error">Failed</span>
+          <span className="badge badge-error">{tr("AgentProgressPanel.failed")}</span>
         ) : (
-          <span className="badge badge-success">Complete</span>
+          <span className="badge badge-success">{tr("AgentProgressPanel.complete")}</span>
         )
       }
       isExpanded={isExpanded}
       onToggle={() => setIsExpanded((wasExpanded) => !wasExpanded)}
-    >
-      <ol className="timeline" aria-live="polite">
-        {agentEvents.map((agentEvent, eventIndex) => {
+    ><ol className="timeline" aria-live="polite">{agentEvents.map((agentEvent, eventIndex) => {
           const isLatestEvent = eventIndex === agentEvents.length - 1;
           return (
             <li
               key={`${agentEvent.timestamp ?? "event"}-${eventIndex}`}
               className={isRunning && isLatestEvent ? "timeline-item is-active" : "timeline-item"}
-            >
-              <span className="timeline-type">{agentEvent.type}</span>
-              <span className="timeline-message">{agentEvent.message}</span>
-            </li>
+            ><span className="timeline-type">{tv(agentEvent.type)}</span><span className="timeline-message">{tv(agentEvent.message)}</span></li>
           );
-        })}
-      </ol>
-    </CollapsiblePanel>
+        })}</ol></CollapsiblePanel>
   );
 }

@@ -3,6 +3,7 @@ import { TREND_SORT_OPTIONS, type TrendSortKey } from "../../config/trend/trendC
 import type { TrendPeriod, TrendResult } from "../../types/trend/trendTypes";
 import { ChoiceGroup } from "../common/FormControls";
 import { TrendPeriodCard } from "./TrendPeriodCard";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 type Direction = TrendPeriod["direction"];
 
@@ -15,6 +16,7 @@ const COMPARATORS: Record<TrendSortKey, (first: TrendPeriod, second: TrendPeriod
 
 /** The Spikes and Falls tabs, with one sort order for both. */
 export function TrendResults({ result, priceMultiplier }: { result: TrendResult; priceMultiplier: number }) {
+  useLanguage();
   const [activeDirection, setActiveDirection] = useState<Direction>("spike");
   const [sortKey, setSortKey] = useState<TrendSortKey>("newest");
 
@@ -36,9 +38,7 @@ export function TrendResults({ result, priceMultiplier }: { result: TrendResult;
   ];
 
   return (
-    <>
-      <div className="tab-list" role="tablist" aria-label="Trend direction">
-        {tabs.map((tab) => (
+    <><div className="tab-list" role="tablist" aria-label={tr("TrendResults.trendDirection")}>{tabs.map((tab) => (
           <button
             key={tab.direction}
             type="button"
@@ -48,16 +48,9 @@ export function TrendResults({ result, priceMultiplier }: { result: TrendResult;
             aria-controls={`trend-list-${tab.direction}`}
             className="tab-button"
             onClick={() => setActiveDirection(tab.direction)}
-          >
-            {tab.label} ({tab.periods.length})
+          >{tv(tab.label)}{" "}({tv(tab.periods.length)})
           </button>
-        ))}
-      </div>
-
-      <ChoiceGroup label="Sort by" options={TREND_SORT_OPTIONS} value={sortKey} onChange={setSortKey} />
-
-      {/* Both lists stay mounted, so opened cards stay open when switching tabs or sorting. */}
-      {tabs.map((tab) => {
+        ))}</div><ChoiceGroup label={tr("TrendResults.sortBy")} options={TREND_SORT_OPTIONS} value={sortKey} onChange={setSortKey} />{/* Both lists stay mounted, so opened cards stay open when switching tabs or sorting. */}{tabs.map((tab) => {
         // The most recent trend starts open, whatever the sort order.
         const latestDate = [...tab.periods].sort(COMPARATORS.newest)[0]?.inference_date;
         return (
@@ -68,13 +61,9 @@ export function TrendResults({ result, priceMultiplier }: { result: TrendResult;
             id={`trend-list-${tab.direction}`}
             aria-labelledby={`trend-tab-${tab.direction}`}
             hidden={activeDirection !== tab.direction}
-          >
-            <p className="trend-summary" role="status">
-              {tab.periods.length === 0
+          ><p className="trend-summary" role="status">{tv(tab.periods.length === 0
                 ? `No completed ${tab.direction} of ${tab.thresholdPct}% or more in these dates. Try a smaller percentage or a longer range.`
-                : `Showing ${tab.periods.length} of ${tab.found} ${tab.direction}s of ${tab.thresholdPct}% or more.`}
-            </p>
-            {[...tab.periods].sort(COMPARATORS[sortKey]).map((period) => (
+                : `Showing ${tab.periods.length} of ${tab.found} ${tab.direction}s of ${tab.thresholdPct}% or more.`)}</p>{[...tab.periods].sort(COMPARATORS[sortKey]).map((period) => (
               <TrendPeriodCard
                 key={`${result.run_id}-${period.inference_date}`}
                 period={period}
@@ -82,10 +71,8 @@ export function TrendResults({ result, priceMultiplier }: { result: TrendResult;
                 isExpandedAtFirst={period.inference_date === latestDate}
                 minimumConfidencePct={result.request.relevance_threshold_pct}
               />
-            ))}
-          </div>
+            ))}</div>
         );
-      })}
-    </>
+      })}</>
   );
 }

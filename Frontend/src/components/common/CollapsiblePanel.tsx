@@ -2,6 +2,7 @@
  * A panel whose body can be folded away. Base of Procedure, Agent progress, Metadata and the data tables.
  */
 import type { ReactNode } from "react";
+import { tv, useLanguage } from "../../i18n/translate";
 
 type CollapsiblePanelProps = {
   /** Stable prefix used to link the toggle button to its content. */
@@ -29,6 +30,7 @@ export function CollapsiblePanel({
   onToggle,
   children,
 }: CollapsiblePanelProps) {
+  useLanguage();
   const headingId = `${panelId}-heading`;
   const bodyId = `${panelId}-body`;
 
@@ -36,27 +38,14 @@ export function CollapsiblePanel({
     <section
       className={isExpanded ? "panel collapsible-panel is-expanded" : "panel collapsible-panel"}
       aria-labelledby={headingId}
-    >
-      <h2 className="collapsible-heading" id={headingId}>
-        <button
+    ><h2 className="collapsible-heading" id={headingId}><button
           type="button"
           className="collapsible-toggle"
           aria-expanded={isExpanded}
           aria-controls={isExpanded ? bodyId : undefined}
           onClick={onToggle}
-        >
-          <span className="collapsible-chevron" aria-hidden="true" />
-          <span className="collapsible-title">{title}</span>
-          {statusBadge}
-          {summary && <span className="collapsible-summary">{summary}</span>}
-        </button>
-      </h2>
-
-      {isExpanded && (
-        <div className="collapsible-body" id={bodyId}>
-          {children}
-        </div>
-      )}
-    </section>
+        ><span className="collapsible-chevron" aria-hidden="true" /><span className="collapsible-title">{tv(title)}</span>{tv(statusBadge)}{summary && <span className="collapsible-summary">{tv(summary)}</span>}</button></h2>{isExpanded && (
+        <div className="collapsible-body" id={bodyId}>{children}</div>
+      )}</section>
   );
 }

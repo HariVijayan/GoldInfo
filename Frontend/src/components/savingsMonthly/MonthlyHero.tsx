@@ -7,6 +7,7 @@ import { formatMonthLabel } from "../../utils/savingsMonthly/savingsMonthlyForma
 import { describeInterest, formatGrams, formatPlainNumber, formatRate, formatSignedPercent, formatYears } from "../../utils/savingsShared/savingsFormatters";
 import { formatLongDate } from "../../utils/shared/chartDates";
 import { formatRupees, getChangeTone } from "../../utils/shared/formatters";
+import { tv, trx, tr, useLanguage } from "../../i18n/translate";
 
 type CardProps = {
   label: string;
@@ -18,20 +19,14 @@ type CardProps = {
 };
 
 function HoldingCard({ label, value, startLine, noteLine, changePct, xirrPct }: CardProps) {
+  useLanguage();
   return (
-    <article className="savings-card">
-      <h3>{label}</h3>
-      <p className="savings-card-value">{value}</p>
-      <p className="savings-card-start">{startLine}</p>
-      {noteLine && <p className="savings-card-start">{noteLine}</p>}
-      <p className={`savings-card-change tone-${getChangeTone(changePct)}`}>
-        {formatSignedPercent(changePct)} <small>({formatRate(xirrPct)} a year)</small>
-      </p>
-    </article>
+    <article className="savings-card"><h3>{tv(label)}</h3><p className="savings-card-value">{tv(value)}</p><p className="savings-card-start">{tv(startLine)}</p>{noteLine && <p className="savings-card-start">{tv(noteLine)}</p>}<p className={`savings-card-change tone-${getChangeTone(changePct)}`}>{tv(formatSignedPercent(changePct))}<small>{trx("common.aYear", [tv(formatRate(xirrPct))])}</small></p></article>
   );
 }
 
 export function MonthlyHero({ monthlyResult }: { monthlyResult: MonthlyViewedResult }) {
+  useLanguage();
   const { summary, request } = monthlyResult;
   const { gold, inr_rd: rd, comparison } = summary;
   const paidRetail = gold.purchase_charge_pct > 0;
@@ -45,39 +40,23 @@ export function MonthlyHero({ monthlyResult }: { monthlyResult: MonthlyViewedRes
         : { text: `The RD finished ahead by ${gapText}.`, tone: "negative" };
 
   return (
-    <section className="panel savings-hero" aria-label="Result">
-      <h2>
-        {formatRupees(request.monthly_investment_inr)} a month since{" "}
-        {formatMonthLabel(summary.first_deposit_date.slice(0, 7))}
-      </h2>
-      <p className="hero-coverage">
-        {summary.installment_count} installments over {formatYears(summary.holding_years)}, valued on{" "}
-        {formatLongDate(request.end_date)}. Total paid in {formatRupees(summary.total_invested_inr)}.
-      </p>
-
-      <div className="savings-compare">
-        <HoldingCard
+    <section className="panel savings-hero" aria-label={tr("common.result")}><h2>{trx("MonthlyHero.aMonthSince", [tv(formatRupees(request.monthly_investment_inr)), tv(formatMonthLabel(summary.first_deposit_date.slice(0, 7)))])}</h2><p className="hero-coverage">{trx("MonthlyHero.installmentsOverValuedOnTotal", [tv(summary.installment_count), tv(formatYears(summary.holding_years)), tv(formatLongDate(request.end_date)), tv(formatRupees(summary.total_invested_inr))])}</p><div className="savings-compare"><HoldingCard
           label={`${GOLD_LABEL}, ${formatGrams(gold.total_grams)} g`}
           value={formatRupees(gold.current_value_inr)}
-          startLine={`Average cost ${formatRupees(gold.average_cost_per_gram)} a gram`}
+          startLine={tr("MonthlyHero.averageCostAGram", [formatRupees(gold.average_cost_per_gram)])}
           noteLine={
             paidRetail
-              ? `Bought at retail (+${formatPlainNumber(gold.purchase_charge_pct)}%), valued at the original price`
+              ? tr("MonthlyHero.boughtAtRetailValuedAt", [formatPlainNumber(gold.purchase_charge_pct)])
               : undefined
           }
           changePct={gold.return_pct}
           xirrPct={gold.xirr_pct}
-        />
-        <HoldingCard
-          label={`RD, ${describeInterest(request.annual_interest_rate_pct, request.compounding)}`}
+        /><HoldingCard
+          label={tr("MonthlyHero.rd", [describeInterest(request.annual_interest_rate_pct, request.compounding)])}
           value={formatRupees(rd.maturity_value_inr)}
-          startLine={`Interest earned ${formatRupees(rd.interest_earned_inr)}`}
+          startLine={tr("MonthlyHero.interestEarned", [formatRupees(rd.interest_earned_inr)])}
           changePct={rd.return_pct}
           xirrPct={rd.xirr_pct}
-        />
-      </div>
-
-      <p className={`savings-verdict tone-${verdict.tone}`}>{verdict.text}</p>
-    </section>
+        /></div><p className={`savings-verdict tone-${verdict.tone}`}>{tv(verdict.text)}</p></section>
   );
 }

@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 
 import type { ChangeTone } from "../../types/shared/chartTypes";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 /**
  * The result area of every tab: a two-column grid on wide screens that
@@ -14,6 +15,7 @@ import type { ChangeTone } from "../../types/shared/chartTypes";
  *     by side.
  */
 export function DashboardGrid({ children }: { children: ReactNode }) {
+  useLanguage();
   return <div className="dashboard-grid">{children}</div>;
 }
 
@@ -25,6 +27,7 @@ type DashboardSectionProps = {
 
 /** Sets how many columns of the DashboardGrid its content takes. */
 export function DashboardSection({ span, children }: DashboardSectionProps) {
+  useLanguage();
   return <div className={span === "full" ? "dashboard-section span-both" : "dashboard-section"}>{children}</div>;
 }
 
@@ -32,15 +35,11 @@ type KeyFindingsPanelProps = { findings: string[] };
 
 /** A short bulleted list of what the numbers say, in plain language. One column wide. */
 export function KeyFindingsPanel({ findings }: KeyFindingsPanelProps) {
+  useLanguage();
   return (
-    <section className="panel" aria-label="Key findings">
-      <h2 className="section-heading-text">Key findings</h2>
-      <ul className="takeaway-list">
-        {findings.map((finding) => (
-          <li key={finding}>{finding}</li>
-        ))}
-      </ul>
-    </section>
+    <section className="panel" aria-label={tr("DashboardLayout.keyFindings")}><h2 className="section-heading-text">{tr("DashboardLayout.keyFindings")}</h2><ul className="takeaway-list">{findings.map((finding) => (
+          <li key={finding}>{tv(finding)}</li>
+        ))}</ul></section>
   );
 }
 
@@ -57,11 +56,8 @@ export function MetricCard({
   metricCaption,
   changeTone = "neutral",
 }: MetricCardProps) {
+  useLanguage();
   return (
-    <article className="metric-card">
-      <h3>{metricTitle}</h3>
-      <p className={`metric-value tone-${changeTone}`}>{metricValue}</p>
-      {metricCaption && <small>{metricCaption}</small>}
-    </article>
+    <article className="metric-card"><h3>{tv(metricTitle)}</h3><p className={`metric-value tone-${changeTone}`}>{tv(metricValue)}</p>{metricCaption && <small>{tv(metricCaption)}</small>}</article>
   );
 }

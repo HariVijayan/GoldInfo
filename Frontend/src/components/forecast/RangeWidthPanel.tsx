@@ -6,6 +6,7 @@ import type { SeriesPoint } from "../../types/shared/priceSeriesTypes";
 import { formatShare } from "../../utils/shared/formatters";
 import { AreaTrendChart } from "../common/AreaTrendChart";
 import { ChartPanel } from "../common/ChartParts";
+import { tr, useLanguage } from "../../i18n/translate";
 
 type RangeWidthPanelProps = {
   seriesOption: PriceSeriesOption;
@@ -15,12 +16,12 @@ type RangeWidthPanelProps = {
 
 /** How much wider the uncertainty range gets the further ahead the forecast looks. */
 export function RangeWidthPanel({ seriesOption, rangeWidthSeries, intervalPercent }: RangeWidthPanelProps) {
+  useLanguage();
   return (
     <ChartPanel
-      title="How the range widens"
-      subtitle={`${seriesOption.shortLabel}. Width of the ${intervalPercent}% range as a share of the forecast: the further ahead, the less certain.`}
-    >
-      <AreaTrendChart
+      title={tr("RangeWidthPanel.howTheRangeWidens")}
+      subtitle={tr("RangeWidthPanel.widthOfTheRangeAs", [seriesOption.shortLabel, intervalPercent])}
+    ><AreaTrendChart
         points={rangeWidthSeries}
         seriesName="Range width"
         colorVariable="var(--color-gold)"
@@ -28,8 +29,7 @@ export function RangeWidthPanel({ seriesOption, rangeWidthSeries, intervalPercen
         formatValue={(value) => formatShare(value, 1)}
         formatAxisValue={(tickValue) => `${tickValue.toFixed(0)}%`}
         height={210}
-        ariaLabel={`Area chart of how the forecast range widens over time for ${seriesOption.label}`}
-      />
-    </ChartPanel>
+        ariaLabel={tr("RangeWidthPanel.areaChartOfHowThe", [seriesOption.label])}
+      /></ChartPanel>
   );
 }

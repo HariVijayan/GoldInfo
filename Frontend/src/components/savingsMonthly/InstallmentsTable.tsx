@@ -9,48 +9,21 @@ import { formatGrams } from "../../utils/savingsShared/savingsFormatters";
 import { formatLongDate } from "../../utils/shared/chartDates";
 import { formatRupees } from "../../utils/shared/formatters";
 import { CollapsiblePanel } from "../common/CollapsiblePanel";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 export function InstallmentsTable({ installments }: { installments: MonthlyInstallmentRow[] }) {
+  useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
     <CollapsiblePanel
       panelId="monthly-installments-table"
-      title="Every installment"
-      summary={`${installments.length} months, with the day each one bought gold`}
+      title={tr("InstallmentsTable.everyInstallment")}
+      summary={tr("InstallmentsTable.monthsWithTheDayEach", [installments.length])}
       isExpanded={isExpanded}
       onToggle={() => setIsExpanded((wasExpanded) => !wasExpanded)}
-    >
-      <div className="table-scroll table-scroll-tall">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Month</th>
-              <th scope="col">RD paid on</th>
-              <th scope="col">Gold bought on</th>
-              <th scope="col">Price paid a gram</th>
-              <th scope="col">Grams</th>
-              <th scope="col">Gold worth now</th>
-              <th scope="col">RD worth now</th>
-              <th scope="col">Ahead</th>
-            </tr>
-          </thead>
-          <tbody>
-            {installments.map((installment) => (
-              <tr key={installment.month}>
-                <td>{formatMonthLabel(installment.month)}</td>
-                <td>{formatLongDate(installment.rd_deposit_date)}</td>
-                <td>{formatLongDate(installment.gold_buy_date)}</td>
-                <td>{formatRupees(installment.price_paid_per_gram)}</td>
-                <td>{formatGrams(installment.grams_bought)}</td>
-                <td>{formatRupees(installment.gold_value_now)}</td>
-                <td>{formatRupees(installment.rd_value_now)}</td>
-                <td>{installment.gold_ahead ? "Gold" : "RD"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </CollapsiblePanel>
+    ><div className="table-scroll table-scroll-tall"><table className="data-table"><thead><tr><th scope="col">{tr("InstallmentsTable.month")}</th><th scope="col">{tr("InstallmentsTable.rdPaidOn")}</th><th scope="col">{tr("common.goldBoughtOn")}</th><th scope="col">{tr("InstallmentsTable.pricePaidAGram")}</th><th scope="col">{tr("InstallmentsTable.grams")}</th><th scope="col">{tr("InstallmentsTable.goldWorthNow")}</th><th scope="col">{tr("InstallmentsTable.rdWorthNow")}</th><th scope="col">{tr("common.ahead")}</th></tr></thead><tbody>{installments.map((installment) => (
+              <tr key={installment.month}><td>{tv(formatMonthLabel(installment.month))}</td><td>{tv(formatLongDate(installment.rd_deposit_date))}</td><td>{tv(formatLongDate(installment.gold_buy_date))}</td><td>{tv(formatRupees(installment.price_paid_per_gram))}</td><td>{tv(formatGrams(installment.grams_bought))}</td><td>{tv(formatRupees(installment.gold_value_now))}</td><td>{tv(formatRupees(installment.rd_value_now))}</td><td>{tv(installment.gold_ahead ? "Gold" : "RD")}</td></tr>
+            ))}</tbody></table></div></CollapsiblePanel>
   );
 }

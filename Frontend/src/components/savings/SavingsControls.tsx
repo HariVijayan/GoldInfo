@@ -6,6 +6,7 @@ import type { SavingsFormErrors, SavingsFormValues } from "../../types/savings/s
 import type { SavingsDataRange } from "../../types/savingsShared/savingsSharedTypes";
 import { ChoiceGroup, FormTextField } from "../common/FormControls";
 import { DataRangeCaption, RatePresetPicker } from "../savingsShared/SavingsFormParts";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 type SavingsControlsProps = {
   formValues: SavingsFormValues;
@@ -29,23 +30,22 @@ export function SavingsControls({
   isRunning,
   onSubmit,
 }: SavingsControlsProps) {
+  useLanguage();
   const handleSubmit = (submitEvent: FormEvent) => {
     submitEvent.preventDefault();
     onSubmit();
   };
 
   return (
-    <form className="panel savings-form" aria-label="Savings settings" onSubmit={handleSubmit}>
-      <div className="field-grid">
-        <FormTextField
+    <form className="panel savings-form" aria-label={tr("SavingsControls.savingsSettings")} onSubmit={handleSubmit}><div className="field-grid"><FormTextField
           idPrefix="savings"
           fieldName="startDate"
           type="date"
-          label="Start date"
+          label={tr("common.startDate")}
           hint={
             dataRange
-              ? `Empty uses the oldest date, ${dataRange.earliest_date}.`
-              : "Empty uses the oldest date with data."
+              ? tr("common.emptyUsesTheOldestDate", [dataRange.earliest_date])
+              : tr("common.emptyUsesTheOldestDate2")
           }
           value={formValues.startDate}
           error={formErrors.startDate}
@@ -53,64 +53,47 @@ export function SavingsControls({
           max={dataRange?.latest_date}
           disabled={isRunning}
           onChange={(event) => onChangeValues({ startDate: event.target.value })}
-        />
-        <FormTextField
+        /><FormTextField
           idPrefix="savings"
           fieldName="goldGrams"
-          label="Gold bought (grams)"
-          hint="Priced per gram on the start date."
+          label={tr("SavingsControls.goldBoughtGrams")}
+          hint={tr("SavingsControls.pricedPerGramOnThe")}
           value={formValues.goldGrams}
           error={formErrors.goldGrams}
           inputMode="decimal"
           disabled={isRunning}
           onChange={(event) => onChangeValues({ goldGrams: event.target.value })}
-        />
-        <FormTextField
+        /><FormTextField
           idPrefix="savings"
           fieldName="inrSavingsAmount"
-          label={`INR savings (${RUPEE_SYMBOL})`}
-          hint="Empty uses the cost of the gold, for a like-for-like test."
+          label={tr("SavingsControls.inrSavings", [RUPEE_SYMBOL])}
+          hint={tr("SavingsControls.emptyUsesTheCostOf")}
           value={formValues.inrSavingsAmount}
           error={formErrors.inrSavingsAmount}
           inputMode="decimal"
-          placeholder="Same as the gold's cost"
+          placeholder={tr("SavingsControls.sameAsTheGoldS")}
           disabled={isRunning}
           onChange={(event) => onChangeValues({ inrSavingsAmount: event.target.value })}
-        />
-        <FormTextField
+        /><FormTextField
           idPrefix="savings"
           fieldName="annualInterestRatePct"
-          label="Interest rate (% a year)"
-          hint="One flat rate for the whole period."
+          label={tr("SavingsControls.interestRateAYear")}
+          hint={tr("common.oneFlatRateForThe")}
           value={formValues.annualInterestRatePct}
           error={formErrors.annualInterestRatePct}
           inputMode="decimal"
           disabled={isRunning}
           onChange={(event) => onChangeValues({ annualInterestRatePct: event.target.value })}
-        />
-      </div>
-
-      <div className="savings-form-options">
-        <RatePresetPicker
+        /></div><div className="savings-form-options"><RatePresetPicker
           currentRateText={formValues.annualInterestRatePct}
           onPick={(ratePct) => onChangeValues({ annualInterestRatePct: String(ratePct) })}
           disabled={isRunning}
-        />
-        <ChoiceGroup
-          label="Interest added"
+        /><ChoiceGroup
+          label={tr("SavingsControls.interestAdded")}
           options={COMPOUNDING_OPTIONS}
           value={formValues.compounding}
           onChange={(compounding) => onChangeValues({ compounding })}
           disabled={isRunning}
-        />
-      </div>
-
-      <div className="savings-form-footer">
-        <DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} />
-        <button type="submit" className="primary-button" disabled={isRunning}>
-          {isRunning ? "Comparing…" : "Compare savings"}
-        </button>
-      </div>
-    </form>
+        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}>{tv(isRunning ? "Comparing…" : "Compare savings")}</button></div></form>
   );
 }

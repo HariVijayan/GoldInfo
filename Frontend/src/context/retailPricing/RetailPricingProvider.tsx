@@ -8,6 +8,7 @@ import {
 import type { PriceView } from "../../types/shared/retailPricingTypes";
 import { isValidRetailChargePct } from "../../utils/shared/retailChargeInput";
 import { RetailPricingContext } from "./retailPricingContext";
+import { useLanguage } from "../../i18n/translate";
 
 /** Storage can be blocked or full. A failure only costs persistence. */
 function readStoredValue(storageKey: string): string | null {
@@ -39,6 +40,7 @@ function loadInitialPriceView(): PriceView {
 }
 
 export function RetailPricingProvider({ children }: { children: ReactNode }) {
+  useLanguage();
   const [retailChargePct, setRetailChargePct] = useState(loadInitialRetailChargePct);
   const [priceView, setPriceViewState] = useState(loadInitialPriceView);
 
