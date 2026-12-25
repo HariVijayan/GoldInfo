@@ -6,6 +6,7 @@ import type { ToneBarDatum } from "../../types/shared/chartTypes";
 import { formatPercent } from "../../utils/shared/formatters";
 import { ChartEmptyMessage, ChartPanel } from "../common/ChartParts";
 import { ToneBarChart } from "../common/ToneBarChart";
+import { tr, useLanguage } from "../../i18n/translate";
 
 const formatOnePercentAxis = (tickValue: number) => `${tickValue.toFixed(1)}%`;
 
@@ -17,23 +18,22 @@ type PeriodChangesPanelProps = {
 
 /** Expected change in each week, month, or year of the forecast. */
 export function PeriodChangesPanel({ seriesOption, granularity, bars }: PeriodChangesPanelProps) {
+  useLanguage();
   return (
     <ChartPanel
-      title={`Expected change each ${granularity}`}
-      subtitle={`${seriesOption.shortLabel}. Green bars rise, red bars fall.`}
-    >
-      {bars.length > 0 ? (
+      title={tr("PeriodChangesPanel.expectedChangeEach", [granularity])}
+      subtitle={tr("PeriodChangesPanel.greenBarsRiseRedBars", [seriesOption.shortLabel])}
+    >{bars.length > 0 ? (
         <ToneBarChart
           bars={bars}
           seriesName="Expected change"
           formatValue={formatPercent}
           formatAxisValue={formatOnePercentAxis}
           height={230}
-          ariaLabel={`Bar chart of the expected change each ${granularity} for ${seriesOption.label}`}
+          ariaLabel={tr("PeriodChangesPanel.barChartOfTheExpected", [granularity, seriesOption.label])}
         />
       ) : (
-        <ChartEmptyMessage message="The forecast is too short to split into periods." />
-      )}
-    </ChartPanel>
+        <ChartEmptyMessage message={tr("PeriodChangesPanel.theForecastIsTooShort")} />
+      )}</ChartPanel>
   );
 }

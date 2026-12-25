@@ -6,6 +6,7 @@ import { Fragment, useState } from "react";
 import type { ArtifactFile, RunDetailItem } from "../../types/shared/artifactTypes";
 import { downloadArtifactFile, formatFileSize } from "../../utils/shared/artifactFiles";
 import { CollapsiblePanel } from "./CollapsiblePanel";
+import { tr, tv, trx, useLanguage } from "../../i18n/translate";
 
 type DetailsTab = "files" | "run-details";
 
@@ -18,6 +19,7 @@ type MetadataPanelProps = {
 };
 
 export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }: MetadataPanelProps) {
+  useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState<DetailsTab>("files");
   const visibleTab: DetailsTab = runDetails ? activeTab : "files";
@@ -29,13 +31,11 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
   return (
     <CollapsiblePanel
       panelId={panelId}
-      title="Metadata"
-      summary={isRunning ? `${fileCountLabel} so far` : fileCountLabel}
+      title={tr("MetadataPanel.metadata")}
+      summary={isRunning ? tr("MetadataPanel.soFar", [fileCountLabel]) : fileCountLabel}
       isExpanded={isExpanded}
       onToggle={() => setIsExpanded((wasExpanded) => !wasExpanded)}
-    >
-      <div className="tab-list" role="tablist" aria-label="Metadata sections">
-        <button
+    ><div className="tab-list" role="tablist" aria-label={tr("MetadataPanel.metadataSections")}><button
           type="button"
           role="tab"
           id={`${panelId}-tab-files`}
@@ -43,10 +43,7 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
           aria-controls={`${panelId}-panel-files`}
           className="tab-button"
           onClick={() => setActiveTab("files")}
-        >
-          Files ({artifactFiles.length})
-        </button>
-        {runDetails && (
+        >{trx("MetadataPanel.files", [tv(artifactFiles.length)])}</button>{runDetails && (
           <button
             type="button"
             role="tab"
@@ -55,61 +52,24 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
             aria-controls={`${panelId}-panel-run-details`}
             className="tab-button"
             onClick={() => setActiveTab("run-details")}
-          >
-            Run details
-          </button>
-        )}
-      </div>
-
-      {visibleTab === "files" && (
-        <div role="tabpanel" id={`${panelId}-panel-files`} aria-labelledby={`${panelId}-tab-files`}>
-          <p className="tab-intro">
-            The data behind the results. Download any file to inspect it in a spreadsheet or text
-            editor.
-            {isRunning && " More files appear as the agent works."}
-          </p>
-
-          <ul className="file-list">
-            {artifactFiles.map((artifactFile) => (
-              <li key={artifactFile.filename} className="file-row">
-                <div className="file-info">
-                  <span className="file-name">{artifactFile.filename}</span>
-                  <span className="file-description">{artifactFile.description}</span>
-                  <small>
-                    {artifactFile.row_count !== null && `${artifactFile.row_count} rows, `}
-                    {formatFileSize(artifactFile)}
-                  </small>
-                </div>
-                <button
+          >{tr("MetadataPanel.runDetails")}</button>
+        )}</div>{visibleTab === "files" && (
+        <div role="tabpanel" id={`${panelId}-panel-files`} aria-labelledby={`${panelId}-tab-files`}><p className="tab-intro">{trx("MetadataPanel.theDataBehindTheResults", [tv(isRunning && " More files appear as the agent works.")])}</p><ul className="file-list">{artifactFiles.map((artifactFile) => (
+              <li key={artifactFile.filename} className="file-row"><div className="file-info"><span className="file-name">{tv(artifactFile.filename)}</span><span className="file-description">{tv(artifactFile.description)}</span><small>{tv(artifactFile.row_count !== null && `${artifactFile.row_count} rows, `)}{tv(formatFileSize(artifactFile))}</small></div><button
                   type="button"
                   className="secondary-button file-download-button"
                   onClick={() => downloadArtifactFile(artifactFile)}
-                  aria-label={`Download ${artifactFile.filename}`}
-                >
-                  Download
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {visibleTab === "run-details" && runDetails && (
+                  aria-label={tr("MetadataPanel.download", [artifactFile.filename])}
+                >{tr("MetadataPanel.download2")}</button></li>
+            ))}</ul></div>
+      )}{visibleTab === "run-details" && runDetails && (
         <div
           role="tabpanel"
           id={`${panelId}-panel-run-details`}
           aria-labelledby={`${panelId}-tab-run-details`}
-        >
-          <dl className="details-list">
-            {runDetails.map((detailItem) => (
-              <Fragment key={detailItem.label}>
-                <dt>{detailItem.label}</dt>
-                <dd>{detailItem.value}</dd>
-              </Fragment>
-            ))}
-          </dl>
-        </div>
-      )}
-    </CollapsiblePanel>
+        ><dl className="details-list">{runDetails.map((detailItem) => (
+              <Fragment key={detailItem.label}><dt>{tv(detailItem.label)}</dt><dd>{tv(detailItem.value)}</dd></Fragment>
+            ))}</dl></div>
+      )}</CollapsiblePanel>
   );
 }

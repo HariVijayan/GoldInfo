@@ -131,7 +131,7 @@ Real environment variables win over the file, and the file wins over the built-i
 
 ## Trend analysis
 
-`POST /api/trend` and `/api/trend/stream`: `period` or `start_date`/`end_date`, optional `spike_threshold_pct`, `fall_threshold_pct` (above 0), `selection` (`largest`, `latest`, `earliest`), `limit` (1 to 25, applied to spikes and falls separately), `model`, `ai_overview_enabled`.
+`POST /api/trend` and `/api/trend/stream`: `period` or `start_date`/`end_date`, optional `spike_threshold_pct`, `fall_threshold_pct` (0.5 to 50), `selection` (`largest`, `latest`, `earliest`), `limit` (1 to 25, applied to spikes and falls separately), `model`, `ai_overview_enabled`.
 
 1. INR-per-gram prices are smoothed with a rolling average. A trend ends when the average turns back by `APP_TREND_REVERSAL_RATIO` of the threshold.
 2. The turn is snapped to the real high or low (the inference date). A trend that has not turned yet is not reported.

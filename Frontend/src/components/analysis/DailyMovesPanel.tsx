@@ -8,21 +8,20 @@ import { formatShare } from "../../utils/shared/formatters";
 import { ChartEmptyMessage, ChartPanel, ChartPanelSection } from "../common/ChartParts";
 import { ShareDonutChart } from "../common/ShareDonutChart";
 import { ToneBarChart } from "../common/ToneBarChart";
+import { tr, useLanguage } from "../../i18n/translate";
 
 type DailyMovesPanelProps = { model: AnalysisDashboardModel; scope: AnalysisChartScope };
 
 /** How daily changes are spread, and how many days rose or fell. */
 export function DailyMovesPanel({ model, scope }: DailyMovesPanelProps) {
+  useLanguage();
   const { directionCounts } = model;
 
   return (
-    <ChartPanel title="Daily moves" subtitle={scope.seriesAndRange}>
-      <div className="chart-panel-sections">
-        <ChartPanelSection
-          title="Spread of daily changes"
-          subtitle="How many days fell into each size of move. Most days cluster near zero."
-        >
-          {model.histogramBars.length > 0 ? (
+    <ChartPanel title={tr("DailyMovesPanel.dailyMoves")} subtitle={scope.seriesAndRange}><div className="chart-panel-sections"><ChartPanelSection
+          title={tr("DailyMovesPanel.spreadOfDailyChanges")}
+          subtitle={tr("DailyMovesPanel.howManyDaysFellInto")}
+        >{model.histogramBars.length > 0 ? (
             <ToneBarChart
               bars={model.histogramBars}
               seriesName="Days"
@@ -30,26 +29,19 @@ export function DailyMovesPanel({ model, scope }: DailyMovesPanelProps) {
               formatAxisValue={formatCountAxis}
               showZeroLine={false}
               height={220}
-              ariaLabel={`Histogram of daily percentage changes for ${scope.seriesAndRange}`}
+              ariaLabel={tr("DailyMovesPanel.histogramOfDailyPercentageChanges", [scope.seriesAndRange])}
             />
           ) : (
-            <ChartEmptyMessage message="At least 30 daily changes are needed to draw the spread. Choose a longer range." />
-          )}
-        </ChartPanelSection>
-
-        <ChartPanelSection title="Up days and down days">
-          <ShareDonutChart
+            <ChartEmptyMessage message={tr("DailyMovesPanel.atLeast30DailyChanges")} />
+          )}</ChartPanelSection><ChartPanelSection title={tr("DailyMovesPanel.upDaysAndDownDays")}><ShareDonutChart
             slices={[
-              { label: "Rose", value: directionCounts.up, colorVariable: "var(--color-positive)" },
-              { label: "Fell", value: directionCounts.down, colorVariable: "var(--color-negative)" },
-              { label: "Unchanged", value: directionCounts.flat, colorVariable: "var(--color-ink-muted)" },
+              { label: tr("common.rose"), value: directionCounts.up, colorVariable: "var(--color-positive)" },
+              { label: tr("common.fell"), value: directionCounts.down, colorVariable: "var(--color-negative)" },
+              { label: tr("DailyMovesPanel.unchanged"), value: directionCounts.flat, colorVariable: "var(--color-ink-muted)" },
             ]}
             centerValue={formatShare(model.statistics.upDayShare, 0)}
             centerCaption="rose"
-            ariaLabel={`Donut chart: ${directionCounts.up} days rose, ${directionCounts.down} fell and ${directionCounts.flat} were unchanged`}
-          />
-        </ChartPanelSection>
-      </div>
-    </ChartPanel>
+            ariaLabel={tr("DailyMovesPanel.donutChartDaysRoseFell", [directionCounts.up, directionCounts.down, directionCounts.flat])}
+          /></ChartPanelSection></div></ChartPanel>
   );
 }

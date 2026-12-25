@@ -7,6 +7,7 @@ import { calculateNiceAxis } from "../../utils/forecast/forecastChartData";
 import { calculateSpanInDays, createDateTickFormatter, formatLongDate } from "../../utils/shared/chartDates";
 import { formatPercent } from "../../utils/shared/formatters";
 import { ChartLegend, LineValueTooltip } from "./ChartParts";
+import { tv, useLanguage } from "../../i18n/translate";
 
 type IndexedComparisonChartProps = {
   /** All three series rebased so the first point is 100. */
@@ -25,6 +26,7 @@ export function IndexedComparisonChart({
   ariaLabel,
   height = 280,
 }: IndexedComparisonChartProps) {
+  useLanguage();
   const yAxis = useMemo(
     () =>
       calculateNiceAxis(
@@ -42,18 +44,13 @@ export function IndexedComparisonChart({
   );
 
   return (
-    <div className="chart-frame" role="img" aria-label={ariaLabel}>
-      <ResponsiveContainer width="100%" height={height}>
-        <LineChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
+    <div className="chart-frame" role="img" aria-label={tv(ariaLabel)}><ResponsiveContainer width="100%" height={height}><LineChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} /><XAxis
             dataKey="date"
             tickFormatter={formatDateTick}
             minTickGap={56}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <YAxis
+          /><YAxis
             domain={yAxis.domain}
             ticks={yAxis.ticks}
             allowDataOverflow
@@ -61,17 +58,14 @@ export function IndexedComparisonChart({
             tickFormatter={(tickValue: number) => tickValue.toFixed(0)}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <Tooltip
+          /><Tooltip
             content={
               <LineValueTooltip
                 formatLabel={formatLongDate}
                 formatValue={(value) => `${value.toFixed(1)} (${formatPercent(value - 100)})`}
               />
             }
-          />
-          <ReferenceLine y={100} stroke="var(--color-ink-muted)" strokeDasharray="2 4" />
-          {markerDate && (
+          /><ReferenceLine y={100} stroke="var(--color-ink-muted)" strokeDasharray="2 4" />{markerDate && (
             <ReferenceLine
               x={markerDate}
               stroke="var(--color-ink-muted)"
@@ -83,8 +77,7 @@ export function IndexedComparisonChart({
                 fontSize: 11,
               }}
             />
-          )}
-          {PRICE_SERIES_OPTIONS.map((seriesOption) => (
+          )}{PRICE_SERIES_OPTIONS.map((seriesOption) => (
             <Line
               key={seriesOption.key}
               dataKey={seriesOption.key}
@@ -94,17 +87,12 @@ export function IndexedComparisonChart({
               dot={false}
               isAnimationActive={false}
             />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
-
-      <ChartLegend
+          ))}</LineChart></ResponsiveContainer><ChartLegend
         items={PRICE_SERIES_OPTIONS.map((seriesOption) => ({
           label: seriesOption.shortLabel,
           colorVariable: seriesOption.colorVariable,
           variant: "line",
         }))}
-      />
-    </div>
+      /></div>
   );
 }

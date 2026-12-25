@@ -1,0 +1,35 @@
+/* Frosted glass: the app stays visible, blurred, behind the notice. */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+}
+.overlay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, white 45%, var(--color-border));
+  border-radius: 16px;
+  /* Opaque where color-mix or blur is missing. */
+  background: var(--color-panel);
+  background: color-mix(in srgb, var(--color-panel) 80%, transparent);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.25);
+}
+.overlay-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.overlay-header h2 { margin: 0; color: var(--color-gold); font-family: var(--font-display); font-size: 1.8rem; }
+.overlay-body { overflow-y: auto; line-height: 1.6; }
+.overlay-body ul { margin: 8px 0 0; padding-left: 20px; }
+.overlay-body li { margin-bottom: 8px; }
+.overlay-card .primary-button { align-self: center; }
+.language-select { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--color-ink-muted); }
+.language-select select { padding: 6px 10px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-panel); color: var(--color-ink); font: inherit; font-size: 0.95rem; }
+.overlay-card:focus { outline: none; }

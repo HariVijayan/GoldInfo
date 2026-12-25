@@ -45,6 +45,8 @@ from main.services.trend.trend_overview import build_trend_overview_facts, build
 
 logger = logging.getLogger("app.trend")
 
+MINIMUM_THRESHOLD_PCT = 0.5
+MAXIMUM_THRESHOLD_PCT = 50.0
 SELECTION_LARGEST = "largest"
 SELECTION_LATEST = "latest"
 SELECTION_EARLIEST = "earliest"
@@ -320,8 +322,10 @@ def run_trend_analysis(
         limit=settings.trend_default_limit if limit is None else limit,
     )
     for name in ("spike_threshold_pct", "fall_threshold_pct"):
-        if not 0 < getattr(options, name) < float("inf"):
-            raise InputValidationError(f"{name} must be above 0.", field=name)
+        if not MINIMUM_THRESHOLD_PCT <= getattr(options, name) <= MAXIMUM_THRESHOLD_PCT:
+            raise InputValidationError(
+                f"{name} must be between {MINIMUM_THRESHOLD_PCT:g} and {MAXIMUM_THRESHOLD_PCT:g}.", field=name
+            )
     if options.selection not in SUPPORTED_SELECTIONS:
         raise InputValidationError(
             f"selection must be one of {', '.join(SUPPORTED_SELECTIONS)}.", field="selection"

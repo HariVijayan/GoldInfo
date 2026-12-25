@@ -12,6 +12,7 @@ import { calculateSpanInDays, createDateTickFormatter, formatLongDate } from "..
 import { createAxisTickFormatter, formatSeriesValue } from "../../utils/shared/formatters";
 import { ChartLegend } from "../common/ChartParts";
 import { ChoiceGroup } from "../common/FormControls";
+import { tv, tr, trx, useLanguage } from "../../i18n/translate";
 
 type ForecastMainChartPanelProps = {
   seriesOption: PriceSeriesOption;
@@ -33,33 +34,19 @@ export function ForecastMainChartPanel({
   onSelectHistoryWeeks,
   footnote,
 }: ForecastMainChartPanelProps) {
+  useLanguage();
   return (
-    <section className="panel chart-panel span-both" aria-label={seriesOption.label}>
-      <header className="chart-panel-header">
-        <div className="chart-panel-titles">
-          <h2>{seriesOption.label}</h2>
-        </div>
-        <ChoiceGroup
-          ariaLabel="History shown"
+    <section className="panel chart-panel span-both" aria-label={tv(seriesOption.label)}><header className="chart-panel-header"><div className="chart-panel-titles"><h2>{tv(seriesOption.label)}</h2></div><ChoiceGroup
+          ariaLabel={tr("ForecastMainChartPanel.historyShown")}
           options={HISTORY_OPTIONS}
           value={historyWeeksShown}
           onChange={onSelectHistoryWeeks}
-        />
-      </header>
-
-      <ForecastChart
+        /></header><ForecastChart
         chartPoints={chartModel.chartPoints}
         lastHistoryDate={chartModel.lastHistoryDate}
         seriesOption={seriesOption}
         intervalPercent={intervalPercent}
-      />
-
-      <p className="chart-footnote">
-        {footnote.steps} {footnote.frequency} points from {formatLongDate(footnote.startDate)} to{" "}
-        {formatLongDate(footnote.endDate)}, trained on {footnote.observationsUsed} {footnote.frequency} observations (
-        {formatLongDate(footnote.historyStart)} onward).
-      </p>
-    </section>
+      /><p className="chart-footnote">{trx("ForecastMainChartPanel.pointsFromToTrainedOn", [tv(footnote.steps), tv(footnote.frequency), tv(formatLongDate(footnote.startDate)), tv(formatLongDate(footnote.endDate)), tv(footnote.observationsUsed), tv(footnote.frequency), tv(formatLongDate(footnote.historyStart))])}</p></section>
   );
 }
 
@@ -78,6 +65,7 @@ type ForecastTooltipProps = {
 };
 
 function ForecastTooltip({ active, payload, seriesOption, intervalPercent }: ForecastTooltipProps) {
+  useLanguage();
   if (!active || !payload || payload.length === 0) return null;
 
   const chartPoint = payload[0].payload;
@@ -85,28 +73,13 @@ function ForecastTooltip({ active, payload, seriesOption, intervalPercent }: For
     chartPoint.forecastValue !== undefined && chartPoint.historyValue === undefined;
 
   return (
-    <div className="chart-tooltip">
-      <p className="chart-tooltip-date">{formatLongDate(chartPoint.date)}</p>
-      {isForecastPoint ? (
-        <>
-          <p>
-            Forecast: <strong>{formatSeriesValue(seriesOption, chartPoint.forecastValue)}</strong>{" "}
-            {seriesOption.unitDescription}
-          </p>
-          {chartPoint.band && (
-            <small>
-              {intervalPercent}% range: {formatSeriesValue(seriesOption, chartPoint.band[0])} to{" "}
-              {formatSeriesValue(seriesOption, chartPoint.band[1])}
-            </small>
-          )}
-        </>
+    <div className="chart-tooltip"><p className="chart-tooltip-date">{tv(formatLongDate(chartPoint.date))}</p>{isForecastPoint ? (
+        <><p>{trx("ForecastMainChartPanel.forecast", [<strong>{tv(formatSeriesValue(seriesOption, chartPoint.forecastValue))}</strong>, tv(seriesOption.unitDescription)])}</p>{chartPoint.band && (
+            <small>{trx("ForecastMainChartPanel.rangeTo", [tv(intervalPercent), tv(formatSeriesValue(seriesOption, chartPoint.band[0])), tv(formatSeriesValue(seriesOption, chartPoint.band[1]))])}</small>
+          )}</>
       ) : (
-        <p>
-          Actual: <strong>{formatSeriesValue(seriesOption, chartPoint.historyValue)}</strong>{" "}
-          {seriesOption.unitDescription}
-        </p>
-      )}
-    </div>
+        <p>{trx("ForecastMainChartPanel.actual", [<strong>{tv(formatSeriesValue(seriesOption, chartPoint.historyValue))}</strong>, tv(seriesOption.unitDescription)])}</p>
+      )}</div>
   );
 }
 
@@ -116,6 +89,7 @@ function ForecastChart({
   seriesOption,
   intervalPercent,
 }: ForecastChartProps) {
+  useLanguage();
   const yAxis = useMemo(() => calculateForecastChartAxis(chartPoints), [chartPoints]);
   const formatAxisTick = useMemo(
     () => createAxisTickFormatter(yAxis.tickStep, seriesOption.valuePrefix),
@@ -135,19 +109,14 @@ function ForecastChart({
     <div
       className="chart-frame"
       role="img"
-      aria-label={`Line chart of ${seriesOption.label}: actual prices and forecast with an ${intervalPercent} percent range`}
-    >
-      <ResponsiveContainer width="100%" height={340}>
-        <ComposedChart data={chartPoints} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
+      aria-label={tr("ForecastMainChartPanel.lineChartOfActualPrices", [seriesOption.label, intervalPercent])}
+    ><ResponsiveContainer width="100%" height={340}><ComposedChart data={chartPoints} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} /><XAxis
             dataKey="date"
             tickFormatter={formatDateTick}
             minTickGap={56}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 12 }}
             stroke="var(--color-border)"
-          />
-          <YAxis
+          /><YAxis
             domain={yAxis.domain}
             ticks={yAxis.ticks}
             allowDataOverflow
@@ -155,49 +124,39 @@ function ForecastChart({
             tickFormatter={formatAxisTick}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 12 }}
             stroke="var(--color-border)"
-          />
-          <Tooltip
+          /><Tooltip
             content={<ForecastTooltip seriesOption={seriesOption} intervalPercent={intervalPercent} />}
-          />
-          <Area
+          /><Area
             dataKey="band"
             stroke="none"
             fill="var(--color-gold)"
             fillOpacity={0.2}
             isAnimationActive={false}
             activeDot={false}
-          />
-          <ReferenceLine
+          /><ReferenceLine
             x={lastHistoryDate}
             stroke="var(--color-ink-muted)"
             strokeDasharray="2 4"
-            label={{ value: "Latest data", position: "insideTopLeft", fill: "var(--color-ink-muted)", fontSize: 12 }}
-          />
-          <Line
+            label={{ value: tr("ForecastMainChartPanel.latestData"), position: "insideTopLeft", fill: "var(--color-ink-muted)", fontSize: 12 }}
+          /><Line
             dataKey="historyValue"
             stroke="var(--color-ink)"
             strokeWidth={2}
             dot={false}
             isAnimationActive={false}
-          />
-          <Line
+          /><Line
             dataKey="forecastValue"
             stroke="var(--color-gold)"
             strokeWidth={2.5}
             strokeDasharray="6 4"
             dot={false}
             isAnimationActive={false}
-          />
-        </ComposedChart>
-      </ResponsiveContainer>
-
-      <ChartLegend
+          /></ComposedChart></ResponsiveContainer><ChartLegend
         items={[
-          { label: "Actual", colorVariable: "var(--color-ink)", variant: "line" },
-          { label: "Forecast", colorVariable: "var(--color-gold)", variant: "dashed" },
-          { label: `${intervalPercent}% range`, colorVariable: "var(--color-gold)", variant: "band" },
+          { label: tr("ForecastMainChartPanel.actual2"), colorVariable: "var(--color-ink)", variant: "line" },
+          { label: tr("tabs.forecast"), colorVariable: "var(--color-gold)", variant: "dashed" },
+          { label: tr("ForecastMainChartPanel.range", [intervalPercent]), colorVariable: "var(--color-gold)", variant: "band" },
         ]}
-      />
-    </div>
+      /></div>
   );
 }

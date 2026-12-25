@@ -8,44 +8,35 @@ import { ProcedurePanel } from "../components/common/ProcedurePanel";
 import { useForecastRun } from "../hooks/forecast/useForecastRun";
 import { useCollapseWhenResultArrives } from "../hooks/shared/useCollapseWhenResultArrives";
 import { buildForecastRunDetails } from "../utils/forecast/forecastRunDetails";
+import { tr, useLanguage } from "../i18n/translate";
 
 /** The Forecast tab: procedure, inputs, agent progress, then the result. */
 function ForecastView() {
+  useLanguage();
   const forecast = useForecastRun();
   const { run, displayedResult } = forecast;
   const procedure = useCollapseWhenResultArrives(run.status === "success");
 
   return (
-    <ErrorBoundary sectionName="Forecast">
-      <ProcedurePanel featureId="forecast" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} />
-
-      <ForecastControls
+    <ErrorBoundary sectionName={tr("tabs.forecast")}><ProcedurePanel featureId="forecast" isExpanded={procedure.isExpanded} onToggle={procedure.toggle} /><ForecastControls
         horizonWeeks={forecast.horizonWeeks}
         onSelectHorizon={forecast.setHorizonWeeks}
         frequency={forecast.frequency}
         onSelectFrequency={forecast.setFrequency}
         isRunning={run.isRunning}
         onGenerate={forecast.runForecast}
-      />
-
-      <AgentProgressPanel featureId="forecast" agentEvents={run.agentEvents} runStatus={run.status} />
-
-      {run.isRunning && (
+      /><AgentProgressPanel featureId="forecast" agentEvents={run.agentEvents} runStatus={run.status} />{run.isRunning && (
         <LoadingPanel
-          title="Building the forecast"
+          title={tr("ForecastView.buildingTheForecast")}
           message={
             forecast.aiOverviewEnabled
-              ? "Training the models on the full price history, then writing the AI Overview if a model is available. This can take a few seconds, longer with a larger model."
-              : "Training the models on the full price history. This usually takes a few seconds."
+              ? tr("ForecastView.trainingTheModelsOnThe")
+              : tr("ForecastView.trainingTheModelsOnThe2")
           }
         />
-      )}
-
-      {run.status === "error" && (
-        <ErrorPanel title="Forecast failed" message={run.errorMessage} onRetry={forecast.runForecast} />
-      )}
-
-      {run.status === "success" && displayedResult && (
+      )}{run.status === "error" && (
+        <ErrorPanel title={tr("ForecastView.forecastFailed")} message={run.errorMessage} onRetry={forecast.runForecast} />
+      )}{run.status === "success" && displayedResult && (
         <ForecastDashboard
           forecastResult={displayedResult}
           selectedSeriesKey={forecast.selectedSeriesKey}
@@ -53,17 +44,14 @@ function ForecastView() {
           historyWeeksShown={forecast.historyWeeksShown}
           onSelectHistoryWeeks={forecast.setHistoryWeeksShown}
         />
-      )}
-
-      {run.artifactFiles.length > 0 && (
+      )}{run.artifactFiles.length > 0 && (
         <MetadataPanel
           panelId="forecast-metadata"
           artifactFiles={run.artifactFiles}
           runDetails={run.result ? buildForecastRunDetails(run.result) : null}
           isRunning={run.isRunning}
         />
-      )}
-    </ErrorBoundary>
+      )}</ErrorBoundary>
   );
 }
 

@@ -17,6 +17,8 @@ from main.services.analysis.analysis_service import SUPPORTED_HISTORY_PERIODS
 from main.services.shared.run_progress import ProgressHandler
 from main.core.config.settings import MAXIMUM_TREND_LIMIT
 from main.services.trend.trend_service import (
+    MAXIMUM_THRESHOLD_PCT,
+    MINIMUM_THRESHOLD_PCT,
     SELECTION_LARGEST,
     SUPPORTED_SELECTIONS,
     run_trend_analysis,
@@ -34,8 +36,8 @@ class TrendRequest(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
     # None selects the server defaults.
-    spike_threshold_pct: float | None = Field(default=None, gt=0, allow_inf_nan=False)
-    fall_threshold_pct: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    spike_threshold_pct: float | None = Field(default=None, ge=MINIMUM_THRESHOLD_PCT, le=MAXIMUM_THRESHOLD_PCT, allow_inf_nan=False)
+    fall_threshold_pct: float | None = Field(default=None, ge=MINIMUM_THRESHOLD_PCT, le=MAXIMUM_THRESHOLD_PCT, allow_inf_nan=False)
     selection: Literal[SUPPORTED_SELECTIONS] = SELECTION_LARGEST  # type: ignore[valid-type]
     limit: int | None = Field(default=None, ge=1, le=MAXIMUM_TREND_LIMIT)
     model: str | None = model_id_field()

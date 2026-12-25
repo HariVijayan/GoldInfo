@@ -14,52 +14,43 @@ import { calculateNiceAxis } from "../../utils/forecast/forecastChartData";
 import { calculateSpanInDays, createDateTickFormatter, formatLongDate } from "../../utils/shared/chartDates";
 import { createAxisTickFormatter, formatSeriesValue } from "../../utils/shared/formatters";
 import { ChartLegend, ChartPanel, LineValueTooltip } from "../common/ChartParts";
+import { tv, trx, tr, useLanguage } from "../../i18n/translate";
 
 type PriceHistoryPanelProps = { model: AnalysisDashboardModel; scope: AnalysisChartScope };
 
 /** The main price chart, with switches for the two moving averages. */
 export function PriceHistoryPanel({ model, scope }: PriceHistoryPanelProps) {
+  useLanguage();
   const [showShortAverage, setShowShortAverage] = useState(true);
   const [showLongAverage, setShowLongAverage] = useState(false);
 
   const priceToggles = (
-    <div className="toggle-group">
-      <label className="toggle-option">
-        <input
+    <div className="toggle-group"><label className="toggle-option">{trx("PriceHistoryPanel.dayAverage", [<input
           type="checkbox"
           checked={showShortAverage && model.hasShortAverage}
           disabled={!model.hasShortAverage}
           onChange={(changeEvent) => setShowShortAverage(changeEvent.target.checked)}
-        />
-        {SHORT_MOVING_AVERAGE_WINDOW}-day average
-      </label>
-      <label className="toggle-option">
-        <input
+        />, tv(SHORT_MOVING_AVERAGE_WINDOW)])}</label><label className="toggle-option">{trx("PriceHistoryPanel.dayAverage", [<input
           type="checkbox"
           checked={showLongAverage && model.hasLongAverage}
           disabled={!model.hasLongAverage}
           onChange={(changeEvent) => setShowLongAverage(changeEvent.target.checked)}
-        />
-        {LONG_MOVING_AVERAGE_WINDOW}-day average
-      </label>
-    </div>
+        />, tv(LONG_MOVING_AVERAGE_WINDOW)])}</label></div>
   );
 
   return (
     <ChartPanel
       title={scope.seriesOption.label}
-      subtitle={`Daily closing price over ${scope.rangePhrase}.`}
+      subtitle={tr("PriceHistoryPanel.dailyClosingPriceOver", [scope.rangePhrase])}
       controls={priceToggles}
-    >
-      <PriceHistoryChart
+    ><PriceHistoryChart
         chartPoints={model.priceChartPoints}
         seriesOption={scope.seriesOption}
         windowHigh={model.windowHigh}
         windowLow={model.windowLow}
         showShortAverage={showShortAverage && model.hasShortAverage}
         showLongAverage={showLongAverage && model.hasLongAverage}
-      />
-    </ChartPanel>
+      /></ChartPanel>
   );
 }
 
@@ -80,6 +71,7 @@ function PriceHistoryChart({
   showShortAverage,
   showLongAverage,
 }: PriceHistoryChartProps) {
+  useLanguage();
   const yAxis = useMemo(
     () =>
       calculateNiceAxis(
@@ -120,22 +112,17 @@ function PriceHistoryChart({
     <div
       className="chart-frame"
       role="img"
-      aria-label={`Line chart of ${seriesOption.label}, from a high of ${formatSeriesValue(
+      aria-label={tr("PriceHistoryPanel.lineChartOfFromA", [seriesOption.label, formatSeriesValue(
         seriesOption,
         windowHigh
-      )} to a low of ${formatSeriesValue(seriesOption, windowLow)}`}
-    >
-      <ResponsiveContainer width="100%" height={340}>
-        <ComposedChart data={chartPoints} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
+      ), formatSeriesValue(seriesOption, windowLow)])}
+    ><ResponsiveContainer width="100%" height={340}><ComposedChart data={chartPoints} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} /><XAxis
             dataKey="date"
             tickFormatter={formatDateTick}
             minTickGap={56}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 12 }}
             stroke="var(--color-border)"
-          />
-          <YAxis
+          /><YAxis
             domain={yAxis.domain}
             ticks={yAxis.ticks}
             allowDataOverflow
@@ -143,38 +130,34 @@ function PriceHistoryChart({
             tickFormatter={formatAxisTick}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 12 }}
             stroke="var(--color-border)"
-          />
-          <Tooltip
+          /><Tooltip
             content={
               <LineValueTooltip
                 formatLabel={formatLongDate}
                 formatValue={(value) => formatSeriesValue(seriesOption, value)}
               />
             }
-          />
-          <ReferenceLine
+          /><ReferenceLine
             y={windowHigh}
             stroke="var(--color-positive)"
             strokeDasharray="2 4"
             strokeOpacity={0.7}
             label={{
-              value: `High ${formatSeriesValue(seriesOption, windowHigh)}`,
+              value: tr("PriceHistoryPanel.high", [formatSeriesValue(seriesOption, windowHigh)]),
               position: `insideTop${labelSides.high}`,
               ...referenceLabelStyle,
             }}
-          />
-          <ReferenceLine
+          /><ReferenceLine
             y={windowLow}
             stroke="var(--color-negative)"
             strokeDasharray="2 4"
             strokeOpacity={0.7}
             label={{
-              value: `Low ${formatSeriesValue(seriesOption, windowLow)}`,
+              value: tr("PriceHistoryPanel.low", [formatSeriesValue(seriesOption, windowLow)]),
               position: `insideBottom${labelSides.low}`,
               ...referenceLabelStyle,
             }}
-          />
-          <Area
+          /><Area
             type="monotone"
             dataKey="price"
             name={PRICE_NAME}
@@ -184,8 +167,7 @@ function PriceHistoryChart({
             fillOpacity={0.14}
             dot={false}
             isAnimationActive={false}
-          />
-          {showShortAverage && (
+          />{showShortAverage && (
             <Line
               dataKey="shortAverage"
               name={SHORT_AVERAGE_NAME}
@@ -196,8 +178,7 @@ function PriceHistoryChart({
               connectNulls={false}
               isAnimationActive={false}
             />
-          )}
-          {showLongAverage && (
+          )}{showLongAverage && (
             <Line
               dataKey="longAverage"
               name={LONG_AVERAGE_NAME}
@@ -208,11 +189,6 @@ function PriceHistoryChart({
               connectNulls={false}
               isAnimationActive={false}
             />
-          )}
-        </ComposedChart>
-      </ResponsiveContainer>
-
-      <ChartLegend items={legendItems} />
-    </div>
+          )}</ComposedChart></ResponsiveContainer><ChartLegend items={legendItems} /></div>
   );
 }

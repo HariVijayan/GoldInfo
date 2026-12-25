@@ -6,6 +6,7 @@ import type { MonthlyFormErrors, MonthlyFormValues } from "../../types/savingsMo
 import type { SavingsDataRange } from "../../types/savingsShared/savingsSharedTypes";
 import { ChoiceGroup, FormTextField } from "../common/FormControls";
 import { DataRangeCaption, RatePresetPicker } from "../savingsShared/SavingsFormParts";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 type MonthlyControlsProps = {
   formValues: MonthlyFormValues;
@@ -29,23 +30,22 @@ export function MonthlyControls({
   isRunning,
   onSubmit,
 }: MonthlyControlsProps) {
+  useLanguage();
   const handleSubmit = (submitEvent: FormEvent) => {
     submitEvent.preventDefault();
     onSubmit();
   };
 
   return (
-    <form className="panel savings-form" aria-label="Monthly savings settings" onSubmit={handleSubmit}>
-      <div className="field-grid">
-        <FormTextField
+    <form className="panel savings-form" aria-label={tr("MonthlyControls.monthlySavingsSettings")} onSubmit={handleSubmit}><div className="field-grid"><FormTextField
           idPrefix="monthly"
           fieldName="startDate"
           type="date"
-          label="Start date"
+          label={tr("common.startDate")}
           hint={
             dataRange
-              ? `Empty uses the oldest date, ${dataRange.earliest_date}.`
-              : "Empty uses the oldest date with data."
+              ? tr("common.emptyUsesTheOldestDate", [dataRange.earliest_date])
+              : tr("common.emptyUsesTheOldestDate2")
           }
           value={formValues.startDate}
           error={formErrors.startDate}
@@ -53,59 +53,42 @@ export function MonthlyControls({
           max={dataRange?.latest_date}
           disabled={isRunning}
           onChange={(event) => onChangeValues({ startDate: event.target.value })}
-        />
-        <FormTextField
+        /><FormTextField
           idPrefix="monthly"
           fieldName="monthlyInvestmentInr"
-          label={`Monthly investment (${RUPEE_SYMBOL})`}
-          hint="The same amount goes to gold and to the RD each month."
+          label={tr("MonthlyControls.monthlyInvestment", [RUPEE_SYMBOL])}
+          hint={tr("MonthlyControls.theSameAmountGoesTo")}
           value={formValues.monthlyInvestmentInr}
           error={formErrors.monthlyInvestmentInr}
           inputMode="decimal"
           disabled={isRunning}
           onChange={(event) => onChangeValues({ monthlyInvestmentInr: event.target.value })}
-        />
-        <FormTextField
+        /><FormTextField
           idPrefix="monthly"
           fieldName="annualInterestRatePct"
-          label="RD interest rate (% a year)"
-          hint="One flat rate for the whole period."
+          label={tr("MonthlyControls.rdInterestRateAYear")}
+          hint={tr("common.oneFlatRateForThe")}
           value={formValues.annualInterestRatePct}
           error={formErrors.annualInterestRatePct}
           inputMode="decimal"
           disabled={isRunning}
           onChange={(event) => onChangeValues({ annualInterestRatePct: event.target.value })}
-        />
-      </div>
-
-      <div className="savings-form-options">
-        <RatePresetPicker
+        /></div><div className="savings-form-options"><RatePresetPicker
           currentRateText={formValues.annualInterestRatePct}
           onPick={(ratePct) => onChangeValues({ annualInterestRatePct: String(ratePct) })}
           disabled={isRunning}
-        />
-        <ChoiceGroup
-          label="RD interest added"
+        /><ChoiceGroup
+          label={tr("MonthlyControls.rdInterestAdded")}
           options={MONTHLY_COMPOUNDING_OPTIONS}
           value={formValues.compounding}
           onChange={(compounding) => onChangeValues({ compounding })}
           disabled={isRunning}
-        />
-        <ChoiceGroup
-          label="Gold bought on"
+        /><ChoiceGroup
+          label={tr("common.goldBoughtOn")}
           options={BUY_RULE_OPTIONS}
           value={formValues.buyRule}
           onChange={(buyRule) => onChangeValues({ buyRule })}
           disabled={isRunning}
-        />
-      </div>
-
-      <div className="savings-form-footer">
-        <DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} />
-        <button type="submit" className="primary-button" disabled={isRunning}>
-          {isRunning ? "Comparing…" : "Compare monthly savings"}
-        </button>
-      </div>
-    </form>
+        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}>{tv(isRunning ? "Comparing…" : "Compare monthly savings")}</button></div></form>
   );
 }

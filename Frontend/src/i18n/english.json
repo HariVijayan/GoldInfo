@@ -1,0 +1,988 @@
+{
+  "tabs": {
+    "priceAnalysis": "Price Analysis",
+    "trendAnalysis": "Trend Analysis",
+    "savingsLumpsum": "Savings (Lumpsum)",
+    "savingsMonthly": "Savings (Monthly)",
+    "forecast": "Forecast"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "The server response did not contain an analysis.",
+    "theAnalysis": "The analysis"
+  },
+  "common": {
+    "theServerResponseWasNot": "The server response was not in the expected form.",
+    "theServerResponseDidNot": "The server response did not contain a comparison.",
+    "theComparison": "The comparison",
+    "historyPeriod": "History period",
+    "analyzing": "Analyzing…",
+    "okay": "Okay",
+    "buyingSignal": "Buying signal",
+    "show": "Show",
+    "rose": "Rose",
+    "fell": "Fell",
+    "to": "{0} to {1}",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "original": "Original",
+    "retail": "Retail",
+    "aiOverview": "AI Overview",
+    "notAvailable": "Not available",
+    "tryAgain": "Try again",
+    "detail": "Detail",
+    "daily": "Daily",
+    "usdInr": "USD/INR ({0})",
+    "best": "Best",
+    "startDate": "Start date",
+    "emptyUsesTheOldestDate": "Empty uses the oldest date, {0}.",
+    "emptyUsesTheOldestDate2": "Empty uses the oldest date with data.",
+    "oneFlatRateForThe": "One flat rate for the whole period.",
+    "comparing": "Comparing…",
+    "valueOverTime": "Value over time",
+    "tooFewObservationsToDraw": "Too few observations to draw a chart.",
+    "inrSavings": "INR savings",
+    "aYear": "({0} a year)",
+    "result": "Result",
+    "retail2": " (retail, +{0}%)",
+    "keyStatistics": "Key statistics",
+    "days": "{0} days",
+    "aYearToMatchGold": "a year, to match gold",
+    "year": "Year",
+    "ahead": "Ahead",
+    "gold": "Gold",
+    "savings": "Savings",
+    "goldBoughtOn": "Gold bought on",
+    "paidIn": "Paid in",
+    "1Month": "1 month",
+    "3Months": "3 months",
+    "6Months": "6 months",
+    "1Year": "1 year",
+    "2Years": "2 years",
+    "5Years": "5 years",
+    "10Years": "10 years",
+    "good": "Good",
+    "bad": "Bad",
+    "terrible": "Terrible",
+    "3Years": "3 years",
+    "runId": "Run ID",
+    "retailCharge": "Retail charge",
+    "generatedAt": "Generated at",
+    "chooseAValidDate": "Choose a valid date.",
+    "dataBeginsOn": "Data begins on {0}.",
+    "chooseADateBefore": "Choose a date before {0}.",
+    "enterARateFrom0": "Enter a rate from 0 to {0}.",
+    "askedFor": "{0} (asked for {1})",
+    "holdingPeriod": "Holding period",
+    "marketDataFetched": "Market data fetched",
+    "savedCopy": "{0} (saved copy)",
+    "jan": "Jan",
+    "feb": "Feb",
+    "mar": "Mar",
+    "apr": "Apr",
+    "may": "May",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Oct",
+    "nov": "Nov",
+    "dec": "Dec",
+    "theFirstRunDownloadsThe": "The first run downloads the full price history, which can take a few seconds. Then the AI Overview is written if a model is available.",
+    "theFirstRunDownloadsThe2": "The first run downloads the full price history, which can take a few seconds. Later runs reuse it.",
+    "comparisonFailed": "Comparison failed"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "An unexpected error occurred."
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "The server response did not contain a forecast.",
+    "theForecast": "The forecast"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "Could not reach the {0} server. Check that the backend is running and that its address is correct.",
+    "theServerReturnedAnError": "The server returned an error (HTTP {0}).",
+    "theServerTookTooLong": "The server took too long to answer. Please try again.",
+    "theServerSentAResponse": "The server sent a response the app cannot read.",
+    "theServerReportedAFailure": "The server reported a failure.",
+    "theServerDidNotReturn": "The server did not return a readable stream."
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "The server response did not contain the available date range."
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "The server response did not contain a model list."
+  },
+  "runStream": {
+    "failed": "{0} failed.",
+    "theServerSentAnUnreadable": "The server sent an unreadable result.",
+    "endedBeforeAResultWas": "{0} ended before a result was returned. Please try again."
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "The server sent an unreadable \"{0}\" event.",
+    "theServerSentMoreData": "The server sent more data than the app accepts."
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "The server response did not contain a trend analysis.",
+    "theTrendAnalysis": "The trend analysis"
+  },
+  "App": {
+    "loading": "Loading {0}",
+    "oneMoment": "One moment."
+  },
+  "AnalysisControls": {
+    "analysisSettings": "Analysis settings",
+    "analyze": "Analyze"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{0} observations from {1} to {2}.",
+    "noPriceHistoryInThis": "No price history in this response.",
+    "charts": "Charts",
+    "theServerResponseDidNot": "The server response did not include price history, so charts are unavailable.",
+    "thisRangeHoldsFewerThan": "This range holds fewer than two observations. Choose a longer range."
+  },
+  "AnalysisHero": {
+    "latestPrice": "Latest price",
+    "latestPriceIn": "Latest {0} price in {1}, {2}",
+    "selectedDataCoversToAcross": "{0} selected. Data covers {1} to {2} across {3} observations.",
+    "tradingAtOfTheWay": "Trading at {0} of the way up its range for this period.",
+    "positionWithinHistoricalRange": "Position within historical range",
+    "low": "Low",
+    "high": "High"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} everything in between.",
+    "theChosenPeriodIsToo": "The chosen period is too short to compare today's price with an earlier average. Choose a longer period.",
+    "yourBenchmarks": "Your benchmarks",
+    "defaultBenchmarks": "Default benchmarks",
+    "whatCountsAsBestOr": "What counts as Best or Terrible?",
+    "resetToDefaults": "Reset to defaults",
+    "comparisonWithEachEarlierPeriod": "Comparison with each earlier period",
+    "vsAverage": "{0} vs average",
+    "average": "Average {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "Chart filters",
+    "timeRange": "Time range",
+    "chartRange": "Chart range: {0}",
+    "notCoveredByThePeriod": "Not covered by the period you analysed. Run a longer period to use this range."
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "Daily moves",
+    "spreadOfDailyChanges": "Spread of daily changes",
+    "howManyDaysFellInto": "How many days fell into each size of move. Most days cluster near zero.",
+    "histogramOfDailyPercentageChanges": "Histogram of daily percentage changes for {0}",
+    "atLeast30DailyChanges": "At least 30 daily changes are needed to draw the spread. Choose a longer range.",
+    "upDaysAndDownDays": "Up days and down days",
+    "unchanged": "Unchanged",
+    "donutChartDaysRoseFell": "Donut chart: {0} days rose, {1} fell and {2} were unchanged"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "Key metrics",
+    "vs": "vs {0}",
+    "annualisedTradingDays": "Annualised, {0} trading days",
+    "noDecline": "No decline",
+    "ofDays": "{0} of {1} days",
+    "statisticsFor": "Statistics for {0}"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "What moved the {0} price",
+    "everyLineStartsAt100": "Every line starts at 100 at the beginning of the range, over {0}. Gold in rupees follows gold in dollars and the exchange rate together.",
+    "lineChartComparingThePercentage": "Line chart comparing the percentage change of gold in rupees, gold in dollars and the exchange rate over {0}"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} change",
+    "greenBarsRoseRedBars": "{0}. Green bars rose, red bars fell.",
+    "barChartOfLyChange": "Bar chart of {0}ly change for {1}",
+    "notEnoughObservationsToCompare": "Not enough observations to compare periods."
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-day average",
+    "dailyClosingPriceOver": "Daily closing price over {0}.",
+    "lineChartOfFromA": "Line chart of {0}, from a high of {1} to a low of {2}",
+    "high": "High {0}",
+    "low": "Low {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "How rough the ride was",
+    "bothChartsShareTheSame": "{0}. Both charts share the same dates.",
+    "drawdown": "Drawdown",
+    "howFarThePriceSat": "How far the price sat below its highest earlier point. Deepest: {0}.",
+    "areaChartOfDrawdownFrom": "Area chart of drawdown from the running peak for {0}",
+    "volatility": "Volatility",
+    "annualisedMeasuredOverARolling": "Annualised, measured over a rolling {0}-day window.",
+    "areaChartOfRollingDay": "Area chart of rolling {0}-day volatility for {1}",
+    "volatilityNeedsAtLeastObservations": "Volatility needs at least {0} observations in total."
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "Average change by calendar month",
+    "showsWhetherSomeMonthsTend": "{0}. Shows whether some months tend to be stronger.",
+    "barChartOfAverageChange": "Bar chart of average change by calendar month for {0}",
+    "thisNeedsAtLeast3": "This needs at least 3 years of history. Choose 3Y or longer, or analyse a longer period."
+  },
+  "AgentProgressPanel": {
+    "inS": "{0} in {1}s",
+    "agentProgress": "Agent progress",
+    "working": "Working",
+    "failed": "Failed",
+    "complete": "Complete",
+    "stepCount": "Steps: {0}",
+    "stepsInSeconds": "{0}, {1} s"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "No overview was written for this run.",
+    "theStatisticsBelowAreComplete": "{0} The statistics below are complete and do not depend on it.",
+    "prices": "{0} prices",
+    "aiOverviewCanBeWrong": "AI Overview can be wrong. Please verify it against the statistics below for accuracy."
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "Key findings"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} downloadable {1}",
+    "metadata": "Metadata",
+    "soFar": "{0} so far",
+    "metadataSections": "Metadata sections",
+    "files": "Files ({0})",
+    "runDetails": "Run details",
+    "moreFilesAppearAsThe": " More files appear as the agent works.",
+    "theDataBehindTheResults": "The data behind the results. Download any file to inspect it in a spreadsheet or text editor.{0}",
+    "rows": "{0} rows, ",
+    "download": "Download {0}",
+    "download2": "Download"
+  },
+  "ProcedurePanel": {
+    "procedure": "Procedure",
+    "whatGoesIn": "What goes in",
+    "howItWorks": "How it works",
+    "whatComesOut": "What comes out"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "Expected change by the end",
+    "forecastChangeByForEach": "Forecast change by {0} for each price.",
+    "barChartOfTheExpected": "Bar chart of the expected change at the end of the forecast for each price"
+  },
+  "ForecastControls": {
+    "forecastSettings": "Forecast settings",
+    "lookAhead": "Look ahead",
+    "forecasting": "Forecasting…",
+    "generateForecast": "Generate forecast"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} back",
+    "historyShown": "History shown",
+    "pointsFromToTrainedOn": "{0} {1} points from {2} to {3}, trained on {4} {5} observations ({6} onward).",
+    "forecast": "Forecast: {0} {1}",
+    "rangeTo": "{0}% range: {1} to {2}",
+    "actual": "Actual: {0} {1}",
+    "lineChartOfActualPrices": "Line chart of {0}: actual prices and forecast with an {1} percent range",
+    "latestData": "Latest data",
+    "actual2": "Actual",
+    "range": "{0}% range"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "Choose a price to chart",
+    "from": "{0} from {1}",
+    "rangeTo": "Range {0} to {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "Forecast summary",
+    "observationsFrom": "{0} observations from {1}",
+    "shadedBandOnTheCharts": "Shaded band on the charts"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} forecast table",
+    "day": "Day",
+    "week": "Week",
+    "date": "Date",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "Expected change each {0}",
+    "greenBarsRiseRedBars": "{0}. Green bars rise, red bars fall.",
+    "barChartOfTheExpected": "Bar chart of the expected change each {0} for {1}",
+    "theForecastIsTooShort": "The forecast is too short to split into periods."
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "Projected paths, side by side",
+    "everyLineStartsAt100": "Every line starts at 100 on the latest data. {0} in {1} is the dollar price of gold combined with the exchange rate.",
+    "lineChartComparingTheForecast": "Line chart comparing the forecast path of gold in rupees, gold in dollars and the exchange rate, each starting at 100"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "Where each price could land",
+    "byAsAChangeFrom": "By {0}, as a change from the latest value.",
+    "forecastLikelyBetweenAnd": "{0}: forecast {1}, likely between {2} and {3}",
+    "theTickIsTodayS": "The tick is today’s latest value, the dot is the forecast, and the shaded band is the {0}% range at the end of the horizon."
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "How the range widens",
+    "widthOfTheRangeAs": "{0}. Width of the {1}% range as a share of the forecast: the further ahead, the less certain.",
+    "areaChartOfHowThe": "Area chart of how the forecast range widens over time for {0}"
+  },
+  "AppShell": {
+    "trendsInRupees": "{0} trends in rupees",
+    "skipToMainContent": "Skip to main content",
+    "features": "Features",
+    "inrGoldPricesStatisticsAnd": "INR gold prices, statistics and the AI overview include the retail charge. USD prices and USD/INR are unchanged.",
+    "trendPricesIncludeTheRetail": "Trend prices include the retail charge. Trend dates, percentage moves and headlines are the same in both views.",
+    "inrPerGramPricesRanges": "INR per gram prices, ranges and history include the retail charge. Percentage changes, USD prices and USD/INR are unchanged.",
+    "goldIsBoughtAtThe": "Gold is bought at the retail price and valued at the original price, the way a buyer-back roughly pays.",
+    "eachMonthSGoldIs": "Each month's gold is bought at the retail price and valued at the original price. The RD is unaffected.",
+    "inrGoldPricesAreThe": "INR gold prices are the converted international price (gold in USD times USD/INR), with no retail charge.",
+    "retailPrices": "Retail prices (+{0}%)",
+    "originalPrices": "Original prices"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "Something went wrong",
+    "theSectionCouldNotBe": "The {0} section could not be displayed."
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "{0} writes the AI Overview on every tab, after the statistics are calculated. It never calculates anything itself.",
+    "theAiOverviewIsOff": "The AI Overview is off. No model is checked or used, and every tab shows its statistics only.",
+    "noModelsInstalledRunOllama": "No models installed. Run: ollama pull <model>",
+    "aiModel": "AI model",
+    "loadingModels": "Loading models…",
+    "noModelAvailable": "No model available",
+    "refreshTheModelList": "Refresh the model list"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "Retail pricing",
+    "retailCharge": "Retail charge (%)",
+    "addedToInrGoldPrices": "Added to INR gold prices in the Retail view",
+    "pricesShown": "Prices shown"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "Why gold rose in rupees",
+    "goldIsPricedInDollars": "Gold is priced in dollars. Its rupee return combines the dollar move, the rupee's move against the dollar, and any retail charge paid.",
+    "inUsd": "{0} in USD",
+    "toPerOz": "${0} to ${1} per oz",
+    "rupeeAgainstTheDollar": "Rupee against the dollar",
+    "toPerRupee": "{0}{1} to {2}{3} per $ ({4} rupee)",
+    "boughtAboveValuedAtThe": "bought above, valued at the original price",
+    "in": "{0} in {1}",
+    "allOfTheAboveCombined": "all of the above combined",
+    "theTwoCombined": "the two combined"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: falls from its peak",
+    "howFarTheGoldHolding": "How far the gold holding sat below its highest value so far. Savings with interest never fall.",
+    "fallOfTheGoldHolding": "Fall of the gold holding from its running peak"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "Gold's lead over savings",
+    "goldSGrowthDividedBy": "Gold's growth divided by the savings' growth. Above 1× gold is ahead, below 1× savings are.",
+    "goldSGrowthRelativeTo": "Gold's growth relative to savings growth over time"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "Does the start date matter?",
+    "everyDayInTheChosen": "Every day in the chosen range is tried as a purchase date and held for each length below, against savings at the same rate.",
+    "theChosenRangeIsShorter": "The chosen range is shorter than one year, so no full holding periods fit.",
+    "heldFor": "Held for",
+    "startDates": "Start dates",
+    "goldGained": "Gold gained",
+    "goldBeatSavings": "Gold beat savings",
+    "medianGoldAYear": "Median gold a year",
+    "worst": "Worst",
+    "windowsOverlapSoTheseShares": "Windows overlap, so these shares show how results varied with timing, not independent trials."
+  },
+  "SavingsControls": {
+    "savingsSettings": "Savings settings",
+    "goldBoughtGrams": "Gold bought (grams)",
+    "pricedPerGramOnThe": "Priced per gram on the start date.",
+    "inrSavings": "INR savings ({0})",
+    "emptyUsesTheCostOf": "Empty uses the cost of the gold, for a like-for-like test.",
+    "sameAsTheGoldS": "Same as the gold's cost",
+    "interestRateAYear": "Interest rate (% a year)",
+    "interestAdded": "Interest added",
+    "compareSavings": "Compare savings"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "What each holding would have been worth on every day since the start.",
+    "valueOfTheGoldAnd": "Value of the gold and of the INR savings over time",
+    "logScaleEqualSlopesMean": "{0}Log scale (equal slopes mean equal growth rates)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "Gold and savings finished level.",
+    "goldFinishedAheadByPercentage": "Gold finished ahead by {0} percentage points.",
+    "savingsFinishedAheadByPercentage": "Savings finished ahead by {0} percentage points.",
+    "goldOrSavingsSince": "Gold or savings since {0}",
+    "to": "{0} to {1}.",
+    "boughtFor": "Bought for {0}{1}",
+    "valuedAtTheOriginalPrice": "Valued at the original price, {0} a gram",
+    "inrSavings": "INR savings, {0}",
+    "startedWith": "Started with {0}"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "by growth since the start",
+    "gAtTheStart": "{0} g at the start",
+    "aYearFromDailyMoves": "a year, from daily moves",
+    "simpleInterest": "simple interest",
+    "effectiveYearlyYield": "{0} effective yearly yield",
+    "goldSMultipleDividedBy": "gold's multiple divided by savings' multiple"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "Year by year",
+    "changeInEachCalendarYear": "Change in each calendar year. Savings earn close to the same every year; gold swings.",
+    "yearlyChangeOfTheGold": "Yearly change of the gold and of the INR savings",
+    "year": "Year {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "Year-by-year table",
+    "goldAheadInOfYears": "Gold ahead in {0} of {1} years",
+    "covers": "Covers",
+    "theDataCoversOnlyPart": "* The data covers only part of this year."
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "Your average cost per gram",
+    "buyingEveryMonthAveragesThe": "Buying every month averages the price you pay. The gap to the market price is the gain or loss per gram.",
+    "marketPrice": "Market price",
+    "yourAverageCost": "Your average cost",
+    "goldMarketPricePerGram": "Gold market price per gram and the average cost paid so far"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "Gold's lead over the RD",
+    "goldPortfolioMinusRdBalance": "Gold portfolio minus RD balance, in rupees. Both received the same installments. Above zero gold is ahead.",
+    "goldPortfolioValueMinusThe": "Gold portfolio value minus the RD balance over time"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "Every installment",
+    "monthsWithTheDayEach": "{0} months, with the day each one bought gold",
+    "month": "Month",
+    "rdPaidOn": "RD paid on",
+    "pricePaidAGram": "Price paid a gram",
+    "grams": "Grams",
+    "goldWorthNow": "Gold worth now",
+    "rdWorthNow": "RD worth now"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "Monthly savings settings",
+    "monthlyInvestment": "Monthly investment ({0})",
+    "theSameAmountGoesTo": "The same amount goes to gold and to the RD each month.",
+    "rdInterestRateAYear": "RD interest rate (% a year)",
+    "rdInterestAdded": "RD interest added",
+    "compareMonthlySavings": "Compare monthly savings"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "Money paid in, the RD balance, and the gold portfolio (grams held at that day's price, plus money set aside but not yet spent).",
+    "moneyPaidInAndThe": "Money paid in, and the value of the gold and the RD, over time"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "Gold and the RD finished level.",
+    "goldFinishedAheadBy": "Gold finished ahead by {0}.",
+    "theRdFinishedAheadBy": "The RD finished ahead by {0}.",
+    "aMonthSince": "{0} a month since {1}",
+    "installmentsOverValuedOnTotal": "{0} installments over {1}, valued on {2}. Total paid in {3}.",
+    "averageCostAGram": "Average cost {0} a gram",
+    "boughtAtRetailValuedAt": "Bought at retail (+{0}%), valued at the original price",
+    "rd": "RD, {0}",
+    "interestEarned": "Interest earned {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "first payment to last date",
+    "finalGoldValueFinalRd": "final gold value ÷ final RD value",
+    "eachInstallmentVsItsRd": "each installment vs its RD twin",
+    "portfolioVsRdBalance": "portfolio vs RD balance",
+    "notUsed": "Not used",
+    "moreGoldThanBuyingOn": "more gold than buying on the first day",
+    "goldBoughtOnTheFirst": "gold bought on the first trading day",
+    "aYearOnTheMoney": "{0} a year on the money in"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "Year-end snapshots",
+    "goldAheadAtOfYear": "Gold ahead at {0} of {1} year-ends",
+    "asOf": "As of",
+    "rd": "RD",
+    "goldMinusRd": "Gold minus RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "Data from {0} to {1}.",
+    "retry": "Retry",
+    "checkingTheAvailableDates": "Checking the available dates…",
+    "quickRates": "Quick rates"
+  },
+  "ConfidenceInfo": {
+    "confidence": "Confidence",
+    "whatIsTheConfidenceScore": "What is the confidence score?",
+    "howLikelyTheHeadlineIs": "How likely the headline is about a gold price move in this direction, judged from its wording by a small local model. It does not prove the story caused the move. Headlines below {0}% are not shown."
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "Trend analysis settings",
+    "emptyUsesTheOldestDate": "Empty uses the oldest date.",
+    "endDate": "End date",
+    "emptyUsesTheLatestDate": "Empty uses the latest date.",
+    "smallestSpike": "Smallest spike (%)",
+    "emptyUsesTheDefault": "Empty uses the default.",
+    "smallestFall": "Smallest fall (%)",
+    "howManyOfEach": "How many of each",
+    "1To25SpikesAnd": "1 to 25 spikes, and as many falls.",
+    "analyzeTrends": "Analyze trends"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "We couldn't find any relevant information for this period.",
+    "googleNewsCouldNotBe": "Google News could not be reached for this period. Run the analysis again to retry.",
+    "to": "to",
+    "overSessionPricesArePer": "{0} over {1} session{2}. Prices are per gram.",
+    "relevanceConfidence": "Relevance confidence"
+  },
+  "TrendResults": {
+    "spikes": "Spikes",
+    "falls": "Falls",
+    "trendDirection": "Trend direction",
+    "sortBy": "Sort by",
+    "noCompletedOfOrMore": "No completed {0} of {1}% or more in these dates. Try a smaller percentage or a longer range.",
+    "showingOfSOfOr": "Showing {0} of {1} {2}s of {3}% or more."
+  },
+  "analysisConfig": {
+    "max": "Max"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "Each label compares today's price with the average price of an earlier period. Best and Good mean today's price is ",
+    "cheaperThanThatAverageBy": "cheaper than that average by at least the benchmark percentage; Bad and Terrible mean it is more expensive by at ",
+    "leastTheBenchmarkOkayIs": "least the benchmark; Okay is everything in between. Change the benchmarks to what you consider best or terrible and ",
+    "theLabelsUpdateAtOnce": "the labels update at once. This compares with past prices only. It is not a prediction or advice.",
+    "atLeast": "at least",
+    "cheaperThanTheAverage": "cheaper than the average",
+    "pricierThanTheAverage": "pricier than the average"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "See how the price of gold in rupees per gram has moved over a period you choose, with a short written summary from an AI model when one is available.",
+    "aHistoryPeriodFrom1": "A history period, from 1 month to the longest available.",
+    "theRetailChargeAndThe": "The retail charge, and the AI model that writes the overview (or no AI Overview at all), both in the header.",
+    "downloadGoldFuturesPricesUs": "Download gold futures prices (US dollars per troy ounce) and the USD to INR exchange rate.",
+    "lineUpTheDatesThen": "Line up the dates, then convert to rupees per gram.",
+    "calculateTheStatisticsLatestPrice": "Calculate the statistics: latest price, recent changes, highest and lowest, and where the price sits in its range. This is done twice: once for the original price and once with the retail charge added.",
+    "compareTodaySPriceWith": "Compare today's price with the average price of each earlier period (a week, a month, a year and so on, as far back as the data goes) and give each comparison a plain label from Best to Terrible.",
+    "onlyAfterAllOfThat": "Only after all of that is done, the app checks whether an AI model is available. If it is, it writes one overview for each view from the finished statistics. It does not calculate or invent figures. If no model is available, you still get every statistic.",
+    "anAiOverviewInPlain": "An AI Overview in plain language, when a model is available.",
+    "aBuyingSignalWhetherToday": "A buying signal: whether today's price is Best, Good, Okay, Bad or Terrible for buying against each earlier period.",
+    "chartsForPriceWhatMoved": "Charts for price, what moved it, drawdown, volatility, period changes, daily moves and seasonality, with a time range control.",
+    "keyStatisticsAndDownloadableFiles": "Key statistics, and downloadable files with the data.",
+    "findTheSharpRisesAnd": "Find the sharp rises and falls in the rupee gold price over a period you choose, and see what the news said at the time.",
+    "aHistoryPeriodOrYour": "A history period, or your own start and end dates. Only prices inside that range are used.",
+    "optionallySeparatePercentagesForSpikes": "Optionally, separate percentages for spikes and falls. Empty uses the server default.",
+    "whichTrendsToShowHighest": "Which trends to show (highest % difference, last or first) and how many of each, 1 to 25.",
+    "convertGoldPricesToRupees": "Convert gold prices to rupees per gram and smooth them with a short rolling average.",
+    "markTheDayEachRise": "Mark the day each rise or fall turned. A trend runs from where it started to that peak or low.",
+    "searchGoogleNewsForEach": "Search Google News for each trend period and score every headline with a small local model.",
+    "ifAnAiModelIs": "If an AI model is available, write one overview from the trend periods and their top headlines.",
+    "spikesAndFallsOnSeparate": "Spikes and falls on separate tabs, sortable by date or % difference.",
+    "upTo5HeadlinesFor": "Up to 5 headlines for each, ordered by date, with confidence, publisher and link. A headline shows what was reported, not a proven cause.",
+    "lookAtWhereGoldIn": "Look at where gold in rupees, gold in dollars and the exchange rate might head over the weeks ahead, with a range that shows how uncertain that is. It shows a possible direction, not a promise.",
+    "howFarAheadToLook": "How far ahead to look, in weeks.",
+    "howDetailedTheForecastIs": "How detailed the forecast is: daily or weekly points.",
+    "theRetailChargeAndOptionally": "The retail charge, and optionally the AI model for the overview, in the header.",
+    "downloadTheFullPriceHistory": "Download the full price history for gold and the exchange rate.",
+    "trainAStatisticalModelOn": "Train a statistical model on each series using its own recent changes and momentum.",
+    "projectEachSeriesForwardAnd": "Project each series forward and widen an 80% range the further ahead it looks. Gold in rupees per gram is derived from the other two.",
+    "testTheMethodOnPast": "Test the method on past data by repeatedly forecasting a period it has not seen, and record how far off it was.",
+    "onlyAfterTheForecastIs": "Only after the forecast is finished, check whether an AI model is available and, if so, have it summarize the finished numbers.",
+    "anAiOverviewOfThe": "An AI Overview of the forecast, when a model is available.",
+    "forecastCardsAndAChart": "Forecast cards and a chart with the 80% range for each price.",
+    "sideBySidePathsHow": "Side-by-side paths, how the range widens, and expected change by the end and by each period.",
+    "aTableOfEveryForecast": "A table of every forecast point, and downloadable files.",
+    "comparePuttingAOneTime": "Compare putting a one-time amount of gold against the same money in an interest-bearing savings account, from a past date to today.",
+    "aStartDateInThe": "A start date in the past. Leave it empty for the oldest date with data.",
+    "howManyGramsOfGold": "How many grams of gold you buy, and optionally a savings amount. Leave the amount empty to match the gold's cost.",
+    "theSavingsInterestRateAnd": "The savings interest rate and how often interest is added, and the retail charge and optionally the AI model in the header.",
+    "buyTheGoldOnThe": "Buy the gold on the start date, or the next trading day. In the Retail view the price includes the retail charge.",
+    "putTheSameMoneyInto": "Put the same money into savings and add interest at your rate up to today.",
+    "valueTheGoldAtToday": "Value the gold at today's original price, since that is roughly what a buyer-back pays.",
+    "compareGrowthAndTryEvery": "Compare growth, and try every other start date to see how much timing mattered.",
+    "onlyAfterTheComparisonIs": "Only after the comparison is finished, check whether an AI model is available and, if so, have it summarize the finished numbers.",
+    "anAiOverviewOfThe2": "An AI Overview of the comparison, when a model is available.",
+    "theValueOfEachSide": "The value of each side today, the gain, and the yearly rate.",
+    "chartsForValueOverTime": "Charts for value over time, gold's lead, year-by-year change and falls from the peak.",
+    "statisticsSuchAsTheInterest": "Statistics such as the interest rate savings needed to match gold, how rupee weakness added to gold's gain, and rolling holding periods.",
+    "compareInvestingTheSameAmount": "Compare investing the same amount in gold every month against paying it into a monthly recurring deposit (RD), from a past date to today.",
+    "theAmountInvestedEachMonth": "The amount invested each month, the RD interest rate and how often it compounds.",
+    "whenEachMonthSGold": "When each month's gold is bought: the cheapest day from the 1st to the 10th, or the first trading day. The retail charge and optionally the AI model are in the header.",
+    "eachMonthTheRdReceives": "Each month the RD receives the amount on the 1st and grows until today.",
+    "eachMonthTheSameAmount": "Each month the same amount buys gold on the day your rule picks. In the Retail view the price includes the retail charge.",
+    "monthsWhoseBuyingWindowHas": "Months whose buying window has not finished yet are left out for both sides, so both get identical installments.",
+    "addUpAllTheGold": "Add up all the gold bought, value it at today's original price, and compare it with the RD balance.",
+    "theValueOfEachSide2": "The value of each side today and the yearly return on the money paid in.",
+    "chartsForValueOverTime2": "Charts for value over time, gold's lead over the RD, and your average cost per gram against the market.",
+    "yearEndSnapshotsATable": "Year-end snapshots, a table of every installment, and downloadable files."
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "Cheapest day, 1st to 10th",
+    "firstTradingDay": "First trading day"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "Quarterly",
+    "simpleNoCompounding": "Simple (no compounding)"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "No AI Overview (statistics only)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 week",
+    "2Weeks": "2 weeks",
+    "3Weeks": "3 weeks",
+    "2Months": "2 months",
+    "9Months": "9 months",
+    "allFetchedData": "all fetched data"
+  },
+  "displayLabels": {
+    "24kGold": "24K gold",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{0} in {1} per gram",
+    "gram": "{0}, {1}/gram",
+    "perGram": "per gram",
+    "inUsdPerOunce": "{0} in USD per ounce",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "USD per ounce",
+    "usdInrExchangeRate": "USD/INR ({0}) exchange rate",
+    "perUsDollar": "per US dollar"
+  },
+  "projectConfig": {
+    "goldTrends": "Gold Trends"
+  },
+  "trendConfig": {
+    "custom": "Custom",
+    "highestDifference": "Highest % difference",
+    "lastTrends": "Last trends",
+    "firstTrends": "First trends",
+    "newestFirst": "Newest first",
+    "oldestFirst": "Oldest first",
+    "highest": "Highest %",
+    "lowest": "Lowest %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection must be used inside ModelCatalogProvider."
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing must be used inside RetailPricingProvider."
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "Enter a number above 0, or leave it empty.",
+    "pickAStartDateAn": "Pick a start date, an end date or a period.",
+    "theEndDateMustBe": "The end date must be after the start date.",
+    "enterAWholeNumberFrom": "Enter a whole number from 1 to {0}."
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "Requested period",
+    "againstThePrevious": "{0} (against the previous {1})",
+    "notEnoughHistory": "Not enough history",
+    "unit": "Unit",
+    "goldTicker": "Gold ticker",
+    "exchangeRateTicker": "Exchange rate ticker",
+    "interval": "Interval",
+    "alignedObservations": "Aligned observations"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "full period",
+    "aboutTheSameAs": "about the same as",
+    "cheaperComparedTo": "{0}% cheaper compared to",
+    "pricierComparedTo": "{0}% pricier compared to",
+    "comparedToTheFullPeriod": "Compared to the full period",
+    "comparedToThePrevious": "Compared to the previous {0}",
+    "todaySPriceIsFor": "{0}, today's price is {1} for buying gold as gold is {2} the average of that period.",
+    "enterANumberAbove0": "Enter a number above 0 in every box.",
+    "goodCannotBeMoreThan": "Good cannot be more than Best. Best is the stronger label.",
+    "badCannotBeMoreThan": "Bad cannot be more than Terrible. Terrible is the stronger label."
+  },
+  "priceChartLayout": {
+    "price": "Price",
+    "dayAverage": "{0}-day average",
+    "left": "Left",
+    "right": "Right"
+  },
+  "forecastRunDetails": {
+    "horizon": "Horizon",
+    "weeks": "{0} weeks",
+    "rangeLevel": "Range level",
+    "trainingObservations": "Training observations",
+    "alignedDailyObservations": "Aligned daily observations",
+    "historyUsed": "History used",
+    "forecastMethod": "Forecast method"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "Enter grams above 0 and up to {0}.",
+    "enterAnAmountAbove0": "Enter an amount above 0, or leave it empty to match the gold."
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "Purchase date",
+    "comparedUpTo": "Compared up to",
+    "savingsAmount": "Savings amount",
+    "matchedToTheGoldS": "Matched to the gold's cost",
+    "enteredByYou": "Entered by you",
+    "interest": "Interest"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{0} g of {1} bought on {2}{3} for {4} was worth {5} on {6}{7}: {8}, or {9} a year.",
+    "atTheRetailPrice": " at the retail price (+{0}%)",
+    "valuedAtTheOriginalPrice": ", valued at the original price",
+    "theRetailChargeAloneCosts": "The retail charge alone costs {0} on day one, because the gold is worth the original price, not what was paid.",
+    "inSavingsAtGrewTo": "{0} in savings at {1} grew to {2}: {3}, or {4} a year.",
+    "comparedByPercentageGrowthBecause": " (compared by percentage growth, because the starting amounts differ)",
+    "goldAndSavingsEndedLevel": "Gold and savings ended level{0}.",
+    "finishedAheadByPercentagePoints": "{0} finished ahead by {1} percentage points{2}.",
+    "toMatchGoldTheSavings": "To match gold, the savings would have needed about {0} a year.",
+    "measuredInGoldTheSavings": "Measured in gold, the savings would buy {0} g today against {1} g at the start ({2}).",
+    "inUsDollarsGoldMoved": "In US dollars gold moved {0} while the rupee {1} by {2}% against the dollar. Together they gave the {3} price its {4}.",
+    "goldSGrowthWasAhead": "Gold's growth was ahead of the savings on {0}% of days (by the end its growth was {1} the savings' growth)."
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "Monthly investment",
+    "firstPayment": "First payment",
+    "valuedOn": "Valued on",
+    "installments": "Installments",
+    "rdInterest": "RD interest"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{0} a month for {1} months ({2} to {3}) put {4} into each option.",
+    "boughtGAtAnAverage": "{0} bought {1} g at an average {2} a gram{3}. At {4} a gram on {5}{6} that is {7}: {8} overall, {9} a year.",
+    "theOriginalPrice": " (the original price)",
+    "theRdAtGrewTo": "The RD at {0} grew to {1}: {2} overall, {3} a year.",
+    "goldAndTheRdEnded": "Gold and the RD ended level.",
+    "finishedAheadByOfThe": "{0} finished ahead by {1} ({2}% of the money paid in).",
+    "theRd": "The RD",
+    "toMatchGoldTheRd": "To match gold, the RD would have needed about {0} a year.",
+    "eachMonthSGoldBeat": "Each month's gold beat that month's RD instalment in {0}% of months. The gold portfolio was ahead of the RD on {1}% of days.",
+    "buyingOnTheCheapestDay": "Buying on the cheapest day of each window got {0} more gold than buying on the first trading day.",
+    "goldWasFurthestAheadOn": "Gold was furthest ahead on {0} ({1}) and furthest behind on {2} ({3})."
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "Enter a monthly amount above 0."
+  },
+  "savingsFormatters": {
+    "years": "{0} years",
+    "simpleInterest": "{0}% simple interest",
+    "compounded": "{0}% compounded {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "an AI model",
+    "writtenBy": "Written by {0}{1}{2}",
+    "turnedOff": "Turned off",
+    "couldNotBeWritten": "Could not be written"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "the last {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) per gram"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "Enter a number from {0} to {1}."
+  },
+  "distribution": {
+    "to": "{0}% to {1}%"
+  },
+  "periodReturns": {
+    "upTo": "Up to {0}"
+  },
+  "seasonality": {
+    "roseInOfYears": "Rose in {0} of {1} years"
+  },
+  "AnalysisView": {
+    "analysisFailed": "Analysis failed"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "Building the forecast",
+    "trainingTheModelsOnThe": "Training the models on the full price history, then writing the AI Overview if a model is available. This can take a few seconds, longer with a larger model.",
+    "trainingTheModelsOnThe2": "Training the models on the full price history. This usually takes a few seconds.",
+    "forecastFailed": "Forecast failed"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "Comparing monthly gold and RD"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "Comparing gold and savings"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "Trend analysis failed",
+    "run": "Run",
+    "data": "Data",
+    "headlineThreshold": "Headline threshold"
+  },
+  "progress": {
+    "modelDidNotReturnEvery": "Model '{0}' did not return every section in one answer. Requesting each view separately.",
+    "retrievingGoldFuturesHistoryPeriod": "Retrieving gold futures history (period={0})",
+    "goldHistoryRetrievedObservationsLatest": "Gold history retrieved: {0} observations, latest date={1}",
+    "retrievingUsdInrExchangeRate": "Retrieving USD/INR exchange-rate history (period={0})",
+    "usdInrHistoryRetrievedObservations": "USD/INR history retrieved: {0} observations, latest date={1}",
+    "convertingAndAligningGoldAnd": "Converting and aligning gold and USD/INR data",
+    "goldAndUsdInrData": "Gold and USD/INR data aligned successfully: {0} INR-per-gram observations",
+    "calculatingDescriptiveStatisticsFromInr": "Calculating descriptive statistics from INR-per-gram data",
+    "comparingTodaySPriceWith": "Comparing today's price with the average of earlier periods",
+    "historicalInrPerGramStatistics": "Historical INR-per-gram statistics calculated for the original and the retail (+{0}%) views",
+    "priceAnalysisStartedPeriodRetail": "Price analysis started (period={0}, retail charge +{1}%)",
+    "analysisCompleted": "Analysis completed.",
+    "retrievingTheMaximumGoldAnd": "Retrieving the maximum gold and USD/INR price history",
+    "priceHistoryRetrievedGoldAnd": "Price history retrieved: {0} gold and {1} USD/INR observations",
+    "alignedDailyObservations": "Aligned {0} daily observations",
+    "buildingTheTrainingData": "Building the {0} training data",
+    "trainingDataReadyObservations": "Training data ready: {0} {1} observations",
+    "trainingTheForecastingModelsOn": "Training the {0} forecasting models on {1} observations",
+    "forecastCalculatedForSteps": "Forecast calculated for {0} {1} steps",
+    "testingTheMethodOnPast": "Testing the method on past data (walk-forward backtest)",
+    "allStatisticsAreFinal": "All statistics are final",
+    "forecastCompleted": "Forecast completed.",
+    "forecastStartedWeeksStepsRetail": "Forecast started ({0} weeks, {1} steps, retail charge +{2}%)",
+    "theBacktestFailedTheForecast": "The backtest failed. The forecast is still shown without it.",
+    "loadingTheMaximumGoldAnd": "Loading the maximum gold and USD/INR price history",
+    "valuingTheGoldAndThe": "Valuing the gold and the savings account day by day from {0} (original and retail views)",
+    "comparisonCalculatedOverYears": "Comparison calculated over {0} years",
+    "savingsComparisonCompleted": "Savings comparison completed.",
+    "savingsComparisonStartedStartRetail": "Savings comparison started (start {0}, retail charge +{1}%)",
+    "choosingTheMonthlyBuyingDays": "Choosing the monthly buying days ({0})",
+    "valuingTheGoldAndThe2": "Valuing the gold and the recurring deposit (original and retail views)",
+    "comparisonCalculated": "Comparison calculated",
+    "monthlySavingsComparisonCompleted": "Monthly savings comparison completed.",
+    "monthlySavingsComparisonStartedStart": "Monthly savings comparison started (start {0}, retail charge +{1}%)",
+    "retrievingGoldAndUsdInr": "Retrieving gold and USD/INR history ({0})",
+    "inrPerGramObservationsReady": "{0} INR-per-gram observations ready",
+    "trendAnalysisStartedSpikeFall": "Trend analysis started ({0}, spike {1}%, fall {2}%)",
+    "foundSpikeSAndFall": "Found {0} spike(s) and {1} fall(s); using {2}",
+    "trendAnalysisCompleted": "Trend analysis completed.",
+    "searchingTheNewsAndScoring": "Searching the news and scoring headlines for {0} trend period(s)",
+    "newsCouldNotBeRetrieved": "News could not be retrieved for {0} trend period(s)"
+  },
+  "errors": {
+    "modelReturnedNoReadableText": "Model '{0}' returned no readable text for the {1} view.",
+    "theModelNameIsNot": "The model name is not valid. Use the name shown in the model list.",
+    "modelCannotGenerateTextSo": "Model '{0}' cannot generate text, so it cannot write an overview.",
+    "modelReturnedAResponseWithout": "Model '{0}' returned a response without a message.",
+    "modelReturnedAMessageWithout": "Model '{0}' returned a message without usable text.",
+    "modelReturnedAnEmptyAnswer": "Model '{0}' returned an empty answer.",
+    "ollamaCouldNotDescribeModel": "Ollama could not describe model '{0}' (HTTP {1}).",
+    "couldNotReachOllamaMake": "Could not reach Ollama. Make sure it is running.",
+    "ollamaRejectedTheRequestFor": "Ollama rejected the request for model '{0}' (HTTP {1}).",
+    "modelTookTooLongTo": "Model '{0}' took too long to answer.",
+    "theRequestToModelFailed": "The request to model '{0}' failed.",
+    "modelIsNotInstalledIn": "Model '{0}' is not installed in Ollama. Install it with: ollama pull {1}",
+    "ollamaDoesNotHaveModel": "Ollama does not have model '{0}'.",
+    "cannotFormatAsANumber": "Cannot format {0} as a number.",
+    "isNotAList": "'{0}' is not a list.",
+    "theTemplateRefersToWhich": "The template refers to '{0}', which does not exist.",
+    "unknownFormat": "Unknown format '{0}'.",
+    "aBuyingSignalNeedsAt": "A buying signal needs at least one price.",
+    "returnedNoUsableObservations": "{0} returned no usable observations.",
+    "periodMustBeOneOf": "period must be one of {0}.",
+    "goldMarketDataCouldNot": "Gold market data could not be retrieved. {0}",
+    "usdInrExchangeRateData": "USD/INR exchange-rate data could not be retrieved. {0}",
+    "goldAndUsdInrData": "Gold and USD/INR data could not be converted to INR per gram. {0}",
+    "theInrPerGramStatistics": "The INR-per-gram statistics could not be calculated. {0}",
+    "theBuyingSignalCouldNot": "The buying signal could not be calculated. {0}",
+    "theAnalysisCouldNotBe": "The analysis could not be completed because of an internal error. Details were written to the server log.",
+    "cannotAnalyzeAnEmptyInr": "Cannot analyze an empty INR-per-gram observation set.",
+    "onlyObservationsAreAvailableAt": "Only {0} {1} observations are available; at least {2} are required.",
+    "residualEstimationFailed": "Residual estimation failed.",
+    "horizonWeeksMustBeBetween": "horizon_weeks must be between 1 and {0}.",
+    "frequencyMustBeOneOf": "frequency must be one of {0}.",
+    "theModelProducedNonFinite": "The model produced non-finite values for {0}.",
+    "marketDataRetrievalFailed": "Market data retrieval failed: {0}",
+    "dataConversionFailed": "Data conversion failed: {0}",
+    "theForecastCouldNotBe": "The forecast could not be completed because of an internal error. Details were written to the server log.",
+    "notEnoughHistoryToBuild": "Not enough history to build features.",
+    "goldGramsMustBeGreater": "gold_grams must be greater than 0 and at most {0}.",
+    "inrSavingsAmountMustBe": "inr_savings_amount must be greater than 0 and at most {0}.",
+    "annualInterestRatePctMust": "annual_interest_rate_pct must be between 0 and {0}.",
+    "compoundingMustBeOneOf": "compounding must be one of {0}.",
+    "startDateIsAfterThe": "start_date {0} is after the latest available data ({1}).",
+    "theCalculationProducedNonFinite": "The calculation produced non-finite values.",
+    "theStartDateIsToo": "The start date is too recent: at least one trading day must pass between the purchase and the latest data.",
+    "theComparisonCouldNotBe": "The comparison could not be completed because of an internal error. Details were written to the server log.",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr must be greater than 0 and at most {0}.",
+    "buyRuleMustBeOne": "buy_rule must be one of {0}.",
+    "theDailyTimelineDoesNot": "The daily timeline does not end at the final values.",
+    "noMonthInTheChosen": "No month in the chosen range has a finished buying window (the 1st to the {0}th). Choose an earlier start date.",
+    "containsNoObservations": "{0} contains no observations.",
+    "observationsAreNotSortedChronologically": "{0} observations are not sorted chronologically.",
+    "containsDuplicateObservationDates": "{0} contains duplicate observation dates.",
+    "goldAndUsdInrHistories": "Gold and USD/INR histories have no aligned dates.",
+    "cannotBuildMetadataForEmpty": "Cannot build metadata for empty dataset: {0}",
+    "inrOunceAndInrGram": "INR/ounce and INR/gram datasets have different dates.",
+    "containsAnObservationWithAn": "{0} contains an observation with an invalid date.",
+    "containsAnObservationWithNo": "{0} contains an observation with no closing value on {1}.",
+    "invalidGoldClosingPriceOn": "Invalid gold closing price on {0}: {1}",
+    "invalidUsdInrExchangeRate": "Invalid USD/INR exchange rate on {0}: {1}",
+    "noHistoricalDataReturnedFor": "No historical data returned for ticker {0}.",
+    "historicalDataForDoesNot": "Historical data for {0} does not contain a Close price column.",
+    "noUsableClosingPriceObservations": "No usable closing-price observations returned for {0}.",
+    "failedToRetrieveData": "Failed to retrieve {0} data: {1}",
+    "historicalDataForContainsMultiple": "Historical data for {0} contains multiple closing-price columns.",
+    "retailChargePctMustBe": "retail_charge_pct must be a number.",
+    "retailChargePctMustBe2": "retail_charge_pct must be between {0} and {1}.",
+    "theNewsFeedContainedA": "The news feed contained a document type declaration.",
+    "theNewsFeedWasLarger": "The news feed was larger than expected.",
+    "theNewsFeedWasNot": "The news feed was not valid XML.",
+    "googleNewsCouldNotBe": "Google News could not be reached.",
+    "thereAreNoPricesBetween": "There are no prices between those dates.",
+    "chooseEitherAPeriodOr": "Choose either a period or a date range.",
+    "theStartDateMustBe": "The start date must be before the end date.",
+    "selectionMustBeOneOf": "selection must be one of {0}.",
+    "limitMustBeFrom1": "limit must be from 1 to {0}.",
+    "marketDataCouldNotBe": "Market data could not be retrieved. {0}",
+    "thePricesCouldNotBe": "The prices could not be converted to INR per gram. {0}",
+    "mustBeBetweenAnd": "{0} must be between {1} and {2}.",
+    "theTrendAnalysisCouldNot": "The trend analysis could not be completed because of an internal error. Details were written to the server log."
+  },
+  "language": {
+    "label": "Language"
+  },
+  "disclaimer": {
+    "lead": "Please read this before you start. It applies to every screen.",
+    "purpose": "This app is only for understanding how gold prices trend. It is not financial advice.",
+    "accuracy": "The prices shown are not accurate. They are estimates built from international futures prices and exchange rates. Rely on the direction of a trend, not on the exact numbers, and do not use them as evidence.",
+    "original": "Original price: gold in US dollars converted to rupees per gram, with no retail charge.",
+    "retail": "Retail price: the original price plus one fixed percentage that you can change. Real retail prices vary with import duty, logistics, taxes and seller charges.",
+    "views": "In the Retail view, rupee gold prices include the charge. Dollar prices, exchange rates and percentage changes do not change. In savings comparisons, gold is bought at the retail price and valued at the original price; the savings account or RD is unaffected.",
+    "estimates": "Buying signals compare with past prices only, and forecasts show a possible range. Neither is a prediction you can count on.",
+    "ai": "AI Overviews and news headlines can be wrong, and a headline does not prove what caused a price move. They stay in their original language.",
+    "accept": "I Understand"
+  },
+  "metrics": {
+    "m0": "Money paid in",
+    "m1": "Rate the RD needed",
+    "m2": "Gold's growth vs RD",
+    "m3": "Months gold beat the RD",
+    "m4": "Days gold was ahead",
+    "m5": "Cheapest purchase",
+    "m6": "Priciest purchase",
+    "m7": "Latest actual",
+    "m8": "Highest forecast point",
+    "m9": "Lowest forecast point",
+    "m10": "Forecast length",
+    "m11": "Training data",
+    "m12": "1-session change",
+    "m13": "7-day change",
+    "m14": "30-day change",
+    "m15": "Previous price",
+    "m16": "Below historical high",
+    "m17": "Above historical low",
+    "m18": "Change over range",
+    "m19": "Deepest drawdown",
+    "m20": "Days that rose",
+    "m21": "Best day",
+    "m22": "Worst day",
+    "m23": "Retail charge paid",
+    "m24": "Gold volatility",
+    "m25": "Interest earned",
+    "m26": "Gold's highest value",
+    "m27": "Gold's lowest value",
+    "m28": "Expected change",
+    "m29": "Range width",
+    "m30": "Below peak",
+    "m31": "Average change",
+    "extra0": "Gold's biggest lead",
+    "extra1": "Gold's biggest shortfall",
+    "extra2": "Cheapest-day edge",
+    "extra3": "RD interest earned",
+    "extra4": "Rate savings needed",
+    "extra5": "Savings in gold terms",
+    "extra6": "Gold's worst fall",
+    "extra7": "Gold's growth vs savings",
+    "extra8": "Gold vs savings"
+  }
+}

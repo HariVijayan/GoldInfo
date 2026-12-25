@@ -15,6 +15,7 @@ import {
   type BenchmarkKey,
 } from "../../utils/analysis/buyingSignalBenchmarks";
 import { formatPercent, formatRupees } from "../../utils/shared/formatters";
+import { tv, tr, trx, useLanguage } from "../../i18n/translate";
 
 type BuyingSignalPanelProps = {
   /** The results as the server sent them, labelled with its default benchmarks. */
@@ -23,10 +24,9 @@ type BuyingSignalPanelProps = {
 };
 
 function RatingPill({ window, large = false }: { window: BuyingSignalWindow; large?: boolean }) {
+  useLanguage();
   return (
-    <span className={`rating-pill ${BUYING_RATING_CLASS_NAMES[window.rating]}${large ? " rating-pill-large" : ""}`}>
-      {window.rating}
-    </span>
+    <span className={`rating-pill ${BUYING_RATING_CLASS_NAMES[window.rating]}${large ? " rating-pill-large" : ""}`}>{tv(window.rating)}</span>
   );
 }
 
@@ -44,6 +44,7 @@ function toInputTexts(benchmarks: BuyingBenchmarks): Record<BenchmarkKey, string
  * an invalid one says what to fix and leaves the labels as they were.
  */
 function BenchmarkForm({ controls, benchmarks }: { controls: BuyingBenchmarkControls; benchmarks: BuyingBenchmarks }) {
+  useLanguage();
   const [inputTexts, setInputTexts] = useState<Record<BenchmarkKey, string>>(() => toInputTexts(benchmarks));
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -57,18 +58,10 @@ function BenchmarkForm({ controls, benchmarks }: { controls: BuyingBenchmarkCont
   }
 
   return (
-    <div className="benchmark-form">
-      <ul className="benchmark-fields">
-        {BENCHMARK_FIELDS.map((field) => {
+    <div className="benchmark-form"><ul className="benchmark-fields">{BENCHMARK_FIELDS.map((field) => {
           const inputId = `benchmark-${field.key}`;
           return (
-            <li key={field.key} className="benchmark-field">
-              <label htmlFor={inputId}>
-                <span className={`rating-pill ${BUYING_RATING_CLASS_NAMES[field.label]}`}>{field.label}</span>
-                <span className="benchmark-lead">{field.lead}</span>
-              </label>
-              <span className="benchmark-input-group">
-                <input
+            <li key={field.key} className="benchmark-field"><label htmlFor={inputId}><span className={`rating-pill ${BUYING_RATING_CLASS_NAMES[field.label]}`}>{tv(field.label)}</span><span className="benchmark-lead">{tv(field.lead)}</span></label><span className="benchmark-input-group"><input
                   id={inputId}
                   className="field-input benchmark-input"
                   type="number"
@@ -78,23 +71,11 @@ function BenchmarkForm({ controls, benchmarks }: { controls: BuyingBenchmarkCont
                   value={inputTexts[field.key]}
                   aria-invalid={errorMessage !== ""}
                   onChange={(event) => handleChange(field.key, event.target.value)}
-                />
-                <span aria-hidden="true">%</span>
-              </span>
-              <span className="benchmark-tail">{field.tail}</span>
-            </li>
+                /><span aria-hidden="true">%</span></span><span className="benchmark-tail">{tv(field.tail)}</span></li>
           );
-        })}
-      </ul>
-      <p className="benchmark-okay">
-        <span className={`rating-pill ${BUYING_RATING_CLASS_NAMES.Okay}`}>Okay</span> everything in between.
-      </p>
-      {errorMessage !== "" && (
-        <p className="field-hint field-hint-error" role="alert">
-          {errorMessage}
-        </p>
-      )}
-    </div>
+        })}</ul><p className="benchmark-okay">{trx("BuyingSignalPanel.everythingInBetween", [<span className={`rating-pill ${BUYING_RATING_CLASS_NAMES.Okay}`}>{tr("common.okay")}</span>])}</p>{errorMessage !== "" && (
+        <p className="field-hint field-hint-error" role="alert">{tv(errorMessage)}</p>
+      )}</div>
   );
 }
 
@@ -108,6 +89,7 @@ function BenchmarkForm({ controls, benchmarks }: { controls: BuyingBenchmarkCont
  * their own and the labels change here, at once, without a new request.
  */
 export function BuyingSignalPanel({ buyingSignal, benchmarkControls }: BuyingSignalPanelProps) {
+  useLanguage();
   const activeBenchmarks = benchmarkControls.benchmarks ?? buyingSignal.benchmarks;
   const [resetCount, setResetCount] = useState(0);
 
@@ -118,14 +100,7 @@ export function BuyingSignalPanel({ buyingSignal, benchmarkControls }: BuyingSig
 
   if (labelledSignal.headline === null) {
     return (
-      <section className="panel buying-signal-panel span-both" aria-label="Buying signal">
-        <div className="section-heading">
-          <h2>Buying signal</h2>
-        </div>
-        <p className="buying-signal-note">
-          The chosen period is too short to compare today's price with an earlier average. Choose a longer period.
-        </p>
-      </section>
+      <section className="panel buying-signal-panel span-both" aria-label={tr("common.buyingSignal")}><div className="section-heading"><h2>{tr("common.buyingSignal")}</h2></div><p className="buying-signal-note">{tr("BuyingSignalPanel.theChosenPeriodIsToo")}</p></section>
     );
   }
 
@@ -135,45 +110,12 @@ export function BuyingSignalPanel({ buyingSignal, benchmarkControls }: BuyingSig
   }
 
   return (
-    <section className="panel buying-signal-panel span-both" aria-label="Buying signal">
-      <div className="section-heading">
-        <h2>Buying signal</h2>
-        <span className="badge badge-quiet">{benchmarkControls.isCustom ? "Your benchmarks" : "Default benchmarks"}</span>
-      </div>
-
-      <div className="buying-signal-headline">
-        <RatingPill window={labelledSignal.headline} large />
-        <p>{labelledSignal.headline.sentence}</p>
-      </div>
-
-      <div className="benchmark-panel">
-        <div className="benchmark-heading">
-          <h3>What counts as Best or Terrible?</h3>
-          <button type="button" className="secondary-button" onClick={handleReset} disabled={!benchmarkControls.isCustom}>
-            Reset to defaults
-          </button>
-        </div>
-        <BenchmarkForm
+    <section className="panel buying-signal-panel span-both" aria-label={tr("common.buyingSignal")}><div className="section-heading"><h2>{tr("common.buyingSignal")}</h2><span className="badge badge-quiet">{tv(benchmarkControls.isCustom ? "Your benchmarks" : "Default benchmarks")}</span></div><div className="buying-signal-headline"><RatingPill window={labelledSignal.headline} large /><p>{tv(labelledSignal.headline.sentence)}</p></div><div className="benchmark-panel"><div className="benchmark-heading"><h3>{tr("BuyingSignalPanel.whatCountsAsBestOr")}</h3><button type="button" className="secondary-button" onClick={handleReset} disabled={!benchmarkControls.isCustom}>{tr("BuyingSignalPanel.resetToDefaults")}</button></div><BenchmarkForm
           key={`${resetCount}-${JSON.stringify(buyingSignal.benchmarks)}`}
           controls={benchmarkControls}
           benchmarks={activeBenchmarks}
-        />
-      </div>
-
-      <ul className="buying-signal-windows" aria-label="Comparison with each earlier period">
-        {labelledSignal.windows.map((window) => (
-          <li key={window.window} className="buying-signal-window" title={window.sentence}>
-            <span className="buying-signal-window-name">{window.window}</span>
-            <RatingPill window={window} />
-            <span className="buying-signal-window-gap">
-              {window.direction === "level" ? "level" : `${formatPercent(window.difference_pct)} vs average`}
-            </span>
-            <span className="buying-signal-window-average">Average {formatRupees(window.average_price)}</span>
-          </li>
-        ))}
-      </ul>
-
-      <p className="buying-signal-note">{BUYING_SIGNAL_EXPLANATION}</p>
-    </section>
+        /></div><ul className="buying-signal-windows" aria-label={tr("BuyingSignalPanel.comparisonWithEachEarlierPeriod")}>{labelledSignal.windows.map((window) => (
+          <li key={window.window} className="buying-signal-window" title={tv(window.sentence)}><span className="buying-signal-window-name">{tv(window.window)}</span><RatingPill window={window} /><span className="buying-signal-window-gap">{tv(window.direction === "level" ? "level" : `${formatPercent(window.difference_pct)} vs average`)}</span><span className="buying-signal-window-average">{trx("BuyingSignalPanel.average", [tv(formatRupees(window.average_price))])}</span></li>
+        ))}</ul><p className="buying-signal-note">{tv(BUYING_SIGNAL_EXPLANATION)}</p></section>
   );
 }

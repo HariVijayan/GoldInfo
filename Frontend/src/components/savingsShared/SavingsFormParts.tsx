@@ -5,6 +5,7 @@ import { useId } from "react";
 
 import { INTEREST_RATE_PRESETS_PCT } from "../../config/savingsShared/savingsSharedConfig";
 import type { SavingsDataRange } from "../../types/savingsShared/savingsSharedTypes";
+import { tv, trx, tr, useLanguage } from "../../i18n/translate";
 
 type DataRangeCaptionProps = {
   dataRange: SavingsDataRange | null;
@@ -14,23 +15,15 @@ type DataRangeCaptionProps = {
 
 /** Which dates have market data, shown under the savings forms. */
 export function DataRangeCaption({ dataRange, errorMessage, onRetry }: DataRangeCaptionProps) {
+  useLanguage();
   return (
-    <p className="chart-toolbar-caption" aria-live="polite">
-      {dataRange ? (
-        <>
-          Data from {dataRange.earliest_date} to {dataRange.latest_date}.
-        </>
+    <p className="chart-toolbar-caption" aria-live="polite">{dataRange ? (
+        <>{trx("SavingsFormParts.dataFromTo", [tv(dataRange.earliest_date), tv(dataRange.latest_date)])}</>
       ) : errorMessage ? (
-        <>
-          {errorMessage}{" "}
-          <button type="button" className="link-button" onClick={onRetry}>
-            Retry
-          </button>
-        </>
+        <>{tv(errorMessage)}{" "}<button type="button" className="link-button" onClick={onRetry}>{tr("SavingsFormParts.retry")}</button></>
       ) : (
         "Checking the available dates…"
-      )}
-    </p>
+      )}</p>
   );
 }
 
@@ -43,15 +36,11 @@ type RatePresetPickerProps = {
 
 /** Quick-pick buttons for common interest rates. */
 export function RatePresetPicker({ currentRateText, onPick, disabled }: RatePresetPickerProps) {
+  useLanguage();
   const labelId = useId();
 
   return (
-    <div className="chart-toolbar-group">
-      <span className="chart-toolbar-label" id={labelId}>
-        Quick rates
-      </span>
-      <div role="group" aria-labelledby={labelId} className="period-picker">
-        {INTEREST_RATE_PRESETS_PCT.map((presetRate) => (
+    <div className="chart-toolbar-group"><span className="chart-toolbar-label" id={labelId}>{tr("SavingsFormParts.quickRates")}</span><div role="group" aria-labelledby={labelId} className="period-picker">{INTEREST_RATE_PRESETS_PCT.map((presetRate) => (
           <button
             key={presetRate}
             type="button"
@@ -59,11 +48,8 @@ export function RatePresetPicker({ currentRateText, onPick, disabled }: RatePres
             aria-pressed={Number(currentRateText) === presetRate}
             disabled={disabled}
             onClick={() => onPick(presetRate)}
-          >
-            {presetRate}%
+          >{tv(presetRate)}%
           </button>
-        ))}
-      </div>
-    </div>
+        ))}</div></div>
   );
 }

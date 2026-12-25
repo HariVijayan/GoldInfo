@@ -23,6 +23,7 @@ import { PeriodChangePanel } from "./PeriodChangePanel";
 import { PriceHistoryPanel } from "./PriceHistoryPanel";
 import { RoughRidePanel } from "./RoughRidePanel";
 import { SeasonalityPanel } from "./SeasonalityPanel";
+import { tr, useLanguage } from "../../i18n/translate";
 
 type AnalysisDashboardProps = {
   analysisResult: AgentResult;
@@ -52,6 +53,7 @@ export function AnalysisDashboard({
   coveredRangeKeys,
   buyingBenchmarks,
 }: AnalysisDashboardProps) {
+  useLanguage();
   const { priceView } = useRetailPricing();
   const seriesOption = getPriceSeriesOption(selectedSeriesKey);
   const rangeOption = getChartRangeOption(selectedRangeKey);
@@ -77,54 +79,29 @@ export function AnalysisDashboard({
   const hasEnoughObservations = model !== null && model.observationCount >= 2;
 
   return (
-    <DashboardGrid>
-      <AiOverviewPanel aiOverview={analysisResult.ai_overview} priceView={priceView} />
-
-      <DashboardSection span="full">
-        <AnalysisHero metrics={analysisResult.analysis} selectedPeriodLabel={selectedPeriodLabel} />
-      </DashboardSection>
-
-      <BuyingSignalPanel buyingSignal={analysisResult.buying_signal} benchmarkControls={buyingBenchmarks} />
-
-      <DashboardSection span="full">
-        <ChartControlsBar
+    <DashboardGrid><AiOverviewPanel aiOverview={analysisResult.ai_overview} priceView={priceView} /><DashboardSection span="full"><AnalysisHero metrics={analysisResult.analysis} selectedPeriodLabel={selectedPeriodLabel} /></DashboardSection><BuyingSignalPanel buyingSignal={analysisResult.buying_signal} benchmarkControls={buyingBenchmarks} /><DashboardSection span="full"><ChartControlsBar
           selectedSeriesKey={selectedSeriesKey}
           onSelectSeries={onSelectSeries}
           selectedRangeKey={selectedRangeKey}
           onSelectRange={onSelectRange}
           coveredRangeKeys={coveredRangeKeys}
           coverageCaption={coverageCaption}
-        />
-      </DashboardSection>
-
-      {model === null || !hasEnoughObservations ? (
-        <ChartPanel title="Charts">
-          <ChartEmptyMessage
+        /></DashboardSection>{model === null || !hasEnoughObservations ? (
+        <ChartPanel title={tr("AnalysisDashboard.charts")}><ChartEmptyMessage
             message={
               model === null
-                ? "The server response did not include price history, so charts are unavailable."
-                : "This range holds fewer than two observations. Choose a longer range."
+                ? tr("AnalysisDashboard.theServerResponseDidNot")
+                : tr("AnalysisDashboard.thisRangeHoldsFewerThan")
             }
-          />
-        </ChartPanel>
+          /></ChartPanel>
       ) : (
-        <>
-          <PriceHistoryPanel model={model} scope={scope} />
-          <IndexedComparisonPanel model={model} scope={scope} />
-          <RoughRidePanel model={model} scope={scope} />
-          <PeriodChangePanel model={model} scope={scope} />
-          <DailyMovesPanel model={model} scope={scope} />
-          <SeasonalityPanel model={model} scope={scope} />
-        </>
-      )}
-
-      <FetchedDataStatistics
+        <><PriceHistoryPanel model={model} scope={scope} /><IndexedComparisonPanel model={model} scope={scope} /><RoughRidePanel model={model} scope={scope} /><PeriodChangePanel model={model} scope={scope} /><DailyMovesPanel model={model} scope={scope} /><SeasonalityPanel model={model} scope={scope} /></>
+      )}<FetchedDataStatistics
         metrics={analysisResult.analysis}
         model={model}
         hasEnoughObservations={hasEnoughObservations}
         rangePhrase={rangePhrase}
         seriesLabel={seriesOption.shortLabel}
-      />
-    </DashboardGrid>
+      /></DashboardGrid>
   );
 }

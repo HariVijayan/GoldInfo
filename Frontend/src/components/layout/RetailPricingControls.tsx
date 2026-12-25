@@ -3,6 +3,7 @@ import { type KeyboardEvent, useState } from "react";
 import { PRICE_VIEW_OPTIONS } from "../../config/shared/retailPricingConfig";
 import { useRetailPricing } from "../../hooks/shared/useRetailPricing";
 import { checkRetailChargeText } from "../../utils/shared/retailChargeInput";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 /**
  * The retail charge field and the Original / Retail switch, shown beside the
@@ -11,6 +12,7 @@ import { checkRetailChargeText } from "../../utils/shared/retailChargeInput";
  * the display at once, because every response carries both views.
  */
 export function RetailPricingControls() {
+  useLanguage();
   const { retailChargePct, priceView, commitRetailChargePct, setPriceView } = useRetailPricing();
   const [typedText, setTypedText] = useState(String(retailChargePct));
   const [errorMessage, setErrorMessage] = useState("");
@@ -38,12 +40,7 @@ export function RetailPricingControls() {
   };
 
   return (
-    <div className="retail-controls" role="group" aria-label="Retail pricing">
-      <div className="field header-field retail-charge-field">
-        <label className="field-label" htmlFor="retail-charge-input">
-          Retail charge (%)
-        </label>
-        <input
+    <div className="retail-controls" role="group" aria-label={tr("RetailPricingControls.retailPricing")}><div className="field header-field retail-charge-field"><label className="field-label" htmlFor="retail-charge-input">{tr("RetailPricingControls.retailCharge")}</label><input
           id="retail-charge-input"
           className="field-input"
           type="number"
@@ -54,24 +51,13 @@ export function RetailPricingControls() {
           value={typedText}
           aria-invalid={errorMessage ? true : undefined}
           aria-describedby={errorMessage ? "retail-charge-hint" : undefined}
-          title="Added to INR gold prices in the Retail view"
+          title={tr("RetailPricingControls.addedToInrGoldPrices")}
           onChange={(changeEvent) => setTypedText(changeEvent.target.value)}
           onBlur={finishEditing}
           onKeyDown={handleKeyDown}
-        />
-        {errorMessage && (
-          <small id="retail-charge-hint" className="field-hint field-hint-error" role="alert">
-            {errorMessage}
-          </small>
-        )}
-      </div>
-
-      <div className="field header-field">
-        <span className="field-label" id="price-view-label">
-          Prices shown
-        </span>
-        <div role="radiogroup" aria-labelledby="price-view-label" className="period-picker">
-          {PRICE_VIEW_OPTIONS.map((option) => (
+        />{errorMessage && (
+          <small id="retail-charge-hint" className="field-hint field-hint-error" role="alert">{tv(errorMessage)}</small>
+        )}</div><div className="field header-field"><span className="field-label" id="price-view-label">{tr("RetailPricingControls.pricesShown")}</span><div role="radiogroup" aria-labelledby="price-view-label" className="period-picker">{PRICE_VIEW_OPTIONS.map((option) => (
             <button
               key={option.value}
               type="button"
@@ -79,12 +65,7 @@ export function RetailPricingControls() {
               aria-checked={priceView === option.value}
               className="period-option"
               onClick={() => setPriceView(option.value)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
+            >{tv(option.label)}</button>
+          ))}</div></div></div>
   );
 }

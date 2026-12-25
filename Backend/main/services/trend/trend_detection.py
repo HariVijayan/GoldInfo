@@ -18,8 +18,6 @@ import pandas as pd
 DIRECTION_SPIKE = "spike"
 DIRECTION_FALL = "fall"
 PRICE_KEY = "gold_inr_per_gram"
-# Keeps large thresholds usable: the pullback that ends a trend stops growing here.
-MAXIMUM_REVERSAL_PCT = 10.0
 
 
 @dataclass(frozen=True)
@@ -75,7 +73,7 @@ def detect_trend_periods(
 
     snapped: list[int] = []
     half_window = rolling_window // 2 + 1
-    for index, is_peak in _find_turning_points(smoothed, min(threshold_pct * reversal_ratio, MAXIMUM_REVERSAL_PCT) / 100):
+    for index, is_peak in _find_turning_points(smoothed, threshold_pct * reversal_ratio / 100):
         earliest = max(index - half_window, snapped[-1] + 1 if snapped else 0)
         candidates = range(earliest, min(index + half_window + 1, len(prices)))
         if not candidates:

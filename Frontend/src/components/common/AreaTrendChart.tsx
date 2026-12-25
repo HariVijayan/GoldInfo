@@ -5,6 +5,7 @@ import type { SeriesPoint } from "../../types/shared/priceSeriesTypes";
 import { calculateNiceAxis } from "../../utils/forecast/forecastChartData";
 import { calculateSpanInDays, createDateTickFormatter, formatLongDate } from "../../utils/shared/chartDates";
 import { LineValueTooltip } from "./ChartParts";
+import { tv, useLanguage } from "../../i18n/translate";
 
 type AreaTrendChartProps = {
   points: SeriesPoint[];
@@ -28,6 +29,7 @@ export function AreaTrendChart({
   ariaLabel,
   height = 200,
 }: AreaTrendChartProps) {
+  useLanguage();
   // The baseline is always inside the axis, so the fill sits on a round tick.
   const yAxis = useMemo(
     () => calculateNiceAxis([...points.map((point) => point.value), baselineValue], 4),
@@ -43,18 +45,13 @@ export function AreaTrendChart({
   );
 
   return (
-    <div className="chart-frame" role="img" aria-label={ariaLabel}>
-      <ResponsiveContainer width="100%" height={height}>
-        <AreaChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
+    <div className="chart-frame" role="img" aria-label={tv(ariaLabel)}><ResponsiveContainer width="100%" height={height}><AreaChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} /><XAxis
             dataKey="date"
             tickFormatter={formatDateTick}
             minTickGap={56}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <YAxis
+          /><YAxis
             domain={yAxis.domain}
             ticks={yAxis.ticks}
             allowDataOverflow
@@ -62,17 +59,14 @@ export function AreaTrendChart({
             tickFormatter={formatAxisValue}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <Tooltip
+          /><Tooltip
             content={
               <LineValueTooltip
                 formatLabel={formatLongDate}
                 formatValue={(value) => formatValue(value)}
               />
             }
-          />
-          <ReferenceLine y={baselineValue} stroke="var(--color-ink-muted)" strokeDasharray="2 4" />
-          <Area
+          /><ReferenceLine y={baselineValue} stroke="var(--color-ink-muted)" strokeDasharray="2 4" /><Area
             type="monotone"
             dataKey="value"
             name={seriesName}
@@ -83,9 +77,6 @@ export function AreaTrendChart({
             baseValue={baselineValue}
             dot={false}
             isAnimationActive={false}
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </div>
+          /></AreaChart></ResponsiveContainer></div>
   );
 }

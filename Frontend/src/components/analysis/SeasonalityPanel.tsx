@@ -7,28 +7,28 @@ import { formatOnePercentAxis } from "../../utils/analysis/axisFormatters";
 import { formatPercent } from "../../utils/shared/formatters";
 import { ChartEmptyMessage, ChartPanel } from "../common/ChartParts";
 import { ToneBarChart } from "../common/ToneBarChart";
+import { tr, useLanguage } from "../../i18n/translate";
 
 type SeasonalityPanelProps = { model: AnalysisDashboardModel; scope: AnalysisChartScope };
 
 /** Average change in each calendar month. */
 export function SeasonalityPanel({ model, scope }: SeasonalityPanelProps) {
+  useLanguage();
   return (
     <ChartPanel
-      title="Average change by calendar month"
-      subtitle={`${scope.seriesOption.shortLabel}. Shows whether some months tend to be stronger.`}
-    >
-      {model.isSeasonalityAvailable && model.seasonalityBars.length > 0 ? (
+      title={tr("SeasonalityPanel.averageChangeByCalendarMonth")}
+      subtitle={tr("SeasonalityPanel.showsWhetherSomeMonthsTend", [scope.seriesOption.shortLabel])}
+    >{model.isSeasonalityAvailable && model.seasonalityBars.length > 0 ? (
         <ToneBarChart
           bars={model.seasonalityBars}
           seriesName="Average change"
           formatValue={formatPercent}
           formatAxisValue={formatOnePercentAxis}
           height={230}
-          ariaLabel={`Bar chart of average change by calendar month for ${scope.seriesAndRange}`}
+          ariaLabel={tr("SeasonalityPanel.barChartOfAverageChange", [scope.seriesAndRange])}
         />
       ) : (
-        <ChartEmptyMessage message="This needs at least 3 years of history. Choose 3Y or longer, or analyse a longer period." />
-      )}
-    </ChartPanel>
+        <ChartEmptyMessage message={tr("SeasonalityPanel.thisNeedsAtLeast3")} />
+      )}</ChartPanel>
   );
 }

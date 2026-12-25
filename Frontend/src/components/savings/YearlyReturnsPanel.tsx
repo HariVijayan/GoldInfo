@@ -9,19 +9,19 @@ import type { CalendarYearRow } from "../../types/savings/savingsTypes";
 import { buildYearlyBars, type YearlyBarDatum } from "../../utils/savings/savingsDashboardModel";
 import { formatSignedPercent } from "../../utils/savingsShared/savingsFormatters";
 import { ChartLegend, ChartPanel, LineValueTooltip } from "../common/ChartParts";
+import { tr, useLanguage } from "../../i18n/translate";
 
 /** The change in each calendar year, gold beside savings. */
 export function YearlyReturnsPanel({ calendarYears }: { calendarYears: CalendarYearRow[] }) {
+  useLanguage();
   const yearlyBars = useMemo(() => buildYearlyBars(calendarYears), [calendarYears]);
   if (yearlyBars.length === 0) return null;
 
   return (
     <ChartPanel
-      title="Year by year"
-      subtitle="Change in each calendar year. Savings earn close to the same every year; gold swings."
-    >
-      <YearlyReturnsChart bars={yearlyBars} />
-    </ChartPanel>
+      title={tr("YearlyReturnsPanel.yearByYear")}
+      subtitle={tr("YearlyReturnsPanel.changeInEachCalendarYear")}
+    ><YearlyReturnsChart bars={yearlyBars} /></ChartPanel>
   );
 }
 
@@ -30,56 +30,44 @@ const GOLD_SERIES_NAME = GOLD_LABEL;
 const SAVINGS_SERIES_NAME = "INR savings";
 
 function YearlyReturnsChart({ bars }: { bars: YearlyBarDatum[] }) {
+  useLanguage();
   return (
-    <div className="chart-frame" role="img" aria-label="Yearly change of the gold and of the INR savings">
-      <ResponsiveContainer width="100%" height={260}>
-        <BarChart data={bars} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
-          <XAxis
+    <div className="chart-frame" role="img" aria-label={tr("YearlyReturnsPanel.yearlyChangeOfTheGold")}><ResponsiveContainer width="100%" height={260}><BarChart data={bars} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}><CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} /><XAxis
             dataKey="label"
             interval="preserveStartEnd"
             minTickGap={8}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <YAxis
+          /><YAxis
             width={52}
             tickFormatter={(tickValue: number) => `${tickValue.toFixed(0)}%`}
             tick={{ fill: "var(--color-ink-muted)", fontSize: 11 }}
             stroke="var(--color-border)"
-          />
-          <Tooltip
+          /><Tooltip
             cursor={{ fill: "var(--color-border)", fillOpacity: 0.35 }}
             content={
               <LineValueTooltip
-                formatLabel={(label) => `Year ${label}`}
+                formatLabel={(label) => tr("YearlyReturnsPanel.year", [label])}
                 formatValue={(value) => formatSignedPercent(value)}
               />
             }
-          />
-          <ReferenceLine y={0} stroke="var(--color-ink-muted)" />
-          <Bar
+          /><ReferenceLine y={0} stroke="var(--color-ink-muted)" /><Bar
             dataKey="goldChangePct"
             name={GOLD_SERIES_NAME}
             fill="var(--color-gold)"
             maxBarSize={18}
             isAnimationActive={false}
-          />
-          <Bar
+          /><Bar
             dataKey="savingsChangePct"
             name={SAVINGS_SERIES_NAME}
             fill="var(--color-series-usd)"
             maxBarSize={18}
             isAnimationActive={false}
-          />
-        </BarChart>
-      </ResponsiveContainer>
-      <ChartLegend
+          /></BarChart></ResponsiveContainer><ChartLegend
         items={[
           { label: GOLD_SERIES_NAME, colorVariable: "var(--color-gold)", variant: "line" },
           { label: SAVINGS_SERIES_NAME, colorVariable: "var(--color-series-usd)", variant: "line" },
         ]}
-      />
-    </div>
+      /></div>
   );
 }

@@ -9,25 +9,25 @@ import { buildGoldDrawdown } from "../../utils/savings/savingsDashboardModel";
 import { formatSignedPercent } from "../../utils/savingsShared/savingsFormatters";
 import { AreaTrendChart } from "../common/AreaTrendChart";
 import { ChartPanel } from "../common/ChartParts";
+import { tr, useLanguage } from "../../i18n/translate";
 
 /** How far the gold holding sat below its highest value so far. */
 export function GoldDrawdownPanel({ timelinePoints }: { timelinePoints: SavingsTimelinePoint[] }) {
+  useLanguage();
   const goldDrawdown = useMemo(() => buildGoldDrawdown(timelinePoints), [timelinePoints]);
 
   return (
     <ChartPanel
-      title={`${GOLD_LABEL}: falls from its peak`}
-      subtitle="How far the gold holding sat below its highest value so far. Savings with interest never fall."
-    >
-      <AreaTrendChart
+      title={tr("GoldDrawdownPanel.fallsFromItsPeak", [GOLD_LABEL])}
+      subtitle={tr("GoldDrawdownPanel.howFarTheGoldHolding")}
+    ><AreaTrendChart
         points={goldDrawdown.series}
         seriesName="Below peak"
         colorVariable="var(--color-negative)"
         formatValue={formatSignedPercent}
         formatAxisValue={(tickValue) => `${tickValue.toFixed(0)}%`}
         baselineValue={0}
-        ariaLabel="Fall of the gold holding from its running peak"
-      />
-    </ChartPanel>
+        ariaLabel={tr("GoldDrawdownPanel.fallOfTheGoldHolding")}
+      /></ChartPanel>
   );
 }

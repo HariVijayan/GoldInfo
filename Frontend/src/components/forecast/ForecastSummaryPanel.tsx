@@ -6,6 +6,7 @@ import { formatLongDate } from "../../utils/shared/chartDates";
 import { formatSeriesValue } from "../../utils/shared/formatters";
 import { ChartPanel } from "../common/ChartParts";
 import { MetricCard } from "../common/DashboardLayout";
+import { tr, useLanguage } from "../../i18n/translate";
 
 type ForecastSummaryPanelProps = {
   seriesOption: PriceSeriesOption;
@@ -24,42 +25,34 @@ type ForecastSummaryPanelProps = {
 
 /** The headline numbers of the forecast for the chosen price. */
 export function ForecastSummaryPanel(props: ForecastSummaryPanelProps) {
+  useLanguage();
   const { seriesOption, extremes } = props;
 
   return (
-    <ChartPanel title="Forecast summary" subtitle={seriesOption.shortLabel} span="single">
-      <div className="metrics-grid metrics-grid-compact">
-        <MetricCard
+    <ChartPanel title={tr("ForecastSummaryPanel.forecastSummary")} subtitle={seriesOption.shortLabel} span="single"><div className="metrics-grid metrics-grid-compact"><MetricCard
           metricTitle="Latest actual"
           metricValue={formatSeriesValue(seriesOption, props.latestValue)}
           metricCaption={formatLongDate(props.anchorDate)}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Highest forecast point"
           metricValue={formatSeriesValue(seriesOption, extremes?.highest.value)}
           metricCaption={extremes ? formatLongDate(extremes.highest.date) : undefined}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Lowest forecast point"
           metricValue={formatSeriesValue(seriesOption, extremes?.lowest.value)}
           metricCaption={extremes ? formatLongDate(extremes.lowest.date) : undefined}
-        />
-        <MetricCard
+        /><MetricCard
           metricTitle="Forecast length"
           metricValue={`${props.steps} ${props.periodName}s`}
-          metricCaption={`${formatLongDate(props.startDate)} to ${formatLongDate(props.endDate)}`}
-        />
-        <MetricCard
+          metricCaption={tr("common.to", [formatLongDate(props.startDate), formatLongDate(props.endDate)])}
+        /><MetricCard
           metricTitle="Training data"
           metricValue={props.observationsUsed.toLocaleString("en-IN")}
-          metricCaption={`${props.frequency} observations from ${formatLongDate(props.historyStart)}`}
-        />
-        <MetricCard
+          metricCaption={tr("ForecastSummaryPanel.observationsFrom", [props.frequency, formatLongDate(props.historyStart)])}
+        /><MetricCard
           metricTitle="Range level"
           metricValue={`${props.intervalPercent}%`}
-          metricCaption="Shaded band on the charts"
-        />
-      </div>
-    </ChartPanel>
+          metricCaption={tr("ForecastSummaryPanel.shadedBandOnTheCharts")}
+        /></div></ChartPanel>
   );
 }

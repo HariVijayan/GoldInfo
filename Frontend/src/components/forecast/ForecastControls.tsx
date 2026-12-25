@@ -1,6 +1,7 @@
 import { FORECAST_FREQUENCY_OPTIONS, FORECAST_HORIZON_OPTIONS } from "../../config/forecast/forecastConfig";
 import type { ForecastFrequency } from "../../types/forecast/forecastTypes";
 import { ChoiceGroup } from "../common/FormControls";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 type ForecastControlsProps = {
   horizonWeeks: number;
@@ -20,28 +21,20 @@ export function ForecastControls({
   isRunning,
   onGenerate,
 }: ForecastControlsProps) {
+  useLanguage();
   return (
-    <section className="panel controls" aria-label="Forecast settings">
-      <div className="control-groups">
-        <ChoiceGroup
-          label="Look ahead"
+    <section className="panel controls" aria-label={tr("ForecastControls.forecastSettings")}><div className="control-groups"><ChoiceGroup
+          label={tr("ForecastControls.lookAhead")}
           options={FORECAST_HORIZON_OPTIONS}
           value={horizonWeeks}
           onChange={onSelectHorizon}
           disabled={isRunning}
-        />
-        <ChoiceGroup
-          label="Detail"
+        /><ChoiceGroup
+          label={tr("common.detail")}
           options={FORECAST_FREQUENCY_OPTIONS}
           value={frequency}
           onChange={onSelectFrequency}
           disabled={isRunning}
-        />
-      </div>
-
-      <button type="button" className="primary-button" onClick={onGenerate} disabled={isRunning}>
-        {isRunning ? "Forecasting…" : "Generate forecast"}
-      </button>
-    </section>
+        /></div><button type="button" className="primary-button" onClick={onGenerate} disabled={isRunning}>{tv(isRunning ? "Forecasting…" : "Generate forecast")}</button></section>
   );
 }

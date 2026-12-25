@@ -1,6 +1,7 @@
 import { AI_OVERVIEW_OFF_LABEL, AI_OVERVIEW_OFF_VALUE } from "../../config/shared/aiOverviewConfig";
 import { useModelSelection } from "../../hooks/shared/useModelSelection";
 import type { AvailableModel } from "../../types/shared/modelTypes";
+import { tr, tv, useLanguage } from "../../i18n/translate";
 
 function formatModelOptionLabel(model: AvailableModel): string {
   return model.parameter_size ? `${model.display_name} · ${model.parameter_size}` : model.display_name;
@@ -18,6 +19,7 @@ function describeModelRole(model: AvailableModel): string {
  * selected choice is in the tooltip, to keep the header small.
  */
 export function ModelSelector() {
+  useLanguage();
   const { catalogState, modelCatalog, errorMessage, selectedModelId, setSelectedModelId, reloadCatalog } =
     useModelSelection();
 
@@ -41,45 +43,26 @@ export function ModelSelector() {
   }
 
   return (
-    <div className="field header-field model-selector">
-      <label className="field-label" htmlFor="header-model-select">
-        AI model
-      </label>
-      <div className="field-row">
-        <select
+    <div className="field header-field model-selector"><label className="field-label" htmlFor="header-model-select">{tr("ModelSelector.aiModel")}</label><div className="field-row"><select
           id="header-model-select"
           className="field-input"
           value={selectedModelId}
-          title={selectionTooltip}
+          title={tv(selectionTooltip)}
           onChange={(changeEvent) => setSelectedModelId(changeEvent.target.value)}
           disabled={catalogState === "loading"}
-        >
-          {catalogState === "loading" && <option value="">Loading models…</option>}
-          {catalogState !== "loading" && models.length === 0 && <option value="">No model available</option>}
-          <option value={AI_OVERVIEW_OFF_VALUE}>{AI_OVERVIEW_OFF_LABEL}</option>
-          {models.map((model) => (
-            <option key={model.model_id} value={model.model_id}>
-              {formatModelOptionLabel(model)}
-            </option>
-          ))}
-        </select>
-        {catalogState !== "loading" && (
+        >{catalogState === "loading" && <option value="">{tr("ModelSelector.loadingModels")}</option>}{catalogState !== "loading" && models.length === 0 && <option value="">{tr("ModelSelector.noModelAvailable")}</option>}<option value={AI_OVERVIEW_OFF_VALUE}>{tv(AI_OVERVIEW_OFF_LABEL)}</option>{models.map((model) => (
+            <option key={model.model_id} value={model.model_id}>{tv(formatModelOptionLabel(model))}</option>
+          ))}</select>{catalogState !== "loading" && (
           <button
             type="button"
             className="secondary-button icon-button"
             onClick={reloadCatalog}
-            aria-label="Refresh the model list"
-            title="Refresh the model list"
-          >
-            ↻
+            aria-label={tr("ModelSelector.refreshTheModelList")}
+            title={tr("ModelSelector.refreshTheModelList")}
+          >↻
           </button>
-        )}
-      </div>
-      {statusMessage && (
-        <small className="field-hint field-hint-error" role="alert">
-          {statusMessage}
-        </small>
-      )}
-    </div>
+        )}</div>{statusMessage && (
+        <small className="field-hint field-hint-error" role="alert">{tv(statusMessage)}</small>
+      )}</div>
   );
 }
