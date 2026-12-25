@@ -1,0 +1,19 @@
+/* Dark: near black, white headings, gold for what matters most. */
+:root[data-theme="dark"] {
+  --color-page: #0b0b0c;
+  --color-panel: #151517;
+  --color-border: #322e24;
+  --color-ink: #e8e5dd;
+  --color-ink-muted: #a7a293;
+  --color-heading: #ffffff;
+  --color-brand: #e5bd4f;
+  --color-gold: #d9ad3c;
+  --color-gold-soft: #4a3a10;
+  --color-on-gold: #171100;
+  --color-series-usd: #62c6c4;
+  --color-series-fx: #cf93c2;
+  --color-positive: #57c98f;
+  --color-negative: #f27d70;
+  --color-error-surface: #361a17;
+  color-scheme: dark;
+}

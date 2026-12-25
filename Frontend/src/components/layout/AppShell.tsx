@@ -1,6 +1,7 @@
 /**
  * The frame around every function: skip link, header, function tabs, price view notice and footer.
  */
+import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelect } from "./LanguageSelect";
 import { GOLD_LABEL } from "../../config/shared/displayLabels";
 import { PROJECT_NAME } from "../../config/shared/projectConfig";
@@ -19,7 +20,8 @@ import { tv, trx, tr, useLanguage } from "../../i18n/translate";
 export function AppHeader() {
   useLanguage();
   return (
-    <header className="app-header"><div className="container app-header-inner"><div className="app-header-brand"><h1>{tv(PROJECT_NAME)}</h1><p>{trx("AppShell.trendsInRupees", [tv(GOLD_LABEL)])}</p></div><div className="app-header-controls"><LanguageSelect id="header-language" />
+    <header className="app-header"><div className="container app-header-inner"><div className="app-header-brand"><h1>{tv(PROJECT_NAME)}</h1><p>{trx("AppShell.trendsInRupees", [tv(GOLD_LABEL)])}</p></div><div className="app-header-controls"><ThemeToggle />
+          <LanguageSelect id="header-language" />
           <ModelSelector /><RetailPricingControls /></div></div></header>
   );
 }

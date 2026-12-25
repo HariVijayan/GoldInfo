@@ -1,3 +1,4 @@
+import { dateLocale } from "../../i18n/translate";
 const MILLISECONDS_PER_DAY = 86_400_000;
 
 /** Dates are handled in UTC so a user's time zone can never shift a day. */
@@ -39,7 +40,7 @@ export function calculateSpanInDays(firstIsoDate: string, lastIsoDate: string): 
 }
 
 export function formatLongDate(isoDate: string): string {
-  return parseIsoDate(isoDate).toLocaleDateString("en-IN", {
+  return parseIsoDate(isoDate).toLocaleDateString(dateLocale(), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -48,7 +49,7 @@ export function formatLongDate(isoDate: string): string {
 }
 
 export function formatMonthAndYear(isoDate: string): string {
-  return parseIsoDate(isoDate).toLocaleDateString("en-IN", {
+  return parseIsoDate(isoDate).toLocaleDateString(dateLocale(), {
     month: "short",
     year: "2-digit",
     timeZone: "UTC",
@@ -56,7 +57,7 @@ export function formatMonthAndYear(isoDate: string): string {
 }
 
 export function formatDayAndMonth(isoDate: string): string {
-  return parseIsoDate(isoDate).toLocaleDateString("en-IN", {
+  return parseIsoDate(isoDate).toLocaleDateString(dateLocale(), {
     day: "numeric",
     month: "short",
     timeZone: "UTC",

@@ -25,12 +25,8 @@
 .period-option[aria-checked="true"] {
   background: var(--color-gold);
   border-color: var(--color-gold);
-  color: #fff;
+  color: var(--color-on-gold);
   font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .period-option[aria-checked="true"] { color: #1a1500; }
 }
 
 .primary-button,

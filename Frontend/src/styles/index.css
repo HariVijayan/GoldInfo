@@ -1,6 +1,8 @@
 /* Order matters: later files may refine earlier ones. */
 @import "./fonts.css";
 @import "./tokens.css";
+@import "./themes/light.css";
+@import "./themes/dark.css";
 @import "./base.css";
 @import "./panels.css";
 @import "./controls.css";
@@ -27,3 +29,4 @@
 @import "./procedure.css";
 @import "./dashboard.css";
 @import "./footer.css";
+@import "./theme-accents.css";

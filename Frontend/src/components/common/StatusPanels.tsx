@@ -1,5 +1,5 @@
 
-import { tv, tr, useLanguage } from "../../i18n/translate";/**
+import { translateOr, tv, tr, useLanguage } from "../../i18n/translate";/**
  * Panels for the two states of a run that has no result: waiting and failed.
  */
 
@@ -20,6 +20,6 @@ type ErrorPanelProps = { title: string; message: string; onRetry: () => void };
 export function ErrorPanel({ title, message, onRetry }: ErrorPanelProps) {
   useLanguage();
   return (
-    <section className="panel error-panel" role="alert"><h2>{tv(title)}</h2><p>{tv(message)}</p><button type="button" className="secondary-button" onClick={onRetry}>{tr("common.tryAgain")}</button></section>
+    <section className="panel error-panel" role="alert"><h2>{tv(title)}</h2><p>{translateOr(message, "fallback.error")}</p><button type="button" className="secondary-button" onClick={onRetry}>{tr("common.tryAgain")}</button></section>
   );
 }

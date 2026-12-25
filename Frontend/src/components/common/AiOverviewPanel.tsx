@@ -3,7 +3,7 @@
  */
 import type { AiOverview } from "../../types/shared/aiOverviewTypes";
 import type { PriceView } from "../../types/shared/retailPricingTypes";
-import { tr, tv, trx, useLanguage } from "../../i18n/translate";
+import { translateOr, tr, tv, trx, useLanguage } from "../../i18n/translate";
 
 type AiOverviewPanelProps = {
   aiOverview: AiOverview;
@@ -30,7 +30,7 @@ export function AiOverviewPanel({ aiOverview, priceView }: AiOverviewPanelProps)
 
   if (!overviewText) {
     return (
-      <section className="panel ai-overview span-both" aria-label={tr("common.aiOverview")}><div className="section-heading"><h2>{tr("common.aiOverview")}</h2><span className="badge badge-quiet">{tr("common.notAvailable")}</span></div><p className="ai-overview-notice" role="status">{trx("AiOverviewPanel.theStatisticsBelowAreComplete", [tv(aiOverview.message ?? "No overview was written for this run.")])}</p></section>
+      <section className="panel ai-overview span-both" aria-label={tr("common.aiOverview")}><div className="section-heading"><h2>{tr("common.aiOverview")}</h2><span className="badge badge-quiet">{tr("common.notAvailable")}</span></div><p className="ai-overview-notice" role="status">{trx("AiOverviewPanel.theStatisticsBelowAreComplete", [translateOr(aiOverview.message ?? "No overview was written for this run.", "fallback.error")])}</p></section>
     );
   }
 

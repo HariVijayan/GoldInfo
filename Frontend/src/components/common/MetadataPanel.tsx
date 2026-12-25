@@ -6,7 +6,7 @@ import { Fragment, useState } from "react";
 import type { ArtifactFile, RunDetailItem } from "../../types/shared/artifactTypes";
 import { downloadArtifactFile, formatFileSize } from "../../utils/shared/artifactFiles";
 import { CollapsiblePanel } from "./CollapsiblePanel";
-import { tr, tv, trx, useLanguage } from "../../i18n/translate";
+import { describeFile, tr, tv, trx, useLanguage } from "../../i18n/translate";
 
 type DetailsTab = "files" | "run-details";
 
@@ -55,7 +55,7 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
           >{tr("MetadataPanel.runDetails")}</button>
         )}</div>{visibleTab === "files" && (
         <div role="tabpanel" id={`${panelId}-panel-files`} aria-labelledby={`${panelId}-tab-files`}><p className="tab-intro">{trx("MetadataPanel.theDataBehindTheResults", [tv(isRunning && " More files appear as the agent works.")])}</p><ul className="file-list">{artifactFiles.map((artifactFile) => (
-              <li key={artifactFile.filename} className="file-row"><div className="file-info"><span className="file-name">{tv(artifactFile.filename)}</span><span className="file-description">{tv(artifactFile.description)}</span><small>{tv(artifactFile.row_count !== null && `${artifactFile.row_count} rows, `)}{tv(formatFileSize(artifactFile))}</small></div><button
+              <li key={artifactFile.filename} className="file-row"><div className="file-info"><span className="file-name">{tv(artifactFile.filename)}</span><span className="file-description">{describeFile(artifactFile.filename, artifactFile.description)}</span><small>{tv(artifactFile.row_count !== null && `${artifactFile.row_count} rows, `)}{tv(formatFileSize(artifactFile))}</small></div><button
                   type="button"
                   className="secondary-button file-download-button"
                   onClick={() => downloadArtifactFile(artifactFile)}
