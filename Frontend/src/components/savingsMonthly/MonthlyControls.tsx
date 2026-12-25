@@ -1,3 +1,4 @@
+import { Scale } from "lucide-react";
 import type { FormEvent } from "react";
 
 import { BUY_RULE_OPTIONS, MONTHLY_COMPOUNDING_OPTIONS } from "../../config/savingsMonthly/savingsMonthlyConfig";
@@ -89,6 +90,6 @@ export function MonthlyControls({
           value={formValues.buyRule}
           onChange={(buyRule) => onChangeValues({ buyRule })}
           disabled={isRunning}
-        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}>{tv(isRunning ? "Comparing…" : "Compare monthly savings")}</button></div></form>
+        /></div><div className="savings-form-footer"><DataRangeCaption dataRange={dataRange} errorMessage={dataRangeErrorMessage} onRetry={onRetryDataRange} /><button type="submit" className="primary-button" disabled={isRunning}><Scale aria-hidden="true" />{tv(isRunning ? "Comparing…" : "Compare monthly savings")}</button></div></form>
   );
 }

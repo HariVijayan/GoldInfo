@@ -1,3 +1,4 @@
+import { ChartNoAxesCombined } from "lucide-react";
 import { TREND_PERIOD_OPTIONS, TREND_SELECTION_OPTIONS } from "../../config/trend/trendConfig";
 import { useSavingsDataRange } from "../../hooks/savingsShared/useSavingsDataRange";
 import type { useTrendRun } from "../../hooks/trend/useTrendRun";
@@ -83,6 +84,6 @@ export function TrendControls({ trend }: TrendControlsProps) {
           value={values.selection}
           onChange={(selection) => changeValues({ selection })}
           disabled={run.isRunning}
-        /><button type="submit" className="primary-button" disabled={run.isRunning || hasErrors}>{tv(run.isRunning ? "Analyzing…" : "Analyze trends")}</button></div></form>
+        /><button type="submit" className="primary-button" disabled={run.isRunning || hasErrors}><ChartNoAxesCombined aria-hidden="true" />{tv(run.isRunning ? "Analyzing…" : "Analyze trends")}</button></div></form>
   );
 }

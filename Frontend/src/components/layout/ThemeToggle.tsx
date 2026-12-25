@@ -1,3 +1,4 @@
+import { Moon, Sun } from "lucide-react";
 import { tr, useLanguage } from "../../i18n/translate";
 import { setTheme, useTheme } from "../../theme/theme";
 
@@ -10,7 +11,7 @@ export function ThemeToggle() {
     <div className="theme-toggle" role="group" aria-label={tr("theme.label")}>
       {(["light", "dark"] as const).map((option) => (
         <button key={option} type="button" aria-pressed={theme === option} onClick={() => setTheme(option)}>
-          <span aria-hidden="true">{option === "light" ? "☀" : "☾"}</span> {tr(`theme.${option}`)}
+          {option === "light" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />} {tr(`theme.${option}`)}
         </button>
       ))}
     </div>

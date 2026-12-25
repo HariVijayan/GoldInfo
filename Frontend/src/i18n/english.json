@@ -1059,5 +1059,10 @@
     "trend_spike_articles": "Data file: trend_spike_articles",
     "trend_fall_articles": "Data file: trend_fall_articles",
     "other": "Data file: other"
+  },
+  "menu": {
+    "open": "Open menu",
+    "title": "Settings",
+    "close": "Close menu"
   }
 }

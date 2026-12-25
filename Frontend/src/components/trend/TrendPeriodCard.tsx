@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { TrendPeriod } from "../../types/trend/trendTypes";
 import { CollapsiblePanel } from "../common/CollapsiblePanel";
@@ -50,7 +51,7 @@ export function TrendPeriodCard({ period, priceMultiplier, isExpandedAtFirst, mi
         <p className="trend-empty">{tv(NO_ARTICLE_MESSAGES[period.news_status])}</p>
       ) : (
         <ul className="trend-articles">{period.articles.map((article) => (
-            <li key={article.link}><div><a href={article.link} target="_blank" rel="noopener noreferrer">{article.title}</a><p className="trend-article-source"><span className="trend-publisher">{article.publisher}</span>, {formatDate(article.published_date)}</p></div><div className="trend-confidence"><strong>{Math.round(article.confidence_pct)}%</strong><meter min={0} max={100} value={article.confidence_pct} aria-label={tr("TrendPeriodCard.relevanceConfidence")} /></div></li>
+            <li key={article.link}><div><a href={article.link} target="_blank" rel="noopener noreferrer">{article.title}<ExternalLink aria-hidden="true" /></a><p className="trend-article-source"><span className="trend-publisher">{article.publisher}</span>, {formatDate(article.published_date)}</p></div><div className="trend-confidence"><strong>{Math.round(article.confidence_pct)}%</strong><meter min={0} max={100} value={article.confidence_pct} aria-label={tr("TrendPeriodCard.relevanceConfidence")} /></div></li>
           ))}</ul>
       )}</CollapsiblePanel>
   );

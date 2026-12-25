@@ -1,3 +1,4 @@
+import { Telescope } from "lucide-react";
 import { FORECAST_FREQUENCY_OPTIONS, FORECAST_HORIZON_OPTIONS } from "../../config/forecast/forecastConfig";
 import type { ForecastFrequency } from "../../types/forecast/forecastTypes";
 import { ChoiceGroup } from "../common/FormControls";
@@ -35,6 +36,6 @@ export function ForecastControls({
           value={frequency}
           onChange={onSelectFrequency}
           disabled={isRunning}
-        /></div><button type="button" className="primary-button" onClick={onGenerate} disabled={isRunning}>{tv(isRunning ? "Forecasting…" : "Generate forecast")}</button></section>
+        /></div><button type="button" className="primary-button" onClick={onGenerate} disabled={isRunning}><Telescope aria-hidden="true" />{tv(isRunning ? "Forecasting…" : "Generate forecast")}</button></section>
   );
 }

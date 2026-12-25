@@ -1,6 +1,8 @@
+import { Download } from "lucide-react";
 /**
  * Run details and downloadable files, shared by every function.
  */
+import { Database } from "lucide-react";
 import { Fragment, useState } from "react";
 
 import type { ArtifactFile, RunDetailItem } from "../../types/shared/artifactTypes";
@@ -31,7 +33,7 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
   return (
     <CollapsiblePanel
       panelId={panelId}
-      title={tr("MetadataPanel.metadata")}
+      title={<span className="panel-title"><Database aria-hidden="true" />{tr("MetadataPanel.metadata")}</span>}
       summary={isRunning ? tr("MetadataPanel.soFar", [fileCountLabel]) : fileCountLabel}
       isExpanded={isExpanded}
       onToggle={() => setIsExpanded((wasExpanded) => !wasExpanded)}
@@ -60,7 +62,7 @@ export function MetadataPanel({ panelId, artifactFiles, runDetails, isRunning }:
                   className="secondary-button file-download-button"
                   onClick={() => downloadArtifactFile(artifactFile)}
                   aria-label={tr("MetadataPanel.download", [artifactFile.filename])}
-                >{tr("MetadataPanel.download2")}</button></li>
+                ><Download aria-hidden="true" />{tr("MetadataPanel.download2")}</button></li>
             ))}</ul></div>
       )}{visibleTab === "run-details" && runDetails && (
         <div

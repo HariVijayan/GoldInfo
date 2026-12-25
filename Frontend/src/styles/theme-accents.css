@@ -2,7 +2,7 @@
 h2, h3, h4, .collapsible-title { color: var(--color-heading); }
 .app-header-brand h1, .overlay-header h2 { color: var(--color-brand); }
 .theme-toggle { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-panel); }
-.theme-toggle button { padding: 5px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--color-ink-muted); font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+.theme-toggle button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--color-ink-muted); font: inherit; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
 .theme-toggle button[aria-pressed="true"] { background: var(--color-gold); color: var(--color-on-gold); }
 .overlay-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .run-progress { display: inline-flex; align-items: center; gap: 8px; }
@@ -13,6 +13,3 @@ h2, h3, h4, .collapsible-title { color: var(--color-heading); }
 .run-progress.is-failed progress::-webkit-progress-value { background: var(--color-negative); }
 .run-progress.is-failed progress::-moz-progress-bar { background: var(--color-negative); }
 .run-progress span { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-
-/* On a phone the header is tall, so it scrolls away with the page. */
-@media (max-width: 700px) { .app-header { position: static; } }
