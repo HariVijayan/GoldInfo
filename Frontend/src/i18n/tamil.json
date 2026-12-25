@@ -12,10 +12,15 @@
   "httpClient": {
     "couldNotReachTheServer": "{0} சேவையகத்தை அணுக முடியவில்லை. பின்தளம் இயங்குகிறதா, முகவரி சரியா எனப் பார்க்கவும்.",
     "theServerReturnedAnError": "சேவையகம் பிழை அனுப்பியது (HTTP {0}).",
-    "theServerTookTooLong": "சேவையகம் பதிலளிக்க அதிக நேரம் எடுத்தது. மீண்டும் முயலவும்."
+    "theServerTookTooLong": "சேவையகம் பதிலளிக்க அதிக நேரம் எடுத்தது. மீண்டும் முயலவும்.",
+    "theServerSentAResponse": "சர்வர் பதிலைப் படிக்க முடியலை.",
+    "theServerReportedAFailure": "சர்வர் தோல்வின்னு சொல்லுது.",
+    "theServerDidNotReturn": "சர்வர் லைவ் ஸ்ட்ரீம் அனுப்பலை."
   },
   "runStream": {
-    "endedBeforeAResultWas": "{0} முடிவு வரும் முன் நின்றது. மீண்டும் முயலவும்."
+    "endedBeforeAResultWas": "{0} முடிவு வரும் முன் நின்றது. மீண்டும் முயலவும்.",
+    "failed": "{0} தோல்வி.",
+    "theServerSentAnUnreadable": "சர்வர் அனுப்பிய ரிசல்ட் படிக்க முடியலை."
   },
   "App": {
     "loading": "{0} ஏற்றப்படுகிறது",
@@ -67,12 +72,51 @@
     "comparisonFailed": "ஒப்பீடு தோல்வி",
     "aYearToMatchGold": "தங்கத்தை ஈடுசெய்ய, ஆண்டுக்கு",
     "runId": "இயக்க ID",
-    "retailCharge": "சில்லறைக் கட்டணம்"
+    "retailCharge": "சில்லறைக் கட்டணம்",
+    "theServerResponseWasNot": "சர்வர் பதில் சரியான வடிவில் இல்லை.",
+    "theServerResponseDidNot": "ஒப்பீடு ரிசல்ட் வரலை.",
+    "theComparison": "ஒப்பீடு",
+    "okay": "ஓகே",
+    "to": "{0} முதல் {1} வரை",
+    "best": "பெஸ்ட்",
+    "emptyUsesTheOldestDate": "காலியா விட்டா பழைய தேதி, {0}.",
+    "oneFlatRateForThe": "முழுக் காலத்துக்கும் ஒரே ரேட்.",
+    "tooFewObservationsToDraw": "சார்ட் வரைய தரவு போதல.",
+    "aYear": "(ஆண்டுக்கு {0})",
+    "retail2": "(ரீட்டெய்ல், +{0}%)",
+    "ahead": "முன்னிலை",
+    "goldBoughtOn": "தங்கம் வாங்கும் நாள்",
+    "bad": "மோசம்",
+    "terrible": "ரொம்ப மோசம்",
+    "generatedAt": "உருவான நேரம்",
+    "dataBeginsOn": "தரவு {0} முதல் இருக்கு.",
+    "chooseADateBefore": "{0}-க்கு முந்தைய தேதி தேர்ந்தெடுங்க.",
+    "enterARateFrom0": "0 முதல் {0} வரை ரேட் போடுங்க.",
+    "askedFor": "{0} (கேட்டது {1})",
+    "holdingPeriod": "வைத்திருந்த காலம்",
+    "marketDataFetched": "மார்க்கெட் தரவு எடுத்த நேரம்",
+    "savedCopy": "{0} (சேமித்த காப்பி)",
+    "jan": "ஜன",
+    "feb": "பிப்",
+    "mar": "மார்",
+    "apr": "ஏப்",
+    "may": "மே",
+    "jun": "ஜூன்",
+    "jul": "ஜூலை",
+    "aug": "ஆக",
+    "sep": "செப்",
+    "oct": "அக்",
+    "nov": "நவ",
+    "dec": "டிச",
+    "theFirstRunDownloadsThe": "முதல் ரன்ல முழு விலை வரலாறு டவுன்லோட் ஆகும்; சில வினாடி ஆகலாம். மாடல் இருந்தா அப்புறம் AI மேலோட்டம் வரும்.",
+    "theFirstRunDownloadsThe2": "முதல் ரன்ல முழு விலை வரலாறு டவுன்லோட் ஆகும்; அடுத்த முறை அதையே பயன்படுத்தும்."
   },
   "AnalysisDashboard": {
     "observationsFromTo": "{1} முதல் {2} வரை {0} பதிவுகள்.",
     "charts": "வரைபடங்கள்",
-    "thisRangeHoldsFewerThan": "இந்த வரம்பில் இரண்டுக்கும் குறைவான பதிவுகளே உள்ளன. நீண்ட வரம்பைத் தேர்ந்தெடுக்கவும்."
+    "thisRangeHoldsFewerThan": "இந்த வரம்பில் இரண்டுக்கும் குறைவான பதிவுகளே உள்ளன. நீண்ட வரம்பைத் தேர்ந்தெடுக்கவும்.",
+    "noPriceHistoryInThis": "விலை வரலாறு இல்லை.",
+    "theServerResponseDidNot": "விலை வரலாறு வராததால் சார்ட் இல்லை."
   },
   "AnalysisHero": {
     "latestPrice": "சமீபத்திய விலை",
@@ -87,25 +131,36 @@
     "yourBenchmarks": "உங்கள் அளவுகோல்கள்",
     "defaultBenchmarks": "இயல்பு அளவுகோல்கள்",
     "resetToDefaults": "இயல்புக்கு மீட்டமை",
-    "comparisonWithEachEarlierPeriod": "முந்தைய ஒவ்வொரு காலத்துடனும் ஒப்பீடு"
+    "comparisonWithEachEarlierPeriod": "முந்தைய ஒவ்வொரு காலத்துடனும் ஒப்பீடு",
+    "everythingInBetween": "{0} இடைப்பட்டது எல்லாம்.",
+    "theChosenPeriodIsToo": "இன்றைய விலையை ஒப்பிட இந்தக் காலம் ரொம்பச் சின்னது. நீண்ட காலம் எடுங்க.",
+    "whatCountsAsBestOr": "பெஸ்ட், ரொம்ப மோசம்னா என்ன?",
+    "vsAverage": "{0} சராசரியுடன்",
+    "average": "சராசரி {0}"
   },
   "ChartControlsBar": {
     "chartFilters": "வரைபட வடிகட்டிகள்",
     "timeRange": "கால வரம்பு",
-    "chartRange": "வரைபட வரம்பு: {0}"
+    "chartRange": "வரைபட வரம்பு: {0}",
+    "notCoveredByThePeriod": "நீங்க எடுத்த காலத்துல இல்லை. இதற்கு நீண்ட காலம் ரன் பண்ணுங்க."
   },
   "DailyMovesPanel": {
     "dailyMoves": "தினசரி நகர்வுகள்",
     "spreadOfDailyChanges": "தினசரி மாற்றங்களின் பரவல்",
     "howManyDaysFellInto": "ஒவ்வொரு அளவு நகர்விலும் எத்தனை நாட்கள். பெரும்பாலான நாட்கள் பூஜ்ஜியத்திற்கு அருகில்.",
     "upDaysAndDownDays": "ஏறிய, இறங்கிய நாட்கள்",
-    "unchanged": "மாற்றமில்லை"
+    "unchanged": "மாற்றமில்லை",
+    "histogramOfDailyPercentageChanges": "{0} தினசரி % மாற்ற ஹிஸ்டோகிராம்",
+    "atLeast30DailyChanges": "பரவல் வரைய குறைந்தது 30 நாள் வேணும். நீண்ட வரம்பு எடுங்க.",
+    "donutChartDaysRoseFell": "டோனட் சார்ட்: {0} நாள் ஏற்றம், {1} இறக்கம், {2} மாற்றமில்லை"
   },
   "FetchedDataStatistics": {
     "keyMetrics": "முக்கிய அளவீடுகள்",
     "annualisedTradingDays": "ஆண்டு அடிப்படையில், {0} வர்த்தக நாட்கள்",
     "ofDays": "{1} நாட்களில் {0}",
-    "statisticsFor": "{0} புள்ளிவிவரங்கள்"
+    "statisticsFor": "{0} புள்ளிவிவரங்கள்",
+    "vs": "{0} உடன்",
+    "noDecline": "சரிவு இல்லை"
   },
   "RoughRidePanel": {
     "howRoughTheRideWas": "பயணம் எவ்வளவு கரடுமுரடாக இருந்தது",
@@ -113,11 +168,16 @@
     "volatility": "ஏற்ற இறக்கம்",
     "bothChartsShareTheSame": "{0}. இரு வரைபடங்களும் ஒரே தேதிகள்.",
     "howFarThePriceSat": "விலை முந்தைய உச்சத்திற்கு எவ்வளவு கீழே இருந்தது. ஆழம்: {0}.",
-    "annualisedMeasuredOverARolling": "{0} நாள் நகரும் சாளரத்தில், ஆண்டு அடிப்படையில்."
+    "annualisedMeasuredOverARolling": "{0} நாள் நகரும் சாளரத்தில், ஆண்டு அடிப்படையில்.",
+    "areaChartOfDrawdownFrom": "{0} உச்சத்திலிருந்து சரிவு சார்ட்",
+    "areaChartOfRollingDay": "{1} {0} நாள் ஏற்ற இறக்க சார்ட்",
+    "volatilityNeedsAtLeastObservations": "ஏற்ற இறக்கத்துக்கு குறைந்தது {0} பதிவு வேணும்."
   },
   "SeasonalityPanel": {
     "averageChangeByCalendarMonth": "மாத வாரியான சராசரி மாற்றம்",
-    "showsWhetherSomeMonthsTend": "{0}. சில மாதங்கள் வலுவாக உள்ளனவா எனக் காட்டுகிறது."
+    "showsWhetherSomeMonthsTend": "{0}. சில மாதங்கள் வலுவாக உள்ளனவா எனக் காட்டுகிறது.",
+    "barChartOfAverageChange": "{0} மாத வாரி சராசரி மாற்ற சார்ட்",
+    "thisNeedsAtLeast3": "இதற்கு 3 ஆண்டு வரலாறு வேணும். 3Y அல்லது நீண்ட காலம் எடுங்க."
   },
   "AgentProgressPanel": {
     "agentProgress": "செயல் முன்னேற்றம்",
@@ -130,7 +190,9 @@
   },
   "AiOverviewPanel": {
     "theStatisticsBelowAreComplete": "{0} கீழே உள்ள புள்ளிவிவரங்கள் முழுமையானவை, இதைச் சார்ந்தவை அல்ல.",
-    "prices": "{0} விலைகள்"
+    "prices": "{0} விலைகள்",
+    "noOverviewWasWrittenFor": "இந்த ரன்னுக்கு மேலோட்டம் இல்லை.",
+    "aiOverviewCanBeWrong": "AI மேலோட்டம் தவறாகலாம்; கீழே உள்ள எண்களுடன் சரிபாருங்க."
   },
   "DashboardLayout": {
     "keyFindings": "முக்கியக் கண்டறிதல்கள்"
@@ -141,7 +203,12 @@
     "download": "{0} பதிவிறக்கு",
     "download2": "பதிவிறக்கு",
     "downloadable": "பதிவிறக்கக் கோப்புகள்: {0} {1}",
-    "files": "கோப்புகள் ({0})"
+    "files": "கோப்புகள் ({0})",
+    "soFar": "இதுவரை {0}",
+    "metadataSections": "கூடுதல் தரவு பிரிவுகள்",
+    "moreFilesAppearAsThe": "வேலை நடக்க நடக்க ஃபைல்கள் சேரும்.",
+    "theDataBehindTheResults": "ரிசல்ட்டுக்குப் பின்னால் உள்ள தரவு. ஃபைலை டவுன்லோட் பண்ணி ஸ்ப்ரெட்ஷீட்ல பாருங்க.{0}",
+    "rows": "{0} வரிசைகள்,"
   },
   "ProcedurePanel": {
     "procedure": "செய்முறை",
@@ -150,7 +217,9 @@
     "whatComesOut": "என்ன கிடைக்கும்"
   },
   "EndOfHorizonPanel": {
-    "expectedChangeByTheEnd": "இறுதியில் எதிர்பார்க்கும் மாற்றம்"
+    "expectedChangeByTheEnd": "இறுதியில் எதிர்பார்க்கும் மாற்றம்",
+    "forecastChangeByForEach": "ஒவ்வொரு விலைக்கும் {0}-க்குள் கணித்த மாற்றம்.",
+    "barChartOfTheExpected": "ஒவ்வொரு விலைக்கும் இறுதி மாற்ற பார் சார்ட்"
   },
   "ForecastControls": {
     "forecastSettings": "முன்கணிப்பு அமைப்புகள்",
@@ -161,24 +230,41 @@
   "ForecastMainChartPanel": {
     "historyShown": "காட்டப்படும் வரலாறு",
     "latestData": "சமீபத்திய தரவு",
-    "actual2": "உண்மை"
+    "actual2": "உண்மை",
+    "back": "{0} பின்",
+    "pointsFromToTrainedOn": "{2} முதல் {3} வரை {0} {1} புள்ளிகள்; {4} {5} பதிவுகளில் பயிற்சி ({6} முதல்).",
+    "forecast": "ஃபோர்காஸ்ட்: {0} {1}",
+    "rangeTo": "{0}% வரம்பு: {1} முதல் {2}",
+    "actual": "உண்மை: {0} {1}",
+    "lineChartOfActualPrices": "{0} லைன் சார்ட்: உண்மை விலை, {1}% வரம்புடன் ஃபோர்காஸ்ட்",
+    "range": "{0}% வரம்பு"
   },
   "ForecastSummaryPanel": {
-    "forecastSummary": "முன்கணிப்புச் சுருக்கம்"
+    "forecastSummary": "முன்கணிப்புச் சுருக்கம்",
+    "observationsFrom": "{1} முதல் {0} பதிவுகள்",
+    "shadedBandOnTheCharts": "சார்ட்ல நிழல் பட்டை"
   },
   "ForecastTable": {
     "day": "நாள்",
     "week": "வாரம்",
-    "date": "தேதி"
+    "date": "தேதி",
+    "forecastTable": "{0} ஃபோர்காஸ்ட் அட்டவணை"
   },
   "ProjectedPathsPanel": {
-    "projectedPathsSideBySide": "கணிக்கப்பட்ட பாதைகள்"
+    "projectedPathsSideBySide": "கணிக்கப்பட்ட பாதைகள்",
+    "everyLineStartsAt100": "எல்லாக் கோடும் சமீபத்திய தரவில் 100-ல் தொடங்கும். {1}-ல் {0} என்பது டாலர் தங்க விலையும் மாற்று ரேட்டும் சேர்ந்தது.",
+    "lineChartComparingTheForecast": "ரூபாய்த் தங்கம், டாலர் தங்கம், மாற்று ரேட் ஃபோர்காஸ்ட் பாதை ஒப்பீடு"
   },
   "RangeLandingPanel": {
-    "whereEachPriceCouldLand": "ஒவ்வொரு விலையும் எங்கு செல்லலாம்"
+    "whereEachPriceCouldLand": "ஒவ்வொரு விலையும் எங்கு செல்லலாம்",
+    "byAsAChangeFrom": "{0}-க்குள், சமீபத்திய மதிப்பிலிருந்து மாற்றம்.",
+    "forecastLikelyBetweenAnd": "{0}: ஃபோர்காஸ்ட் {1}, பெரும்பாலும் {2} – {3}",
+    "theTickIsTodayS": "குறி இன்றைய மதிப்பு, புள்ளி ஃபோர்காஸ்ட், நிழல் இறுதியில் {0}% வரம்பு."
   },
   "RangeWidthPanel": {
-    "howTheRangeWidens": "வரம்பு எப்படி விரிகிறது"
+    "howTheRangeWidens": "வரம்பு எப்படி விரிகிறது",
+    "widthOfTheRangeAs": "{0}. {1}% வரம்பின் அகலம்: தூரம் போகப் போக உறுதி குறையும்.",
+    "areaChartOfHowThe": "{0} ஃபோர்காஸ்ட் வரம்பு விரிவு சார்ட்"
   },
   "AppShell": {
     "trendsInRupees": "ரூபாயில் {0} போக்குகள்",
@@ -196,20 +282,44 @@
     "aiModel": "AI மாதிரி",
     "loadingModels": "மாதிரிகள் ஏற்றப்படுகின்றன…",
     "noModelAvailable": "மாதிரி இல்லை",
-    "refreshTheModelList": "மாதிரிப் பட்டியலைப் புதுப்பி"
+    "refreshTheModelList": "மாதிரிப் பட்டியலைப் புதுப்பி",
+    "writesTheAiOverviewOn": "புள்ளிவிவரம் கணக்கிட்ட பிறகு ஒவ்வொரு தாவலிலும் {0} AI மேலோட்டம் எழுதும். அது எதையும் கணக்கிடாது.",
+    "noModelsInstalledRunOllama": "மாடல் இல்லை. ரன் பண்ணுங்க: ollama pull <model>"
   },
   "RetailPricingControls": {
     "retailCharge": "சில்லறைக் கட்டணம் (%)",
-    "pricesShown": "காட்டப்படும் விலை"
+    "pricesShown": "காட்டப்படும் விலை",
+    "retailPricing": "ரீட்டெய்ல் விலை",
+    "addedToInrGoldPrices": "ரீட்டெய்ல் காட்சியில் ரூபாய்த் தங்க விலையில் சேரும்"
   },
   "CurrencyEffectPanel": {
-    "whyGoldRoseInRupees": "ரூபாயில் தங்கம் ஏன் உயர்ந்தது"
+    "whyGoldRoseInRupees": "ரூபாயில் தங்கம் ஏன் உயர்ந்தது",
+    "goldIsPricedInDollars": "தங்கம் டாலரில் விலையிடப்படுது. ரூபாய் லாபத்தில் டாலர் நகர்வு, ரூபாய்–டாலர் நகர்வு, ரீட்டெய்ல் கட்டணம் சேரும்.",
+    "inUsd": "{0} (USD)",
+    "toPerOz": "அவுன்ஸுக்கு ${0} முதல் ${1}",
+    "rupeeAgainstTheDollar": "டாலருக்கு எதிராக ரூபாய்",
+    "toPerRupee": "ஒரு $-க்கு {0}{1} முதல் {2}{3} (ரூபாய் {4})",
+    "boughtAboveValuedAtThe": "மேலே வாங்கி, அசல் விலையில் மதிப்பு",
+    "in": "{1}-ல் {0}",
+    "allOfTheAboveCombined": "மேலே உள்ள எல்லாம் சேர்த்து",
+    "theTwoCombined": "இரண்டும் சேர்த்து"
   },
   "GoldLeadPanel": {
-    "goldSLeadOverSavings": "சேமிப்பை விடத் தங்கத்தின் முன்னிலை"
+    "goldSLeadOverSavings": "சேமிப்பை விடத் தங்கத்தின் முன்னிலை",
+    "goldSGrowthDividedBy": "தங்க வளர்ச்சி ÷ சேமிப்பு வளர்ச்சி. 1×-க்கு மேல் தங்கம் முன்னிலை.",
+    "goldSGrowthRelativeTo": "சேமிப்புடன் ஒப்பிட்டு தங்க வளர்ச்சி"
   },
   "HoldingPeriodTable": {
-    "doesTheStartDateMatter": "தொடக்கத் தேதி முக்கியமா?"
+    "doesTheStartDateMatter": "தொடக்கத் தேதி முக்கியமா?",
+    "everyDayInTheChosen": "வரம்பின் ஒவ்வொரு நாளிலும் வாங்கியதா வைத்து, அதே ரேட் சேமிப்புடன் ஒப்பீடு.",
+    "theChosenRangeIsShorter": "வரம்பு ஒரு ஆண்டுக்கும் குறைவு; முழு ஹோல்டிங் காலம் பொருந்தாது.",
+    "heldFor": "வைத்த காலம்",
+    "startDates": "தொடக்கத் தேதிகள்",
+    "goldGained": "தங்கம் லாபம்",
+    "goldBeatSavings": "தங்கம் சேமிப்பை வென்றது",
+    "medianGoldAYear": "ஆண்டுக்கு நடுநிலைத் தங்க வளர்ச்சி",
+    "worst": "மோசமானது",
+    "windowsOverlapSoTheseShares": "காலங்கள் ஒன்றன்மேல் ஒன்று வருவதால் இவை தனித்தனி சோதனைகள் அல்ல."
   },
   "SavingsControls": {
     "savingsSettings": "சேமிப்பு அமைப்புகள்",
@@ -217,38 +327,64 @@
     "inrSavings": "ரூபாய் சேமிப்பு ({0})",
     "interestRateAYear": "வட்டி விகிதம் (ஆண்டுக்கு %)",
     "interestAdded": "வட்டி சேரும் முறை",
-    "compareSavings": "சேமிப்பை ஒப்பிடு"
+    "compareSavings": "சேமிப்பை ஒப்பிடு",
+    "pricedPerGramOnThe": "தொடக்கத் தேதி கிராம் விலையில்.",
+    "emptyUsesTheCostOf": "காலியா விட்டா தங்கத்தின் விலையே.",
+    "sameAsTheGoldS": "தங்கத்தின் விலையே"
   },
   "YearlyReturnsPanel": {
-    "yearByYear": "ஆண்டுவாரியாக"
+    "yearByYear": "ஆண்டுவாரியாக",
+    "changeInEachCalendarYear": "ஒவ்வொரு ஆண்டு மாற்றம். சேமிப்பு சீரா, தங்கம் ஊசலாடும்.",
+    "yearlyChangeOfTheGold": "தங்கம், ரூபாய் சேமிப்பு ஆண்டு மாற்றம்",
+    "year": "ஆண்டு {0}"
   },
   "YearlyReturnsTable": {
-    "yearByYearTable": "ஆண்டுவாரி அட்டவணை"
+    "yearByYearTable": "ஆண்டுவாரி அட்டவணை",
+    "goldAheadInOfYears": "{1} ஆண்டுகளில் {0}-ல் தங்கம் முன்னிலை",
+    "covers": "அடங்கும் காலம்",
+    "theDataCoversOnlyPart": "* ஆண்டின் ஒரு பகுதி மட்டும்."
   },
   "CostComparisonPanel": {
     "yourAverageCostPerGram": "ஒரு கிராமுக்கு உங்கள் சராசரிச் செலவு",
-    "marketPrice": "சந்தை விலை"
+    "marketPrice": "சந்தை விலை",
+    "buyingEveryMonthAveragesThe": "மாதந்தோறும் வாங்கினா விலை சராசரியாகும். சந்தை விலையுடன் உள்ள இடைவெளியே கிராமுக்கு லாபம்/நஷ்டம்.",
+    "yourAverageCost": "உங்கள் சராசரிச் செலவு",
+    "goldMarketPricePerGram": "சந்தை விலையும் சராசரிச் செலவும்"
   },
   "GoldLeadOverRdPanel": {
-    "goldSLeadOverThe": "RD-ஐ விடத் தங்கத்தின் முன்னிலை"
+    "goldSLeadOverThe": "RD-ஐ விடத் தங்கத்தின் முன்னிலை",
+    "goldPortfolioMinusRdBalance": "தங்க மதிப்பு கழித்தல் RD பாக்கி. இரண்டுக்கும் ஒரே தவணை. பூஜ்ஜியத்துக்கு மேல் தங்கம் முன்னிலை.",
+    "goldPortfolioValueMinusThe": "காலப்போக்கில் தங்கம் – RD"
   },
   "InstallmentsTable": {
     "everyInstallment": "ஒவ்வொரு தவணையும்",
     "month": "மாதம்",
-    "grams": "கிராம்"
+    "grams": "கிராம்",
+    "monthsWithTheDayEach": "{0} மாதம், ஒவ்வொன்றும் தங்கம் வாங்கிய நாளுடன்",
+    "rdPaidOn": "RD செலுத்திய நாள்",
+    "pricePaidAGram": "கிராம் விலை",
+    "goldWorthNow": "தங்க இப்போதைய மதிப்பு",
+    "rdWorthNow": "RD இப்போதைய மதிப்பு"
   },
   "MonthlyControls": {
     "monthlySavingsSettings": "மாதச் சேமிப்பு அமைப்புகள்",
     "monthlyInvestment": "மாத முதலீடு ({0})",
     "rdInterestRateAYear": "RD வட்டி விகிதம் (ஆண்டுக்கு %)",
-    "compareMonthlySavings": "மாதச் சேமிப்பை ஒப்பிடு"
+    "compareMonthlySavings": "மாதச் சேமிப்பை ஒப்பிடு",
+    "theSameAmountGoesTo": "மாதம் அதே தொகை தங்கத்துக்கும் RD-க்கும்.",
+    "rdInterestAdded": "RD வட்டி சேரும் முறை"
   },
   "YearEndTable": {
-    "yearEndSnapshots": "ஆண்டு இறுதி நிலை"
+    "yearEndSnapshots": "ஆண்டு இறுதி நிலை",
+    "goldAheadAtOfYear": "{1} ஆண்டு இறுதிகளில் {0}-ல் தங்கம் முன்னிலை",
+    "asOf": "தேதி நிலவரம்",
+    "goldMinusRd": "தங்கம் – RD"
   },
   "SavingsFormParts": {
     "retry": "மீண்டும் முயல்",
-    "quickRates": "விரைவு விகிதங்கள்"
+    "quickRates": "விரைவு விகிதங்கள்",
+    "dataFromTo": "{0} முதல் {1} வரை தரவு.",
+    "checkingTheAvailableDates": "தேதிகளைச் சரிபார்க்கிறது…"
   },
   "ConfidenceInfo": {
     "confidence": "நம்பிக்கை மதிப்பு",
@@ -279,13 +415,17 @@
     "falls": "சரிவுகள்",
     "sortBy": "வரிசைப்படுத்து",
     "noCompletedOfOrMore": "இத்தேதிகளில் {1}% அல்லது அதிகமான {0} எதுவும் முடிவடையவில்லை. சிறிய சதவீதம் அல்லது நீண்ட வரம்பை முயலவும்.",
-    "showingOfSOfOr": "{3}% அல்லது அதிக நகர்வு கொண்ட {1}-இல் {0} காட்டப்படுகின்றன ({2})."
+    "showingOfSOfOr": "{3}% அல்லது அதிக நகர்வு கொண்ட {1}-இல் {0} காட்டப்படுகின்றன ({2}).",
+    "trendDirection": "ட்ரெண்ட் திசை"
   },
   "analysisConfig": {
     "max": "அதிகபட்சம்"
   },
   "buyingSignalConfig": {
-    "atLeast": "குறைந்தது"
+    "atLeast": "குறைந்தது",
+    "cheaperThanTheAverage": "சராசரியைவிடக் குறைவு",
+    "pricierThanTheAverage": "சராசரியைவிட அதிகம்",
+    "explanation": "ஒவ்வொரு லேபிளும் இன்றைய விலையை முந்தைய காலச் சராசரியுடன் ஒப்பிடும். பெஸ்ட், நன்று = குறைந்தது அந்த % மலிவு; மோசம், ரொம்ப மோசம் = அந்த % விலை அதிகம்; இடைப்பட்டது ஓகே. அளவை மாற்றினா லேபிள் உடனே மாறும்."
   },
   "procedureContent": {
     "seeHowThePriceOf": "நீங்கள் தேர்ந்தெடுக்கும் காலத்தில் ரூபாயில் தங்கத்தின் கிராம் விலை எப்படி நகர்ந்தது என்பதைப் பாருங்கள்; AI மாதிரி இருந்தால் சிறு சுருக்கமும் கிடைக்கும்.",
@@ -318,7 +458,34 @@
     "testTheMethodOnPast": "கடந்த தரவில் முறையைச் சோதித்தல்.",
     "comparePuttingAOneTime": "ஒரே தொகையைத் தங்கத்திலும் சேமிப்புக் கணக்கிலும் வைத்தால் என்ன ஆகியிருக்கும் என ஒப்பிடுங்கள்.",
     "aStartDateInThe": "கடந்த ஒரு தொடக்கத் தேதி.",
-    "compareInvestingTheSameAmount": "மாதந்தோறும் ஒரே தொகையைத் தங்கத்திலும் RD-யிலும் செலுத்துவதை ஒப்பிடுங்கள்."
+    "compareInvestingTheSameAmount": "மாதந்தோறும் ஒரே தொகையைத் தங்கத்திலும் RD-யிலும் செலுத்துவதை ஒப்பிடுங்கள்.",
+    "theRetailChargeAndOptionally": "ரீட்டெய்ல் கட்டணமும் AI மாடலும் (விருப்பம்) மேல்பட்டியில்.",
+    "projectEachSeriesForwardAnd": "ஒவ்வொரு தொடரையும் முன்னால் கணித்து, தூரம் போகப் போக 80% வரம்பை அகலமாக்கும். ரூபாய்க் கிராம் விலை மற்ற இரண்டிலிருந்து வரும்.",
+    "onlyAfterTheForecastIs": "ஃபோர்காஸ்ட் முடிந்த பிறகே AI மாடல் இருந்தா சுருக்கம் எழுதும்.",
+    "anAiOverviewOfThe": "மாடல் இருந்தா ஃபோர்காஸ்ட் AI மேலோட்டம்.",
+    "forecastCardsAndAChart": "80% வரம்புடன் ஃபோர்காஸ்ட் கார்டுகளும் சார்ட்டும்.",
+    "sideBySidePathsHow": "பக்கத்துப் பக்கப் பாதைகள், வரம்பு விரிவு, காலவாரி மாற்றம்.",
+    "aTableOfEveryForecast": "எல்லாப் புள்ளிகளின் அட்டவணையும் டவுன்லோட் ஃபைல்களும்.",
+    "howManyGramsOfGold": "எத்தனை கிராம், விருப்பப்பட்டா சேமிப்புத் தொகை. காலியா விட்டா தங்க விலையே.",
+    "theSavingsInterestRateAnd": "சேமிப்பு வட்டி ரேட், வட்டி சேரும் முறை; ரீட்டெய்ல் கட்டணம், AI மாடல் மேல்பட்டியில்.",
+    "buyTheGoldOnThe": "தொடக்கத் தேதி அல்லது அடுத்த வர்த்தக நாளில் தங்கம் வாங்குதல். ரீட்டெய்லில் கட்டணம் சேரும்.",
+    "putTheSameMoneyInto": "அதே பணத்தைச் சேமிப்பில் போட்டு வட்டி சேர்த்தல்.",
+    "valueTheGoldAtToday": "தங்கத்தை இன்றைய அசல் விலையில் மதிப்பிடுதல்.",
+    "compareGrowthAndTryEvery": "வளர்ச்சியை ஒப்பிட்டு, மற்ற தொடக்கத் தேதிகளையும் சோதித்தல்.",
+    "onlyAfterTheComparisonIs": "ஒப்பீடு முடிந்த பிறகே AI மாடல் இருந்தா சுருக்கம் எழுதும்.",
+    "anAiOverviewOfThe2": "மாடல் இருந்தா ஒப்பீட்டு AI மேலோட்டம்.",
+    "theValueOfEachSide": "இன்றைய மதிப்பு, லாபம், ஆண்டு ரேட்.",
+    "chartsForValueOverTime": "மதிப்பு, முன்னிலை, ஆண்டு மாற்றம், சரிவு சார்ட்டுகள்.",
+    "statisticsSuchAsTheInterest": "தங்கத்தை ஈடுசெய்யத் தேவையான வட்டி, ரூபாய் பலவீனத்தின் பங்கு, ஹோல்டிங் காலங்கள்.",
+    "theAmountInvestedEachMonth": "மாதத் தொகை, RD வட்டி ரேட், வட்டி சேரும் முறை.",
+    "whenEachMonthSGold": "மாதம் எந்த நாளில் தங்கம்: 1–10-ல் மலிவான நாள் அல்லது முதல் வர்த்தக நாள்.",
+    "eachMonthTheRdReceives": "மாதம் 1-ம் தேதி RD-ல் தொகை சேர்ந்து இன்று வரை வளரும்.",
+    "eachMonthTheSameAmount": "அதே தொகை உங்கள் விதி தேர்ந்த நாளில் தங்கம் வாங்கும்.",
+    "monthsWhoseBuyingWindowHas": "வாங்கும் சாளரம் முடியாத மாதங்கள் இரு பக்கமும் விடப்படும்.",
+    "addUpAllTheGold": "மொத்தத் தங்கத்தை இன்றைய விலையில் மதிப்பிட்டு RD-யுடன் ஒப்பீடு.",
+    "theValueOfEachSide2": "இன்றைய மதிப்பும் ஆண்டு ஈவும்.",
+    "chartsForValueOverTime2": "மதிப்பு, முன்னிலை, சராசரிச் செலவு சார்ட்டுகள்.",
+    "yearEndSnapshotsATable": "ஆண்டு இறுதி நிலை, தவணை அட்டவணை, டவுன்லோட் ஃபைல்கள்."
   },
   "savingsMonthlyConfig": {
     "cheapestDay1stTo10th": "1–10 தேதிகளில் மலிவான நாள்",
@@ -334,7 +501,10 @@
   "chartRangeConfig": {
     "1Week": "1 வாரம்",
     "2Weeks": "2 வாரங்கள்",
-    "2Months": "2 மாதங்கள்"
+    "2Months": "2 மாதங்கள்",
+    "3Weeks": "3 வாரங்கள்",
+    "9Months": "9 மாதங்கள்",
+    "allFetchedData": "எடுத்த எல்லாத் தரவும்"
   },
   "trendConfig": {
     "custom": "தனிப்பயன்",
@@ -360,15 +530,20 @@
   },
   "ForecastView": {
     "buildingTheForecast": "முன்கணிப்பு உருவாகிறது",
-    "forecastFailed": "முன்கணிப்பு தோல்வி"
+    "forecastFailed": "முன்கணிப்பு தோல்வி",
+    "trainingTheModelsOnThe": "முழு வரலாற்றில் மாடல் பயிற்சி, பிறகு AI மேலோட்டம். சில வினாடி ஆகலாம்.",
+    "trainingTheModelsOnThe2": "முழு வரலாற்றில் மாடல் பயிற்சி. சில வினாடி ஆகும்."
   },
   "TrendView": {
-    "trendAnalysisFailed": "போக்குப் பகுப்பாய்வு தோல்வி"
+    "trendAnalysisFailed": "போக்குப் பகுப்பாய்வு தோல்வி",
+    "run": "ரன்",
+    "data": "தரவு",
+    "headlineThreshold": "தலைப்பு வரம்பு"
   },
   "progress": {
-    "retrievingGoldFuturesHistoryPeriod": "தங்க விலை வரலாற்றைப் பெறுகிறது (period={0})",
+    "retrievingGoldFuturesHistoryPeriod": "தங்க விலை வரலாற்றைப் பெறுகிறது ({0})",
     "goldHistoryRetrievedObservationsLatest": "தங்க வரலாறு பெறப்பட்டது: {0} பதிவுகள், சமீபத்திய தேதி={1}",
-    "retrievingUsdInrExchangeRate": "USD/INR வரலாற்றைப் பெறுகிறது (period={0})",
+    "retrievingUsdInrExchangeRate": "USD/INR வரலாற்றைப் பெறுகிறது ({0})",
     "usdInrHistoryRetrievedObservations": "USD/INR வரலாறு பெறப்பட்டது: {0} பதிவுகள், சமீபத்திய தேதி={1}",
     "convertingAndAligningGoldAnd": "தங்கம், USD/INR தரவுகளை மாற்றிப் பொருத்துகிறது",
     "goldAndUsdInrData": "தரவு பொருத்தப்பட்டது: {0} பதிவுகள்",
@@ -389,19 +564,53 @@
     "foundSpikeSAndFall": "{0} உயர்வுகள், {1} சரிவுகள் கண்டறியப்பட்டன; {2} பயன்படுத்தப்படுகின்றன",
     "trendAnalysisCompleted": "போக்குப் பகுப்பாய்வு முடிந்தது.",
     "searchingTheNewsAndScoring": "{0} காலங்களுக்கான செய்திகளைத் தேடி மதிப்பிடுகிறது",
-    "newsCouldNotBeRetrieved": "{0} காலங்களுக்கான செய்திகளைப் பெற முடியவில்லை"
+    "newsCouldNotBeRetrieved": "{0} காலங்களுக்கான செய்திகளைப் பெற முடியவில்லை",
+    "modelDidNotReturnEvery": "'{0}' மாடல் ஒரே பதிலில் எல்லாம் தரலை. தனித்தனியா கேட்கிறது.",
+    "historicalInrPerGramStatistics": "அசல், ரீட்டெய்ல் (+{0}%) புள்ளிவிவரம் கணக்கிட்டாச்சு",
+    "priceAnalysisStartedPeriodRetail": "விலை அனாலிசிஸ் ஆரம்பம் ({0}, கட்டணம் +{1}%)",
+    "priceHistoryRetrievedGoldAnd": "விலை வரலாறு வந்தது: {0} தங்கம், {1} USD/INR",
+    "buildingTheTrainingData": "{0} பயிற்சித் தரவு உருவாகுது",
+    "trainingDataReadyObservations": "பயிற்சித் தரவு ரெடி: {0} {1}",
+    "forecastCalculatedForSteps": "{0} {1} படிகளுக்கு ஃபோர்காஸ்ட் ரெடி",
+    "allStatisticsAreFinal": "எல்லாப் புள்ளிவிவரமும் ரெடி",
+    "forecastStartedWeeksStepsRetail": "ஃபோர்காஸ்ட் ஆரம்பம் ({0} வாரம், {1}, கட்டணம் +{2}%)",
+    "theBacktestFailedTheForecast": "சோதனை தோல்வி. ஃபோர்காஸ்ட் அது இல்லாம காட்டப்படுது.",
+    "loadingTheMaximumGoldAnd": "முழு விலை வரலாறு ஏற்றப்படுது",
+    "valuingTheGoldAndThe": "{0} முதல் தங்கம், சேமிப்பை நாள்தோறும் மதிப்பிடுது",
+    "comparisonCalculatedOverYears": "{0} ஆண்டுக்கு ஒப்பீடு ரெடி",
+    "savingsComparisonStartedStartRetail": "சேமிப்பு ஒப்பீடு ஆரம்பம் ({0}, கட்டணம் +{1}%)",
+    "choosingTheMonthlyBuyingDays": "மாத வாங்கும் நாள் தேர்வு ({0})",
+    "valuingTheGoldAndThe2": "தங்கத்தையும் RD-யையும் மதிப்பிடுது",
+    "monthlySavingsComparisonStartedStart": "மாத ஒப்பீடு ஆரம்பம் ({0}, கட்டணம் +{1}%)"
   },
   "errors": {
     "couldNotReachOllamaMake": "Ollama-வை அணுக முடியவில்லை. அது இயங்குகிறதா எனப் பார்க்கவும்.",
     "theAnalysisCouldNotBe": "உள் பிழையால் பகுப்பாய்வை முடிக்க முடியவில்லை.",
     "thereAreNoPricesBetween": "அத்தேதிகளுக்கு இடையே விலைகள் இல்லை.",
-    "marketDataCouldNotBe": "சந்தைத் தரவைப் பெற முடியவில்லை. {0}"
+    "marketDataCouldNotBe": "சந்தைத் தரவைப் பெற முடியவில்லை. {0}",
+    "theModelNameIsNot": "மாடல் பெயர் சரியில்லை. லிஸ்ட்ல உள்ள பெயரைப் பயன்படுத்துங்க.",
+    "modelTookTooLongTo": "'{0}' மாடல் ரொம்ப நேரம் எடுத்தது.",
+    "modelIsNotInstalledIn": "'{0}' மாடல் Ollama-ல் இல்லை. இன்ஸ்டால்: ollama pull {1}",
+    "goldMarketDataCouldNot": "தங்க மார்க்கெட் தரவு எடுக்க முடியலை. {0}",
+    "usdInrExchangeRateData": "USD/INR தரவு எடுக்க முடியலை. {0}",
+    "chooseEitherAPeriodOr": "ஒரு காலம் அல்லது தேதி வரம்பு எடுங்க.",
+    "theStartDateMustBe": "தொடக்கத் தேதி முடிவுத் தேதிக்கு முன் இருக்கணும்.",
+    "mustBeBetweenAnd": "{0}, {1} முதல் {2} வரை இருக்கணும்."
   },
   "SavingsHero": {
-    "boughtFor": "{0}{1}-க்கு வாங்கியது"
+    "boughtFor": "{0}{1}-க்கு வாங்கியது",
+    "goldAndSavingsFinishedLevel": "தங்கமும் சேமிப்பும் சமம்.",
+    "goldFinishedAheadByPercentage": "தங்கம் {0} புள்ளி முன்னிலை.",
+    "savingsFinishedAheadByPercentage": "சேமிப்பு {0} புள்ளி முன்னிலை.",
+    "goldOrSavingsSince": "{0} முதல் தங்கம் அல்லது சேமிப்பு",
+    "to": "{0} முதல் {1} வரை.",
+    "valuedAtTheOriginalPrice": "அசல் விலையில் மதிப்பு, கிராம் {0}",
+    "inrSavings": "ரூபாய் சேமிப்பு, {0}",
+    "startedWith": "தொடக்கம் {0}"
   },
   "displayLabels": {
-    "24kGold": "24K தங்கம்"
+    "24kGold": "24K தங்கம்",
+    "inr": "INR ({0})"
   },
   "language": {
     "label": "மொழி"
@@ -449,17 +658,309 @@
     "m28": "எதிர்பார்க்கும் மாற்றம்",
     "m29": "வரம்பு அகலம்",
     "m30": "உச்சத்திற்குக் கீழே",
-    "m31": "சராசரி மாற்றம்"
+    "m31": "சராசரி மாற்றம்",
+    "extra0": "தங்கத்தின் அதிக முன்னிலை",
+    "extra1": "தங்கத்தின் அதிகப் பின்னடைவு",
+    "extra2": "மலிவான நாள் லாபம்",
+    "extra3": "RD ஈட்டிய வட்டி",
+    "extra4": "சேமிப்புக்குத் தேவையான ரேட்",
+    "extra5": "தங்கக் கணக்கில் சேமிப்பு",
+    "extra6": "தங்கத்தின் அதிகச் சரிவு",
+    "extra7": "தங்கம் – சேமிப்பு வளர்ச்சி",
+    "extra8": "தங்கம் vs சேமிப்பு"
   },
   "IndexedComparisonPanel": {
     "whatMovedThePrice": "{0} விலையை நகர்த்தியது எது",
-    "everyLineStartsAt100": "ஒவ்வொரு கோடும் வரம்பின் தொடக்கத்தில் 100-இல் தொடங்குகிறது ({0}). ரூபாய்த் தங்க விலை, டாலர் விலையையும் மாற்று விகிதத்தையும் சேர்ந்து பின்தொடர்கிறது."
+    "everyLineStartsAt100": "ஒவ்வொரு கோடும் வரம்பின் தொடக்கத்தில் 100-இல் தொடங்குகிறது ({0}). ரூபாய்த் தங்க விலை, டாலர் விலையையும் மாற்று விகிதத்தையும் சேர்ந்து பின்தொடர்கிறது.",
+    "lineChartComparingThePercentage": "{0}: ரூபாய்த் தங்கம், டாலர் தங்கம், மாற்று ரேட் % ஒப்பீட்டு சார்ட்"
   },
   "PeriodChangePanel": {
     "change": "{0} மாற்றம்",
-    "greenBarsRoseRedBars": "{0}. பச்சை ஏற்றம், சிவப்பு இறக்கம்."
+    "greenBarsRoseRedBars": "{0}. பச்சை ஏற்றம், சிவப்பு இறக்கம்.",
+    "barChartOfLyChange": "{1} {0} மாற்ற பார் சார்ட்",
+    "notEnoughObservationsToCompare": "காலங்களை ஒப்பிட தரவு போதல."
   },
   "PriceHistoryPanel": {
-    "dailyClosingPriceOver": "{0}: தினசரி இறுதி விலை."
+    "dailyClosingPriceOver": "{0}: தினசரி இறுதி விலை.",
+    "dayAverage": "{0}{1} நாள் சராசரி",
+    "lineChartOfFromA": "{0} லைன் சார்ட், உச்சம் {1}, தாழ்வு {2}",
+    "high": "உச்சம் {0}",
+    "low": "தாழ்வு {0}"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "அனாலிசிஸ் ரிசல்ட் வரலை.",
+    "theAnalysis": "அனாலிசிஸ்"
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "ஃபோர்காஸ்ட் ரிசல்ட் வரலை.",
+    "theForecast": "ஃபோர்காஸ்ட்"
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "கிடைக்கும் தேதி வரம்பு வரலை."
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "மாடல் லிஸ்ட் வரலை."
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "சர்வர் படிக்க முடியாத \"{0}\" ஈவென்ட் அனுப்பியது.",
+    "theServerSentMoreData": "சர்வர் அளவுக்கு மீறி தரவு அனுப்பியது."
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "ட்ரெண்ட் ரிசல்ட் வரலை.",
+    "theTrendAnalysis": "ட்ரெண்ட் அனாலிசிஸ்"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "சார்ட்ல காட்ட ஒரு விலையை எடுங்க",
+    "from": "{1} முதல் {0}",
+    "rangeTo": "வரம்பு {0} முதல் {1}"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ஒவ்வொரு {0}-லும் கணித்த மாற்றம்",
+    "greenBarsRiseRedBars": "{0}. பச்சை ஏற்றம், சிவப்பு இறக்கம்.",
+    "barChartOfTheExpected": "{1}: ஒவ்வொரு {0} மாற்ற பார் சார்ட்",
+    "theForecastIsTooShort": "காலங்களாகப் பிரிக்க ஃபோர்காஸ்ட் ரொம்பச் சின்னது."
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: உச்சத்திலிருந்து சரிவுகள்",
+    "howFarTheGoldHolding": "தங்க மதிப்பு முந்தைய உச்சத்திலிருந்து எவ்வளவு கீழே. வட்டிச் சேமிப்பு சரியாது.",
+    "fallOfTheGoldHolding": "தங்கத்தின் உச்சச் சரிவு"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "தொடக்கத்திலிருந்து ஒவ்வொரு நாளும் ஒவ்வொன்றின் மதிப்பு.",
+    "valueOfTheGoldAnd": "தங்கம், ரூபாய் சேமிப்பு மதிப்பு",
+    "logScaleEqualSlopesMean": "{0}லாக் ஸ்கேல் (சம சரிவு = சம வளர்ச்சி)"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "தொடக்கத்திலிருந்து வளர்ச்சிப்படி",
+    "gAtTheStart": "தொடக்கத்தில் {0} கி",
+    "aYearFromDailyMoves": "ஆண்டுக்கு, தினசரி நகர்வுகளில்",
+    "simpleInterest": "தனி வட்டி",
+    "effectiveYearlyYield": "{0} ஆண்டு ஈவு",
+    "goldSMultipleDividedBy": "தங்கப் பெருக்கம் ÷ சேமிப்புப் பெருக்கம்"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "செலுத்திய பணம், RD பாக்கி, தங்க மதிப்பு (இன்னும் செலவாகாத பணம் உட்பட).",
+    "moneyPaidInAndThe": "செலுத்திய பணமும் தங்கம், RD மதிப்பும்"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "தங்கமும் RD-யும் சமம்.",
+    "goldFinishedAheadBy": "தங்கம் {0} முன்னிலை.",
+    "theRdFinishedAheadBy": "RD {0} முன்னிலை.",
+    "aMonthSince": "{1} முதல் மாதம் {0}",
+    "installmentsOverValuedOnTotal": "{1}-ல் {0} தவணைகள், {2} அன்று மதிப்பு. மொத்தம் செலுத்தியது {3}.",
+    "averageCostAGram": "சராசரிச் செலவு கிராம் {0}",
+    "boughtAtRetailValuedAt": "ரீட்டெய்லில் வாங்கி (+{0}%), அசல் விலையில் மதிப்பு",
+    "interestEarned": "ஈட்டிய வட்டி {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "முதல் தவணை முதல் கடைசி தேதி",
+    "finalGoldValueFinalRd": "இறுதி தங்க மதிப்பு ÷ RD மதிப்பு",
+    "eachInstallmentVsItsRd": "ஒவ்வொரு தவணையும் RD ஜோடியுடன்",
+    "portfolioVsRdBalance": "போர்ட்ஃபோலியோ, RD பாக்கி ஒப்பீடு",
+    "notUsed": "பயன்படுத்தலை",
+    "moreGoldThanBuyingOn": "முதல் நாள் வாங்குவதைவிட அதிகத் தங்கம்",
+    "goldBoughtOnTheFirst": "முதல் வர்த்தக நாளில் வாங்கியது",
+    "aYearOnTheMoney": "போட்ட பணத்தில் ஆண்டுக்கு {0}"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1}-ல் {0}, கிராமுக்கு",
+    "gram": "{0}, {1}/கிராம்",
+    "perGram": "ஒரு கிராமுக்கு",
+    "inUsdPerOunce": "{0}, USD (அவுன்ஸுக்கு)",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "அவுன்ஸுக்கு USD",
+    "usdInrExchangeRate": "USD/INR ({0}) மாற்று ரேட்",
+    "perUsDollar": "ஒரு US டாலருக்கு"
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "கேட்ட காலம்",
+    "againstThePrevious": "{0} (முந்தைய {1} உடன்)",
+    "notEnoughHistory": "வரலாறு போதல",
+    "unit": "அலகு",
+    "goldTicker": "தங்க டிக்கர்",
+    "exchangeRateTicker": "மாற்று ரேட் டிக்கர்",
+    "interval": "இடைவெளி",
+    "alignedObservations": "பொருந்திய பதிவுகள்"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "முழுக் காலம்",
+    "aboutTheSameAs": "ஏறக்குறைய சமம்",
+    "cheaperComparedTo": "{0}% மலிவு, ஒப்பீடு",
+    "pricierComparedTo": "{0}% விலை அதிகம், ஒப்பீடு",
+    "comparedToTheFullPeriod": "முழுக் காலத்துடன் ஒப்பீடு",
+    "comparedToThePrevious": "முந்தைய {0} உடன் ஒப்பீடு",
+    "todaySPriceIsFor": "{0}: இன்று தங்கம் வாங்க விலை \"{1}\". அக்காலச் சராசரியுடன் {2}.",
+    "enterANumberAbove0": "எல்லாப் பெட்டியிலும் 0-க்கு மேல் எண் போடுங்க.",
+    "goodCannotBeMoreThan": "நன்று, பெஸ்டைவிட அதிகமா இருக்கக் கூடாது.",
+    "badCannotBeMoreThan": "மோசம், ரொம்ப மோசத்தைவிட அதிகமா இருக்கக் கூடாது."
+  },
+  "priceChartLayout": {
+    "price": "விலை",
+    "dayAverage": "{0} நாள் சராசரி",
+    "left": "இடது",
+    "right": "வலது"
+  },
+  "forecastRunDetails": {
+    "horizon": "முன்னோக்கு காலம்",
+    "weeks": "{0} வாரங்கள்",
+    "rangeLevel": "வரம்பு அளவு",
+    "trainingObservations": "பயிற்சிப் பதிவுகள்",
+    "alignedDailyObservations": "பொருந்திய தினசரிப் பதிவுகள்",
+    "historyUsed": "பயன்படுத்திய வரலாறு",
+    "forecastMethod": "ஃபோர்காஸ்ட் முறை"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0-க்கு மேல் {0} வரை கிராம் போடுங்க.",
+    "enterAnAmountAbove0": "0-க்கு மேல் தொகை போடுங்க, அல்லது காலியா விடுங்க."
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "வாங்கிய தேதி",
+    "comparedUpTo": "ஒப்பிட்ட கடைசி தேதி",
+    "savingsAmount": "சேமிப்புத் தொகை",
+    "matchedToTheGoldS": "தங்க விலைக்குச் சமம்",
+    "enteredByYou": "நீங்க போட்டது",
+    "interest": "வட்டி"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} அன்று {4}-க்கு வாங்கிய {0} கி {1}, {6}{7} அன்று {5}: {8}, ஆண்டுக்கு {9}.",
+    "atTheRetailPrice": "ரீட்டெய்ல் விலையில் (+{0}%)",
+    "valuedAtTheOriginalPrice": ", அசல் விலையில் மதிப்பு",
+    "theRetailChargeAloneCosts": "ரீட்டெய்ல் கட்டணத்தால் முதல் நாளே {0} இழப்பு.",
+    "inSavingsAtGrewTo": "சேமிப்பில் {0}, {1} ரேட்டில் {2} ஆனது: {3}, ஆண்டுக்கு {4}.",
+    "comparedByPercentageGrowthBecause": "(தொடக்கத் தொகை வேறு என்பதால் % வளர்ச்சியில் ஒப்பீடு)",
+    "goldAndSavingsEndedLevel": "தங்கமும் சேமிப்பும் சமமாக முடிந்தன{0}.",
+    "finishedAheadByPercentagePoints": "{0} {1} புள்ளி முன்னிலை{2}.",
+    "toMatchGoldTheSavings": "தங்கத்தை ஈடுசெய்ய சேமிப்புக்கு ஆண்டுக்கு சுமார் {0} வேணும்.",
+    "measuredInGoldTheSavings": "தங்கக் கணக்கில், சேமிப்பு இன்று {0} கி வாங்கும்; தொடக்கத்தில் {1} கி ({2}).",
+    "inUsDollarsGoldMoved": "டாலரில் தங்கம் {0}; ரூபாய் {2}% {1}. சேர்ந்து {3} விலை {4}.",
+    "goldSGrowthWasAhead": "{0}% நாட்களில் தங்க வளர்ச்சி முன்னிலை (இறுதியில் {1})."
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "மாத முதலீடு",
+    "firstPayment": "முதல் தவணை",
+    "valuedOn": "மதிப்பிட்ட தேதி",
+    "installments": "தவணைகள்",
+    "rdInterest": "RD வட்டி"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{2} முதல் {3} வரை {1} மாதம், மாதம் {0}; ஒவ்வொன்றிலும் {4}.",
+    "boughtGAtAnAverage": "{0}: {1} கி, சராசரி {2}{3}. {5}{6} அன்று {4} விலையில் {7}: மொத்தம் {8}, ஆண்டுக்கு {9}.",
+    "theOriginalPrice": "(அசல் விலை)",
+    "theRdAtGrewTo": "{0} ரேட் RD {1} ஆனது: மொத்தம் {2}, ஆண்டுக்கு {3}.",
+    "goldAndTheRdEnded": "தங்கமும் RD-யும் சமமாக முடிந்தன.",
+    "finishedAheadByOfThe": "{0} {1} முன்னிலை (போட்ட பணத்தில் {2}%).",
+    "toMatchGoldTheRd": "தங்கத்தை ஈடுசெய்ய RD-க்கு ஆண்டுக்கு சுமார் {0} வேணும்.",
+    "eachMonthSGoldBeat": "{0}% மாதங்களில் தங்கத் தவணை RD-யை வென்றது. {1}% நாட்களில் தங்கம் முன்னிலை.",
+    "buyingOnTheCheapestDay": "மலிவான நாளில் வாங்கியதால் {0} அதிகத் தங்கம்.",
+    "goldWasFurthestAheadOn": "{0} அன்று தங்கம் அதிக முன்னிலை ({1}), {2} அன்று அதிகப் பின்னடைவு ({3})."
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0-க்கு மேல் மாதத் தொகை போடுங்க."
+  },
+  "savingsFormatters": {
+    "years": "{0} ஆண்டுகள்",
+    "simpleInterest": "{0}% தனி வட்டி",
+    "compounded": "{0}% கூட்டு வட்டி, {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "ஒரு AI மாடல்",
+    "writtenBy": "எழுதியது {0}{1}{2}",
+    "turnedOff": "அணைத்துள்ளது",
+    "couldNotBeWritten": "எழுத முடியலை"
+  },
+  "chartRange": {
+    "theLast": "கடைசி {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹), கிராமுக்கு"
+  },
+  "distribution": {
+    "to": "{0}% முதல் {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} வரை"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} ஆண்டுகளில் {0}-ல் ஏற்றம்"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "மாதத் தங்கம், RD ஒப்பீடு"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "தங்கம், சேமிப்பு ஒப்பீடு"
+  },
+  "fallback": {
+    "error": "இந்த ஸ்டெப்ல ஏதோ தப்பாச்சு. விவரம் சர்வர் லாக்ல இருக்கு.",
+    "step": "ஒரு ஸ்டெப் நடக்குது"
+  },
+  "theme": {
+    "label": "தீம்",
+    "light": "லைட்",
+    "dark": "டார்க்"
+  },
+  "words": {
+    "w0": "ஆரம்பம்",
+    "w1": "ஸ்டெப்",
+    "w2": "வெற்றி",
+    "w3": "ஃபைல்",
+    "w4": "மாடல்",
+    "w5": "எச்சரிக்கை",
+    "w6": "தகவல்",
+    "w7": "பிழை",
+    "w8": "அதிகபட்சம்",
+    "w9": "ஏற்றம்",
+    "w10": "உயர்வு",
+    "w11": "சரிவு",
+    "w12": "மாதம்",
+    "w13": "ஆண்டு",
+    "w14": "ஆண்டுகள்",
+    "w15": "வாரம்",
+    "w16": "தினசரி",
+    "w17": "வாராந்திரம்",
+    "w18": "மாதாந்திரம்",
+    "w19": "அரையாண்டு",
+    "w20": "ஆண்டுதோறும்",
+    "w21": "எடுத்த எல்லாத் தரவும்",
+    "w22": "24K தங்கம்",
+    "w23": "ஒரு கிராமுக்கு",
+    "w24": "{0}, எல்லாத் தரவும்",
+    "w25": "{0} ஃபைல்கள்",
+    "w26": "{0} ஃபைல்",
+    "w27": "{0} வரிசை,",
+    "x0": "ஃபைல்கள்",
+    "x1": "ஃபைல்",
+    "x2": "{0}",
+    "x3": "கிடைக்கும் பழைய தேதி",
+    "x4": "சமீபத்திய தேதி",
+    "x5": "காலாண்டு",
+    "x6": "அரையாண்டு",
+    "x7": "ஆண்டுதோறும்",
+    "x8": "பலவீனம்",
+    "x9": "வலுவாச்சு",
+    "x10": "பலவீனம்",
+    "x11": "வலுவு",
+    "x12": "சாளரத்தில் மலிவான நாள்",
+    "x13": "சாளரத்தில் மலிவான நாள்",
+    "x14": "முதல் வர்த்தக நாள்",
+    "x15": "24K தங்கம், {0} கி",
+    "x16": "வேலை நடக்க நடக்க ஃபைல்கள் சேரும்.",
+    "x17": "விலை வரலாறு ரெடி: {1} முதல் {2} வரை {0} தினசரிப் பதிவுகள்",
+    "lowest_in_window": "சாளரத்தில் மலிவான நாள்",
+    "first_in_window": "முதல் வர்த்தக நாள்"
+  },
+  "files": {
+    "gold_usd_per_ounce": "டாலரில் அவுன்ஸ் தங்க விலை",
+    "gold_usd_per_gram": "டாலரில் கிராம் தங்க விலை",
+    "usd_inr": "டாலர்–ரூபாய் மாற்று ரேட்",
+    "gold_inr_per_ounce": "ரூபாயில் அவுன்ஸ் தங்க விலை",
+    "gold_inr_per_gram": "ரூபாயில் கிராம் தங்க விலை",
+    "gold_inr_per_ounce_retail": "ரீட்டெய்ல் அவுன்ஸ் விலை",
+    "gold_inr_per_gram_retail": "ரீட்டெய்ல் கிராம் விலை",
+    "analysis": "அனாலிசிஸ் ரிப்போர்ட்",
+    "trend_spikes": "காட்டிய உயர்வுகள்",
+    "trend_falls": "காட்டிய சரிவுகள்",
+    "trend_spike_articles": "உயர்வுகளின் செய்தித் தலைப்புகள்",
+    "trend_fall_articles": "சரிவுகளின் செய்தித் தலைப்புகள்",
+    "other": "இந்த ரிசல்ட்டுக்குப் பின்னால் உள்ள தரவு"
   }
 }

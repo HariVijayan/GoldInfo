@@ -5,7 +5,8 @@ import { useState } from "react";
 
 import type { AgentEvent, RunStatus } from "../../types/shared/runTypes";
 import { CollapsiblePanel } from "./CollapsiblePanel";
-import { tr, tv, useLanguage } from "../../i18n/translate";
+import { RunProgressBar } from "./RunProgressBar";
+import { translateOr, tr, tv, useLanguage } from "../../i18n/translate";
 
 type AgentProgressPanelProps = {
   /** Which function this belongs to, so each one's panel has its own id. */
@@ -58,13 +59,16 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
       title={tr("AgentProgressPanel.agentProgress")}
       summary={summary}
       statusBadge={
-        isRunning ? (
+        <>
+        {isRunning ? (
           <span className="badge badge-running">{tr("AgentProgressPanel.working")}</span>
         ) : runStatus === "error" ? (
           <span className="badge badge-error">{tr("AgentProgressPanel.failed")}</span>
         ) : (
           <span className="badge badge-success">{tr("AgentProgressPanel.complete")}</span>
-        )
+        )}
+        <RunProgressBar featureId={featureId} agentEvents={agentEvents} runStatus={runStatus} />
+        </>
       }
       isExpanded={isExpanded}
       onToggle={() => setIsExpanded((wasExpanded) => !wasExpanded)}
@@ -74,7 +78,7 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
             <li
               key={`${agentEvent.timestamp ?? "event"}-${eventIndex}`}
               className={isRunning && isLatestEvent ? "timeline-item is-active" : "timeline-item"}
-            ><span className="timeline-type">{tv(agentEvent.type)}</span><span className="timeline-message">{tv(agentEvent.message)}</span></li>
+            ><span className="timeline-type">{tv(agentEvent.type)}</span><span className="timeline-message">{translateOr(agentEvent.message, "fallback.step")}</span></li>
           );
         })}</ol></CollapsiblePanel>
   );

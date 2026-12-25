@@ -42,7 +42,7 @@ const TABLES: Record<Language, Map<string, string>> = {
 
 const PLACEHOLDER = /\{(\d+)\}/;
 /** A template needs this much fixed text, so that it cannot match just anything. */
-const MINIMUM_FIXED_CHARACTERS = 6;
+const MINIMUM_FIXED_CHARACTERS = 2;
 
 const keyByEnglish = new Map<string, string>();
 const templates: { pattern: RegExp; key: string; order: number[]; fixedLength: number }[] = [];
@@ -55,7 +55,7 @@ for (const [key, text] of TABLES.english) {
   const parts = text.split(/\{(\d+)\}/);
   const fixed = parts.filter((_, index) => index % 2 === 0);
   const fixedLength = fixed.join("").trim().length;
-  if (fixedLength < MINIMUM_FIXED_CHARACTERS) continue;
+  if (fixedLength < MINIMUM_FIXED_CHARACTERS || !/[A-Za-z]/.test(fixed.join(""))) continue;
   const source = fixed.map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.*?)");
   templates.push({
     pattern: new RegExp(`^${source}$`, "s"),
@@ -126,6 +126,13 @@ export function tv<Value>(value: Value): Value {
   if (currentLanguage === "english" || typeof value !== "string") return value;
   const [, before, text, after] = /^(\s*)(.*?)(\s*)$/s.exec(value) as RegExpExecArray;
 
+  // Chart dates such as "Dec 25" or "3 Sept 2026": translate the month only.
+  const date = /^(\d{1,2} )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)( \d{2,4})?$/.exec(text);
+  if (date) {
+    const month = keyByEnglish.get(date[2].slice(0, 3));
+    if (month) return `${before}${date[1] ?? ""}${lookUp(month)}${date[3] ?? ""}${after}` as Value;
+  }
+
   const exactKey = keyByEnglish.get(text);
   if (exactKey) return `${before}${lookUp(exactKey)}${after}` as Value;
 
@@ -134,8 +141,23 @@ export function tv<Value>(value: Value): Value {
     if (!match) continue;
     if (!TABLES[currentLanguage].has(template.key)) return value;
     const values: string[] = [];
+    // A template with little fixed text must only match short fragments, never whole sentences.
+    if (template.fixedLength < 6 && match.slice(1).some((part) => part.length > 40 || part.includes(". "))) continue;
     template.order.forEach((placeholder, index) => (values[placeholder] = match[index + 1]));
     return `${before}${tr(template.key, values)}${after}` as Value;
   }
   return value;
+}
+
+/** For server text: a generic translated line when there is no translation, so no English slips through. */
+export function translateOr(text: string, fallbackKey: string): string {
+  const translated = tv(text);
+  return currentLanguage !== "english" && translated === text && /[A-Za-z]{3}/.test(text) ? lookUp(fallbackKey) : translated;
+}
+
+/** What a downloadable file holds. The server's description is used in English. */
+export function describeFile(filename: string, description: string): string {
+  if (currentLanguage === "english") return description;
+  const key = `files.${filename.replace(/\.[^.]+$/, "")}`;
+  return lookUp(TABLES[currentLanguage].has(key) ? key : "files.other");
 }

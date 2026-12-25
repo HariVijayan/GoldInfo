@@ -1,0 +1,19 @@
+/* Light: warm gold paper, black headings, brown for what matters most. */
+:root[data-theme="light"] {
+  --color-page: #f3e4bc;
+  --color-panel: #fcf6e6;
+  --color-border: #dcc588;
+  --color-ink: #2a2313;
+  --color-ink-muted: #695a37;
+  --color-heading: #0d0b05;
+  --color-brand: #743b0c;
+  --color-gold: #8a5a00;
+  --color-gold-soft: #eed58c;
+  --color-on-gold: #ffffff;
+  --color-series-usd: #1f6566;
+  --color-series-fx: #7c3f6f;
+  --color-positive: #156238;
+  --color-negative: #a32a20;
+  --color-error-surface: #fbe6df;
+  color-scheme: light;
+}

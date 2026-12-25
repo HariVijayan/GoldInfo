@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PROJECT_NAME } from "../../config/shared/projectConfig";
 import { tr, useLanguage } from "../../i18n/translate";
+import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelect } from "./LanguageSelect";
 
 const WAIT_SECONDS = 5;
@@ -25,7 +26,10 @@ export function DisclaimerOverlay({ onAccept }: { onAccept: () => void }) {
       <div ref={dialogRef} className="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title" tabIndex={-1}>
         <div className="overlay-header">
           <h2 id="overlay-title">{PROJECT_NAME}</h2>
-          <LanguageSelect id="overlay-language" />
+          <div className="overlay-controls">
+            <ThemeToggle />
+            <LanguageSelect id="overlay-language" />
+          </div>
         </div>
         <div className="overlay-body">
           <p>{tr("disclaimer.lead")}</p>
