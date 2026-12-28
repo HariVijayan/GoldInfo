@@ -120,7 +120,7 @@ def test_invalid_json_is_logged_as_unreadable_not_raised(logged_app):
 
     response = client.post("/echo", content=b"{not json", headers={"Content-Type": "application/json"})
 
-    assert response.status_code == 422
+    assert response.status_code == 400
     assert "unreadable JSON" in read_log()
 
 

@@ -139,3 +139,7 @@ Real environment variables win over the file, and the file wins over the built-i
 4. The confidence is a relevance estimate, not proof that the story caused the move.
 
 The `APP_TREND_*` and `APP_NEWS_TIMEOUT_SECONDS` settings are explained in `.env`.
+
+## Input validation
+
+Every `/api` request passes `main/api/validation/` before any endpoint code runs. Allowed keys and values are listed per route in `request_rules.py`; anything else is a 400. A new route or field must be added there.

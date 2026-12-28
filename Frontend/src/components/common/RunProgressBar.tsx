@@ -28,12 +28,14 @@ export function RunProgressBar({ featureId, agentEvents, runStatus }: RunProgres
     return () => window.clearInterval(timer);
   }, [isRunning, reached]);
 
-  const percent = runStatus === "success" ? 100 : Math.floor(isRunning ? Math.max(shown, reached) : reached);
+  // A finished run needs no bar. A failed one keeps it, stopped where it was.
+  if (runStatus === "success") return null;
+  const percent = Math.floor(Math.max(shown, reached));
 
   return (
     <span className={runStatus === "error" ? "run-progress is-failed" : "run-progress"}>
       <progress max={100} value={percent} aria-label={tr("AgentProgressPanel.agentProgress")} />
-      <span>{percent}%</span>
+      <span>{runStatus === "error" ? tr("AgentProgressPanel.failedAt", [percent]) : `${percent}%`}</span>
     </span>
   );
 }

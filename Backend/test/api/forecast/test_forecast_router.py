@@ -56,7 +56,7 @@ def test_invalid_input_uses_the_standard_error_format(api_client):
     response = api_client.post("/api/forecast", json={"horizon_weeks": 0})
     body = response.json()
 
-    assert response.status_code == 422 and body["success"] is False
+    assert response.status_code == 400 and body["success"] is False
     assert body["errors"][0]["field"] == "horizon_weeks"
 
 
@@ -88,4 +88,4 @@ def test_the_stream_endpoint_sends_progress_files_and_the_final_response(api_cli
 def test_the_stream_reports_a_failure_in_the_standard_format(api_client):
     response = api_client.post("/api/forecast/stream", json={"horizon_weeks": 0})
 
-    assert response.status_code == 422  # invalid input is refused before any stream starts
+    assert response.status_code == 400  # invalid input is refused before any stream starts
