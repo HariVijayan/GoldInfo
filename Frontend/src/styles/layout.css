@@ -5,7 +5,8 @@
 
 /* Nothing may force the page wider than the screen. */
 .view, .view > *, .dashboard-grid > *, .field-grid > * { min-width: 0; }
-.panel { overflow-wrap: anywhere; }
+/* break-word, not anywhere: anywhere lets flex items shrink to one letter wide. */
+.panel { overflow-wrap: break-word; }
 .field-grid { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
 .savings-compare { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 .trend-fields { grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }

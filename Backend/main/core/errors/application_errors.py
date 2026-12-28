@@ -55,7 +55,7 @@ class InputValidationError(ApplicationError):
     """A request value is outside what the application accepts."""
 
     default_error_code = "INPUT_VALIDATION_FAILED"
-    default_http_status_code = 422
+    default_http_status_code = 400
 
 
 class MarketDataUnavailableError(ApplicationError):
@@ -124,7 +124,7 @@ class UnknownModelError(ModelPipelineError):
     """The requested model is invalid, not installed, or cannot chat."""
 
     default_error_code = "MODEL_NOT_FOUND"
-    default_http_status_code = 422
+    default_http_status_code = 400
 
 
 class ModelProviderUnavailableError(ModelPipelineError):

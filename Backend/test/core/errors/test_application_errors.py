@@ -8,7 +8,7 @@ def test_message_status_and_code_have_defaults_per_class():
 
     assert error.message == "bad value"
     assert str(error) == "bad value"
-    assert error.http_status_code == 422
+    assert error.http_status_code == 400
     assert error.error_code == "INPUT_VALIDATION_FAILED"
     assert error.field == "period"
     assert error.run_metadata is None
@@ -30,7 +30,7 @@ def test_status_and_code_can_be_overridden_per_instance():
         (errors.ForecastError, 502, "FORECAST_FAILED"),
         (errors.SavingsError, 502, "SAVINGS_COMPARISON_FAILED"),
         (errors.ModelPipelineError, 502, "MODEL_REQUEST_FAILED"),
-        (errors.UnknownModelError, 422, "MODEL_NOT_FOUND"),
+        (errors.UnknownModelError, 400, "MODEL_NOT_FOUND"),
         (errors.ModelProviderUnavailableError, 503, "MODEL_PROVIDER_UNAVAILABLE"),
         (errors.InvalidModelResponseError, 502, "MODEL_RESPONSE_INVALID"),
     ],

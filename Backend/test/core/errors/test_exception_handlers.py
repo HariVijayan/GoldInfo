@@ -71,7 +71,7 @@ def test_validation_error_lists_each_invalid_field(client):
     response = client.post("/body", json={"amount": "not a number"})
     body = response.json()
 
-    assert response.status_code == 422
+    assert response.status_code == 400
     assert body["responseDetails"]["code"] == "REQUEST_VALIDATION_FAILED"
     assert body["errors"][0]["field"] == "amount"
     assert body["responseDetails"]["message"].startswith("Invalid request. amount:")

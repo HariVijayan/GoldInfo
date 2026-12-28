@@ -15,7 +15,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from main.api.analysis.analysis_router import router as analysis_router
@@ -25,6 +25,7 @@ from main.api.savings_monthly.savings_monthly_router import (
     router as savings_monthly_router,
 )
 from main.api.shared.system_router import router as system_router
+from main.api.validation.request_validator import validate_request
 from main.api.trend.trend_router import router as trend_router
 from main.core.config.settings import Settings, get_settings
 from main.core.errors.exception_handlers import register_exception_handlers
@@ -88,7 +89,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         savings_router,
         savings_monthly_router,
     ):
-        application.include_router(router)
+        application.include_router(router, dependencies=[Depends(validate_request)])
 
     return application
 

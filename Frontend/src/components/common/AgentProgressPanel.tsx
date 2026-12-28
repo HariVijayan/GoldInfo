@@ -70,7 +70,7 @@ export function AgentProgressPanel({ featureId, agentEvents, runStatus }: AgentP
         ) : (
           <span className="badge badge-success">{tr("AgentProgressPanel.complete")}</span>
         )}
-        <RunProgressBar featureId={featureId} agentEvents={agentEvents} runStatus={runStatus} />
+        <RunProgressBar key={agentEvents[0]?.timestamp} featureId={featureId} agentEvents={agentEvents} runStatus={runStatus} />
         </>
       }
       isExpanded={isExpanded}

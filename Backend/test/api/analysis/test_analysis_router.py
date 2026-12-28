@@ -43,10 +43,10 @@ def test_the_plain_endpoint_answers_without_a_model(api_client, install_pipeline
     assert body["success"] is True and body["otherData"]["ai_overview"]["status"] == "unavailable"
 
 
-def test_an_unsupported_period_is_a_422_before_any_work(api_client, synthetic_market):
+def test_an_unsupported_period_is_a_400_before_any_work(api_client, synthetic_market):
     response = api_client.post("/api/analyze", json={"period": "bogus"})
 
-    assert response.status_code == 422 and synthetic_market == []
+    assert response.status_code == 400 and synthetic_market == []
 
 
 def test_the_stream_endpoint_is_server_sent_events(api_client):

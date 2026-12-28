@@ -54,11 +54,11 @@ def test_comparison_answers_without_a_model(api_client, install_pipeline):
     assert body["success"] is True and body["otherData"]["ai_overview"]["status"] == "unavailable"
 
 
-def test_a_start_date_after_the_data_is_a_422_naming_the_field(api_client):
+def test_a_start_date_after_the_data_is_a_400_naming_the_field(api_client):
     response = api_client.post("/api/savings", json={"start_date": "2030-01-01"})
     body = response.json()
 
-    assert response.status_code == 422 and body["errors"][0]["field"] == "start_date"
+    assert response.status_code == 400 and body["errors"][0]["field"] == "start_date"
 
 
 def _forbid_model(monkeypatch):

@@ -5,7 +5,7 @@ Handlers are registered once on the application. Endpoints and services just
 raise; they never build error responses themselves.
 
 * ApplicationError         -> its own status code, message and error code
-* RequestValidationError   -> 422 listing every invalid field
+* RequestValidationError   -> 400 listing every invalid field
 * HTTP errors (404, 405..) -> the same envelope
 * anything else            -> 500 with a generic message and a request id.
                               The real exception and stack trace go to the
@@ -127,7 +127,7 @@ async def handle_request_validation_error(
 
     logger.warning("Invalid request on %s: %s", request.url.path, "; ".join(problems))
     return build_error_json_response(
-        status_code=422,
+        status_code=400,
         message=message,
         code=VALIDATION_ERROR_CODE,
         errors=error_details,
