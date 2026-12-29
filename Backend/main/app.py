@@ -34,6 +34,7 @@ from main.core.logging.system_logging import (
     configure_system_logging,
     shutdown_system_logging,
 )
+from main.services.shared.market_data_maintenance import MarketDataMaintenance
 
 logger = logging.getLogger("app.app")
 
@@ -53,7 +54,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             settings.env_file_path or "none, using defaults",
             ", ".join(settings.allowed_cors_origins),
         )
-        yield
+        maintenance = MarketDataMaintenance(
+            warmup_enabled=settings.market_warmup_enabled,
+            cleanup_interval_seconds=settings.artifact_cleanup_interval_seconds,
+        )
+        maintenance.start()
+        try:
+            yield
+        finally:
+            maintenance.stop()
         logger.info("%s stopped", settings.application_title)
         shutdown_system_logging()
 

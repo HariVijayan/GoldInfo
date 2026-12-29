@@ -44,7 +44,12 @@ from main.services.analysis.analysis_overview import (
 from main.services.analysis.analysis_statistics import analyze_gold_history
 from main.services.shared.artifact_files import ArtifactFile
 from main.services.shared.conversion import convert_gold_history
-from main.services.shared.market_data import get_gold_history, get_usd_inr_history
+from main.services.shared.market_data import SUPPORTED_HISTORY_PERIODS
+from main.services.shared.market_data_store import (
+    INSTRUMENT_GOLD,
+    InstrumentDownloadError,
+    get_market_snapshot,
+)
 from main.services.shared.artifact_files import (
     build_gold_inr_per_gram_artifact,
     build_gold_inr_per_ounce_artifact,
@@ -60,20 +65,6 @@ from main.services.shared.retail_pricing import (
 )
 
 logger = logging.getLogger("app.analysis")
-
-# The periods the market data provider understands.
-SUPPORTED_HISTORY_PERIODS = (
-    "5d",
-    "1mo",
-    "3mo",
-    "6mo",
-    "1y",
-    "2y",
-    "5y",
-    "10y",
-    "ytd",
-    "max",
-)
 
 GOLD_TICKER = "GC=F"
 FX_TICKER = "INR=X"
@@ -124,16 +115,7 @@ def _require_observations(history: Any, description: str) -> list:
     return observations
 
 
-def _retrieve_market_data(run: _AnalysisRun) -> tuple[dict, dict]:
-    run.emit("STEP", f"Retrieving gold futures history (period={run.period})")
-    try:
-        gold_history = get_gold_history(
-            period=run.period, ticker=GOLD_TICKER, interval=DATA_INTERVAL
-        )
-    except RuntimeError as exc:
-        raise MarketDataUnavailableError(
-            f"Gold market data could not be retrieved. {exc}"
-        ) from exc
+def _report_gold_history(run: _AnalysisRun, gold_history: dict) -> None:
     gold_observations = _require_observations(gold_history, "Gold history")
     run.emit(
         "SUCCESS",
@@ -143,15 +125,27 @@ def _retrieve_market_data(run: _AnalysisRun) -> tuple[dict, dict]:
     run.keep(build_gold_usd_per_ounce_artifact(gold_history))
     run.keep(build_gold_usd_per_gram_artifact(gold_history))
 
-    run.emit("STEP", f"Retrieving USD/INR exchange-rate history (period={run.period})")
+
+def _retrieve_market_data(run: _AnalysisRun) -> tuple[dict, dict]:
+    run.emit("STEP", f"Retrieving gold futures history (period={run.period})")
+    usd_inr_step = f"Retrieving USD/INR exchange-rate history (period={run.period})"
+    # Both series come from one snapshot: saved and fresh, or downloaded now.
     try:
-        usd_inr_history = get_usd_inr_history(
-            period=run.period, ticker=FX_TICKER, interval=DATA_INTERVAL
-        )
-    except RuntimeError as exc:
+        snapshot = get_market_snapshot(run.period)
+    except InstrumentDownloadError as exc:
+        if exc.instrument == INSTRUMENT_GOLD:
+            raise MarketDataUnavailableError(
+                f"Gold market data could not be retrieved. {exc}"
+            ) from exc
+        _report_gold_history(run, exc.gold_history)
+        run.emit("STEP", usd_inr_step)
         raise MarketDataUnavailableError(
             f"USD/INR exchange-rate data could not be retrieved. {exc}"
         ) from exc
+
+    _report_gold_history(run, snapshot.gold_history)
+    run.emit("STEP", usd_inr_step)
+    usd_inr_history = snapshot.usd_inr_history
     fx_observations = _require_observations(usd_inr_history, "USD/INR history")
     run.emit(
         "SUCCESS",
@@ -159,7 +153,7 @@ def _retrieve_market_data(run: _AnalysisRun) -> tuple[dict, dict]:
         f"latest date={usd_inr_history.get('latest_observation_date')}",
     )
     run.keep(build_usd_inr_artifact(usd_inr_history))
-    return gold_history, usd_inr_history
+    return snapshot.gold_history, usd_inr_history
 
 
 def _analyze_both_price_views(

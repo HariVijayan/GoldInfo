@@ -98,7 +98,7 @@ def test_market_data_failure_carries_the_files_produced_so_far(synthetic_market,
     def failing_fx_history(**keywords):
         raise RuntimeError("fx offline")
 
-    monkeypatch.setattr("main.services.analysis.analysis_service.get_usd_inr_history", failing_fx_history)
+    monkeypatch.setattr("main.services.shared.market_data_store.get_usd_inr_history", failing_fx_history)
 
     with pytest.raises(MarketDataUnavailableError) as caught:
         run_analysis("6mo")

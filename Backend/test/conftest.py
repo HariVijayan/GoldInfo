@@ -17,6 +17,10 @@ import tempfile
 os.environ.setdefault("APP_LOG_DIRECTORY", tempfile.mkdtemp(prefix="app_test_logs_"))
 # The tests must never read the project's real Backend/.env.
 os.environ["APP_ENV_FILE"] = os.path.join(tempfile.gettempdir(), "app_no_such_env_file")
+# Saved market data goes to a throwaway folder too, and starting the
+# application must not fetch anything by itself.
+os.environ["APP_ARTIFACTS_DIRECTORY"] = tempfile.mkdtemp(prefix="app_test_artifacts_")
+os.environ["APP_MARKET_WARMUP_ENABLED"] = "false"
 
 import numpy as np
 import pandas as pd
@@ -77,6 +81,7 @@ class ScriptedPipeline(ModelPipeline):
 def isolated_runtime(tmp_path, monkeypatch):
     monkeypatch.setenv("APP_LOG_DIRECTORY", str(tmp_path / "logs"))
     monkeypatch.setenv("APP_ENV_FILE", str(tmp_path / "no_such_env_file"))
+    monkeypatch.setenv("APP_ARTIFACTS_DIRECTORY", str(tmp_path / "artifacts"))
     for variable_name in (
         "APP_DEFAULT_MODEL", "APP_MODEL_TIMEOUT_SECONDS", "APP_LOG_LEVEL",
         "APP_MODEL_CONTEXT_TOKENS", "APP_MODEL_MAX_OUTPUT_TOKENS",
@@ -85,7 +90,7 @@ def isolated_runtime(tmp_path, monkeypatch):
         "APP_BUYING_SIGNAL_BEST_PCT", "APP_BUYING_SIGNAL_GOOD_PCT",
         "APP_BUYING_SIGNAL_BAD_PCT", "APP_BUYING_SIGNAL_TERRIBLE_PCT",
         "APP_CORS_ORIGINS", "APP_MAX_REQUEST_BODY_BYTES",
-        "APP_MARKET_CACHE_TTL_SECONDS",
+        "APP_MARKET_ARTIFACT_MAX_AGE_SECONDS", "APP_ARTIFACT_CLEANUP_INTERVAL_SECONDS",
         "APP_TREND_DEFAULT_SPIKE_PCT", "APP_TREND_DEFAULT_FALL_PCT", "APP_TREND_ROLLING_WINDOW", "APP_TREND_REVERSAL_RATIO",
         "APP_TREND_RELEVANCE_THRESHOLD", "APP_TREND_DEFAULT_LIMIT", "APP_NEWS_TIMEOUT_SECONDS",
     ):
@@ -153,6 +158,7 @@ def api_client(synthetic_market, install_pipeline):
 def _run_with_synthetic_environment(tmp_path_factory, run):
     with pytest.MonkeyPatch.context() as session_patch:
         session_patch.setenv("APP_LOG_DIRECTORY", str(tmp_path_factory.mktemp("session_logs")))
+        session_patch.setenv("APP_ARTIFACTS_DIRECTORY", str(tmp_path_factory.mktemp("session_artifacts")))
         settings_module.reset_settings_cache()
         clear_market_history_cache()
 

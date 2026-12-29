@@ -8,6 +8,7 @@
 # Runtime (shipped to the browser)
 @fontsource-variable/fraunces@5.3.0
 @fontsource/ibm-plex-sans@5.3.0
+lucide-react@1.96.0
 react@19.3.0
 react-dom@19.3.0
 recharts@3.10.1
@@ -19,4 +20,4 @@ recharts@3.10.1
 @vitejs/plugin-react@6.1.1
 oxlint@1.86.0
 typescript@6.0.3
-vite@8.3.5
+vite@8.4.6

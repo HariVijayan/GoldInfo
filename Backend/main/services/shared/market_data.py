@@ -1,4 +1,5 @@
 import logging
+import threading
 import time
 from typing import TypedDict
 
@@ -11,6 +12,24 @@ GOLD_TICKER = "GC=F"
 USD_INR_TICKER = "INR=X"
 
 SOURCE = "Yahoo Finance via yfinance"
+
+# The periods the market data provider understands.
+SUPPORTED_HISTORY_PERIODS = (
+    "5d",
+    "1mo",
+    "3mo",
+    "6mo",
+    "1y",
+    "2y",
+    "5y",
+    "10y",
+    "ytd",
+    "max",
+)
+
+# Older yfinance releases share state between concurrent downloads, which could
+# mix up results (and those would then be saved). One download at a time.
+_download_lock = threading.Lock()
 
 class MarketObservation(TypedDict):
     date: str
@@ -57,13 +76,14 @@ def _download_close_observations(
     download_started_at = time.perf_counter()
 
     try:
-        data = yf.download(
-            ticker,
-            period=period,
-            interval=interval,
-            auto_adjust=False,
-            progress=False,
-        )
+        with _download_lock:
+            data = yf.download(
+                ticker,
+                period=period,
+                interval=interval,
+                auto_adjust=False,
+                progress=False,
+            )
     except Exception as exc:
         logger.warning("Download of %s failed: %s", ticker, exc)
         raise RuntimeError(

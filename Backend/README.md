@@ -4,7 +4,7 @@ FastAPI service behind the app. It downloads gold and USD/INR history, calculate
 
 ## Run
 
-From the project folder one level up, `./start.sh` does everything. By hand, from this folder:
+From this folder:
 
 ```
 pip install -r requirements.txt
@@ -18,7 +18,7 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
 ```
 request arrives
   -> input validated and logged
-  -> data downloaded and ALL statistics calculated      (Python only, steps reported live)
+  -> data loaded and ALL statistics calculated          (Python only, steps reported live)
   -> did the user turn the AI Overview off?
        yes -> statistics returned, ai_overview.status = "skipped"   (no model is even checked)
        no  -> is an AI model available?                              (checked only now)
@@ -31,6 +31,17 @@ Every function has two endpoints: a plain one (`POST /api/forecast`) and a live 
 The header dropdown's "No AI Overview" choice sends `ai_overview_enabled: false`. Every request body also accepts `model` (absent means `APP_DEFAULT_MODEL`).
 
 The model never fetches data, calls tools or calculates. Its failure (stopped Ollama, timeout, bad answer) never fails the request: the response carries `ai_overview.status` of `generated`, `unavailable`, `failed` or `skipped`, with a reason.
+
+## Saved market data
+
+Downloads from Yahoo Finance are saved under `artifacts/`, one folder per history period, and reused for 24 hours.
+
+- At startup the server fetches, in the background, every period the screens offer that is not already saved.
+- A request uses the saved copy when it is fresh. Otherwise it downloads and saves it.
+- A background thread deletes expired copies every 24 hours. It never downloads. No operating system cron job is needed.
+- Only market data is saved. Retail prices, statistics, forecasts, reports and anything else that depends on user input are calculated per request.
+
+To force a fresh download, delete the `artifacts/` folder. Prices can be up to 24 hours old, so "latest price" means the latest price at the time of the download.
 
 ## How the prompt is built
 
@@ -118,7 +129,7 @@ On failure `success` is false, `errors` lists `code`, `message` and (when one in
 
 ## Settings: the .env file
 
-Everything tunable lives in `Backend/.env`, one documented `NAME=value` per line: the project name, the model's timeout, context window, answer length, temperature and keep-alive, the prompt budget, the buying signal benchmarks, market cache time, CORS origins, request size limit and logging. Edit, save, restart.
+Everything tunable lives in `Backend/.env`, one documented `NAME=value` per line: the project name, the model's timeout, context window, answer length, temperature and keep-alive, the prompt budget, the buying signal benchmarks, saved market data age and cleanup, CORS origins, request size limit and logging. Edit, save, restart.
 
 Real environment variables win over the file, and the file wins over the built-in defaults. A missing or invalid value falls back to its default with a warning in the system log. `APP_ENV_FILE` points to a different file. Keep `APP_MODEL_TIMEOUT_SECONDS` below the frontend wait (`VITE_REQUEST_TIMEOUT_MS` in `Frontend/.env`).
 
