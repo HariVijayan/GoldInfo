@@ -73,7 +73,7 @@ def test_invalid_inputs_are_rejected_before_any_download(synthetic_market, argum
 def test_market_data_failure_is_a_502_with_no_files(monkeypatch, install_pipeline):
     install_pipeline()
     monkeypatch.setattr(
-        "main.services.forecast.forecast_service.get_gold_history",
+        "main.services.shared.market_data_store.get_gold_history",
         lambda **keywords: (_ for _ in ()).throw(RuntimeError("offline")),
     )
 

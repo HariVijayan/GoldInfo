@@ -49,7 +49,7 @@ from main.services.forecast.forecasting_models import (
     get_feature_names,
     run_walk_forward_backtest,
 )
-from main.services.shared.market_data import get_gold_history, get_usd_inr_history
+from main.services.shared.market_data_store import get_market_snapshot
 from main.services.shared.retail_pricing import (
     DEFAULT_RETAIL_CHARGE_PCT,
     build_retail_forecast_view,
@@ -159,12 +159,13 @@ def _execute_forecast(
     # 1. Retrieve the maximum history Yahoo Finance offers.
     progress.emit("STEP", "Retrieving the maximum gold and USD/INR price history")
     try:
-        gold_history = get_gold_history(period=HISTORY_PERIOD)
-        usd_inr_history = get_usd_inr_history(period=HISTORY_PERIOD)
+        snapshot = get_market_snapshot(HISTORY_PERIOD)
     except RuntimeError as exc:
         raise MarketDataUnavailableError(
             f"Market data retrieval failed: {exc}"
         ) from exc
+    gold_history = snapshot.gold_history
+    usd_inr_history = snapshot.usd_inr_history
 
     progress.emit(
         "SUCCESS",

@@ -55,7 +55,10 @@ DEFAULT_MODEL_MAX_OUTPUT_TOKENS = 800
 DEFAULT_MODEL_TEMPERATURE = 0.2
 DEFAULT_MODEL_KEEP_ALIVE = "30m"
 DEFAULT_PROMPT_TOKEN_BUDGET = 4000
-DEFAULT_MARKET_CACHE_TTL_SECONDS = 15 * 60
+DEFAULT_MARKET_ARTIFACT_MAX_AGE_SECONDS = 24 * 60 * 60
+DEFAULT_ARTIFACT_CLEANUP_INTERVAL_SECONDS = 24 * 60 * 60
+# The longest wait Python's thread timers accept is far above this.
+MAXIMUM_CLEANUP_INTERVAL_SECONDS = 7 * 24 * 60 * 60
 MAXIMUM_MODEL_TEMPERATURE = 2.0
 
 # Buying signal: how far (in percent) today's price must sit from an earlier
@@ -89,7 +92,10 @@ ENV_LOG_MAX_BYTES = "APP_LOG_MAX_BYTES"
 ENV_LOG_BACKUP_COUNT = "APP_LOG_BACKUP_COUNT"
 ENV_CORS_ORIGINS = "APP_CORS_ORIGINS"
 ENV_MAX_REQUEST_BODY_BYTES = "APP_MAX_REQUEST_BODY_BYTES"
-ENV_MARKET_CACHE_TTL_SECONDS = "APP_MARKET_CACHE_TTL_SECONDS"
+ENV_MARKET_ARTIFACT_MAX_AGE_SECONDS = "APP_MARKET_ARTIFACT_MAX_AGE_SECONDS"
+ENV_ARTIFACT_CLEANUP_INTERVAL_SECONDS = "APP_ARTIFACT_CLEANUP_INTERVAL_SECONDS"
+ENV_ARTIFACTS_DIRECTORY = "APP_ARTIFACTS_DIRECTORY"
+ENV_MARKET_WARMUP_ENABLED = "APP_MARKET_WARMUP_ENABLED"
 ENV_TREND_SPIKE_PCT = "APP_TREND_DEFAULT_SPIKE_PCT"
 ENV_TREND_FALL_PCT = "APP_TREND_DEFAULT_FALL_PCT"
 ENV_TREND_ROLLING_WINDOW = "APP_TREND_ROLLING_WINDOW"
@@ -168,7 +174,10 @@ class Settings:
     model_temperature: float
     model_keep_alive: str
     prompt_token_budget: int
-    market_cache_ttl_seconds: float
+    artifacts_directory: Path
+    market_artifact_max_age_seconds: float
+    artifact_cleanup_interval_seconds: float
+    market_warmup_enabled: bool
     buying_benchmarks: BuyingBenchmarks
     trend_default_spike_pct: float
     trend_default_fall_pct: float
@@ -364,6 +373,28 @@ def _read_log_directory() -> Path:
     return Path(raw_value.strip()).expanduser().resolve()
 
 
+def _read_artifacts_directory() -> Path:
+    raw_value = os.environ.get(ENV_ARTIFACTS_DIRECTORY, "").strip()
+    if not raw_value:
+        return BACKEND_ROOT_DIRECTORY / "artifacts"
+    # A relative path means relative to Backend, wherever the server is started.
+    return (BACKEND_ROOT_DIRECTORY / Path(raw_value).expanduser()).resolve()
+
+
+def _read_switch(variable_name: str, default_value: bool) -> bool:
+    raw_value = os.environ.get(variable_name, "").strip().lower()
+    if not raw_value:
+        return default_value
+    if raw_value in ("true", "1", "yes", "on"):
+        return True
+    if raw_value in ("false", "0", "no", "off"):
+        return False
+    logger.warning(
+        "Ignoring invalid %s value %r, using %s", variable_name, raw_value, default_value
+    )
+    return default_value
+
+
 def _read_project_name() -> str:
     raw_value = os.environ.get(ENV_PROJECT_NAME, "").strip()
     return raw_value or DEFAULT_PROJECT_NAME
@@ -451,11 +482,23 @@ def load_settings() -> Settings:
                 ENV_PROMPT_TOKEN_BUDGET, DEFAULT_PROMPT_TOKEN_BUDGET, as_integer=True
             )
         ),
-        market_cache_ttl_seconds=float(
+        artifacts_directory=_read_artifacts_directory(),
+        market_artifact_max_age_seconds=float(
             _read_positive_number(
-                ENV_MARKET_CACHE_TTL_SECONDS, DEFAULT_MARKET_CACHE_TTL_SECONDS
+                ENV_MARKET_ARTIFACT_MAX_AGE_SECONDS,
+                DEFAULT_MARKET_ARTIFACT_MAX_AGE_SECONDS,
             )
         ),
+        artifact_cleanup_interval_seconds=min(
+            float(
+                _read_positive_number(
+                    ENV_ARTIFACT_CLEANUP_INTERVAL_SECONDS,
+                    DEFAULT_ARTIFACT_CLEANUP_INTERVAL_SECONDS,
+                )
+            ),
+            MAXIMUM_CLEANUP_INTERVAL_SECONDS,
+        ),
+        market_warmup_enabled=_read_switch(ENV_MARKET_WARMUP_ENABLED, True),
         buying_benchmarks=_read_buying_benchmarks(),
         trend_default_spike_pct=float(
             _read_positive_number(ENV_TREND_SPIKE_PCT, DEFAULT_TREND_SPIKE_PCT)

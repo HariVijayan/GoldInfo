@@ -30,7 +30,7 @@ from main.core.llm.ai_overview_service import generate_ai_overview
 from main.services.analysis.analysis_service import SUPPORTED_HISTORY_PERIODS
 from main.services.shared.artifact_files import ArtifactFile, build_csv_artifact
 from main.services.shared.conversion import convert_gold_history
-from main.services.shared.market_data import get_gold_history, get_usd_inr_history
+from main.services.shared.market_data_store import get_market_snapshot
 from main.services.shared.retail_pricing import VIEW_ORIGINAL, VIEW_RETAIL
 from main.services.shared.run_progress import ProgressHandler, RunProgress
 from main.services.trend.headline_relevance import score_headlines
@@ -82,12 +82,13 @@ def _load_price_rows(options: TrendOptions, progress: RunProgress) -> list[dict[
     history_period = options.period or "max"
     progress.emit("STEP", f"Retrieving gold and USD/INR history ({options.range_description()})")
     try:
-        gold_history = get_gold_history(period=history_period)
-        usd_inr_history = get_usd_inr_history(period=history_period)
+        snapshot = get_market_snapshot(history_period)
     except RuntimeError as exc:
         raise MarketDataUnavailableError(f"Market data could not be retrieved. {exc}") from exc
     try:
-        converted = convert_gold_history(gold_history, usd_inr_history, requested_period=history_period)
+        converted = convert_gold_history(
+            snapshot.gold_history, snapshot.usd_inr_history, requested_period=history_period
+        )
     except (ValueError, RuntimeError) as exc:
         raise DataProcessingError(f"The prices could not be converted to INR per gram. {exc}") from exc
 

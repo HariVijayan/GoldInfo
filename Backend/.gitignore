@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 # Runtime logs: systemlog.txt (rotated) and the audit database.
 logs/
+# Saved market data, recreated by the server when needed.
+artifacts/
