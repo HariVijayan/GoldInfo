@@ -18,6 +18,7 @@ from main.api.shared.request_fields import (
 )
 from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
+from main.core.security.run_slots import acquire_run_slot
 from main.services.savings.savings_calculations import SUPPORTED_COMPOUNDING_MODES
 from main.services.savings.savings_service import (
     DEFAULT_ANNUAL_INTEREST_RATE_PCT,
@@ -35,6 +36,8 @@ from main.services.shared.run_progress import ProgressHandler
 
 
 class MonthlySavingsRequest(BaseModel):
+    """The accepted body of a monthly savings comparison request; unknown keys are refused."""
+
     model_config = ConfigDict(extra="forbid")
 
     # None means the oldest date with data.
@@ -70,7 +73,17 @@ MONTHLY_MESSAGE = "Monthly savings comparison generated."
 MONTHLY_CODE = "MONTHLY_SAVINGS_COMPARISON_GENERATED"
 
 
+def _run_in_slot(*arguments) -> dict:
+    """Run the monthly savings comparison while holding one of the server's run slots."""
+    release_slot = acquire_run_slot()
+    try:
+        return _run(*arguments)
+    finally:
+        release_slot()
+
+
 def _run(request: MonthlySavingsRequest, progress_handler: ProgressHandler | None = None) -> dict:
+    """Hand the request's values to the monthly savings comparison service."""
     return run_monthly_savings_comparison(
         start_date=request.start_date,
         monthly_investment_inr=request.monthly_investment_inr,
@@ -86,8 +99,9 @@ def _run(request: MonthlySavingsRequest, progress_handler: ProgressHandler | Non
 
 @router.post(ROUTE_SAVINGS_MONTHLY)
 def create_monthly_savings_comparison(request: MonthlySavingsRequest | None = None) -> JSONResponse:
+    """Answer one monthly savings comparison request with the finished result."""
     return build_success_json_response(
-        message=MONTHLY_MESSAGE, code=MONTHLY_CODE, other_data=_run(request or MonthlySavingsRequest())
+        message=MONTHLY_MESSAGE, code=MONTHLY_CODE, other_data=_run_in_slot(request or MonthlySavingsRequest())
     )
 
 
@@ -95,6 +109,7 @@ def create_monthly_savings_comparison(request: MonthlySavingsRequest | None = No
 async def create_monthly_savings_comparison_stream(
     request: MonthlySavingsRequest | None = None,
 ) -> StreamingResponse:
+    """Stream the monthly savings comparison as server-sent events while it runs."""
     monthly_request = request or MonthlySavingsRequest()
     return build_event_stream_response(
         lambda progress_handler: _run(monthly_request, progress_handler), MONTHLY_MESSAGE, MONTHLY_CODE

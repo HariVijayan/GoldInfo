@@ -41,6 +41,8 @@ Problems = list[tuple[str, str]]
 
 @dataclass(frozen=True)
 class Field:
+    """One accepted body key: its check, and whether it is required or may be null."""
+
     check: rules.Check
     required: bool = False
     # True when an explicit null means "use the default".
@@ -49,6 +51,8 @@ class Field:
 
 @dataclass(frozen=True)
 class RequestRules:
+    """Everything one route accepts: its keys, whether the body may be empty, and checks across keys."""
+
     fields: Mapping[str, Field]
     # True when the request may be sent with no body at all.
     body_optional: bool = False
@@ -57,6 +61,7 @@ class RequestRules:
 
 
 def _check_trend_range(payload: Mapping[str, Any]) -> Problems:
+    """Require either a period or a sensible date range for trend analysis."""
     start, end = payload.get("start_date"), payload.get("end_date")
     if (payload.get("period") is None) != (start is not None or end is not None):
         return [("period", "send either a period or a start and/or end date")]

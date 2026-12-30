@@ -38,6 +38,7 @@ _current_request_id: ContextVar[str] = ContextVar(
 
 
 def generate_request_id() -> str:
+    """Make a new request id."""
     return uuid.uuid4().hex
 
 
@@ -52,14 +53,17 @@ def choose_request_id(caller_supplied_request_id: str | None) -> str:
 
 
 def get_current_request_id() -> str:
+    """The id of the request being served."""
     return _current_request_id.get()
 
 
 def set_current_request_id(request_id: str) -> Token[str]:
+    """Bind an id to the current request."""
     return _current_request_id.set(request_id)
 
 
 def reset_current_request_id(token: Token[str]) -> None:
+    """Restore the id that was bound before."""
     _current_request_id.reset(token)
 
 
@@ -81,11 +85,13 @@ class RequestIdFilter(logging.Filter):
     """Adds the current request id to every log record."""
 
     def filter(self, record: logging.LogRecord) -> bool:
+        """Stamp the record with the request id."""
         record.request_id = get_current_request_id()
         return True
 
 
 def _remove_app_handlers(root_logger: logging.Logger) -> None:
+    """Detach and close the handlers this module added."""
     for existing_handler in list(root_logger.handlers):
         if getattr(existing_handler, _FILE_HANDLER_MARKER, False) or getattr(
             existing_handler, _CONSOLE_HANDLER_MARKER, False
@@ -143,4 +149,5 @@ def configure_system_logging(settings: Settings) -> Path | None:
 
 
 def shutdown_system_logging() -> None:
+    """Close the log handlers."""
     _remove_app_handlers(logging.getLogger(ROOT_LOGGER_NAME))

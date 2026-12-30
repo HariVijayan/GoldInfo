@@ -49,6 +49,7 @@ class AvailableModel:
     size_bytes: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """The model as plain data for the model list."""
         return {
             "model_id": self.model_id,
             "provider": self.provider,
@@ -62,11 +63,14 @@ class AvailableModel:
 
 @dataclass(frozen=True)
 class ProviderStatus:
+    """Whether a model provider could be reached, and what to tell the user."""
+
     provider: str
     is_reachable: bool
     message: str
 
     def to_dict(self) -> dict[str, Any]:
+        """The status as plain data."""
         return {
             "provider": self.provider,
             "is_reachable": self.is_reachable,
@@ -76,13 +80,19 @@ class ProviderStatus:
 
 @dataclass(frozen=True)
 class ModelCatalog:
+    """The answer to the model list request: models, default, provider state and the kill switch."""
+
     models: list[AvailableModel]
     default_model_id: str
     provider_statuses: list[ProviderStatus]
     warnings: list[str]
+    # False when the administrator has switched the AI Overview off.
+    ai_overview_enabled: bool = True
 
     def to_dict(self) -> dict[str, Any]:
+        """The catalog as plain data."""
         return {
+            "ai_overview_enabled": self.ai_overview_enabled,
             "default_model_id": self.default_model_id,
             "models": [model.to_dict() for model in self.models],
             "providers": [status.to_dict() for status in self.provider_statuses],
@@ -94,14 +104,17 @@ class ModelPipeline(ABC):
     """One model behind one provider, with its own request handling."""
 
     def __init__(self, descriptor: AvailableModel) -> None:
+        """Keep the description of the model this pipeline serves."""
         self.descriptor = descriptor
 
     @property
     def model_id(self) -> str:
+        """The model's name."""
         return self.descriptor.model_id
 
     @property
     def provider(self) -> str:
+        """The provider's name."""
         return self.descriptor.provider
 
     @abstractmethod
@@ -119,11 +132,15 @@ _REASONING_BLOCK_PATTERN = re.compile(
 
 
 def strip_reasoning_blocks(model_text: str) -> str:
+    """Remove the thinking sections that reasoning models include."""
     return _REASONING_BLOCK_PATTERN.sub("", model_text).strip()
 
 
 class OllamaPipeline(ModelPipeline):
+    """The Ollama implementation: sends the chat, translates errors and cleans the answer."""
+
     def __init__(self, descriptor: AvailableModel, client: ollama.Client) -> None:
+        """Keep the model description and the Ollama client."""
         super().__init__(descriptor)
         self._client = client
 
@@ -133,6 +150,7 @@ class OllamaPipeline(ModelPipeline):
         options: dict[str, Any] | None = None,
         keep_alive: str | None = None,
     ) -> Any:
+        """Send one chat request and turn client errors into application errors."""
         request_arguments: dict[str, Any] = {
             "model": self.model_id,
             "messages": messages,
@@ -174,6 +192,7 @@ class OllamaPipeline(ModelPipeline):
         return message
 
     def generate_text(self, messages: list[dict[str, Any]]) -> str:
+        """Return the model's cleaned, non-empty answer."""
         settings = get_settings()
         message = self._chat(
             messages,
@@ -218,6 +237,7 @@ CAPABILITY_TEXT_GENERATION = "completion"
 
 
 def get_default_model_id() -> str:
+    """The configured default model, or the built-in fallback."""
     configured_model_id = get_settings().configured_default_model_id
     if configured_model_id and MODEL_ID_PATTERN.match(configured_model_id):
         return configured_model_id
@@ -258,6 +278,7 @@ def describe_ollama_model(
 
 
 def _build_unreachable_catalog(default_model_id: str, message: str) -> ModelCatalog:
+    """The model list to return when Ollama cannot be used."""
     return ModelCatalog(
         models=[],
         default_model_id=default_model_id,
@@ -270,6 +291,9 @@ def list_available_models() -> ModelCatalog:
     """List installed models. Never raises when Ollama is down."""
 
     default_model_id = get_default_model_id()
+    if not get_settings().ai_overview_enabled:
+        return ModelCatalog([], default_model_id, [], [], ai_overview_enabled=False)
+
     client = build_ollama_client()
     warnings: list[str] = []
 

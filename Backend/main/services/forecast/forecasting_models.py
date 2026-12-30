@@ -40,6 +40,8 @@ INTERVAL_Z_SCORE = 1.2815515655446004  # two-sided 80 percent
 
 @dataclass(frozen=True)
 class FrequencyProfile:
+    """The settings that differ between daily and weekly forecasting: lags, windows and horizons."""
+
     name: str
     period_unit: str
     steps_per_week: int
@@ -109,6 +111,8 @@ FREQUENCY_PROFILES = {
 
 @dataclass(frozen=True)
 class FittedSeriesModel:
+    """A trained model of one series, with the errors used to size its forecast range."""
+
     pipeline: Pipeline
     selected_alpha: float
     out_of_fold_residuals: np.ndarray | None
@@ -117,6 +121,7 @@ class FittedSeriesModel:
 
 
 def get_feature_names(profile: FrequencyProfile) -> list[str]:
+    """The names of the model's input features."""
     return (
         [f"return_lag_{lag}" for lag in profile.return_lags]
         + [f"return_mean_{window}" for window in profile.return_mean_windows]
@@ -190,6 +195,7 @@ def compute_latest_feature_row(
 def build_training_matrix(
     log_prices: np.ndarray, profile: FrequencyProfile
 ) -> tuple[np.ndarray, np.ndarray]:
+    """Turn log prices into features and next-step returns."""
     feature_frame = compute_feature_frame(log_prices, profile)
     next_period_return = pd.Series(log_prices, dtype="float64").diff().shift(-1)
 
@@ -205,6 +211,7 @@ def build_training_matrix(
 
 
 def create_forecasting_pipeline() -> Pipeline:
+    """The scaler and ridge regression used for every series."""
     return Pipeline(
         [
             ("scaler", StandardScaler()),
@@ -225,6 +232,7 @@ def _estimate_out_of_fold_residuals(
     feature_matrix: np.ndarray,
     target_returns: np.ndarray,
 ) -> np.ndarray:
+    """Errors on data the model had not seen, from time-ordered folds."""
     residuals: list[np.ndarray] = []
 
     splitter = TimeSeriesSplit(n_splits=CROSS_VALIDATION_SPLITS)
@@ -245,6 +253,7 @@ def fit_series_model(
     *,
     estimate_residuals: bool = True,
 ) -> FittedSeriesModel:
+    """Train the model of one series."""
     feature_matrix, target_returns = build_training_matrix(log_prices, profile)
 
     pipeline = create_forecasting_pipeline()

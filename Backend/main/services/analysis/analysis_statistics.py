@@ -4,6 +4,8 @@ from main.services.shared.conversion import GoldInrPerGramObservation
 
 
 class GoldAnalysis:
+    """The statistics of one price series: the latest price and how it compares with the previous one."""
+
     def __init__(
         self,
         latest_price: float,
@@ -25,6 +27,7 @@ class GoldAnalysis:
         period_start: str,
         period_end: str,
     ):
+        """Keep the latest price and the previous observation."""
         self.latest_price = latest_price
         self.latest_observation_date = latest_observation_date
         self.previous_price = previous_price
@@ -45,6 +48,7 @@ class GoldAnalysis:
         self.period_end = period_end
 
     def to_dict(self) -> dict:
+        """The statistics as they appear in the response."""
         return {
             "unit": "INR/gram",
             "latest_price": self.latest_price,

@@ -16,6 +16,7 @@ MAXIMUM_PER_DIRECTION_IN_PROMPT = 4
 
 
 def _largest(periods: list[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """The period with the biggest move."""
     return sorted(periods, key=lambda item: abs(item["move_pct"]), reverse=True)[:MAXIMUM_PER_DIRECTION_IN_PROMPT]
 
 
@@ -28,6 +29,7 @@ def build_trend_overview_facts(
     spike_threshold_pct: float,
     fall_threshold_pct: float,
 ) -> dict[str, Any]:
+    """The spikes, falls and headlines the model is told about."""
     chosen = sorted(_largest(spikes) + _largest(falls), key=lambda item: item["inference_date"])
     facts = []
     for item in chosen:
@@ -57,6 +59,7 @@ def build_trend_overview_facts(
 
 
 def build_trend_overview_subject(facts: Mapping[str, Any]) -> OverviewSubject:
+    """Fill the trend prompt template."""
     # Percentage moves are the same with or without the retail charge, so one view is enough.
     return OverviewSubject(
         feature_name="trend",

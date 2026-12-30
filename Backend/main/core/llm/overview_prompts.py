@@ -75,11 +75,13 @@ class PromptTemplateError(Exception):
 
 
 def _trim_number(value: float, decimals: int) -> str:
+    """Format a number without needless trailing zeros."""
     text = f"{value:,.{decimals}f}"
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def _format_date(value: Any) -> str:
+    """Write an ISO date the way a person would."""
     try:
         return datetime.strptime(str(value), "%Y-%m-%d").strftime("%d %b %Y").lstrip("0")
     except ValueError:
@@ -87,6 +89,7 @@ def _format_date(value: Any) -> str:
 
 
 def _require_number(value: Any) -> float:
+    """Return the value as a number, or fail the template."""
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
         raise PromptTemplateError(f"Cannot format {value!r} as a number.")
     return float(value)
@@ -108,10 +111,12 @@ FORMATTERS: dict[str, Callable[[Any], str]] = {
 
 
 def load_prompt_template(template_path: Path) -> str:
+    """Read a feature's prompt template file."""
     return template_path.read_text(encoding="utf-8")
 
 
 def _lookup(context: Mapping[str, Any], dotted_path: str) -> Any:
+    """Find a value by its dotted path in the facts."""
     current_value: Any = context
     for path_part in dotted_path.split("."):
         if current_value is None:
@@ -126,6 +131,7 @@ def _render_placeholders(text: str, context: Mapping[str, Any]) -> str:
     """Optional sentences first, then every remaining placeholder."""
 
     def render_optional(match: re.Match[str]) -> str:
+        """Fill an optional block, or drop it when a value is missing."""
         optional_text = match.group(1)
         for placeholder in _PLACEHOLDER_PATTERN.finditer(optional_text):
             if _lookup(context, placeholder.group(1)) is None:
@@ -133,6 +139,7 @@ def _render_placeholders(text: str, context: Mapping[str, Any]) -> str:
         return optional_text
 
     def render_placeholder(match: re.Match[str]) -> str:
+        """Fill one placeholder with its formatted value."""
         value = _lookup(context, match.group(1))
         if value is None:
             return NOT_AVAILABLE_TEXT
@@ -146,6 +153,7 @@ def _render_placeholders(text: str, context: Mapping[str, Any]) -> str:
 
 
 def _render_each_block(match: re.Match[str], context: Mapping[str, Any]) -> str:
+    """Repeat a block once for each item of a list."""
     items = _lookup(context, match.group(1))
     if not isinstance(items, list):
         raise PromptTemplateError(f"'{match.group(1)}' is not a list.")
@@ -166,6 +174,7 @@ def _tidy(text: str) -> str:
 
 
 def render_prompt_template(template_text: str, context: Mapping[str, Any]) -> str:
+    """Fill a template with the finished statistics."""
     with_lists = _EACH_PATTERN.sub(lambda match: _render_each_block(match, context), template_text)
     return _tidy(_render_placeholders(with_lists, context))
 
@@ -212,10 +221,12 @@ def estimate_token_count(text: str) -> int:
 
 
 def build_system_prompt() -> str:
+    """The fixed instructions that keep the model to summarizing."""
     return SYSTEM_PROMPT_TEMPLATE.format(project_name=get_settings().project_name)
 
 
 def build_system_message() -> dict[str, str]:
+    """The instructions as a chat message."""
     return {"role": "system", "content": build_system_prompt()}
 
 

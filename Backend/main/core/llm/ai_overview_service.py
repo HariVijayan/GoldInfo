@@ -59,6 +59,8 @@ ProgressReporter = Callable[[str, str], None]
 
 @dataclass(frozen=True)
 class AiOverview:
+    """The outcome of one overview attempt: the text per view, or why there is none."""
+
     status: str
     model_id: str | None = None
     provider: str | None = None
@@ -73,9 +75,11 @@ class AiOverview:
 
     @property
     def is_generated(self) -> bool:
+        """Whether text was actually written."""
         return self.status == OVERVIEW_STATUS_GENERATED
 
     def to_dict(self) -> dict[str, Any]:
+        """The outcome as it appears in responses."""
         return {
             "status": self.status,
             "model": self.model_id,
@@ -91,23 +95,32 @@ class AiOverview:
         }
 
 
+# A prompt estimated above this is logged as a warning: a small model may then
+# answer slowly or not at all.
+PROMPT_TOKEN_BUDGET = 4000
+
+ADMIN_DISABLED_CODE = "ADMIN_DISABLED"
+ADMIN_DISABLED_MESSAGE = "The AI Overview is disabled by the administrator."
+
+
 def _log_prompt_size(subject: OverviewSubject, combined_prompt: str) -> None:
+    """Log the estimated prompt size and warn when it is large."""
     settings = get_settings()
     estimated_tokens = estimate_token_count(build_system_message()["content"] + combined_prompt)
     logger.info(
         "%s prompt is about %d tokens (budget %d, context window %d)",
         subject.feature_name,
         estimated_tokens,
-        settings.prompt_token_budget,
+        PROMPT_TOKEN_BUDGET,
         settings.model_context_tokens,
     )
-    if estimated_tokens > settings.prompt_token_budget:
+    if estimated_tokens > PROMPT_TOKEN_BUDGET:
         logger.warning(
             "%s prompt (about %d tokens) is over the budget of %d. A small "
             "model may answer slowly or not at all. Shorten its template.",
             subject.feature_name,
             estimated_tokens,
-            settings.prompt_token_budget,
+            PROMPT_TOKEN_BUDGET,
         )
 
 
@@ -116,6 +129,7 @@ def _write_view_texts(
     subject: OverviewSubject,
     report_progress: ProgressReporter,
 ) -> dict[str, str]:
+    """Ask the model for all views at once, or one by one if that fails."""
     combined_prompt = build_combined_prompt(subject)
     _log_prompt_size(subject, combined_prompt)
 
@@ -165,6 +179,7 @@ def _check_figures(
     view_texts: Mapping[str, str],
     facts_by_view: Mapping[str, Mapping[str, Any]],
 ) -> tuple[int, tuple[str, ...]]:
+    """List figures in the written text that the statistics do not support."""
     total_checked = 0
     unverified: list[str] = []
 
@@ -204,12 +219,22 @@ def generate_ai_overview(
     """
 
     def report(event_type: str, message: str) -> None:
+        """Send a progress message without letting a listener break the run."""
         if report_progress is None:
             return
         try:
             report_progress(event_type, message)
         except Exception:  # noqa: BLE001 - a listener must not break the run
             logger.exception("The progress listener failed")
+
+    # The kill switch wins over the request: no model is checked or called.
+    if not get_settings().ai_overview_enabled:
+        report("INFO", ADMIN_DISABLED_MESSAGE)
+        return AiOverview(
+            status=OVERVIEW_STATUS_SKIPPED,
+            message=ADMIN_DISABLED_MESSAGE,
+            reason_code=ADMIN_DISABLED_CODE,
+        )
 
     if not enabled:
         report("INFO", "AI Overview is turned off. Skipping the model check.")

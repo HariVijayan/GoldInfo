@@ -92,6 +92,7 @@ DAILY_CAVEAT = (
 def _build_training_frame(
     converted_data: dict[str, Any], profile: FrequencyProfile
 ) -> pd.DataFrame:
+    """Daily or weekly training data, requiring enough history."""
     daily_frame = pd.DataFrame(converted_data["gold_inr_per_ounce"])
     daily_frame["date"] = pd.to_datetime(daily_frame["date"])
     daily_frame = daily_frame.set_index("date").sort_index()
@@ -122,6 +123,7 @@ def _build_forecast_dates(
     steps: int,
     profile: FrequencyProfile,
 ) -> list[str]:
+    """The dates the forecast steps fall on."""
     if profile.name == "weekly":
         return [
             (last_observation_date + timedelta(weeks=step)).date().isoformat()
@@ -135,6 +137,7 @@ def _build_forecast_dates(
 
 
 def _assert_all_finite(values: dict[str, np.ndarray]) -> None:
+    """Stop if a model produced a value that is not a number."""
     for series_name, series_values in values.items():
         if not np.all(np.isfinite(series_values)):
             raise ForecastError(
@@ -152,6 +155,7 @@ def _execute_forecast(
     ai_overview_enabled: bool,
     progress: RunProgress,
 ) -> dict[str, Any]:
+    """Retrieve, train, forecast, backtest and build the response."""
     keep = progress.keep
 
     steps = horizon_weeks * profile.steps_per_week
@@ -474,6 +478,7 @@ def run_forecast(
     ai_overview_enabled: bool = True,
     progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
+    """Validate the inputs and run one forecast."""
     if not 1 <= horizon_weeks <= MAXIMUM_FORECAST_HORIZON_WEEKS:
         raise InputValidationError(
             "horizon_weeks must be between 1 and "

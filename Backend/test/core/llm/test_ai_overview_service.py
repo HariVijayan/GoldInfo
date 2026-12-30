@@ -96,7 +96,7 @@ def test_a_prompt_over_the_budget_is_logged_as_a_warning_and_still_sent(install_
     from main.core.config.settings import load_settings, reset_settings_cache
     from main.core.logging.system_logging import ROOT_LOGGER_NAME, configure_system_logging
 
-    monkeypatch.setenv("APP_PROMPT_TOKEN_BUDGET", "5")
+    monkeypatch.setattr("main.core.llm.ai_overview_service.PROMPT_TOKEN_BUDGET", 5)
     reset_settings_cache()
     log_path = configure_system_logging(load_settings())
     pipeline = install_pipeline(reply=GOOD_REPLY)
@@ -172,3 +172,19 @@ def test_to_dict_has_the_documented_shape(install_pipeline):
         "status", "model", "provider", "views", "message",
         "reason_code", "duration_seconds", "grounding",
     }
+
+
+def test_the_kill_switch_wins_over_the_request(monkeypatch):
+    from main.core.config.settings import reset_settings_cache
+
+    def must_not_be_called(model_id):
+        raise AssertionError("the model must not be checked")
+
+    monkeypatch.setattr("main.core.llm.llm_gateway.resolve_pipeline", must_not_be_called)
+    monkeypatch.setenv("APP_AI_OVERVIEW_ENABLED", "false")
+    reset_settings_cache()
+
+    overview = generate_ai_overview(SUBJECT, FACTS, "fake:1b", enabled=True)
+
+    assert overview.to_dict()["status"] == "skipped"
+    assert overview.to_dict()["reason_code"] == "ADMIN_DISABLED"

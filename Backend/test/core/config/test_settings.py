@@ -24,13 +24,11 @@ def test_defaults_are_safe_and_complete():
 def test_values_come_from_the_environment(monkeypatch):
     monkeypatch.setenv("APP_LOG_LEVEL", "debug")
     monkeypatch.setenv("APP_DEFAULT_MODEL", " llama3.2:3b ")
-    monkeypatch.setenv("APP_MAX_REQUEST_BODY_BYTES", "2048")
 
     settings = load_settings()
 
     assert settings.log_level == "DEBUG"
     assert settings.configured_default_model_id == "llama3.2:3b"
-    assert settings.maximum_request_body_bytes == 2048
 
 
 @pytest.mark.parametrize("raw_value", ["abc", "-5", "0", ""])
@@ -85,7 +83,6 @@ def test_model_tuning_defaults():
     assert settings.model_max_output_tokens == 800
     assert settings.model_temperature == 0.2
     assert settings.model_keep_alive == "30m"
-    assert settings.prompt_token_budget == 4000
 
 
 def test_model_tuning_values_come_from_the_environment(monkeypatch):
@@ -93,13 +90,12 @@ def test_model_tuning_values_come_from_the_environment(monkeypatch):
     monkeypatch.setenv("APP_MODEL_MAX_OUTPUT_TOKENS", "500")
     monkeypatch.setenv("APP_MODEL_TEMPERATURE", "0")
     monkeypatch.setenv("APP_MODEL_KEEP_ALIVE", "1h")
-    monkeypatch.setenv("APP_PROMPT_TOKEN_BUDGET", "2500")
 
     settings = load_settings()
 
     assert (settings.model_context_tokens, settings.model_max_output_tokens) == (4096, 500)
     assert settings.model_temperature == 0.0  # zero is a valid, literal setting
-    assert (settings.model_keep_alive, settings.prompt_token_budget) == ("1h", 2500)
+    assert settings.model_keep_alive == "1h"
 
 
 @pytest.mark.parametrize("bad_temperature", ["hot", "-1", "3"])
@@ -237,3 +233,27 @@ def test_benchmark_consistency_rule():
     assert are_benchmarks_consistent(BuyingBenchmarks(5, 5, 5, 5))  # equal is allowed
     assert not are_benchmarks_consistent(BuyingBenchmarks(3, 10, 3, 10))
     assert not are_benchmarks_consistent(BuyingBenchmarks(10, 0, 3, 10))
+
+
+def test_public_server_protections_are_on_by_default():
+    settings = load_settings()
+
+    assert settings.ai_overview_enabled is True and settings.api_docs_enabled is False
+    assert settings.trusted_proxy_ips == ()
+    assert (
+        settings.rate_limit_runs_per_minute,
+        settings.rate_limit_lookups_per_minute,
+        settings.maximum_concurrent_runs,
+    ) == (30, 120, 4)
+
+
+def test_protection_settings_come_from_the_environment(monkeypatch):
+    monkeypatch.setenv("APP_AI_OVERVIEW_ENABLED", "false")
+    monkeypatch.setenv("APP_MAX_CONCURRENT_RUNS", "0.5")
+    monkeypatch.setenv("APP_TRUSTED_PROXY_IPS", "10.0.0.2, 10.0.0.3")
+
+    settings = load_settings()
+
+    assert settings.ai_overview_enabled is False
+    assert settings.maximum_concurrent_runs == 4  # not a whole number
+    assert settings.trusted_proxy_ips == ("10.0.0.2", "10.0.0.3")

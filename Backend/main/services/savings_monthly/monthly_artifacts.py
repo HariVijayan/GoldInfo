@@ -37,6 +37,7 @@ MONTHLY_TIMELINE_COLUMNS = [
 
 
 def _monthly_filename(base_name: str, view_name: str) -> str:
+    """The file name for one view."""
     suffix = "_retail" if view_name == "retail" else ""
     return f"{base_name}{suffix}.csv"
 
@@ -45,6 +46,7 @@ def build_monthly_installments_artifact(
     installment_rows: list[dict[str, Any]],
     view_name: str,
 ) -> ArtifactFile:
+    """Each month's purchase and deposit, as CSV."""
     is_retail = view_name == "retail"
     return build_csv_artifact(
         filename=_monthly_filename("savings_monthly_installments", view_name),
@@ -67,6 +69,7 @@ def build_monthly_timeline_artifact(
     timeline_rows: list[dict[str, Any]],
     view_name: str,
 ) -> ArtifactFile:
+    """The portfolio value over time, as CSV."""
     return build_csv_artifact(
         filename=_monthly_filename("savings_monthly_timeline", view_name),
         description=(
@@ -87,6 +90,7 @@ def build_monthly_report_artifact(
     warnings: list[str],
     ai_overview: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
+    """The text report of a monthly comparison."""
     lines: list[str] = [
         *build_report_title("MONTHLY SAVINGS REPORT"),
         f"Run ID: {run_id}",

@@ -245,6 +245,7 @@ def calculate_xirr(
     final_years = (final_date - payment_dates[0]) / pd.Timedelta(days=1) / DAYS_PER_YEAR
 
     def net_present_value(rate: float) -> float:
+        """Present value of the cash flows at a yearly rate."""
         discount = 1.0 + rate
         return float(
             final_value * discount ** (-final_years)
@@ -267,6 +268,7 @@ def calculate_break_even_rd_rate(
         return None
 
     def balance_gap(rate: float) -> float:
+        """How far the deposit at this rate is from the gold value."""
         balance = calculate_rd_values(
             deposit_dates, pd.DatetimeIndex([final_date]), monthly_amount, rate, compounding
         )[0]
@@ -310,6 +312,7 @@ def find_lead_extremes(timeline: pd.DataFrame) -> dict:
 
 
 def calculate_share_of_days_gold_ahead_pct(timeline: pd.DataFrame) -> float | None:
+    """The percentage of days on which gold was worth more."""
     if len(timeline) == 0:
         return None
     return finite_or_none((timeline["gold_value"] > timeline["rd_value"]).mean() * 100)

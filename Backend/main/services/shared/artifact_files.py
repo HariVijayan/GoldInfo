@@ -32,6 +32,8 @@ NOT_AVAILABLE_TEXT = "not available"
 
 
 class ArtifactFile(TypedDict):
+    """A downloadable file delivered inside a response: name, type, description and content."""
+
     filename: str
     media_type: str
     description: str
@@ -46,6 +48,7 @@ def build_csv_artifact(
     column_names: list[str],
     rows: list[dict[str, Any]],
 ) -> ArtifactFile:
+    """Build a CSV file from rows."""
     buffer = io.StringIO()
     writer = csv.DictWriter(
         buffer,
@@ -66,6 +69,7 @@ def build_csv_artifact(
 
 
 def format_report_value(value: Any) -> str:
+    """One value as written in a text report."""
     if value is None:
         return NOT_AVAILABLE_TEXT
     if isinstance(value, float):
@@ -76,6 +80,7 @@ def format_report_value(value: Any) -> str:
 def append_mapping_lines(
     lines: list[str], values: Mapping[str, Any], indent: str = ""
 ) -> None:
+    """Write nested values as indented report lines."""
     for name, value in values.items():
         if isinstance(value, Mapping):
             lines.append(f"{indent}{name}:")
@@ -150,6 +155,7 @@ FILENAME_GOLD_INR_PER_GRAM = "gold_inr_per_gram.csv"
 
 
 def build_gold_usd_per_ounce_artifact(gold_history: GoldHistory) -> ArtifactFile:
+    """Gold in USD per troy ounce, as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_USD_PER_OUNCE,
         description=(
@@ -169,6 +175,7 @@ def build_gold_usd_per_ounce_artifact(gold_history: GoldHistory) -> ArtifactFile
 
 
 def build_gold_usd_per_gram_artifact(gold_history: GoldHistory) -> ArtifactFile:
+    """Gold in USD per gram, as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_USD_PER_GRAM,
         description=(
@@ -188,6 +195,7 @@ def build_gold_usd_per_gram_artifact(gold_history: GoldHistory) -> ArtifactFile:
 
 
 def build_usd_inr_artifact(usd_inr_history: UsdInrHistory) -> ArtifactFile:
+    """The USD/INR rate, as CSV."""
     return build_csv_artifact(
         filename=FILENAME_USD_INR,
         description=(
@@ -206,6 +214,7 @@ def build_usd_inr_artifact(usd_inr_history: UsdInrHistory) -> ArtifactFile:
 def build_gold_inr_per_ounce_artifact(
     converted_data: Mapping[str, Any],
 ) -> ArtifactFile:
+    """Gold in INR per troy ounce, as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_INR_PER_OUNCE,
         description=(
@@ -226,6 +235,7 @@ def build_gold_inr_per_ounce_artifact(
 def build_gold_inr_per_gram_artifact(
     converted_data: Mapping[str, Any],
 ) -> ArtifactFile:
+    """Gold in INR per gram, as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_INR_PER_GRAM,
         description=(

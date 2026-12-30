@@ -51,6 +51,7 @@ def round_selected(
 
 
 def _decimals_for_key(key_name: str) -> int:
+    """How many decimals a figure is rounded to, judged by its name."""
     lowered_key = key_name.lower()
     if "grams" in lowered_key:
         return GRAM_DECIMALS

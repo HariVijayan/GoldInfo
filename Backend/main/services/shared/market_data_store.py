@@ -97,6 +97,7 @@ class InstrumentDownloadError(RuntimeError):
     """
 
     def __init__(self, instrument: str, message: str, gold_history: GoldHistory | None = None):
+        """Keep which series failed and any gold history already fetched."""
         super().__init__(message)
         self.instrument = instrument
         self.gold_history = gold_history
@@ -104,6 +105,8 @@ class InstrumentDownloadError(RuntimeError):
 
 @dataclass(frozen=True)
 class MarketSnapshot:
+    """Both series of one period and when they were fetched."""
+
     gold_history: GoldHistory
     usd_inr_history: UsdInrHistory
     fetched_at: datetime  # timezone-aware, UTC
@@ -116,10 +119,12 @@ _period_locks = {period: threading.Lock() for period in SUPPORTED_HISTORY_PERIOD
 
 
 def _current_time() -> datetime:
+    """The time now, in UTC."""
     return datetime.now(timezone.utc)
 
 
 def _is_fresh(fetched_at: datetime) -> bool:
+    """Whether data this old may still be used."""
     age = _current_time() - fetched_at
     maximum_age = timedelta(seconds=get_settings().market_artifact_max_age_seconds)
     # A time in the future (a changed clock, an edited file) is not trusted.
@@ -127,6 +132,7 @@ def _is_fresh(fetched_at: datetime) -> bool:
 
 
 def _period_directory(period: str) -> Path:
+    """The folder of a known period; refuses any other name."""
     if period not in _period_locks:
         raise ValueError(f"Unsupported history period: {period!r}")
     return get_settings().artifacts_directory / period
@@ -138,6 +144,7 @@ def _period_directory(period: str) -> Path:
 
 
 def _read_saved_file(path: Path) -> bytes:
+    """Read a regular file of reasonable size."""
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"{path.name} is missing or is not a regular file")
     with path.open("rb") as saved_file:
@@ -187,6 +194,7 @@ def _parse_observations(content: bytes, value_column: str) -> list[MarketObserva
 
 
 def _build_history(ticker: str, observations: list[MarketObservation]) -> dict:
+    """Rebuild a history from saved observations."""
     return {
         "ticker": ticker,
         "source": SOURCE,
@@ -196,6 +204,7 @@ def _build_history(ticker: str, observations: list[MarketObservation]) -> dict:
 
 
 def _load_snapshot(period: str) -> MarketSnapshot | None:
+    """The saved copy of a period, or None if it cannot be trusted."""
     directory = _period_directory(period)
     if directory.is_symlink() or not directory.is_dir():
         return None
@@ -231,6 +240,7 @@ def _load_snapshot(period: str) -> MarketSnapshot | None:
 
 
 def _write_atomically(path: Path, content: bytes) -> None:
+    """Write through a temporary file so readers never see half a file."""
     temporary_path = path.with_name(f"{TEMPORARY_FILE_PREFIX}{uuid.uuid4().hex}")
     # O_EXCL: never open something that already exists, including a link.
     descriptor = os.open(temporary_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -244,6 +254,7 @@ def _write_atomically(path: Path, content: bytes) -> None:
 
 
 def _build_saved_artifacts(period: str, snapshot: MarketSnapshot) -> list[ArtifactFile]:
+    """The five CSV files saved for a period."""
     converted_data = convert_gold_history(
         snapshot.gold_history, snapshot.usd_inr_history, requested_period=period
     )
@@ -299,6 +310,7 @@ def _save_snapshot(period: str, snapshot: MarketSnapshot) -> None:
 
 
 def _download_snapshot(period: str) -> MarketSnapshot:
+    """Fetch both series for a period."""
     fetched_at = _current_time()
     try:
         gold_history = get_gold_history(period=period)
@@ -334,6 +346,7 @@ def get_market_snapshot(period: str) -> MarketSnapshot:
 
 
 def _is_expired_on_disk(directory: Path) -> bool:
+    """Whether a period folder holds nothing that could be served."""
     try:
         fetched_at, _ = _read_manifest(directory)
     except (OSError, ValueError, RecursionError):
@@ -342,6 +355,7 @@ def _is_expired_on_disk(directory: Path) -> bool:
 
 
 def _remove_file(path: Path) -> bool:
+    """Delete one file, reporting whether it was removed."""
     try:
         path.unlink()
     except FileNotFoundError:

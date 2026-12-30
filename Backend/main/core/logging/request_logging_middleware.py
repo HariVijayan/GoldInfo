@@ -13,6 +13,7 @@ For every HTTP request it:
    caller always receives the response format and the request id.
 
 Inputs are logged so that any result can be traced back to what was asked.
+The caller's IP address is never logged.
 Secrets must never reach a log file, long values must not flood it, and the
 result must stay valid JSON-like data, which is what sanitize_for_logging is
 for.
@@ -67,7 +68,12 @@ MAXIMUM_LIST_ITEMS = 50
 MAXIMUM_DEPTH = 6
 
 
+# Far above the largest valid request; anything bigger is refused with 413.
+MAXIMUM_REQUEST_BODY_BYTES = 4096
+
+
 def is_sensitive_key(key_name: object) -> bool:
+    """Whether a key's name suggests a secret."""
     lowered_key = str(key_name).lower()
     return any(fragment in lowered_key for fragment in SENSITIVE_KEY_FRAGMENTS)
 
@@ -140,15 +146,19 @@ class RequestBodyTooLargeError(Exception):
 
 
 class RequestLoggingMiddleware:
+    """Logs each request and response, assigns the request id, limits the body size and adds security headers."""
+
     def __init__(
         self,
         app: ASGIApp,
-        maximum_request_body_bytes: int,
+        maximum_request_body_bytes: int = MAXIMUM_REQUEST_BODY_BYTES,
     ) -> None:
+        """Keep the application and the body size limit."""
         self.app = app
         self._maximum_request_body_bytes = maximum_request_body_bytes
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Handle one request from input log to response log."""
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
@@ -160,11 +170,11 @@ class RequestLoggingMiddleware:
         http_method = scope["method"]
         route_path = scope["path"]
         query_string = scope.get("query_string", b"").decode("latin-1")
-        client_address = (scope.get("client") or ("unknown", 0))[0]
 
         response_status = {"code": 500, "has_started": False}
 
         async def send_with_headers(message: Message) -> None:
+            """Add the request id and security headers to the response."""
             if message["type"] == "http.response.start":
                 response_status["code"] = message["status"]
                 response_status["has_started"] = True
@@ -198,10 +208,9 @@ class RequestLoggingMiddleware:
                 request_headers.get("content-type", ""), query_string, body_bytes
             )
             logger.info(
-                "INPUT %s %s client=%s inputs=%s",
+                "INPUT %s %s inputs=%s",
                 http_method,
                 route_path,
-                client_address,
                 request_inputs_text,
             )
 
@@ -230,6 +239,7 @@ class RequestLoggingMiddleware:
             reset_current_request_id(request_id_token)
 
     async def _read_body(self, receive: Receive) -> bytes:
+        """Read the whole body, stopping once it is too large."""
         body_chunks: list[bytes] = []
         total_bytes = 0
 
@@ -262,6 +272,7 @@ class RequestLoggingMiddleware:
         has_sent_body = False
 
         async def replay() -> Message:
+            """Give the already read body to the application, then defer to the connection."""
             nonlocal has_sent_body
             if not has_sent_body:
                 has_sent_body = True
@@ -274,6 +285,7 @@ class RequestLoggingMiddleware:
     def _describe_inputs(
         content_type: str, query_string: str, body_bytes: bytes
     ) -> str:
+        """Build the sanitized text of the query and body for the log."""
         described_inputs: dict[str, Any] = {}
 
         if query_string:

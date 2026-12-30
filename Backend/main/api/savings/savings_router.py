@@ -18,6 +18,7 @@ from main.api.shared.request_fields import (
 )
 from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
+from main.core.security.run_slots import acquire_run_slot
 from main.services.savings.savings_calculations import SUPPORTED_COMPOUNDING_MODES
 from main.services.savings.savings_service import (
     DEFAULT_ANNUAL_INTEREST_RATE_PCT,
@@ -33,6 +34,8 @@ from main.services.shared.run_progress import ProgressHandler
 
 
 class SavingsRequest(BaseModel):
+    """The accepted body of a lump-sum savings comparison request; unknown keys are refused."""
+
     model_config = ConfigDict(extra="forbid")
 
     # None means the oldest date with data.
@@ -75,7 +78,17 @@ SAVINGS_MESSAGE = "Savings comparison generated."
 SAVINGS_CODE = "SAVINGS_COMPARISON_GENERATED"
 
 
+def _run_in_slot(*arguments) -> dict:
+    """Run the lump-sum savings comparison while holding one of the server's run slots."""
+    release_slot = acquire_run_slot()
+    try:
+        return _run(*arguments)
+    finally:
+        release_slot()
+
+
 def _run(request: SavingsRequest, progress_handler: ProgressHandler | None = None) -> dict:
+    """Hand the request's values to the lump-sum savings comparison service."""
     return run_savings_comparison(
         start_date=request.start_date,
         gold_grams=request.gold_grams,
@@ -91,6 +104,7 @@ def _run(request: SavingsRequest, progress_handler: ProgressHandler | None = Non
 
 @router.get(ROUTE_SAVINGS_DATA_RANGE)
 def read_savings_data_range() -> JSONResponse:
+    """Return the first and last date a comparison can use."""
     return build_success_json_response(
         message="Available date range read.",
         code="DATA_RANGE_READ",
@@ -100,13 +114,15 @@ def read_savings_data_range() -> JSONResponse:
 
 @router.post(ROUTE_SAVINGS)
 def create_savings_comparison(request: SavingsRequest | None = None) -> JSONResponse:
+    """Answer one lump-sum savings comparison request with the finished result."""
     return build_success_json_response(
-        message=SAVINGS_MESSAGE, code=SAVINGS_CODE, other_data=_run(request or SavingsRequest())
+        message=SAVINGS_MESSAGE, code=SAVINGS_CODE, other_data=_run_in_slot(request or SavingsRequest())
     )
 
 
 @router.post(ROUTE_SAVINGS_STREAM)
 async def create_savings_comparison_stream(request: SavingsRequest | None = None) -> StreamingResponse:
+    """Stream the lump-sum savings comparison as server-sent events while it runs."""
     savings_request = request or SavingsRequest()
     return build_event_stream_response(
         lambda progress_handler: _run(savings_request, progress_handler), SAVINGS_MESSAGE, SAVINGS_CODE

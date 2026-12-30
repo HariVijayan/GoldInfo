@@ -5,7 +5,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelect } from "./LanguageSelect";
 
 const WAIT_SECONDS = 5;
-const POINTS = ["purpose", "accuracy", "original", "retail", "views", "estimates", "ai"];
+const POINTS = ["purpose", "accuracy", "original", "retail", "views", "estimates", "ai", "news", "privacy"];
 
 /** Everything the reader should know about the figures, shown once per load, here and nowhere else. */
 export function DisclaimerOverlay({ onAccept }: { onAccept: () => void }) {
@@ -23,7 +23,7 @@ export function DisclaimerOverlay({ onAccept }: { onAccept: () => void }) {
 
   return (
     <div className="overlay-backdrop">
-      <div ref={dialogRef} className="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title" tabIndex={-1}>
+      <div ref={dialogRef} className="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title overlay-subtitle" tabIndex={-1}>
         <div className="overlay-header">
           <h2 id="overlay-title">{PROJECT_NAME}</h2>
           <div className="overlay-controls">
@@ -31,6 +31,7 @@ export function DisclaimerOverlay({ onAccept }: { onAccept: () => void }) {
             <LanguageSelect id="overlay-language" />
           </div>
         </div>
+        <h3 id="overlay-subtitle" className="overlay-title">{tr("disclaimer.title")}</h3>
         <div className="overlay-body">
           <p>{tr("disclaimer.lead")}</p>
           <ul>

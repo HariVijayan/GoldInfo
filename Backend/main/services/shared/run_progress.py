@@ -24,6 +24,8 @@ logger = logging.getLogger("app.run")
 
 @dataclass
 class ProgressEvent:
+    """One step of a run as the screen shows it, optionally carrying a file."""
+
     type: str
     message: str
     timestamp: str
@@ -38,6 +40,7 @@ def create_progress_event(
     message: str,
     artifact: dict[str, Any] | None = None,
 ) -> ProgressEvent:
+    """Build a timestamped progress event."""
     return ProgressEvent(
         type=event_type,
         message=message,
@@ -50,6 +53,7 @@ class RunProgress:
     """Reports the steps of one run and collects the files it produces."""
 
     def __init__(self, run_id: str, progress_handler: ProgressHandler | None = None) -> None:
+        """Start collecting the steps and files of one run."""
         self.run_id = run_id
         self._progress_handler = progress_handler
         # Every artifact produced so far, in the order it was produced.
@@ -61,6 +65,7 @@ class RunProgress:
         message: str,
         artifact: ArtifactFile | None = None,
     ) -> None:
+        """Log a step and pass it to the listener."""
         logger.info("run=%s %s %s", self.run_id, event_type, message)
         if self._progress_handler is None:
             return
@@ -84,4 +89,5 @@ class RunProgress:
         self.emit("ARTIFACT", message or default_message, artifact)
 
     def metadata(self) -> dict[str, Any]:
+        """The files produced so far."""
         return build_run_metadata(self.artifact_files)

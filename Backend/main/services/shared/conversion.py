@@ -13,16 +13,22 @@ TROY_OUNCE_GRAMS = 31.1034768
 
 
 class GoldUsdPerOunceObservation(TypedDict):
+    """One day's gold price in USD per troy ounce."""
+
     date: str
     gold_usd_per_ounce: float
 
 
 class UsdInrObservation(TypedDict):
+    """One day's USD/INR rate."""
+
     date: str
     inr_per_usd: float
 
 
 class GoldInrPerOunceObservation(TypedDict):
+    """One day's gold price in INR per ounce, with the inputs that produced it."""
+
     date: str
     gold_usd_per_ounce: float
     inr_per_usd: float
@@ -30,12 +36,16 @@ class GoldInrPerOunceObservation(TypedDict):
 
 
 class GoldInrPerGramObservation(TypedDict):
+    """One day's gold price in INR per gram."""
+
     date: str
     gold_inr_per_ounce: float
     gold_inr_per_gram: float
 
 
 class DatasetMetadata(TypedDict):
+    """Where a dataset came from and which dates it covers."""
+
     name: str
     source: str
     ticker: str
@@ -47,6 +57,8 @@ class DatasetMetadata(TypedDict):
 
 
 class ConvertedGoldData(TypedDict):
+    """The four aligned datasets and their metadata."""
+
     gold_usd_per_ounce: list[GoldUsdPerOunceObservation]
     usd_inr: list[UsdInrObservation]
     gold_inr_per_ounce: list[GoldInrPerOunceObservation]
@@ -58,6 +70,7 @@ def _validate_observations(
     observations: list[MarketObservation],
     instrument_name: str,
 ) -> None:
+    """Require sorted, unique, complete observations."""
     if not observations:
         raise ValueError(
             f"{instrument_name} contains no observations."
@@ -100,6 +113,7 @@ def _build_source_datasets(
     list[GoldUsdPerOunceObservation],
     list[UsdInrObservation],
 ]:
+    """Validate both downloads and name their values."""
     gold_observations = gold_history["observations"]
     fx_observations = usd_inr_history["observations"]
 
@@ -191,6 +205,7 @@ def _align_source_observations(
 def _build_inr_per_ounce_dataset(
     aligned: list[tuple[str, float, float]],
 ) -> list[GoldInrPerOunceObservation]:
+    """Multiply each day's gold price by that day's rate."""
     return [
         {
             "date": date,
@@ -207,6 +222,7 @@ def _build_inr_per_ounce_dataset(
 def _build_inr_per_gram_dataset(
     inr_per_ounce: list[GoldInrPerOunceObservation],
 ) -> list[GoldInrPerGramObservation]:
+    """Divide each ounce price into grams."""
     return [
         {
             "date": observation["date"],
@@ -231,6 +247,7 @@ def _build_metadata(
     requested_period: str,
     observations: list[dict],
 ) -> DatasetMetadata:
+    """Describe one dataset."""
     if not observations:
         raise ValueError(
             f"Cannot build metadata for empty dataset: {name}"

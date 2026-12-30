@@ -63,6 +63,8 @@ GRAM_PRICE_KEY = "gold_inr_per_gram"
 
 @dataclass(frozen=True)
 class ComparisonWindow:
+    """One earlier period to compare today's price with, such as one week or two years."""
+
     key: str
     spoken_label: str
     days: int | None = None
@@ -125,6 +127,7 @@ def describe_comparison(spoken_label: str, rating: str, difference_pct: float) -
 
 
 def _window_start(latest_date: pd.Timestamp, window: ComparisonWindow, first_date: pd.Timestamp) -> pd.Timestamp:
+    """The first date of a window, or None when the data does not reach back that far."""
     if window.key == MAX_WINDOW_KEY:
         return first_date
     if window.days is not None:
@@ -139,6 +142,7 @@ def _build_window_result(
     current_price: float,
     benchmarks: BuyingBenchmarks,
 ) -> dict[str, Any] | None:
+    """Compare the current price with one window's average."""
     first_date = prices.index[0]
     window_start = _window_start(latest_date, window, first_date)
 

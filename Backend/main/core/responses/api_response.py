@@ -36,11 +36,14 @@ RESPONSE_CODE_SUCCESS = "SUCCESS"
 
 @dataclass(frozen=True)
 class ErrorDetail:
+    """One problem in an error response: a code, a message and the field it concerns."""
+
     code: str
     message: str
     field: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        """The problem as plain data."""
         error_detail: dict[str, Any] = {"code": self.code, "message": self.message}
         if self.field:
             error_detail["field"] = self.field
@@ -48,10 +51,12 @@ class ErrorDetail:
 
 
 def empty_run_metadata() -> dict[str, Any]:
+    """Metadata for a failure that produced no files."""
     return {"file_count": 0, "files": []}
 
 
 def _build_response_details(message: str, code: str) -> dict[str, Any]:
+    """The message, code, time and request id of every response."""
     return {
         "message": message,
         "code": code,
@@ -65,6 +70,7 @@ def build_success_response(
     other_data: dict[str, Any] | None = None,
     code: str = RESPONSE_CODE_SUCCESS,
 ) -> dict[str, Any]:
+    """The standard success body."""
     return {
         "success": True,
         "responseDetails": _build_response_details(message, code),
@@ -79,6 +85,7 @@ def build_error_response(
     errors: list[ErrorDetail] | None = None,
     other_data: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """The standard error body."""
     error_details = errors if errors else [ErrorDetail(code=code, message=message)]
 
     return {
@@ -97,6 +104,7 @@ def build_success_json_response(
     code: str = RESPONSE_CODE_SUCCESS,
     status_code: int = 200,
 ) -> JSONResponse:
+    """The success body as an HTTP response."""
     return JSONResponse(
         status_code=status_code,
         content=jsonable_encoder(build_success_response(message, other_data, code)),
@@ -110,6 +118,7 @@ def build_error_json_response(
     errors: list[ErrorDetail] | None = None,
     other_data: dict[str, Any] | None = None,
 ) -> JSONResponse:
+    """The error body as an HTTP response."""
     return JSONResponse(
         status_code=status_code,
         content=jsonable_encoder(

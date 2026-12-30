@@ -58,6 +58,7 @@ def finite_or_none(number: float | None) -> float | None:
 
 
 def to_percent(fraction: float | None) -> float | None:
+    """A fraction as a percentage, keeping None."""
     converted_fraction = finite_or_none(fraction)
     return None if converted_fraction is None else converted_fraction * 100
 
@@ -163,6 +164,7 @@ def build_value_timeline(
 # ---------------------------------------------------------------------------
 
 def find_extreme_value(values: pd.Series, find_highest: bool) -> dict:
+    """The highest or lowest value and its date."""
     extreme_date = values.idxmax() if find_highest else values.idxmin()
     return {
         "date": extreme_date.date().isoformat(),
@@ -186,6 +188,7 @@ def calculate_max_drawdown(values: pd.Series) -> dict:
 
 
 def calculate_annualized_volatility_pct(values: pd.Series) -> float | None:
+    """How much the value swings, scaled to a year."""
     log_returns = np.log(values).diff().dropna()
     if len(log_returns) < 2:
         return None
@@ -262,6 +265,7 @@ def decompose_currency_effect(
 # ---------------------------------------------------------------------------
 
 def _last_position_on_or_before(index: pd.DatetimeIndex, boundary: pd.Timestamp) -> int:
+    """The position of the last date not after a boundary."""
     return int(index.searchsorted(boundary, side="right")) - 1
 
 

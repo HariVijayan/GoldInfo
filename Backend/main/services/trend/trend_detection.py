@@ -22,6 +22,8 @@ PRICE_KEY = "gold_inr_per_gram"
 
 @dataclass(frozen=True)
 class TrendPeriod:
+    """One spike or fall: its direction, dates, prices and size of move."""
+
     direction: str
     trend_start_date: str
     # The last session before the inference date.

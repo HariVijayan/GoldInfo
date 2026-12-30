@@ -84,6 +84,7 @@ def clear_market_history_cache() -> None:
 
 
 def get_aligned_market_history() -> AlignedMarketHistory:
+    """The full aligned history, or the last good copy if a refresh fails."""
     global _cached_history
 
     with _cache_lock:

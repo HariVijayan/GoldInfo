@@ -13,14 +13,13 @@ from fastapi import Request
 from main.api.validation.request_rules import REQUEST_RULES, RequestRules
 from main.core.errors.application_errors import InputValidationError
 
-MAXIMUM_BODY_BYTES = 4096
-
-
 def _refuse_constant(name: str) -> None:
+    """Reject NaN and Infinity, which standard JSON does not allow."""
     raise ValueError(f"{name} is not allowed")
 
 
 def _refuse_repeated_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject an object that names the same key twice."""
     keys = [key for key, _ in pairs]
     if len(keys) != len(set(keys)):
         raise ValueError("a key appears more than once")
@@ -28,12 +27,11 @@ def _refuse_repeated_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _read_body(body: bytes, rules: RequestRules) -> dict[str, Any]:
+    """Parse the body into an object, or raise a validation error."""
     if not body:
         if rules.body_optional:
             return {}
         raise InputValidationError("Invalid request. A JSON body is required.")
-    if len(body) > MAXIMUM_BODY_BYTES:
-        raise InputValidationError("Invalid request. The body is too large.")
     try:
         payload = json.loads(
             body, parse_constant=_refuse_constant, object_pairs_hook=_refuse_repeated_keys

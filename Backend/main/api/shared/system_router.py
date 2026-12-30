@@ -17,6 +17,7 @@ router = APIRouter(tags=["system"])
 
 @router.get(ROUTE_HEALTH)
 def health_check() -> JSONResponse:
+    """Report that the server is up, for monitoring and container health checks."""
     settings = get_settings()
     return build_success_json_response(
         message="The server is running.",
@@ -31,6 +32,7 @@ def health_check() -> JSONResponse:
 
 @router.get(ROUTE_MODELS)
 def list_models() -> JSONResponse:
+    """List the installed AI models and whether the AI Overview is enabled."""
     catalog = list_available_models()
     return build_success_json_response(
         message=f"{len(catalog.models)} model(s) listed.",

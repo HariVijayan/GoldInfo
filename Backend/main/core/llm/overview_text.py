@@ -103,6 +103,7 @@ def collect_fact_values(facts: Any) -> set[float]:
     collected_values: set[float] = set()
 
     def visit(item: Any) -> None:
+        """Gather every number found in a nested value."""
         if isinstance(item, bool) or item is None:
             return
         if isinstance(item, (int, float)):
@@ -122,6 +123,7 @@ def collect_fact_values(facts: Any) -> set[float]:
 
 
 def _matches_any_fact(figure_value: float, fact_values: set[float]) -> bool:
+    """Whether a written figure is one of the facts, allowing for rounding."""
     return any(
         abs(figure_value - fact_value)
         <= max(fact_value * RELATIVE_TOLERANCE, ABSOLUTE_TOLERANCE)
@@ -177,6 +179,7 @@ SENTENCE_END_CHARACTERS = ".!?:;"
 
 
 def _strip_inline_styling(text: str) -> str:
+    """Remove markdown emphasis and links from a line."""
     text = _IMAGE_PATTERN.sub(r"\1", text)
     text = _LINK_PATTERN.sub(r"\1", text)
     text = _INLINE_CODE_PATTERN.sub(r"\1", text)
@@ -188,6 +191,7 @@ def _strip_inline_styling(text: str) -> str:
 
 
 def _convert_table_row(line: str) -> str:
+    """Turn a markdown table row into plain text."""
     cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
     return ", ".join(cell for cell in cells if cell)
 
@@ -204,6 +208,7 @@ def clean_overview_text(model_text: str) -> str:
     is_in_code_block = False
 
     def start_new_paragraph() -> None:
+        """Close the current paragraph."""
         if paragraphs[-1]:
             paragraphs.append([])
 

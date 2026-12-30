@@ -73,12 +73,14 @@ class TrendOptions:
     limit: int
 
     def range_description(self) -> str:
+        """The chosen period or dates, for messages."""
         if self.period is not None:
             return f"period={self.period}"
         return f"{self.start_date or 'oldest'} to {self.end_date or 'latest'}"
 
 
 def _load_price_rows(options: TrendOptions, progress: RunProgress) -> list[dict[str, Any]]:
+    """INR per gram prices inside the chosen range."""
     history_period = options.period or "max"
     progress.emit("STEP", f"Retrieving gold and USD/INR history ({options.range_description()})")
     try:
@@ -115,6 +117,7 @@ def _select_periods(periods: list[TrendPeriod], selection: str, limit: int) -> l
 
 
 def _attach_news(trend: TrendPeriod, settings: Settings) -> dict[str, Any]:
+    """Add the relevant headlines to one trend period."""
     result: dict[str, Any] = {**asdict(trend), "articles": [], "articles_scanned": 0}
     try:
         articles = fetch_news_articles(
@@ -191,6 +194,7 @@ def _execute(
     ai_overview_enabled: bool,
     progress: RunProgress,
 ) -> dict[str, Any]:
+    """Detect trends, gather news and build the response."""
     settings = get_settings()
     progress.emit(
         "START",
@@ -298,6 +302,7 @@ def run_trend_analysis(
     progress_handler: ProgressHandler | None = None,
     ai_overview_enabled: bool = True,
 ) -> dict[str, Any]:
+    """Validate the inputs and run one trend analysis."""
     settings = get_settings()
     has_dates = start_date is not None or end_date is not None
     if (period is None) != has_dates:

@@ -43,6 +43,19 @@ export function ModelSelector() {
     statusMessage = providerProblem?.message ?? "No models installed. Run: ollama pull <model>";
   }
 
+  if (modelCatalog?.ai_overview_enabled === false) {
+    return (
+      <div className="field header-field model-selector">
+        <label className="field-label" htmlFor="header-model-select">{tr("ModelSelector.aiModel")}</label>
+        <div className="field-row">
+          <select id="header-model-select" className="field-input" disabled>
+            <option>{tr("ModelSelector.adminDisabled")}</option>
+          </select>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="field header-field model-selector"><label className="field-label" htmlFor="header-model-select">{tr("ModelSelector.aiModel")}</label><div className="field-row"><select
           id="header-model-select"

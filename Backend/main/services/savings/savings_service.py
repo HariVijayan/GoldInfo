@@ -81,6 +81,7 @@ TIMELINE_PRICE_DECIMALS = 4
 TIMELINE_VALUE_DECIMALS = 2
 
 def build_static_caveats(retail_charge_pct: float) -> list[str]:
+    """The limitations shown with every lump-sum result."""
     charge_label = format_charge_label(retail_charge_pct)
     day_one_loss_pct = (1 - 1 / retail_multiplier(retail_charge_pct)) * 100
 
@@ -128,6 +129,7 @@ def _validate_inputs(
     annual_interest_rate_pct: float,
     compounding: str,
 ) -> None:
+    """Refuse amounts, rates or modes outside their limits."""
     if not 0 < gold_grams <= MAXIMUM_GOLD_GRAMS:
         raise InputValidationError(
             f"gold_grams must be greater than 0 and at most "
@@ -212,6 +214,7 @@ def _build_summary(
     holding_days: int,
     purchase_cost_multiplier: float,
 ) -> dict[str, Any]:
+    """The headline comparison of gold against the savings account."""
     market_start_price = float(timeline[GOLD_PRICE_COLUMN].iloc[0])
     market_end_price = float(timeline[GOLD_PRICE_COLUMN].iloc[-1])
     purchase_price = market_start_price * purchase_cost_multiplier
@@ -305,6 +308,7 @@ def _build_summary(
 
 
 def _build_timeline_rows(timeline: pd.DataFrame) -> list[dict[str, Any]]:
+    """The rounded daily rows of a view."""
     rounded_timeline = timeline.round(
         {
             GOLD_PRICE_COLUMN: TIMELINE_PRICE_DECIMALS,
@@ -393,6 +397,7 @@ def _execute_savings_comparison(
     ai_overview_enabled: bool,
     progress: RunProgress,
 ) -> dict[str, Any]:
+    """Load the history, calculate both views and build the response."""
     _validate_inputs(
         gold_grams, inr_savings_amount, annual_interest_rate_pct, compounding
     )
@@ -557,6 +562,7 @@ def run_savings_comparison(
     ai_overview_enabled: bool = True,
     progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
+    """Validate the inputs and run one lump-sum comparison."""
     try:
         retail_charge_pct = validate_retail_charge_pct(retail_charge_pct)
     except ValueError as exc:

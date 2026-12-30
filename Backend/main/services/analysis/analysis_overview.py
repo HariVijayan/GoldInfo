@@ -35,6 +35,7 @@ PERIOD_DESCRIPTIONS = {
 
 
 def _build_view_facts(analysis: Mapping[str, Any], period: str) -> dict[str, Any]:
+    """Pick the figures of one price view that the model is told about."""
     facts: dict[str, Any] = {
         "requested_period": period,
         "period_description": PERIOD_DESCRIPTIONS.get(period, period),
@@ -75,6 +76,7 @@ def build_analysis_overview_facts(
     retail_analysis: Mapping[str, Any],
     period: str,
 ) -> dict[str, dict[str, Any]]:
+    """The facts for the original and retail views."""
     return {
         VIEW_ORIGINAL: _build_view_facts(original_analysis, period),
         VIEW_RETAIL: _build_view_facts(retail_analysis, period),
@@ -85,6 +87,7 @@ def build_analysis_overview_subject(
     facts_by_view: Mapping[str, Mapping[str, Any]],
     retail_charge_pct: float,
 ) -> OverviewSubject:
+    """Fill the price analysis prompt template."""
     context = {
         "original": facts_by_view[VIEW_ORIGINAL],
         "retail": facts_by_view[VIEW_RETAIL],
