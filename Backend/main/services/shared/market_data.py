@@ -32,22 +32,28 @@ SUPPORTED_HISTORY_PERIODS = (
 _download_lock = threading.Lock()
 
 class MarketObservation(TypedDict):
+    """One dated closing price."""
+
     date: str
     close: float
 
 class GoldObservation(MarketObservation):
-    pass
+    """A closing price of gold."""
 
 class ExchangeRateObservation(MarketObservation):
-    pass
+    """A closing exchange rate."""
 
 class GoldHistory(TypedDict):
+    """Gold observations with their ticker and source."""
+
     ticker: str
     source: str
     observations: list[GoldObservation]
     latest_observation_date: str
 
 class UsdInrHistory(TypedDict):
+    """Exchange rate observations with their ticker and source."""
+
     ticker: str
     source: str
     observations: list[ExchangeRateObservation]
@@ -161,6 +167,7 @@ def get_gold_history(
     ticker: str = GOLD_TICKER,
     interval: str = "1d",
 ) -> GoldHistory:
+    """Download the gold futures history."""
     observations = _download_close_observations(
         ticker=ticker,
         period=period,
@@ -181,6 +188,7 @@ def get_usd_inr_history(
     ticker: str = USD_INR_TICKER,
     interval: str = "1d",
 ) -> UsdInrHistory:
+    """Download the USD/INR history."""
     observations = _download_close_observations(
         ticker=ticker,
         period=period,

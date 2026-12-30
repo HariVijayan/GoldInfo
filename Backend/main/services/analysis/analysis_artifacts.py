@@ -23,6 +23,7 @@ FILENAME_ANALYSIS_REPORT = "analysis.txt"
 def build_gold_inr_per_ounce_retail_artifact(
     retail_data: Mapping[str, Any], retail_charge_pct: float
 ) -> ArtifactFile:
+    """The retail INR per ounce prices as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_INR_PER_OUNCE_RETAIL,
         description=(
@@ -38,6 +39,7 @@ def build_gold_inr_per_ounce_retail_artifact(
 def build_gold_inr_per_gram_retail_artifact(
     retail_data: Mapping[str, Any], retail_charge_pct: float
 ) -> ArtifactFile:
+    """The retail INR per gram prices as CSV."""
     return build_csv_artifact(
         filename=FILENAME_GOLD_INR_PER_GRAM_RETAIL,
         description=(
@@ -63,6 +65,7 @@ def build_analysis_report_artifact(
     ai_overview: Mapping[str, Any] | None,
     buying_signal: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
+    """The text report of a price analysis run."""
     lines: list[str] = [
         *build_report_title("ANALYSIS REPORT"),
         f"Run ID: {run_id}",

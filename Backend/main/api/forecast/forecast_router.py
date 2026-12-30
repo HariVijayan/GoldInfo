@@ -17,6 +17,7 @@ from main.api.shared.request_fields import (
 )
 from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
+from main.core.security.run_slots import acquire_run_slot
 from main.services.forecast.forecast_service import (
     DEFAULT_FORECAST_FREQUENCY,
     DEFAULT_FORECAST_HORIZON_WEEKS,
@@ -27,6 +28,8 @@ from main.services.shared.run_progress import ProgressHandler
 
 
 class ForecastRequest(BaseModel):
+    """The accepted body of a forecast request; unknown keys are refused."""
+
     model_config = ConfigDict(extra="forbid")
 
     horizon_weeks: int = Field(
@@ -49,7 +52,17 @@ FORECAST_MESSAGE = "Forecast generated."
 FORECAST_CODE = "FORECAST_GENERATED"
 
 
+def _run_in_slot(*arguments) -> dict:
+    """Run the forecast while holding one of the server's run slots."""
+    release_slot = acquire_run_slot()
+    try:
+        return _run(*arguments)
+    finally:
+        release_slot()
+
+
 def _run(request: ForecastRequest, progress_handler: ProgressHandler | None = None) -> dict:
+    """Hand the request's values to the forecast service."""
     return run_forecast(
         horizon_weeks=request.horizon_weeks,
         frequency=request.frequency,
@@ -62,13 +75,15 @@ def _run(request: ForecastRequest, progress_handler: ProgressHandler | None = No
 
 @router.post(ROUTE_FORECAST)
 def create_forecast(request: ForecastRequest | None = None) -> JSONResponse:
+    """Answer one forecast request with the finished result."""
     return build_success_json_response(
-        message=FORECAST_MESSAGE, code=FORECAST_CODE, other_data=_run(request or ForecastRequest())
+        message=FORECAST_MESSAGE, code=FORECAST_CODE, other_data=_run_in_slot(request or ForecastRequest())
     )
 
 
 @router.post(ROUTE_FORECAST_STREAM)
 async def create_forecast_stream(request: ForecastRequest | None = None) -> StreamingResponse:
+    """Stream the forecast as server-sent events while it runs."""
     forecast_request = request or ForecastRequest()
     return build_event_stream_response(
         lambda progress_handler: _run(forecast_request, progress_handler), FORECAST_MESSAGE, FORECAST_CODE

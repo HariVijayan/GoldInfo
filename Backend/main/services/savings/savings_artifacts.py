@@ -24,6 +24,7 @@ def build_savings_timeline_artifact(
     timeline_rows: list[dict[str, Any]],
     view_name: str = "original",
 ) -> ArtifactFile:
+    """The day-by-day values of one view, as CSV."""
     is_retail = view_name == "retail"
     return build_csv_artifact(
         filename=(
@@ -60,6 +61,7 @@ def build_savings_report_artifact(
     warnings: list[str],
     ai_overview: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
+    """The text report of a lump-sum comparison."""
     lines: list[str] = [
         *build_report_title("SAVINGS COMPARISON REPORT"),
         f"Run ID: {run_id}",

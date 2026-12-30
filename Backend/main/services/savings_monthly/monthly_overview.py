@@ -31,6 +31,7 @@ BUY_RULE_DESCRIPTIONS = {
 
 
 def _summarize_year_ends(year_end_rows: list[Mapping[str, Any]]) -> dict[str, Any]:
+    """Reduce the year-end rows to what the model needs."""
     if not year_end_rows:
         return {
             "year_ends_counted": None,
@@ -57,6 +58,7 @@ def _build_view_facts(
     request: Mapping[str, Any],
     skipped_month_count: int,
 ) -> dict[str, Any]:
+    """The figures of one view that the model is told about."""
     summary = view["summary"]
     comparison = dict(summary["comparison"])
     comparison["leader"] = LEADER_DESCRIPTIONS.get(comparison["leader"], comparison["leader"])
@@ -86,6 +88,7 @@ def build_monthly_overview_facts(
     request: Mapping[str, Any],
     skipped_months: list[Mapping[str, str]],
 ) -> dict[str, dict[str, Any]]:
+    """The facts for the original and retail views."""
     return {
         view_name: _build_view_facts(views[view_name], request, len(skipped_months))
         for view_name in (VIEW_ORIGINAL, VIEW_RETAIL)
@@ -96,6 +99,7 @@ def build_monthly_overview_subject(
     facts_by_view: Mapping[str, Mapping[str, Any]],
     retail_charge_pct: float,
 ) -> OverviewSubject:
+    """Fill the monthly savings prompt template."""
     context = {
         "original": facts_by_view[VIEW_ORIGINAL],
         "retail": facts_by_view[VIEW_RETAIL],

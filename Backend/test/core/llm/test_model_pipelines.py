@@ -266,3 +266,19 @@ def test_the_client_uses_the_configured_timeout(monkeypatch):
     reset_settings_cache()
 
     assert registry.build_ollama_client()._client.timeout.read == 42
+
+
+def test_a_disabled_ai_overview_lists_no_models_and_never_contacts_ollama(monkeypatch):
+    from main.core.config.settings import reset_settings_cache
+    from main.core.llm import model_pipelines
+
+    def must_not_be_called():
+        raise AssertionError("Ollama must not be contacted")
+
+    monkeypatch.setattr(model_pipelines, "build_ollama_client", must_not_be_called)
+    monkeypatch.setenv("APP_AI_OVERVIEW_ENABLED", "false")
+    reset_settings_cache()
+
+    catalog = model_pipelines.list_available_models().to_dict()
+
+    assert catalog["ai_overview_enabled"] is False and catalog["models"] == []

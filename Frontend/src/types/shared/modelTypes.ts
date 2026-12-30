@@ -15,6 +15,8 @@ export type ProviderStatus = {
 };
 
 export type ModelCatalog = {
+  /** False when the administrator has switched the AI Overview off on the server. */
+  ai_overview_enabled: boolean;
   default_model_id: string;
   models: AvailableModel[];
   providers: ProviderStatus[];

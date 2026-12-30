@@ -48,6 +48,7 @@ def _normalise(title: str) -> str:
 
 @lru_cache(maxsize=1)
 def _get_classifier() -> Pipeline:
+    """Train the headline classifier once and reuse it."""
     with TRAINING_DATA_PATH.open(encoding="utf-8", newline="") as training_file:
         rows = list(csv.DictReader(training_file))
     classifier = make_pipeline(
@@ -59,6 +60,7 @@ def _get_classifier() -> Pipeline:
 
 
 def _direction_factor(title: str, direction: str) -> float:
+    """Lower the score of a headline that points the opposite way."""
     says_up = bool(_UP_PATTERN.search(title))
     says_down = bool(_DOWN_PATTERN.search(title))
     if says_up and says_down:

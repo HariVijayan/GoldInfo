@@ -1,6 +1,6 @@
+from main.core.llm.ai_overview_service import PROMPT_TOKEN_BUDGET
 import json
 
-from main.core.config.settings import get_settings
 from main.core.llm.overview_prompts import build_combined_prompt, build_system_message, estimate_token_count
 from main.services.savings_monthly.monthly_overview import (
     TEMPLATE_PATH,
@@ -83,4 +83,4 @@ def test_the_template_exists_and_the_real_prompt_fits_the_small_model_budget(mon
     prompt = build_combined_prompt(build_monthly_overview_subject(_facts(monthly_run_result), 15))
 
     assert TEMPLATE_PATH.is_file()
-    assert estimate_token_count(build_system_message()["content"] + prompt) < get_settings().prompt_token_budget
+    assert estimate_token_count(build_system_message()["content"] + prompt) < PROMPT_TOKEN_BUDGET

@@ -22,6 +22,7 @@ def build_forecast_training_artifact(
     series_keys: tuple[str, ...],
     frequency: str,
 ) -> ArtifactFile:
+    """The data the models were trained on, as CSV."""
     return build_csv_artifact(
         filename=f"forecast_training_{frequency}.csv",
         description=(
@@ -39,6 +40,7 @@ def build_forecast_points_artifact(
     interval_level: float,
     frequency: str,
 ) -> ArtifactFile:
+    """The forecast and its bounds, as CSV."""
     column_names = ["step", "date"]
     for series_key in series_keys:
         column_names += [series_key, f"{series_key}_lower", f"{series_key}_upper"]
@@ -73,6 +75,7 @@ def build_forecast_retail_artifact(
     interval_level: float,
     frequency: str,
 ) -> ArtifactFile:
+    """The retail view of the forecast, as CSV."""
     rows = [
         {
             "step": point["step"],
@@ -113,6 +116,7 @@ def build_forecast_report_artifact(
     retail_view: Mapping[str, Any] | None = None,
     ai_overview: Mapping[str, Any] | None = None,
 ) -> ArtifactFile:
+    """The text report of a forecast run."""
     lines: list[str] = [
         *build_report_title("FORECAST REPORT"),
         f"Run ID: {run_id}",

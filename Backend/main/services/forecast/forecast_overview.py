@@ -33,6 +33,7 @@ FACT_KEYS_BY_SERIES = {
 
 
 def _round_series_summary(summary: Mapping[str, Any]) -> dict[str, Any]:
+    """Round one series' end-of-forecast figures."""
     forecast_value = summary["forecast"]
     range_width_pct = (
         (summary["upper"] - summary["lower"]) / forecast_value * 100
@@ -50,6 +51,7 @@ def _round_series_summary(summary: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _find_path_extremes(path_values: list[tuple[str, float]]) -> dict[str, Any]:
+    """The lowest and highest points along a forecast path."""
     highest_date, highest_value = max(path_values, key=lambda pair: pair[1])
     lowest_date, lowest_value = min(path_values, key=lambda pair: pair[1])
     return {
@@ -61,6 +63,7 @@ def _find_path_extremes(path_values: list[tuple[str, float]]) -> dict[str, Any]:
 
 
 def _summarize_backtest(model_details: Mapping[str, Any]) -> dict[str, Any]:
+    """Reduce the backtest to what the model needs to know."""
     backtest = model_details.get("backtest")
     if not backtest:
         return {"origins_tested": None, "horizons": []}
@@ -85,6 +88,7 @@ def build_forecast_overview_facts(
     retail_view: Mapping[str, Any],
     model_details: Mapping[str, Any],
 ) -> dict[str, dict[str, Any]]:
+    """The facts for the original and retail views."""
     shared_facts = {
         "horizon_weeks": request_parameters["horizon_weeks"],
         "forecast_detail": forecast["frequency"],
@@ -122,6 +126,7 @@ def build_forecast_overview_subject(
     facts_by_view: Mapping[str, Mapping[str, Any]],
     retail_charge_pct: float,
 ) -> OverviewSubject:
+    """Fill the forecast prompt template."""
     context = {
         "original": facts_by_view[VIEW_ORIGINAL],
         "retail": facts_by_view[VIEW_RETAIL],

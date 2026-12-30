@@ -27,6 +27,7 @@ LEADER_DESCRIPTIONS = {
 
 
 def _summarize_calendar_years(calendar_years: list[Mapping[str, Any]]) -> dict[str, Any]:
+    """Reduce the yearly rows to the best, worst and counts."""
     if not calendar_years:
         return {
             "years_counted": None,
@@ -54,6 +55,7 @@ def _summarize_calendar_years(calendar_years: list[Mapping[str, Any]]) -> dict[s
 def _build_view_facts(
     view: Mapping[str, Any], request: Mapping[str, Any]
 ) -> dict[str, Any]:
+    """The figures of one view that the model is told about."""
     summary = view["summary"]
     comparison = dict(summary["comparison"])
     comparison["leader"] = LEADER_DESCRIPTIONS.get(comparison["leader"], comparison["leader"])
@@ -86,6 +88,7 @@ def _build_view_facts(
 def build_savings_overview_facts(
     views: Mapping[str, Mapping[str, Any]], request: Mapping[str, Any]
 ) -> dict[str, dict[str, Any]]:
+    """The facts for the original and retail views."""
     return {
         view_name: _build_view_facts(views[view_name], request)
         for view_name in (VIEW_ORIGINAL, VIEW_RETAIL)
@@ -96,6 +99,7 @@ def build_savings_overview_subject(
     facts_by_view: Mapping[str, Mapping[str, Any]],
     retail_charge_pct: float,
 ) -> OverviewSubject:
+    """Fill the lump-sum savings prompt template."""
     context = {
         "original": facts_by_view[VIEW_ORIGINAL],
         "retail": facts_by_view[VIEW_RETAIL],

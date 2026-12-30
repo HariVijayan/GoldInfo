@@ -29,6 +29,8 @@ class NewsFeedError(Exception):
 
 @dataclass(frozen=True)
 class NewsArticle:
+    """One headline with its link, publisher and date."""
+
     title: str
     link: str
     publisher: str
@@ -36,6 +38,7 @@ class NewsArticle:
 
 
 def build_news_search_url(direction: str, start_date: str, inference_date: str) -> str:
+    """The Google News search for one trend period."""
     query = SPIKE_QUERY if direction == DIRECTION_SPIKE else FALL_QUERY
     # "before" excludes its own day; two extra days catch the reports on the turn.
     before = date.fromisoformat(inference_date) + timedelta(days=2)
@@ -92,6 +95,7 @@ def parse_news_feed(feed_bytes: bytes, start_date: str, inference_date: str) -> 
 def fetch_news_articles(
     direction: str, start_date: str, inference_date: str, timeout_seconds: float
 ) -> list[NewsArticle]:
+    """Download and parse the headlines of a period."""
     request = urllib.request.Request(
         build_news_search_url(direction, start_date, inference_date),
         headers={"User-Agent": "Mozilla/5.0 (GoldTrends news reader)"},

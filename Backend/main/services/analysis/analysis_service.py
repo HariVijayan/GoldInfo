@@ -86,15 +86,19 @@ class _AnalysisRun:
 
     @property
     def run_id(self) -> str:
+        """The id of this run."""
         return self.progress.run_id
 
     def emit(self, event_type: str, message: str, artifact: ArtifactFile | None = None) -> None:
+        """Report a progress step."""
         self.progress.emit(event_type, message, artifact)
 
     def keep(self, artifact: ArtifactFile, message: str | None = None) -> None:
+        """Record a produced file."""
         self.progress.keep(artifact, message)
 
     def request_parameters(self) -> dict[str, Any]:
+        """The inputs as echoed in the response and report."""
         return {
             "period": self.period,
             "retail_charge_pct": self.retail_charge_pct,
@@ -109,6 +113,7 @@ class _AnalysisRun:
 
 
 def _require_observations(history: Any, description: str) -> list:
+    """Return a history's observations, or fail if there are none."""
     observations = history.get("observations") if isinstance(history, dict) else None
     if not isinstance(observations, list) or not observations:
         raise DataProcessingError(f"{description} returned no usable observations.")
@@ -116,6 +121,7 @@ def _require_observations(history: Any, description: str) -> list:
 
 
 def _report_gold_history(run: _AnalysisRun, gold_history: dict) -> None:
+    """Report the gold history and keep its files."""
     gold_observations = _require_observations(gold_history, "Gold history")
     run.emit(
         "SUCCESS",
@@ -127,6 +133,7 @@ def _report_gold_history(run: _AnalysisRun, gold_history: dict) -> None:
 
 
 def _retrieve_market_data(run: _AnalysisRun) -> tuple[dict, dict]:
+    """Get gold and USD/INR history, reporting each step."""
     run.emit("STEP", f"Retrieving gold futures history (period={run.period})")
     usd_inr_step = f"Retrieving USD/INR exchange-rate history (period={run.period})"
     # Both series come from one snapshot: saved and fresh, or downloaded now.
@@ -243,6 +250,7 @@ def _process_market_data(run: _AnalysisRun) -> dict[str, Any]:
 
 
 def _keep_report(run: _AnalysisRun, processed: dict[str, Any], ai_overview: dict | None) -> None:
+    """Write or rewrite the text report."""
     converted_data = processed["converted_data"]
     run.keep(
         build_analysis_report_artifact(
@@ -266,6 +274,7 @@ def _keep_report(run: _AnalysisRun, processed: dict[str, Any], ai_overview: dict
 
 
 def _execute_analysis(run: _AnalysisRun) -> dict[str, Any]:
+    """Run every step and build the response."""
     run.emit(
         "START",
         f"Price analysis started (period={run.period}, "
@@ -318,6 +327,7 @@ def run_analysis(
     progress_handler: ProgressHandler | None = None,
     ai_overview_enabled: bool = True,
 ) -> dict[str, Any]:
+    """Validate the inputs and run one price analysis."""
     if period not in SUPPORTED_HISTORY_PERIODS:
         raise InputValidationError(
             f"period must be one of {', '.join(SUPPORTED_HISTORY_PERIODS)}.",

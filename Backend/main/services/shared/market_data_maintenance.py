@@ -30,7 +30,10 @@ STOP_WAIT_SECONDS = 5.0
 
 
 class MarketDataMaintenance:
+    """The background thread that warms up the saved data at startup and removes expired copies on an interval."""
+
     def __init__(self, *, warmup_enabled: bool, cleanup_interval_seconds: float):
+        """Prepare the thread without starting it."""
         self._warmup_enabled = warmup_enabled
         self._cleanup_interval_seconds = cleanup_interval_seconds
         self._stop_requested = threading.Event()
@@ -39,19 +42,23 @@ class MarketDataMaintenance:
         )
 
     def start(self) -> None:
+        """Start the upkeep."""
         self._thread.start()
 
     def stop(self) -> None:
+        """Ask the thread to stop and wait briefly."""
         self._stop_requested.set()
         self._thread.join(timeout=STOP_WAIT_SECONDS)
 
     def _cleanup(self) -> None:
+        """Remove expired data, logging any failure."""
         try:
             remove_expired_snapshots()
         except Exception:
             logger.exception("Market data cleanup failed")
 
     def _warm_up(self) -> None:
+        """Fetch every offered period that is not already saved."""
         ready_count = 0
         for period in WARMUP_PERIODS:
             if self._stop_requested.is_set():
@@ -65,6 +72,7 @@ class MarketDataMaintenance:
         logger.info("Market data ready for %d of %d periods", ready_count, len(WARMUP_PERIODS))
 
     def _run(self) -> None:
+        """Clean up, warm up, then clean up on each interval."""
         self._cleanup()
         if self._warmup_enabled:
             self._warm_up()

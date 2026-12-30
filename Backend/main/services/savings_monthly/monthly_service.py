@@ -104,6 +104,7 @@ SKIP_EXPLANATIONS = {
 
 
 def build_monthly_caveats(retail_charge_pct: float, buy_rule: str) -> list[str]:
+    """The limitations shown with every monthly result."""
     charge_label = format_charge_label(retail_charge_pct)
     day_one_loss_pct = (1 - 1 / retail_multiplier(retail_charge_pct)) * 100
 
@@ -146,6 +147,7 @@ def _validate_inputs(
     compounding: str,
     buy_rule: str,
 ) -> None:
+    """Refuse amounts, rates or modes outside their limits."""
     if not 0 < monthly_investment_inr <= MAXIMUM_MONTHLY_INVESTMENT_INR:
         raise InputValidationError(
             "monthly_investment_inr must be greater than 0 and at most "
@@ -186,6 +188,7 @@ def _describe_skipped_months(skipped_months: list[dict[str, str]]) -> list[str]:
 
 
 def _round_timeline_rows(weekly_timeline: pd.DataFrame) -> list[dict[str, Any]]:
+    """The rounded weekly rows of a view."""
     return [
         {
             "date": row_date.date().isoformat(),
@@ -213,6 +216,7 @@ def _build_view(
     compounding: str,
     purchase_cost_multiplier: float,
 ) -> dict[str, Any]:
+    """Calculate one complete view: purchases, deposits, summary and rows."""
     market_prices = window_frame[GOLD_INR_PER_GRAM_COLUMN]
     end_date = market_prices.index[-1]
     end_price = float(market_prices.iloc[-1])
@@ -364,6 +368,7 @@ def _execute_monthly_comparison(
     ai_overview_enabled: bool,
     progress: RunProgress,
 ) -> dict[str, Any]:
+    """Load the history, calculate both views and build the response."""
     _validate_inputs(
         monthly_investment_inr, annual_interest_rate_pct, compounding, buy_rule
     )
@@ -525,6 +530,7 @@ def run_monthly_savings_comparison(
     ai_overview_enabled: bool = True,
     progress_handler: ProgressHandler | None = None,
 ) -> dict[str, Any]:
+    """Validate the inputs and run one monthly comparison."""
     try:
         retail_charge_pct = validate_retail_charge_pct(retail_charge_pct)
     except ValueError as exc:

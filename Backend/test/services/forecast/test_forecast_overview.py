@@ -1,4 +1,4 @@
-from main.core.config.settings import get_settings
+from main.core.llm.ai_overview_service import PROMPT_TOKEN_BUDGET
 from main.core.llm.overview_prompts import build_combined_prompt, build_system_message, estimate_token_count
 from main.services.forecast.forecast_overview import (
     TEMPLATE_PATH,
@@ -84,4 +84,4 @@ def test_the_template_exists():
 def test_the_real_prompt_fits_the_small_model_budget(forecast_run_result):
     prompt = build_combined_prompt(build_forecast_overview_subject(_facts(forecast_run_result), 15))
 
-    assert estimate_token_count(build_system_message()["content"] + prompt) < get_settings().prompt_token_budget
+    assert estimate_token_count(build_system_message()["content"] + prompt) < PROMPT_TOKEN_BUDGET

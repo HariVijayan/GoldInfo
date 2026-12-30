@@ -45,6 +45,7 @@ _HTTP_ERROR_CODES = {
 
 
 def build_unexpected_error_message() -> str:
+    """The message for a bug, pointing the caller at the request id."""
     return (
         "An unexpected server error occurred. "
         f"Quote reference {get_current_request_id()} when reporting it."
@@ -91,6 +92,7 @@ def describe_exception(exc: Exception) -> tuple[int, dict[str, Any]]:
 
 
 def _validation_error_details(exc: RequestValidationError) -> list[ErrorDetail]:
+    """Turn FastAPI's validation errors into the standard error list."""
     error_details: list[ErrorDetail] = []
     for validation_error in exc.errors():
         field_path = ".".join(
@@ -111,6 +113,7 @@ def _validation_error_details(exc: RequestValidationError) -> list[ErrorDetail]:
 async def handle_application_error(
     request: Request, exc: ApplicationError
 ) -> JSONResponse:
+    """Answer an expected failure with its own status and message."""
     status_code, response_body = describe_exception(exc)
     return JSONResponse(status_code=status_code, content=jsonable_encoder(response_body))
 
@@ -118,6 +121,7 @@ async def handle_application_error(
 async def handle_request_validation_error(
     request: Request, exc: RequestValidationError
 ) -> JSONResponse:
+    """Answer a malformed request with 400 and the problems found."""
     error_details = _validation_error_details(exc)
     problems = [
         f"{detail.field}: {detail.message}" if detail.field else detail.message
@@ -137,6 +141,7 @@ async def handle_request_validation_error(
 async def handle_http_exception(
     request: Request, exc: StarletteHTTPException
 ) -> JSONResponse:
+    """Answer errors such as 404 and 405 in the standard shape."""
     error_code, default_message = _HTTP_ERROR_CODES.get(
         exc.status_code, (f"HTTP_{exc.status_code}", "The request could not be served.")
     )
@@ -149,11 +154,13 @@ async def handle_http_exception(
 async def handle_unexpected_exception(
     request: Request, exc: Exception
 ) -> JSONResponse:
+    """Answer a bug with a generic 500, logging the details."""
     status_code, response_body = describe_exception(exc)
     return JSONResponse(status_code=status_code, content=jsonable_encoder(response_body))
 
 
 def register_exception_handlers(application: FastAPI) -> None:
+    """Attach every handler to the application."""
     application.add_exception_handler(ApplicationError, handle_application_error)
     application.add_exception_handler(
         RequestValidationError, handle_request_validation_error

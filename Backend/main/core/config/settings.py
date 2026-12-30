@@ -48,13 +48,14 @@ DEFAULT_ALLOWED_CORS_ORIGINS = (
 DEFAULT_LOG_LEVEL = "INFO"
 DEFAULT_LOG_FILE_MAXIMUM_BYTES = 5 * 1024 * 1024
 DEFAULT_LOG_FILE_BACKUP_COUNT = 5
-DEFAULT_MAXIMUM_REQUEST_BODY_BYTES = 1024 * 1024
+DEFAULT_RATE_LIMIT_RUNS_PER_MINUTE = 30
+DEFAULT_RATE_LIMIT_LOOKUPS_PER_MINUTE = 120
+DEFAULT_MAXIMUM_CONCURRENT_RUNS = 4
 DEFAULT_MODEL_TIMEOUT_SECONDS = 300.0
 DEFAULT_MODEL_CONTEXT_TOKENS = 8192
 DEFAULT_MODEL_MAX_OUTPUT_TOKENS = 800
 DEFAULT_MODEL_TEMPERATURE = 0.2
 DEFAULT_MODEL_KEEP_ALIVE = "30m"
-DEFAULT_PROMPT_TOKEN_BUDGET = 4000
 DEFAULT_MARKET_ARTIFACT_MAX_AGE_SECONDS = 24 * 60 * 60
 DEFAULT_ARTIFACT_CLEANUP_INTERVAL_SECONDS = 24 * 60 * 60
 # The longest wait Python's thread timers accept is far above this.
@@ -85,13 +86,17 @@ ENV_MODEL_CONTEXT_TOKENS = "APP_MODEL_CONTEXT_TOKENS"
 ENV_MODEL_MAX_OUTPUT_TOKENS = "APP_MODEL_MAX_OUTPUT_TOKENS"
 ENV_MODEL_TEMPERATURE = "APP_MODEL_TEMPERATURE"
 ENV_MODEL_KEEP_ALIVE = "APP_MODEL_KEEP_ALIVE"
-ENV_PROMPT_TOKEN_BUDGET = "APP_PROMPT_TOKEN_BUDGET"
 ENV_LOG_DIRECTORY = "APP_LOG_DIRECTORY"
 ENV_LOG_LEVEL = "APP_LOG_LEVEL"
 ENV_LOG_MAX_BYTES = "APP_LOG_MAX_BYTES"
 ENV_LOG_BACKUP_COUNT = "APP_LOG_BACKUP_COUNT"
 ENV_CORS_ORIGINS = "APP_CORS_ORIGINS"
-ENV_MAX_REQUEST_BODY_BYTES = "APP_MAX_REQUEST_BODY_BYTES"
+ENV_AI_OVERVIEW_ENABLED = "APP_AI_OVERVIEW_ENABLED"
+ENV_API_DOCS_ENABLED = "APP_API_DOCS_ENABLED"
+ENV_RATE_LIMIT_RUNS_PER_MINUTE = "APP_RATE_LIMIT_RUNS_PER_MINUTE"
+ENV_RATE_LIMIT_LOOKUPS_PER_MINUTE = "APP_RATE_LIMIT_LOOKUPS_PER_MINUTE"
+ENV_MAXIMUM_CONCURRENT_RUNS = "APP_MAX_CONCURRENT_RUNS"
+ENV_TRUSTED_PROXY_IPS = "APP_TRUSTED_PROXY_IPS"
 ENV_MARKET_ARTIFACT_MAX_AGE_SECONDS = "APP_MARKET_ARTIFACT_MAX_AGE_SECONDS"
 ENV_ARTIFACT_CLEANUP_INTERVAL_SECONDS = "APP_ARTIFACT_CLEANUP_INTERVAL_SECONDS"
 ENV_ARTIFACTS_DIRECTORY = "APP_ARTIFACTS_DIRECTORY"
@@ -130,6 +135,7 @@ class BuyingBenchmarks:
     terrible_pct: float
 
     def to_dict(self) -> dict[str, float]:
+        """The benchmarks as plain data for responses."""
         return {
             "best_pct": self.best_pct,
             "good_pct": self.good_pct,
@@ -157,6 +163,8 @@ def are_benchmarks_consistent(benchmarks: BuyingBenchmarks) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
+    """Every tunable value, read once at startup and never changed afterwards."""
+
     project_name: str
     application_description: str
     application_version: str
@@ -166,14 +174,18 @@ class Settings:
     log_level: str
     log_file_maximum_bytes: int
     log_file_backup_count: int
-    maximum_request_body_bytes: int
+    ai_overview_enabled: bool
+    api_docs_enabled: bool
+    rate_limit_runs_per_minute: int
+    rate_limit_lookups_per_minute: int
+    maximum_concurrent_runs: int
+    trusted_proxy_ips: tuple[str, ...]
     configured_default_model_id: str | None
     model_timeout_seconds: float
     model_context_tokens: int
     model_max_output_tokens: int
     model_temperature: float
     model_keep_alive: str
-    prompt_token_budget: int
     artifacts_directory: Path
     market_artifact_max_age_seconds: float
     artifact_cleanup_interval_seconds: float
@@ -191,10 +203,12 @@ class Settings:
 
     @property
     def application_title(self) -> str:
+        """The API's display name."""
         return f"{self.project_name} API"
 
     @property
     def system_log_path(self) -> Path:
+        """Where the system log file is written."""
         return self.log_directory / self.system_log_file_name
 
 
@@ -204,6 +218,7 @@ class Settings:
 
 
 def _parse_env_value(raw_value: str) -> str:
+    """Strip quotes or a trailing comment from one env file value."""
     stripped_value = raw_value.strip()
     if len(stripped_value) >= 2 and stripped_value[0] == stripped_value[-1] and stripped_value[0] in "\"'":
         return stripped_value[1:-1]
@@ -258,6 +273,7 @@ def apply_env_file(
 
 
 def _resolve_env_file_path() -> Path:
+    """Pick the env file: APP_ENV_FILE, else Backend/.env."""
     raw_value = os.environ.get(ENV_FILE_PATH)
     if raw_value and raw_value.strip():
         return Path(raw_value.strip()).expanduser().resolve()
@@ -272,6 +288,7 @@ def _resolve_env_file_path() -> Path:
 def _read_positive_number(
     variable_name: str, default_value: float, *, as_integer: bool = False
 ) -> float | int:
+    """Read a number above zero, falling back to the default."""
     raw_value = os.environ.get(variable_name)
     if raw_value is None or not raw_value.strip():
         return default_value
@@ -298,7 +315,14 @@ def _read_positive_number(
     return parsed_value
 
 
+def _read_count(variable_name: str, default_value: int) -> int:
+    """A whole number of at least 1."""
+
+    return max(int(_read_positive_number(variable_name, default_value, as_integer=True)), 1)
+
+
 def _read_temperature() -> float:
+    """Read the model temperature within its allowed range."""
     raw_value = os.environ.get(ENV_MODEL_TEMPERATURE)
     if raw_value is None or not raw_value.strip():
         return DEFAULT_MODEL_TEMPERATURE
@@ -321,6 +345,7 @@ def _read_temperature() -> float:
 
 
 def _read_keep_alive() -> str:
+    """Read how long Ollama keeps a model loaded."""
     raw_value = os.environ.get(ENV_MODEL_KEEP_ALIVE, "").strip()
     if not raw_value:
         return DEFAULT_MODEL_KEEP_ALIVE
@@ -337,6 +362,7 @@ def _read_keep_alive() -> str:
 
 
 def _read_log_level() -> str:
+    """Read the log level, accepting only known names."""
     raw_value = os.environ.get(ENV_LOG_LEVEL, DEFAULT_LOG_LEVEL).strip().upper()
     if raw_value in VALID_LOG_LEVELS:
         return raw_value
@@ -350,6 +376,7 @@ def _read_log_level() -> str:
 
 
 def _read_cors_origins() -> tuple[str, ...]:
+    """Read the allowed web origins, refusing the wildcard."""
     raw_value = os.environ.get(ENV_CORS_ORIGINS)
     if raw_value is None or not raw_value.strip():
         return DEFAULT_ALLOWED_CORS_ORIGINS
@@ -367,6 +394,7 @@ def _read_cors_origins() -> tuple[str, ...]:
 
 
 def _read_log_directory() -> Path:
+    """Read the log folder, defaulting to Backend/logs."""
     raw_value = os.environ.get(ENV_LOG_DIRECTORY)
     if raw_value is None or not raw_value.strip():
         return BACKEND_ROOT_DIRECTORY / "logs"
@@ -374,6 +402,7 @@ def _read_log_directory() -> Path:
 
 
 def _read_artifacts_directory() -> Path:
+    """Read the saved data folder, defaulting to Backend/artifacts."""
     raw_value = os.environ.get(ENV_ARTIFACTS_DIRECTORY, "").strip()
     if not raw_value:
         return BACKEND_ROOT_DIRECTORY / "artifacts"
@@ -382,6 +411,7 @@ def _read_artifacts_directory() -> Path:
 
 
 def _read_switch(variable_name: str, default_value: bool) -> bool:
+    """Read a true or false setting."""
     raw_value = os.environ.get(variable_name, "").strip().lower()
     if not raw_value:
         return default_value
@@ -396,11 +426,13 @@ def _read_switch(variable_name: str, default_value: bool) -> bool:
 
 
 def _read_project_name() -> str:
+    """Read the project name shown in titles and reports."""
     raw_value = os.environ.get(ENV_PROJECT_NAME, "").strip()
     return raw_value or DEFAULT_PROJECT_NAME
 
 
 def _read_buying_benchmarks() -> BuyingBenchmarks:
+    """Read the buying signal percentages, using defaults if inconsistent."""
     benchmarks = BuyingBenchmarks(
         best_pct=float(_read_positive_number(ENV_BUYING_BEST_PCT, DEFAULT_BUYING_BEST_PCT)),
         good_pct=float(_read_positive_number(ENV_BUYING_GOOD_PCT, DEFAULT_BUYING_GOOD_PCT)),
@@ -425,6 +457,7 @@ def _read_buying_benchmarks() -> BuyingBenchmarks:
 
 
 def load_settings() -> Settings:
+    """Load the env file and build the settings from the environment."""
     env_file_path = _resolve_env_file_path()
     apply_env_file(env_file_path)
 
@@ -448,12 +481,21 @@ def load_settings() -> Settings:
                 ENV_LOG_BACKUP_COUNT, DEFAULT_LOG_FILE_BACKUP_COUNT, as_integer=True
             )
         ),
-        maximum_request_body_bytes=int(
-            _read_positive_number(
-                ENV_MAX_REQUEST_BODY_BYTES,
-                DEFAULT_MAXIMUM_REQUEST_BODY_BYTES,
-                as_integer=True,
-            )
+        ai_overview_enabled=_read_switch(ENV_AI_OVERVIEW_ENABLED, True),
+        api_docs_enabled=_read_switch(ENV_API_DOCS_ENABLED, False),
+        rate_limit_runs_per_minute=_read_count(
+            ENV_RATE_LIMIT_RUNS_PER_MINUTE, DEFAULT_RATE_LIMIT_RUNS_PER_MINUTE
+        ),
+        rate_limit_lookups_per_minute=_read_count(
+            ENV_RATE_LIMIT_LOOKUPS_PER_MINUTE, DEFAULT_RATE_LIMIT_LOOKUPS_PER_MINUTE
+        ),
+        maximum_concurrent_runs=_read_count(
+            ENV_MAXIMUM_CONCURRENT_RUNS, DEFAULT_MAXIMUM_CONCURRENT_RUNS
+        ),
+        trusted_proxy_ips=tuple(
+            address.strip()
+            for address in os.environ.get(ENV_TRUSTED_PROXY_IPS, "").split(",")
+            if address.strip()
         ),
         configured_default_model_id=(
             configured_model_id.strip() if configured_model_id else None
@@ -477,11 +519,6 @@ def load_settings() -> Settings:
         ),
         model_temperature=_read_temperature(),
         model_keep_alive=_read_keep_alive(),
-        prompt_token_budget=int(
-            _read_positive_number(
-                ENV_PROMPT_TOKEN_BUDGET, DEFAULT_PROMPT_TOKEN_BUDGET, as_integer=True
-            )
-        ),
         artifacts_directory=_read_artifacts_directory(),
         market_artifact_max_age_seconds=float(
             _read_positive_number(
@@ -534,4 +571,5 @@ def get_settings() -> Settings:
 
 
 def reset_settings_cache() -> None:
+    """Forget the loaded settings so they are read again (used by tests)."""
     get_settings.cache_clear()

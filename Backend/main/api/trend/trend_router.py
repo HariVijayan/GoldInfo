@@ -13,6 +13,7 @@ from main.api.api_routes import ROUTE_TREND, ROUTE_TREND_STREAM
 from main.api.shared.request_fields import ai_overview_enabled_field, model_id_field
 from main.api.shared.run_event_stream import build_event_stream_response
 from main.core.responses.api_response import build_success_json_response
+from main.core.security.run_slots import acquire_run_slot
 from main.services.analysis.analysis_service import SUPPORTED_HISTORY_PERIODS
 from main.services.shared.run_progress import ProgressHandler
 from main.core.config.settings import MAXIMUM_TREND_LIMIT
@@ -29,6 +30,8 @@ TREND_CODE = "TREND_ANALYSIS_GENERATED"
 
 
 class TrendRequest(BaseModel):
+    """The accepted body of a trend analysis request; unknown keys are refused."""
+
     model_config = ConfigDict(extra="forbid")
 
     # Send a period, or a start and/or end date. An empty date means oldest or latest.
@@ -47,7 +50,17 @@ class TrendRequest(BaseModel):
 router = APIRouter(tags=["trend"])
 
 
+def _run_in_slot(*arguments) -> dict:
+    """Run the trend analysis while holding one of the server's run slots."""
+    release_slot = acquire_run_slot()
+    try:
+        return _run(*arguments)
+    finally:
+        release_slot()
+
+
 def _run(request: TrendRequest, progress_handler: ProgressHandler | None = None) -> dict:
+    """Hand the request's values to the trend analysis service."""
     return run_trend_analysis(
         **request.model_dump(exclude={"model"}),
         model_id=request.model,
@@ -57,11 +70,13 @@ def _run(request: TrendRequest, progress_handler: ProgressHandler | None = None)
 
 @router.post(ROUTE_TREND)
 def create_trend_analysis(request: TrendRequest) -> JSONResponse:
-    return build_success_json_response(message=TREND_MESSAGE, code=TREND_CODE, other_data=_run(request))
+    """Answer one trend analysis request with the finished result."""
+    return build_success_json_response(message=TREND_MESSAGE, code=TREND_CODE, other_data=_run_in_slot(request))
 
 
 @router.post(ROUTE_TREND_STREAM)
 async def create_trend_analysis_stream(request: TrendRequest) -> StreamingResponse:
+    """Stream the trend analysis as server-sent events while it runs."""
     return build_event_stream_response(
         lambda progress_handler: _run(request, progress_handler), TREND_MESSAGE, TREND_CODE
     )

@@ -33,6 +33,7 @@ class ApplicationError(Exception):
         error_code: str | None = None,
         field: str | None = None,
     ) -> None:
+        """Keep the safe message, status, code and field of the failure."""
         super().__init__(message)
         self.message = message
         self.http_status_code = (
@@ -139,3 +140,10 @@ class InvalidModelResponseError(ModelPipelineError):
 
     default_error_code = "MODEL_RESPONSE_INVALID"
     default_http_status_code = 502
+
+
+class ServerBusyError(ApplicationError):
+    """Every run slot is taken; the caller should retry shortly."""
+
+    default_error_code = "SERVER_BUSY"
+    default_http_status_code = 429

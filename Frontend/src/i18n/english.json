@@ -347,7 +347,8 @@
     "aiModel": "AI model",
     "loadingModels": "Loading models…",
     "noModelAvailable": "No model available",
-    "refreshTheModelList": "Refresh the model list"
+    "refreshTheModelList": "Refresh the model list",
+    "adminDisabled": "Admin Disabled"
   },
   "RetailPricingControls": {
     "retailPricing": "Retail pricing",
@@ -872,20 +873,25 @@
     "marketDataCouldNotBe": "Market data could not be retrieved. {0}",
     "thePricesCouldNotBe": "The prices could not be converted to INR per gram. {0}",
     "mustBeBetweenAnd": "{0} must be between {1} and {2}.",
-    "theTrendAnalysisCouldNot": "The trend analysis could not be completed because of an internal error. Details were written to the server log."
+    "theTrendAnalysisCouldNot": "The trend analysis could not be completed because of an internal error. Details were written to the server log.",
+    "tooManyRequests": "Too many requests. Please wait a minute and try again.",
+    "serverIsBusy": "The server is busy. Please try again in a moment."
   },
   "language": {
     "label": "Language"
   },
   "disclaimer": {
+    "title": "Disclaimer",
     "lead": "Please read this before you start. It applies to every screen.",
-    "purpose": "This app is only for understanding how gold prices trend. It is not financial advice.",
-    "accuracy": "The prices shown are not accurate. They are estimates built from international futures prices and exchange rates. Rely on the direction of a trend, not on the exact numbers, and do not use them as evidence.",
+    "purpose": "This app tracks gold price trends to help you understand them. It is not financial advice.",
+    "accuracy": "We do not vouch for any price shown. They are estimates built from international gold futures and exchange rates, so do not quote them or use them as evidence.",
     "original": "Original price: gold in US dollars converted to rupees per gram, with no retail charge.",
-    "retail": "Retail price: the original price plus one fixed percentage that you can change. Real retail prices vary with import duty, logistics, taxes and seller charges.",
-    "views": "In the Retail view, rupee gold prices include the charge. Dollar prices, exchange rates and percentage changes do not change. In savings comparisons, gold is bought at the retail price and valued at the original price; the savings account or RD is unaffected.",
-    "estimates": "Buying signals compare with past prices only, and forecasts show a possible range. Neither is a prediction you can count on.",
-    "ai": "AI Overviews and news headlines can be wrong, and a headline does not prove what caused a price move. They stay in their original language.",
+    "retail": "Retail price: the original price plus a fixed percentage that you can change. Real retail prices do not follow a fixed percentage. We use one because we do not have actual day-to-day retail prices.",
+    "views": "In the Retail view, only rupee gold prices include the charge. Savings comparisons buy gold at the retail price and value it at the original price; the savings account or RD is unaffected.",
+    "estimates": "Buying signals only compare with past prices, and forecasts show a possible range. Neither is a reliable prediction.",
+    "ai": "The AI Overview only summarises the statistics. Its accuracy varies with the chosen model, so check it against the numbers.",
+    "news": "News headlines can be wrong and do not prove what caused a price move. Headlines and AI Overviews are not translated.",
+    "privacy": "We use no cookies and collect no tracking data. The values you enter are logged on the server without your IP address. Your display settings stay in your browser.",
     "accept": "I Understand"
   },
   "metrics": {
@@ -1086,6 +1092,7 @@
     "s74": "{0} to {1}",
     "s75": "period={0}",
     "s76": "oldest",
-    "s77": "latest"
+    "s77": "latest",
+    "s78": "The AI Overview is disabled by the administrator."
   }
 }

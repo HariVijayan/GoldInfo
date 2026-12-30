@@ -3,7 +3,7 @@
 __pycache__/
 .vscode/*
 .pytest_cache/
-# Runtime logs: systemlog.txt (rotated) and the audit database.
+# Runtime logs: systemlog.txt and its rotated copies.
 logs/
 # Saved market data, recreated by the server when needed.
 artifacts/
