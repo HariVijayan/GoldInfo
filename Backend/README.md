@@ -1,31 +1,36 @@
 # Backend
 
-A FastAPI service. It downloads gold and USD/INR history from Yahoo Finance, calculates every statistic in Python, and optionally asks a local Ollama model to summarize the finished numbers.
+A FastAPI service that holds all the logic of Gold Trends. It downloads price history, calculates every statistic, finds news for price moves, and optionally asks a local Ollama model to summarize the finished numbers. It has no database.
 
-## Run
+## 1. Run and test
 
-Needs Python 3.12 or newer. From this folder:
+| Task | Command (from `Backend/`) |
+| --- | --- |
+| Install | `pip install -r requirements.txt` |
+| Run for development | `python -m uvicorn main.app:app --reload` |
+| Test | `pip install -r requirements-dev.txt` then `python -m pytest` |
 
-```
-pip install -r requirements.txt
-python -m uvicorn main.app:app --reload
-```
+## 2. What happens at startup
 
-The server listens on http://127.0.0.1:8000. Settings are in `.env`. The AI Overview needs [Ollama](https://ollama.com) with a model pulled (default `qwen2.5:1.5b`) and is optional.
+1. Settings are read from the environment and `.env`.
+2. Logging starts, and the run slots and rate limits are set.
+3. A background thread deletes expired price files, then downloads every period the screens offer. The server answers requests meanwhile.
+4. The thread then cleans up once every 24 hours until the server stops.
 
-Tests: `pip install -r requirements-dev.txt`, then `python -m pytest`.
-
-## Documentation
+## 3. Documentation
 
 | Document | Covers |
 | --- | --- |
-| [Architecture](docs/architecture.md) | Folder layout, request flow, adding a feature |
-| [APIs](docs/api.md) | Endpoints, request fields, response format, live stream, errors |
-| [Input validation](docs/input-validation.md) | What a request may contain |
-| [Features](docs/features.md) | How each calculation works |
-| [Market data and artifacts](docs/artifacts.md) | Downloads, the saved copies, downloadable files |
-| [LLM](docs/llm.md) | Prompts, the model, the kill switch |
-| [Logging](docs/logging.md) | What is and is not recorded |
-| [Security](docs/security.md) | Rate limits, proxies, other protections, known limits |
+| [Architecture](docs/architecture.md) | Layers, request pipeline, threads, extending |
+| [APIs](docs/api.md) | Every endpoint, field, response and stream event |
+| [Input validation](docs/input-validation.md) | What is accepted and refused |
+| [Features and calculations](docs/features.md) | Every formula and rule |
+| [Data and artifacts](docs/artifacts.md) | Sources, conversion, saved copies, downloads |
+| [LLM](docs/llm.md) | Models, prompts, templates, kill switch |
+| [Logging](docs/logging.md) | What is recorded and how to read it |
+| [Security](docs/security.md) | Limits, proxies, protections, known gaps |
 | [Configuration](docs/configuration.md) | Every setting |
-| [Deployment](docs/deployment.md) | What a container or server needs |
+| [Code reference](docs/reference/code.md) | Every module, class, function and constant |
+| [Messages reference](docs/reference/messages.md) | Every progress and error message |
+| [Response reference](docs/reference/responses.md) | Every field each endpoint returns |
+| [Test reference](docs/reference/tests.md) | What the tests check |

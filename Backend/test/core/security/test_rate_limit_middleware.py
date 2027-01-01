@@ -50,7 +50,7 @@ def test_the_window_slides(monkeypatch):
     assert client.post("/run").status_code == 200
 
 
-def test_a_forwarded_address_is_ignored_from_an_untrusted_caller():
+def test_a_forwarded_address_header_cannot_change_who_is_counted():
     client = _client(runs_per_minute=1)
 
     codes = [
@@ -59,17 +59,6 @@ def test_a_forwarded_address_is_ignored_from_an_untrusted_caller():
     ]
 
     assert codes == [200, 429]
-
-
-def test_a_trusted_proxy_names_the_caller_and_spoofed_entries_are_ignored():
-    client = _client(runs_per_minute=1, trusted_proxy_ips=("10.0.0.1",))
-
-    def post(forwarded):
-        return client.post("/run", headers={"X-Forwarded-For": forwarded}).status_code
-
-    assert post("2.2.2.2") == 200
-    assert post("3.3.3.3") == 200
-    assert post("9.9.9.9, 2.2.2.2") == 429  # the left entry is the caller's own claim
 
 
 def test_the_memory_of_callers_is_bounded(monkeypatch):

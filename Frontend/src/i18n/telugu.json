@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "ధర విశ్లేషణ",
+    "trendAnalysis": "ట్రెండ్ విశ్లేషణ",
+    "savingsLumpsum": "పొదుపు (ఒకే మొత్తం)",
+    "savingsMonthly": "పొదుపు (నెలవారీ)",
+    "forecast": "అంచనా"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో విశ్లేషణ లేదు.",
+    "theAnalysis": "విశ్లేషణ"
+  },
+  "common": {
+    "theServerResponseWasNot": "సర్వర్ స్పందన సరైన రూపంలో లేదు.",
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో పోలిక లేదు.",
+    "theComparison": "పోలిక",
+    "historyPeriod": "చరిత్ర కాలం",
+    "analyzing": "విశ్లేషిస్తోంది…",
+    "okay": "సరే",
+    "buyingSignal": "కొనుగోలు సిగ్నల్",
+    "show": "చూపించు",
+    "rose": "పెరిగింది",
+    "fell": "తగ్గింది",
+    "weekly": "వారానికొకసారి",
+    "monthly": "నెలవారీ",
+    "yearly": "వార్షిక",
+    "original": "అసలు",
+    "retail": "రిటైల్",
+    "aiOverview": "AI సారాంశం",
+    "notAvailable": "అందుబాటులో లేదు",
+    "tryAgain": "మళ్లీ ప్రయత్నించండి",
+    "detail": "వివరం",
+    "daily": "రోజువారీ",
+    "usdInr": "USD/INR ({0})",
+    "best": "బెస్ట్",
+    "startDate": "ప్రారంభ తేదీ",
+    "emptyUsesTheOldestDate": "ఖాళీగా వదిలితే పాత తేదీ, {0}.",
+    "emptyUsesTheOldestDate2": "ఖాళీగా వదిలితే డేటా ఉన్న పాత తేదీ.",
+    "oneFlatRateForThe": "మొత్తం కాలానికి ఒకే రేటు.",
+    "comparing": "పోలుస్తోంది…",
+    "valueOverTime": "కాలక్రమేణా విలువ",
+    "tooFewObservationsToDraw": "చార్ట్ గీయడానికి డేటా సరిపోదు.",
+    "inrSavings": "INR పొదుపు",
+    "aYear": "(సంవత్సరానికి {0})",
+    "result": "ఫలితం",
+    "retail2": " (రిటైల్, +{0}%)",
+    "keyStatistics": "ప్రధాన గణాంకాలు",
+    "days": "{0} రోజులు",
+    "aYearToMatchGold": "బంగారానికి సమానం కావడానికి, సంవత్సరానికి",
+    "year": "సంవత్సరం",
+    "ahead": "ముందుంది",
+    "gold": "బంగారం",
+    "savings": "పొదుపు",
+    "goldBoughtOn": "బంగారం కొన్న రోజు",
+    "paidIn": "చెల్లించిన మొత్తం",
+    "1Month": "1 నెల",
+    "3Months": "3 నెలలు",
+    "6Months": "6 నెలలు",
+    "1Year": "1 సంవత్సరం",
+    "2Years": "2 సంవత్సరాలు",
+    "5Years": "5 సంవత్సరాలు",
+    "10Years": "10 సంవత్సరాలు",
+    "good": "మంచిది",
+    "bad": "చెడ్డది",
+    "terrible": "చాలా చెడ్డది",
+    "3Years": "3 సంవత్సరాలు",
+    "runId": "రన్ ID",
+    "retailCharge": "రిటైల్ ఛార్జ్",
+    "generatedAt": "రూపొందించిన సమయం",
+    "chooseAValidDate": "సరైన తేదీని ఎంచుకోండి.",
+    "dataBeginsOn": "డేటా {0} నుండి మొదలవుతుంది.",
+    "chooseADateBefore": "{0} కంటే ముందస్తు తేదీని ఎంచుకోండి.",
+    "enterARateFrom0": "0 నుండి {0} వరకు రేటును నమోదు చేయండి.",
+    "askedFor": "{0} (అడిగినది {1})",
+    "holdingPeriod": "ఉంచిన కాలం",
+    "marketDataFetched": "మార్కెట్ డేటా తీసుకున్న సమయం",
+    "savedCopy": "{0} (సేవ్ చేసిన కాపీ)",
+    "jan": "జన",
+    "feb": "ఫిబ్ర",
+    "mar": "మార్చి",
+    "apr": "ఏప్రి",
+    "may": "మే",
+    "jun": "జూన్",
+    "jul": "జూలై",
+    "aug": "ఆగ",
+    "sep": "సెప్టెం",
+    "oct": "అక్టో",
+    "nov": "నవం",
+    "dec": "డిసెం",
+    "theFirstRunDownloadsThe": "మొదటి రన్‌లో పూర్తి ధర చరిత్ర డౌన్‌లోడ్ అవుతుంది, దీనికి కొన్ని సెకన్లు పట్టవచ్చు. మోడల్ అందుబాటులో ఉంటే AI సారాంశం రాస్తారు.",
+    "theFirstRunDownloadsThe2": "మొదటి రన్‌లో పూర్తి ధర చరిత్ర డౌన్‌లోడ్ అవుతుంది. తర్వాత రన్లు దాన్నే వాడుకుంటాయి.",
+    "comparisonFailed": "పోలిక విఫలమైంది"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "అనుకోని లోపం సంభవించింది."
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో అంచనా లేదు.",
+    "theForecast": "అంచనా"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} సర్వర్‌ను చేరుకోలేకపోయాము. బ్యాకెండ్ రన్ అవుతుందో లేదో, చిరునామా సరిగ్గా ఉందో లేదో తనిఖీ చేయండి.",
+    "theServerReturnedAnError": "సర్వర్ లోపాన్ని పంపింది (HTTP {0}).",
+    "theServerTookTooLong": "సర్వర్ స్పందించడానికి ఎక్కువ సమయం తీసుకుంది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "theServerSentAResponse": "యాప్ చదవలేని స్పందనను సర్వర్ పంపింది.",
+    "theServerReportedAFailure": "సర్వర్ విఫలమైనట్లు తెలిపింది.",
+    "theServerDidNotReturn": "సర్వర్ లైవ్ స్ట్రీమ్ పంపలేదు."
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో అందుబాటులో ఉన్న తేదీ పరిధి లేదు."
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో మోడల్ జాబితా లేదు."
+  },
+  "runStream": {
+    "failed": "{0} విఫలమైంది.",
+    "theServerSentAnUnreadable": "సర్వర్ చదవలేని ఫలితాన్ని పంపింది.",
+    "endedBeforeAResultWas": "ఫలితం రాకముందే {0} ఆగిపోయింది. దయచేసి మళ్లీ ప్రయత్నించండి."
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "సర్వర్ చదవలేని \"{0}\" ఈవెంట్‌ను పంపింది.",
+    "theServerSentMoreData": "యాప్ అంగీకరించే దానికంటే ఎక్కువ డేటాను సర్వర్ పంపింది."
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "సర్వర్ స్పందనలో ట్రెండ్ విశ్లేషణ లేదు.",
+    "theTrendAnalysis": "ట్రెండ్ విశ్లేషణ"
+  },
+  "App": {
+    "loading": "{0} లోడ్ అవుతోంది",
+    "oneMoment": "ఒక్క క్షణం."
+  },
+  "AnalysisControls": {
+    "analysisSettings": "విశ్లేషణ సెట్టింగ్‌లు",
+    "analyze": "విశ్లేషించండి"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} నుండి {2} వరకు {0} నమోదులు.",
+    "noPriceHistoryInThis": "ఈ స్పందనలో ధర చరిత్ర లేదు.",
+    "charts": "చార్ట్‌లు",
+    "theServerResponseDidNot": "ధర చరిత్ర లేనందున చార్ట్‌లు అందుబాటులో లేవు.",
+    "thisRangeHoldsFewerThan": "ఈ పరిధిలో రెండు కంటే తక్కువ నమోదులు ఉన్నాయి. పెద్ద పరిధిని ఎంచుకోండి."
+  },
+  "AnalysisHero": {
+    "latestPrice": "తాజా ధర",
+    "latestPriceIn": "{1} లో తాజా {0} ధర, {2}",
+    "selectedDataCoversToAcross": "{0} ఎంచుకోబడింది. {1} నుండి {2} వరకు {3} నమోదులు.",
+    "tradingAtOfTheWay": "ఈ కాల పరిధిలో ధర {0} ఎత్తులో ఉంది.",
+    "positionWithinHistoricalRange": "చారిత్రక పరిధిలో స్థానం",
+    "low": "తక్కువ",
+    "high": "ఎక్కువ"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} మధ్యలో ఉంది.",
+    "theChosenPeriodIsToo": "ఈరోజు ధరను పాత సగటుతో పోల్చడానికి ఈ కాలం చాలా చిన్నది. పెద్ద కాలాన్ని ఎంచుకోండి.",
+    "yourBenchmarks": "మీ ప్రమాణాలు",
+    "defaultBenchmarks": "డిఫాల్ట్ ప్రమాణాలు",
+    "whatCountsAsBestOr": "బెస్ట్ లేదా చాలా చెడ్డది అని దేనిని పరిగణించాలి?",
+    "resetToDefaults": "డిఫాల్ట్‌కు రీసెట్ చేయండి",
+    "comparisonWithEachEarlierPeriod": "ప్రతి మునుపటి కాలంతో పోలిక",
+    "vsAverage": "{0} సగటుతో పోలిస్తే",
+    "average": "సగటు {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "చార్ట్ ఫిల్టర్‌లు",
+    "timeRange": "సమయ పరిధి",
+    "chartRange": "చార్ట్ పరిధి: {0}",
+    "notCoveredByThePeriod": "మీరు విశ్లేషించిన కాలంలో ఇది లేదు. దీని కోసం పెద్ద కాలాన్ని రన్ చేయండి."
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "రోజువారీ మార్పులు",
+    "spreadOfDailyChanges": "రోజువారీ మార్పుల వ్యాప్తి",
+    "howManyDaysFellInto": "ప్రతి మార్పు పరిమాణంలో ఎన్ని రోజులు ఉన్నాయి. చాలా రోజులు సున్నా దగ్గర ఉంటాయి.",
+    "histogramOfDailyPercentageChanges": "{0} రోజువారీ % మార్పుల హిస్టోగ్రామ్",
+    "atLeast30DailyChanges": "దీనిని గీయడానికి కనీసం 30 రోజువారీ మార్పులు కావాలి.",
+    "upDaysAndDownDays": "పెరిగిన మరియు తగ్గిన రోజులు",
+    "unchanged": "మార్పు లేదు",
+    "donutChartDaysRoseFell": "డోనట్ చార్ట్: {0} రోజులు పెరుగుదల, {1} తగ్గుదల, {2} మార్పు లేదు"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "ప్రధాన కొలమానాలు",
+    "vs": "{0} తో పోలిస్తే",
+    "annualisedTradingDays": "వార్షిక ఆధారంగా, {0} ట్రేడింగ్ రోజులు",
+    "noDecline": "తగ్గుదల లేదు",
+    "ofDays": "{1} రోజుల్లో {0}",
+    "statisticsFor": "{0} గణాంకాలు"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} ధర ఎందుకు మారింది",
+    "everyLineStartsAt100": "ప్రతి గీత {0} కాలం ప్రారంభంలో 100 వద్ద మొదలవుతుంది.",
+    "lineChartComparingThePercentage": "{0} కాలంలో రూపాయి బంగారం, డాలర్ బంగారం మరియు మారకం రేటు % మార్పుల పోలిక"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} మార్పు",
+    "greenBarsRoseRedBars": "{0}. ఆకుపచ్చ పెరుగుదల, ఎరుపు తగ్గుదల.",
+    "barChartOfLyChange": "{1} యొక్క {0} మార్పు బార్ చార్ట్",
+    "notEnoughObservationsToCompare": "పోల్చడానికి తగినన్ని నమోదులు లేవు."
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-రోజుల సగటు",
+    "dailyClosingPriceOver": "{0} కాలంలో రోజువారీ ముగింపు ధర.",
+    "lineChartOfFromA": "{0} లైన్ చార్ట్, ఎక్కువ {1}, తక్కువ {2}",
+    "high": "ఎక్కువ {0}",
+    "low": "తక్కువ {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "ప్రయాణం ఎంత ఒడిదుడుకులతో కూడి ఉంది",
+    "bothChartsShareTheSame": "{0}. రెండు చార్ట్‌లకు ఒకే తేదీలు ఉన్నాయి.",
+    "drawdown": "గరిష్టం నుండి తగ్గుదల",
+    "howFarThePriceSat": "మునుపటి గరిష్టం కంటే ధర ఎంత తక్కువగా ఉంది. అత్యంత లోతు: {0}.",
+    "areaChartOfDrawdownFrom": "{0} గరిష్టం నుండి తగ్గుదల చార్ట్",
+    "volatility": "ఒడిదుడుకులు",
+    "annualisedMeasuredOverARolling": "వార్షిక ఆధారంగా, {0}-రోజుల వ్యవధిలో.",
+    "areaChartOfRollingDay": "{1} యొక్క {0}-రోజుల ఒడిదుడుకుల చార్ట్",
+    "volatilityNeedsAtLeastObservations": "ఒడిదుడుకులకు కనీసం {0} నమోదులు కావాలి."
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "నెలవారీ సగటు మార్పు",
+    "showsWhetherSomeMonthsTend": "{0}. కొన్ని నెలలు బలంగా ఉన్నాయో లేదో చూపిస్తుంది.",
+    "barChartOfAverageChange": "{0} యొక్క నెలవారీ సగటు మార్పు బార్ చార్ట్",
+    "thisNeedsAtLeast3": "దీనికి కనీసం 3 సంవత్సరాల చరిత్ర కావాలి. 3Y లేదా అంతకంటే ఎక్కువ ఎంచుకోండి."
+  },
+  "AgentProgressPanel": {
+    "inS": "{1} సెకన్లలో {0}",
+    "agentProgress": "ఏజెంట్ పురోగతి",
+    "working": "పని చేస్తోంది",
+    "failed": "విఫలం",
+    "complete": "పూర్తయింది",
+    "stepCount": "దశలు: {0}",
+    "stepsInSeconds": "{0}, {1} సె",
+    "failedAt": "{0}% వద్ద లోపం"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "ఈ రన్ కోసం సారాంశం రాయబడలేదు.",
+    "theStatisticsBelowAreComplete": "{0} క్రింది గణాంకాలు పూర్తిగా ఉన్నాయి.",
+    "prices": "{0} ధరలు",
+    "aiOverviewCanBeWrong": "AI సారాంశం తప్పు కావచ్చు. క్రింది గణాంకాలతో సరిచూసుకోండి."
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "ప్రధాన అంశాలు"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} డౌన్‌లోడ్ చేయగల {1}",
+    "metadata": "మెటాడేటా",
+    "soFar": "ఇప్పటివరకు {0}",
+    "metadataSections": "మెటాడేటా విభాగాలు",
+    "files": "ఫైళ్లు ({0})",
+    "runDetails": "రన్ వివరాలు",
+    "moreFilesAppearAsThe": " ఏజెంట్ పని చేస్తున్నప్పుడు మరిన్ని ఫైళ్లు కనిపిస్తాయి.",
+    "theDataBehindTheResults": "ఫలితాల వెనుక ఉన్న డేటా. స్ప్రెడ్‌షీట్ లేదా టెక్స్ట్ ఎడిటర్‌లో చూడటానికి ఫైల్ డౌన్‌లోడ్ చేయండి.{0}",
+    "rows": "{0} వరుసలు, ",
+    "download": "{0} డౌన్‌లోడ్",
+    "download2": "డౌన్‌లోడ్"
+  },
+  "ProcedurePanel": {
+    "procedure": "విధానం",
+    "whatGoesIn": "ఏమి ఇవ్వాలి",
+    "howItWorks": "ఇది ఎలా పనిచేస్తుంది",
+    "whatComesOut": "ఏమి వస్తుంది"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "చివరికి ఆశించే మార్పు",
+    "forecastChangeByForEach": "ప్రతి ధరకు {0} నాటికి అంచనా మార్పు.",
+    "barChartOfTheExpected": "ప్రతి ధర చివరి అంచనా మార్పు బార్ చార్ట్"
+  },
+  "ForecastControls": {
+    "forecastSettings": "అంచనా సెట్టింగ్‌లు",
+    "lookAhead": "ముందు కాలం",
+    "forecasting": "అంచనా వేస్తోంది…",
+    "generateForecast": "అంచనా రూపొందించండి"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} వెనక్కి",
+    "historyShown": "చూపించిన చరిత్ర",
+    "pointsFromToTrainedOn": "{2} నుండి {3} వరకు {0} {1} పాయింట్లు, {4} {5} నమోదులపై శిక్షణ ({6} నుండి).",
+    "forecast": "అంచనా: {0} {1}",
+    "rangeTo": "{0}% పరిధి: {1} నుండి {2}",
+    "actual": "వాస్తవం: {0} {1}",
+    "lineChartOfActualPrices": "{0} లైన్ చార్ట్: వాస్తవ ధరలు మరియు {1}% పరిధితో అంచనా",
+    "latestData": "తాజా డేటా",
+    "actual2": "వాస్తవం",
+    "range": "{0}% పరిధి"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "చార్ట్ కోసం ధరను ఎంచుకోండి",
+    "from": "{1} నుండి {0}",
+    "rangeTo": "పరిధి {0} నుండి {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "అంచనా సారాంశం",
+    "observationsFrom": "{1} నుండి {0} నమోదులు",
+    "shadedBandOnTheCharts": "చార్ట్‌లోని షేడెడ్ బ్యాండ్"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} అంచనా పట్టిక",
+    "day": "రోజు",
+    "week": "వారం",
+    "date": "తేదీ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ప్రతి {0} ఆశించే మార్పు",
+    "greenBarsRiseRedBars": "{0}. ఆకుపచ్చ పెరుగుదల, ఎరుపు తగ్గుదల.",
+    "barChartOfTheExpected": "{1} కోసం ప్రతి {0} ఆశించే మార్పు బార్ చార్ట్",
+    "theForecastIsTooShort": "కాలాలుగా విభజించడానికి అంచనా చాలా చిన్నది."
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "అంచనా మార్గాలు",
+    "everyLineStartsAt100": "ప్రతి గీత తాజా డేటాలో 100 వద్ద మొదలవుతుంది. {1} లో {0} అంటే బంగారం డాలర్ ధర, ఎక్స్‌చేంజ్ రేట్ కలిసిన ప్రభావం.",
+    "lineChartComparingTheForecast": "రూపాయి బంగారం, డాలర్ బంగారం మరియు మారకం రేటు అంచనా మార్గాల పోలిక"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ప్రతి ధర ఎక్కడికి చేరవచ్చు",
+    "byAsAChangeFrom": "{0} నాటికి, తాజా విలువ నుండి మార్పు.",
+    "forecastLikelyBetweenAnd": "{0}: అంచనా {1}, బహుశా {2} మరియు {3} మధ్య",
+    "theTickIsTodayS": "గీత ఈరోజు విలువ, చుక్క అంచనా, షేడ్ బ్యాండ్ చివరి {0}% పరిధి."
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "పరిధి ఎలా విస్తరిస్తుంది",
+    "widthOfTheRangeAs": "{0}. {1}% పరిధి వెడల్పు: దూరం వెళ్ళేకొద్దీ ఖచ్చితత్వం తగ్గుతుంది.",
+    "areaChartOfHowThe": "{0} అంచనా పరిధి విస్తరణ చార్ట్"
+  },
+  "AppShell": {
+    "trendsInRupees": "రూపాయలలో {0} ట్రెండ్‌లు",
+    "skipToMainContent": "ప్రధాన కంటెంట్‌కు వెళ్ళండి",
+    "features": "ఫీచర్లు",
+    "inrGoldPricesStatisticsAnd": "INR బంగారం ధరలు, గణాంకాలు మరియు AI సారాంశంలో రిటైల్ ఛార్జ్ ఉంటుంది.",
+    "trendPricesIncludeTheRetail": "ట్రెండ్ ధరలలో రిటైల్ ఛార్జ్ ఉంటుంది.",
+    "inrPerGramPricesRanges": "INR పర్ గ్రామ్ ధరలలో రిటైల్ ఛార్జ్ ఉంటుంది.",
+    "goldIsBoughtAtThe": "బంగారాన్ని రిటైల్ ధరకు కొని అసలు ధరకు లెక్కిస్తారు.",
+    "eachMonthSGoldIs": "ప్రతి నెల బంగారాన్ని రిటైల్ ధరకు కొని అసలు ధరకు లెక్కిస్తారు. RD పై ప్రభావం ఉండదు.",
+    "inrGoldPricesAreThe": "రిటైల్ ఛార్జ్ లేని అంతర్జాతీయ ధరనే INR బంగారం ధర.",
+    "retailPrices": "రిటైల్ ధరలు (+{0}%)",
+    "originalPrices": "అసలు ధరలు"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "ఏదో తప్పు జరిగింది",
+    "theSectionCouldNotBe": "{0} విభాగాన్ని చూపించలేకపోయాము."
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "గణాంకాల తర్వాత ప్రతి ట్యాబ్‌లో {0} AI సారాంశాన్ని రాస్తుంది.",
+    "theAiOverviewIsOff": "AI సారాంశం ఆఫ్‌లో ఉంది. గణాంకాలు మాత్రమే కనిపిస్తాయి.",
+    "noModelsInstalledRunOllama": "మోడళ్లు లేవు. రన్ చేయండి: ollama pull <model>",
+    "aiModel": "AI మోడల్",
+    "loadingModels": "మోడళ్లు లోడ్ అవుతున్నాయి…",
+    "noModelAvailable": "మోడళ్లు అందుబాటులో లేవు",
+    "refreshTheModelList": "మోడల్ జాబితాను రీఫ్రెష్ చేయండి",
+    "adminDisabled": "అడ్మిన్ ఆఫ్ చేశారు"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "రిటైల్ ధరలు",
+    "retailCharge": "రిటైల్ ఛార్జ్ (%)",
+    "addedToInrGoldPrices": "రిటైల్ వ్యూలో INR బంగారం ధరలకు కలుస్తుంది",
+    "pricesShown": "చూపించిన ధరలు"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "రూపాయలలో బంగారం ఎందుకు పెరిగింది",
+    "goldIsPricedInDollars": "బంగారం ధర డాలర్లలో ఉంటుంది. రూపాయి లాభం డాలర్ మార్పు, రూపాయి మార్పు మరియు రిటైల్ ఛార్జ్ కలయిక.",
+    "inUsd": "USD లో {0}",
+    "toPerOz": "ఔన్స్‌కు ${0} నుండి ${1}",
+    "rupeeAgainstTheDollar": "డాలర్‌తో రూపాయి",
+    "toPerRupee": "ఒక $ కు {0}{1} నుండి {2}{3} ({4} రూపాయి)",
+    "boughtAboveValuedAtThe": "పైన కొని, అసలు ధరకు లెక్కించబడింది",
+    "in": "{1} లో {0}",
+    "allOfTheAboveCombined": "పైవన్నీ కలిపి",
+    "theTwoCombined": "రెండూ కలిపి"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: గరిష్టం నుండి తగ్గుదలలు",
+    "howFarTheGoldHolding": "బంగారం విలువ మునుపటి గరిష్టం కంటే ఎంత తక్కువగా ఉంది.",
+    "fallOfTheGoldHolding": "బంగారం గరిష్టం నుండి తగ్గుదల"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "పొదుపుపై బంగారం ఆధిక్యం",
+    "goldSGrowthDividedBy": "బంగారం పెరుగుదల ÷ పొదుపు పెరుగుదల. 1× పైన బంగారం ముందుంది.",
+    "goldSGrowthRelativeTo": "పొదుపుతో పోలిస్తే బంగారం పెరుగుదల"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "ప్రారంభ తేదీ ముఖ్యమా?",
+    "everyDayInTheChosen": "ఎంచుకున్న పరిధిలోని ప్రతి రోజును కొనుగోలు రోజుగా తీసుకుని పొదుపుతో పోలుస్తారు.",
+    "theChosenRangeIsShorter": "పరిధి ఒక సంవత్సరం కంటే తక్కువగా ఉంది.",
+    "heldFor": "ఉంచిన కాలం",
+    "startDates": "ప్రారంభ తేదీలు",
+    "goldGained": "బంగారం లాభం",
+    "goldBeatSavings": "పొదుపును మించిన బంగారం",
+    "medianGoldAYear": "సంవత్సరానికి మీడియన్ బంగారం",
+    "worst": "చాలా చెడ్డది",
+    "windowsOverlapSoTheseShares": "కాలాలు పరస్పరం కలుస్తాయి కాబట్టి ఇవి స్వతంత్ర పరీక్షలు కావు."
+  },
+  "SavingsControls": {
+    "savingsSettings": "పొదుపు సెట్టింగ్‌లు",
+    "goldBoughtGrams": "కొన్న బంగారం (గ్రాములు)",
+    "pricedPerGramOnThe": "ప్రారంభ తేదీ నాటి గ్రాము ధరకు.",
+    "inrSavings": "INR పొదుపు ({0})",
+    "emptyUsesTheCostOf": "ఖాళీగా వదిలితే బంగారం ధరనే వాడుకుంటుంది.",
+    "sameAsTheGoldS": "బంగారం ధరతో సమానం",
+    "interestRateAYear": "వడ్డీ రేటు (సంవత్సరానికి %)",
+    "interestAdded": "వడ్డీ కలపడం",
+    "compareSavings": "పొదుపును పోల్చండి"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "ప్రారంభం నుండి ప్రతి రోజు ప్రతి దాని విలువ.",
+    "valueOfTheGoldAnd": "బంగారం మరియు INR పొదుపు విలువ",
+    "logScaleEqualSlopesMean": "{0}Log scale (సమాన వాలు = సమాన పెరుగుదల)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "బంగారం మరియు పొదుపు సమానంగా ఉన్నాయి.",
+    "goldFinishedAheadByPercentage": "బంగారం {0} శాతం పాయింట్లు ముందుంది.",
+    "savingsFinishedAheadByPercentage": "పొదుపు {0} శాతం పాయింట్లు ముందుంది.",
+    "goldOrSavingsSince": "{0} నుండి బంగారం లేదా పొదుపు",
+    "to": "{0} నుండి {1}.",
+    "boughtFor": "{0}{1} కు కొన్నారు",
+    "valuedAtTheOriginalPrice": "అసలు ధరకు లెక్కింపు, గ్రాముకు {0}",
+    "inrSavings": "INR పొదుపు, {0}",
+    "startedWith": "{0} తో ప్రారంభం"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "ప్రారంభం నుండి పెరుగుదల ప్రకారం",
+    "gAtTheStart": "ప్రారంభంలో {0} గ్రా",
+    "aYearFromDailyMoves": "సంవత్సరానికి, రోజువారీ మార్పుల నుండి",
+    "simpleInterest": "సాధారణ వడ్డీ",
+    "effectiveYearlyYield": "{0} వార్షిక రాబడి",
+    "goldSMultipleDividedBy": "బంగారం గుణకం ÷ పొదుపు గుణకం"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "సంవత్సరం వారీగా",
+    "changeInEachCalendarYear": "ప్రతి సంవత్సరం మార్పు.",
+    "yearlyChangeOfTheGold": "బంగారం మరియు INR పొదుపు వార్షిక మార్పు",
+    "year": "సంవత్సరం {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "వార్షిక పట్టిక",
+    "goldAheadInOfYears": "{1} సంవత్సరాలలో {0} సంవత్సరాలు బంగారం ముందుంది",
+    "covers": "కాలం",
+    "theDataCoversOnlyPart": "* డేటా ఈ సంవత్సరంలో కొంత భాగాన్నే కలిగి ఉంది."
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "గ్రాముకు మీ సగటు ఖర్చు",
+    "buyingEveryMonthAveragesThe": "ప్రతి నెల కొనడం వల్ల ధర సగటు అవుతుంది.",
+    "marketPrice": "మార్కెట్ ధర",
+    "yourAverageCost": "మీ సగటు ఖర్చు",
+    "goldMarketPricePerGram": "బంగారం మార్కెట్ ధర మరియు సగటు ఖర్చు"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD పై బంగారం ఆధిక్యం",
+    "goldPortfolioMinusRdBalance": "బంగారం విలువ మైనస్ RD బ్యాలెన్స్.",
+    "goldPortfolioValueMinusThe": "కాలక్రమేణా బంగారం విలువ మైనస్ RD బ్యాలెన్స్"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "ప్రతి వాయిదా",
+    "monthsWithTheDayEach": "{0} నెలలు, బంగారం కొన్న రోజుతో",
+    "month": "నెల",
+    "rdPaidOn": "RD చెల్లించిన రోజు",
+    "pricePaidAGram": "గ్రాముకు చెల్లించిన ధర",
+    "grams": "గ్రాములు",
+    "goldWorthNow": "బంగారం ఇప్పటి విలువ",
+    "rdWorthNow": "RD ఇప్పటి విలువ"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "నెలవారీ పొదుపు సెట్టింగ్‌లు",
+    "monthlyInvestment": "నెలవారీ పెట్టుబడి ({0})",
+    "theSameAmountGoesTo": "ప్రతి నెల ఒకే మొత్తం బంగారం మరియు RD లోకి వెళుతుంది.",
+    "rdInterestRateAYear": "RD వడ్డీ రేటు (సంవత్సరానికి %)",
+    "rdInterestAdded": "RD వడ్డీ కలపడం",
+    "compareMonthlySavings": "నెలవారీ పొదుపును పోల్చండి"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "చెల్లించిన డబ్బు, RD బ్యాలెన్స్ మరియు బంగారం పోర్ట్‌ఫోలియో.",
+    "moneyPaidInAndThe": "చెల్లించిన డబ్బు మరియు బంగారం, RD విలువ"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "బంగారం మరియు RD సమానంగా ఉన్నాయి.",
+    "goldFinishedAheadBy": "బంగారం {0} ముందుంది.",
+    "theRdFinishedAheadBy": "RD {0} ముందుంది.",
+    "aMonthSince": "{1} నుండి నెలకు {0}",
+    "installmentsOverValuedOnTotal": "{1} లో {0} వాయిదాలు, {2} న లెక్కింపు. మొత్తం చెల్లించినది {3}.",
+    "averageCostAGram": "సగటు ఖర్చు గ్రాముకు {0}",
+    "boughtAtRetailValuedAt": "రిటైల్‌కు కొని (+{0}%), అసలు ధరకు లెక్కింపు",
+    "rd": "RD, {0}",
+    "interestEarned": "వచ్చిన వడ్డీ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "మొదటి చెల్లింపు నుండి చివరి తేదీ వరకు",
+    "finalGoldValueFinalRd": "చివరి బంగారం విలువ ÷ చివరి RD విలువ",
+    "eachInstallmentVsItsRd": "ప్రతి వాయిదా మరియు దాని RD",
+    "portfolioVsRdBalance": "పోర్ట్‌ఫోలియో vs RD బ్యాలెన్స్",
+    "notUsed": "వాడలేదు",
+    "moreGoldThanBuyingOn": "మొదటి రోజు కొనడం కంటే ఎక్కువ బంగారం",
+    "goldBoughtOnTheFirst": "మొదటి ట్రేడింగ్ రోజున కొన్న బంగారం",
+    "aYearOnTheMoney": "పెట్టిన డబ్బుపై సంవత్సరానికి {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "సంవత్సరాంతపు స్థితి",
+    "goldAheadAtOfYear": "{1} సంవత్సరాంతాలలో {0} సార్లు బంగారం ముందుంది",
+    "asOf": "ఈ తేదీ నాటికి",
+    "rd": "RD",
+    "goldMinusRd": "బంగారం మైనస్ RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} నుండి {1} వరకు డేటా.",
+    "retry": "మళ్లీ ప్రయత్నించండి",
+    "checkingTheAvailableDates": "అందుబాటులో ఉన్న తేదీలను తనిఖీ చేస్తోంది…",
+    "quickRates": "త్వరిత రేట్లు"
+  },
+  "ConfidenceInfo": {
+    "confidence": "నమ్మకం స్కోరు",
+    "whatIsTheConfidenceScore": "నమ్మకం స్కోరు అంటే ఏమిటి?",
+    "howLikelyTheHeadlineIs": "ఈ హెడ్‌లైన్ బంగారం ధర మార్పుకు సంబంధించినదయ్యే అవకాశం. {0}% కంటే తక్కువ ఉన్న హెడ్‌లైన్లు చూపించబడవు."
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ట్రెండ్ విశ్లేషణ సెట్టింగ్‌లు",
+    "emptyUsesTheOldestDate": "ఖాళీగా వదిలితే పాత తేదీ.",
+    "endDate": "ముగింపు తేదీ",
+    "emptyUsesTheLatestDate": "ఖాళీగా వదిలితే తాజా తేదీ.",
+    "smallestSpike": "కనీస పెరుగుదల (%)",
+    "emptyUsesTheDefault": "ఖాళీగా వదిలితే డిఫాల్ట్.",
+    "smallestFall": "కనీస తగ్గుదల (%)",
+    "howManyOfEach": "ప్రతి దాంట్లో ఎన్ని",
+    "1To25SpikesAnd": "1 నుండి 25 పెరుగుదలలు, అన్నే తగ్గుదలలు.",
+    "analyzeTrends": "ట్రెండ్‌లను విశ్లేషించండి"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ఈ కాలానికి సంబంధించిన సమాచారం దొరకలేదు.",
+    "googleNewsCouldNotBe": "ఈ కాలానికి Google News చేరుకోలేకపోయాము. మళ్లీ రన్ చేయండి.",
+    "to": "నుండి",
+    "overSessionPricesArePer": "{1} సెషన్{2} లో {0}. ధరలు గ్రాముకు.",
+    "relevanceConfidence": "సంబంధ నమ్మకం"
+  },
+  "TrendResults": {
+    "spikes": "పెరుగుదలలు",
+    "falls": "తగ్గుదలలు",
+    "trendDirection": "ట్రెండ్ దిశ",
+    "sortBy": "క్రమబద్ధీకరించండి",
+    "noCompletedOfOrMore": "ఈ తేదీలలో {1}% లేదా అంతకంటే ఎక్కువ {0} పూర్తి కాలేదు.",
+    "showingOfSOfOr": "{3}% లేదా ఎక్కువ ఉన్న {1} {2} లలో {0} చూపిస్తోంది."
+  },
+  "analysisConfig": {
+    "max": "గరిష్టం"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "ప్రతి లేబుల్ ఈరోజు ధరను మునుపటి కాలం సగటు ధరతో పోలుస్తుంది. ",
+    "cheaperThanThatAverageBy": "బెస్ట్, మంచిది అంటే కనీసం ఆ శాతం చౌక; ",
+    "leastTheBenchmarkOkayIs": "చెడ్డది, చాలా చెడ్డది అంటే ధర ఎక్కువ; సరే అంటే మధ్యలో. ",
+    "theLabelsUpdateAtOnce": "ఇది పాత ధరలతో పోలిక మాత్రమే, సలహా కాదు.",
+    "atLeast": "కనీసం",
+    "cheaperThanTheAverage": "సగటు కంటే చౌక",
+    "pricierThanTheAverage": "సగటు కంటే ఖరీదు",
+    "explanation": "ప్రతి లేబుల్ ఈరోజు ధరను మునుపటి కాలం సగటు ధరతో పోలుస్తుంది."
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "ఎంచుకున్న కాలంలో రూపాయలలో బంగారం ధర ఎలా మారిందో చూడండి.",
+    "aHistoryPeriodFrom1": "1 నెల నుండి అందుబాటులో ఉన్న గరిష్ట కాలం వరకు.",
+    "theRetailChargeAndThe": "రిటైల్ ఛార్జ్ మరియు AI మోడల్ హెడర్‌లో ఉంటాయి.",
+    "downloadGoldFuturesPricesUs": "బంగారం ఫ్యూచర్స్ ధర మరియు USD-INR రేటు డౌన్‌లోడ్ చేయండి.",
+    "lineUpTheDatesThen": "తేదీలను సరిచేసి గ్రాము ధరలోకి మార్చండి.",
+    "calculateTheStatisticsLatestPrice": "అసలు మరియు రిటైల్ ధరలకు గణాంకాలను లెక్కించండి.",
+    "compareTodaySPriceWith": "ఈరోజు ధరను పాత సగటుతో పోల్చి లేబుల్ ఇవ్వండి.",
+    "onlyAfterAllOfThat": "దీని తర్వాతే AI మోడల్ ఉంటే సారాంశం రాస్తారు.",
+    "anAiOverviewInPlain": "మోడల్ ఉంటే సాధారణ భాషలో AI సారాంశం.",
+    "aBuyingSignalWhetherToday": "కొనుగోలు సిగ్నల్: ఈరోజు ధర ఎలా ఉంది.",
+    "chartsForPriceWhatMoved": "ధర, ఒడిదుడుకులు, తగ్గుదల మరియు నెలవారీ మార్పుల చార్ట్‌లు.",
+    "keyStatisticsAndDownloadableFiles": "ప్రధాన గణాంకాలు మరియు డౌన్‌లోడ్ ఫైళ్లు.",
+    "findTheSharpRisesAnd": "బంగారం ధరలో భారీ పెరుగుదల, తగ్గుదల మరియు వార్తలను చూడండి.",
+    "aHistoryPeriodOrYour": "ఒక కాలం లేదా మీ తేదీలు.",
+    "optionallySeparatePercentagesForSpikes": "కావాలంటే పెరుగుదల, తగ్గుదలకు వేర్వేరు శాతాలు.",
+    "whichTrendsToShowHighest": "ఏ ట్రెండ్‌లను చూపించాలి (1-25).",
+    "convertGoldPricesToRupees": "ధరలను రూపాయి పర్ గ్రామ్‌లోకి మార్చండి.",
+    "markTheDayEachRise": "ప్రతి పెరుగుదల, తగ్గుదల తిరిగిన రోజును గుర్తించండి.",
+    "searchGoogleNewsForEach": "Google News వెతికి హెడ్‌లైన్లకు స్కోర్ ఇవ్వండి.",
+    "ifAnAiModelIs": "AI మోడల్ ఉంటే ఒక సారాంశం రాస్తారు.",
+    "spikesAndFallsOnSeparate": "పెరుగుదల, తగ్గుదల వేర్వేరు ట్యాబ్‌లలో.",
+    "upTo5HeadlinesFor": "ప్రతి దానికి 5 హెడ్‌లైన్ల వరకు.",
+    "lookAtWhereGoldIn": "రాబోయే వారాల్లో బంగారం ధర ఎక్కడికి వెళ్ళవచ్చో చూడండి.",
+    "howFarAheadToLook": "ఎన్ని వారాలు ముందుకు చూడాలి.",
+    "howDetailedTheForecastIs": "రోజువారీ లేదా వారాంతపు పాయింట్లు.",
+    "theRetailChargeAndOptionally": "రిటైల్ ఛార్జ్ మరియు AI మోడల్ హెడర్‌లో.",
+    "downloadTheFullPriceHistory": "పూర్తి ధర చరిత్రను డౌన్‌లోడ్ చేయండి.",
+    "trainAStatisticalModelOn": "ప్రతి సిరీస్‌పై స్టాటిస్టికల్ మోడల్‌కు శిక్షణ ఇవ్వండి.",
+    "projectEachSeriesForwardAnd": "80% పరిధితో ముందుకు అంచనా వేయండి.",
+    "testTheMethodOnPast": "పాత డేటాపై ఈ విధానాన్ని పరీక్షించండి.",
+    "onlyAfterTheForecastIs": "అంచనా తర్వాతే AI సారాంశం రాస్తారు.",
+    "anAiOverviewOfThe": "మోడల్ ఉంటే అంచనా AI సారాంశం.",
+    "forecastCardsAndAChart": "80% పరిధితో అంచనా కార్డులు మరియు చార్ట్.",
+    "sideBySidePathsHow": "మార్గాల పోలిక మరియు పరిధి విస్తరణ.",
+    "aTableOfEveryForecast": "ప్రతి పాయింట్ పట్టిక మరియు డౌన్‌లోడ్ ఫైళ్లు.",
+    "comparePuttingAOneTime": "ఒకేసారి బంగారం కొనడం మరియు పొదుపు ఖాతాను పోల్చండి.",
+    "aStartDateInThe": "పాత ప్రారంభ తేదీ.",
+    "howManyGramsOfGold": "ఎన్ని గ్రాముల బంగారం, పొదుపు మొత్తం.",
+    "theSavingsInterestRateAnd": "వడ్డీ రేటు, రిటైల్ ఛార్జ్, AI మోడల్.",
+    "buyTheGoldOnThe": "ప్రారంభ తేదీన బంగారం కొనండి.",
+    "putTheSameMoneyInto": "అదే డబ్బును పొదుపులో పెట్టి వడ్డీ కలపండి.",
+    "valueTheGoldAtToday": "ఈరోజు అసలు ధరకు బంగారాన్ని లెక్కించండి.",
+    "compareGrowthAndTryEvery": "పెరుగుదలను పోల్చండి.",
+    "onlyAfterTheComparisonIs": "పోలిక తర్వాతే AI సారాంశం రాస్తారు.",
+    "anAiOverviewOfThe2": "మోడల్ ఉంటే పోలిక AI సారాంశం.",
+    "theValueOfEachSide": "ఈరోజు విలువ మరియు వార్షిక రేటు.",
+    "chartsForValueOverTime": "విలువ, ఆధిక్యం మరియు వార్షిక మార్పుల చార్ట్‌లు.",
+    "statisticsSuchAsTheInterest": "సమానం కావడానికి కావాల్సిన వడ్డీ రేటు వంటి గణాంకాలు.",
+    "compareInvestingTheSameAmount": "ప్రతి నెల ఒకే మొత్తం బంగారం మరియు RD లో వేయడాన్ని పోల్చండి.",
+    "theAmountInvestedEachMonth": "నెలవారీ పెట్టుబడి, RD వడ్డీ రేటు.",
+    "whenEachMonthSGold": "ప్రతి నెల బంగారం కొనే రోజు.",
+    "eachMonthTheRdReceives": "ప్రతి నెల 1న RD లోకి డబ్బు వెళ్తుంది.",
+    "eachMonthTheSameAmount": "అదే మొత్తానికి బంగారం కొంటారు.",
+    "monthsWhoseBuyingWindowHas": "కొనుగోలు సమయం ముగియని నెలలను వదిలివేస్తారు.",
+    "addUpAllTheGold": "బంగారాన్నంతా కలిపి RD బ్యాలెన్స్‌తో పోల్చండి.",
+    "theValueOfEachSide2": "ఈరోజు విలువ మరియు వార్షిక రాబడి.",
+    "chartsForValueOverTime2": "విలువ, ఆధిక్యం మరియు సగటు ఖర్చు చార్ట్‌లు.",
+    "yearEndSnapshotsATable": "సంవత్సరాంతపు స్థితి, వాయిదాల పట్టిక మరియు డౌన్‌లోడ్ ఫైళ్లు."
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "1 నుండి 10 వరకు చౌకైన రోజు",
+    "firstTradingDay": "మొదటి ట్రేడింగ్ రోజు"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "త్రైమాసికం",
+    "simpleNoCompounding": "సాధారణ వడ్డీ"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI సారాంశం వద్దు (గణాంకాలు మాత్రమే)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 వారం",
+    "2Weeks": "2 వారాలు",
+    "3Weeks": "3 వారాలు",
+    "2Months": "2 నెలలు",
+    "9Months": "9 నెలలు",
+    "allFetchedData": "తీసుకున్న మొత్తం డేటా"
+  },
+  "displayLabels": {
+    "24kGold": "24K బంగారం",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} లో {0} పర్ గ్రామ్",
+    "gram": "{0}, {1}/గ్రా",
+    "perGram": "గ్రాముకు",
+    "inUsdPerOunce": "ఔన్స్‌కు USD లో {0}",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "ఔన్స్‌కు USD",
+    "usdInrExchangeRate": "USD/INR ({0}) మారకం రేటు",
+    "perUsDollar": "ఒక US డాలర్‌కు"
+  },
+  "projectConfig": {
+    "goldTrends": "బంగారం ట్రెండ్‌లు"
+  },
+  "trendConfig": {
+    "custom": "కస్టమ్",
+    "highestDifference": "అత్యధిక % తేడా",
+    "lastTrends": "చివరి ట్రెండ్‌లు",
+    "firstTrends": "మొదటి ట్రెండ్‌లు",
+    "newestFirst": "కొత్తవి మొదట",
+    "oldestFirst": "పాతవి మొదట",
+    "highest": "అత్యధిక %",
+    "lowest": "అత్యల్ప %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection ను ModelCatalogProvider లోపల వాడాలి."
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing ను RetailPricingProvider లోపల వాడాలి."
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 కంటే ఎక్కువ సంఖ్యను నమోదు చేయండి లేదా ఖాళీగా వదిలేయండి.",
+    "pickAStartDateAn": "ప్రారంభ తేదీ, ముగింపు తేదీ లేదా కాలాన్ని ఎంచుకోండి.",
+    "theEndDateMustBe": "ముగింపు తేదీ ప్రారంభ తేదీ తర్వాత ఉండాలి.",
+    "enterAWholeNumberFrom": "1 నుండి {0} వరకు పూర్ణ సంఖ్యను నమోదు చేయండి."
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "అడిగిన కాలం",
+    "againstThePrevious": "{0} (మునుపటి {1} తో పోలిస్తే)",
+    "notEnoughHistory": "తగినంత చరిత్ర లేదు",
+    "unit": "యూనిట్",
+    "goldTicker": "బంగారం టిక్కర్",
+    "exchangeRateTicker": "మారకం రేటు టిక్కర్",
+    "interval": "విరామం",
+    "alignedObservations": "సరిచేసిన నమోదులు"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "పూర్తి కాలం",
+    "aboutTheSameAs": "దాదాపు సమానం",
+    "cheaperComparedTo": "{0}% చౌక",
+    "pricierComparedTo": "{0}% ఖరీదు",
+    "comparedToTheFullPeriod": "పూర్తి కాలంతో పోలిస్తే",
+    "comparedToThePrevious": "మునుపటి {0} తో పోలిస్తే",
+    "todaySPriceIsFor": "{0}: ఈరోజు బంగారం కొనడానికి ధర \"{1}\". సగటు కంటే {2}.",
+    "enterANumberAbove0": "ప్రతి బాక్స్‌లో 0 కంటే ఎక్కువ సంఖ్య నమోదు చేయండి.",
+    "goodCannotBeMoreThan": "మంచిది, బెస్ట్ కంటే ఎక్కువ ఉండకూడదు.",
+    "badCannotBeMoreThan": "చెడ్డది, చాలా చెడ్డ దానికంటే ఎక్కువ ఉండకూడదు."
+  },
+  "priceChartLayout": {
+    "price": "ధర",
+    "dayAverage": "{0}-రోజుల సగటు",
+    "left": "ఎడమ",
+    "right": "కుడి"
+  },
+  "forecastRunDetails": {
+    "horizon": "పరిధి",
+    "weeks": "{0} వారాలు",
+    "rangeLevel": "పరిధి స్థాయి",
+    "trainingObservations": "శిక్షణ నమోదులు",
+    "alignedDailyObservations": "సరిచేసిన రోజువారీ నమోదులు",
+    "historyUsed": "వాడిన చరిత్ర",
+    "forecastMethod": "అంచనా విధానం"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 కంటే ఎక్కువ మరియు {0} వరకు గ్రాములు నమోదు చేయండి.",
+    "enterAnAmountAbove0": "0 కంటే ఎక్కువ మొత్తం నమోదు చేయండి లేదా ఖాళీగా వదిలేయండి."
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "కొనుగోలు తేదీ",
+    "comparedUpTo": "పోల్చిన తేదీ వరకు",
+    "savingsAmount": "పొదుపు మొత్తం",
+    "matchedToTheGoldS": "బంగారం ధరతో సమానం",
+    "enteredByYou": "మీరు నమోదు చేసింది",
+    "interest": "వడ్డీ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} న {4} కు కొన్న {0} గ్రా {1}, {6}{7} న {5} అయింది: {8}, సంవత్సరానికి {9}.",
+    "atTheRetailPrice": " రిటైల్ ధరకు (+{0}%)",
+    "valuedAtTheOriginalPrice": ", అసలు ధరకు లెక్కింపు",
+    "theRetailChargeAloneCosts": "రిటైల్ ఛార్జ్ వల్లే మొదటి రోజు {0} నష్టం.",
+    "inSavingsAtGrewTo": "{1} వద్ద {0} పొదుపు {2} అయింది: {3}, సంవత్సరానికి {4}.",
+    "comparedByPercentageGrowthBecause": " (మొదటి మొత్తం వేరు కాబట్టి % పెరుగుదలలో పోలిక)",
+    "goldAndSavingsEndedLevel": "బంగారం మరియు పొదుపు సమానంగా ముగిశాయి{0}.",
+    "finishedAheadByPercentagePoints": "{0} {1} శాతం పాయింట్లు ముందుంది{2}.",
+    "toMatchGoldTheSavings": "బంగారానికి సమానం కావడానికి పొదుపుకు సంవత్సరానికి సుమారు {0} కావాల్సింది.",
+    "measuredInGoldTheSavings": "బంగారంలో కొలిస్తే ఈరోజు {0} గ్రా వస్తుంది, ప్రారంభంలో {1} గ్రా ({2}).",
+    "inUsDollarsGoldMoved": "USD లో బంగారం {0}, రూపాయి {2}% {1}. కలిసి {3} ధర {4}.",
+    "goldSGrowthWasAhead": "{0}% రోజులలో బంగారం పెరుగుదల ముందుంది (చివరిలో {1})."
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "నెలవారీ పెట్టుబడి",
+    "firstPayment": "మొదటి చెల్లింపు",
+    "valuedOn": "లెక్కించిన తేదీ",
+    "installments": "వాయిదాలు",
+    "rdInterest": "RD వడ్డీ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{2} నుండి {3} వరకు {1} నెలలు, నెలకు {0}; ప్రతి దాంట్లో {4}.",
+    "boughtGAtAnAverage": "{0}: {1} గ్రా, సగటు {2}{3}. {5}{6} న {4} ధరకు {7}: మొత్తం {8}, సంవత్సరానికి {9}.",
+    "theOriginalPrice": " (అసలు ధర)",
+    "theRdAtGrewTo": "{0} రేటు RD {1} అయింది: మొత్తం {2}, సంవత్సరానికి {3}.",
+    "goldAndTheRdEnded": "బంగారం మరియు RD సమానంగా ముగిశాయి.",
+    "finishedAheadByOfThe": "{0} {1} ముందుంది (చెల్లించిన డబ్బులో {2}%).",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "బంగారానికి సమానం కావడానికి RD కి సంవత్సరానికి సుమారు {0} కావాల్సింది.",
+    "eachMonthSGoldBeat": "{0}% నెలల్లో బంగారం RD ని మించింది. {1}% రోజులలో బంగారం ముందుంది.",
+    "buyingOnTheCheapestDay": "చౌకైన రోజున కొనడం వల్ల {0} ఎక్కువ బంగారం వచ్చింది.",
+    "goldWasFurthestAheadOn": "బంగారం {0} న అత్యధికంగా ముందుంది ({1}), {2} న అత్యధికంగా వెనుకబడింది ({3})."
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 కంటే ఎక్కువ నెలవారీ మొత్తం నమోదు చేయండి."
+  },
+  "savingsFormatters": {
+    "years": "{0} సంవత్సరాలు",
+    "simpleInterest": "{0}% సాధారణ వడ్డీ",
+    "compounded": "{0}% చక్రవడ్డీ {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "ఒక AI మోడల్",
+    "writtenBy": "{0}{1}{2} రాసింది",
+    "turnedOff": "ఆఫ్ చేయబడింది",
+    "couldNotBeWritten": "రాయలేకపోయాము"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "చివరి {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) పర్ గ్రామ్"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} నుండి {1} వరకు సంఖ్యను నమోదు చేయండి."
+  },
+  "distribution": {
+    "to": "{0}% నుండి {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} వరకు"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} సంవత్సరాలలో {0} సంవత్సరాలు పెరిగింది"
+  },
+  "AnalysisView": {
+    "analysisFailed": "విశ్లేషణ విఫలమైంది"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "అంచనా తయారవుతోంది",
+    "trainingTheModelsOnThe": "పూర్తి చరిత్రపై మోడళ్లకు శిక్షణ ఇస్తున్నాము, తర్వాత AI సారాంశం.",
+    "trainingTheModelsOnThe2": "పూర్తి చరిత్రపై మోడళ్లకు శిక్షణ ఇస్తున్నాము.",
+    "forecastFailed": "అంచనా విఫలమైంది"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "నెలవారీ బంగారం మరియు RD పోలిక"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "బంగారం మరియు పొదుపు పోలిక"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ట్రెండ్ విశ్లేషణ విఫలమైంది",
+    "run": "రన్",
+    "data": "డేటా",
+    "headlineThreshold": "హెడ్‌లైన్ పరిమితి"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} ను సంఖ్యగా ఫార్మాట్ చేయలేము.",
+    "isNotAList": "'{0}' జాబితా కాదు.",
+    "theTemplateRefersToWhich": "టెంప్లేట్ '{0}' ను సూచిస్తుంది, అది లేదు.",
+    "unknownFormat": "తెలియని ఫార్మాట్ '{0}'.",
+    "aBuyingSignalNeedsAt": "కొనుగోలు సిగ్నల్‌కు కనీసం ఒక ధర కావాలి.",
+    "returnedNoUsableObservations": "{0} ఉపయోగపడే నమోదులు ఇవ్వలేదు.",
+    "periodMustBeOneOf": "period వీటిలో ఒకటి కావాలి: {0}.",
+    "goldMarketDataCouldNot": "బంగారం మార్కెట్ డేటా దొరకలేదు. {0}",
+    "usdInrExchangeRateData": "USD/INR డేటా దొరకలేదు. {0}",
+    "goldAndUsdInrData": "బంగారం మరియు USD/INR డేటాను INR పర్ గ్రామ్‌లోకి మార్చలేకపోయాము. {0}",
+    "theInrPerGramStatistics": "INR పర్ గ్రామ్ గణాంకాలను లెక్కించలేకపోయాము. {0}",
+    "theBuyingSignalCouldNot": "కొనుగోలు సిగ్నల్ లెక్కించలేకపోయాము. {0}",
+    "theAnalysisCouldNotBe": "అంతర్గత లోపం వల్ల విశ్లేషణ పూర్తి కాలేదు.",
+    "cannotAnalyzeAnEmptyInr": "ఖాళీ INR-per-gram డేటాను విశ్లేషించలేము.",
+    "onlyObservationsAreAvailableAt": "{0} {1} నమోదులే ఉన్నాయి; కనీసం {2} కావాలి.",
+    "residualEstimationFailed": "Residual estimation విఫలమైంది.",
+    "horizonWeeksMustBeBetween": "horizon_weeks 1 మరియు {0} మధ్య ఉండాలి.",
+    "frequencyMustBeOneOf": "frequency వీటిలో ఒకటి కావాలి: {0}.",
+    "theModelProducedNonFinite": "{0} కోసం మోడల్ తప్పుడు విలువలను ఇచ్చింది.",
+    "marketDataRetrievalFailed": "మార్కెట్ డేటా పొందడం విఫలమైంది: {0}",
+    "dataConversionFailed": "డేటా మార్పిడి విఫలమైంది: {0}",
+    "theForecastCouldNotBe": "అంతర్గత లోపం వల్ల అంచనా పూర్తి కాలేదు.",
+    "notEnoughHistoryToBuild": "ఫీచర్లను తయారు చేయడానికి తగినంత చరిత్ర లేదు.",
+    "goldGramsMustBeGreater": "gold_grams 0 కంటే ఎక్కువ మరియు గరిష్టంగా {0} ఉండాలి.",
+    "inrSavingsAmountMustBe": "inr_savings_amount 0 కంటే ఎక్కువ మరియు గరిష్టంగా {0} ఉండాలి.",
+    "annualInterestRatePctMust": "annual_interest_rate_pct 0 మరియు {0} మధ్య ఉండాలి.",
+    "compoundingMustBeOneOf": "compounding వీటిలో ఒకటి కావాలి: {0}.",
+    "startDateIsAfterThe": "start_date {0} తాజా డేటా ({1}) తర్వాత ఉంది.",
+    "theCalculationProducedNonFinite": "లెక్కింపు తప్పుడు విలువలను ఇచ్చింది.",
+    "theStartDateIsToo": "ప్రారంభ తేదీ చాలా దగ్గరగా ఉంది.",
+    "theComparisonCouldNotBe": "అంతర్గత లోపం వల్ల పోలిక పూర్తి కాలేదు.",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr 0 కంటే ఎక్కువ మరియు గరిష్టంగా {0} ఉండాలి.",
+    "buyRuleMustBeOne": "buy_rule వీటిలో ఒకటి కావాలి: {0}.",
+    "theDailyTimelineDoesNot": "రోజువారీ టైమ్‌లైన్ చివరి విలువలలో ముగియడం లేదు.",
+    "noMonthInTheChosen": "ఎంచుకున్న పరిధిలో ఏ నెల కొనుగోలు సమయం (1 నుండి {0} వరకు) పూర్తి కాలేదు. ముందటి ప్రారంభ తేదీ ఎంచుకోండి.",
+    "containsNoObservations": "{0} లో నమోదులు లేవు.",
+    "observationsAreNotSortedChronologically": "{0} నమోదులు కాలక్రమంలో లేవు.",
+    "containsDuplicateObservationDates": "{0} లో నకిలీ తేదీలు ఉన్నాయి.",
+    "goldAndUsdInrHistories": "బంగారం మరియు USD/INR చరిత్రలకు ఒకే తేదీలు లేవు.",
+    "cannotBuildMetadataForEmpty": "ఖాళీ డేటాసెట్‌కు మెటాడేటా తయారు చేయలేము: {0}",
+    "inrOunceAndInrGram": "INR/ounce మరియు INR/gram డేటాసెట్‌ల తేదీలు వేరుగా ఉన్నాయి.",
+    "containsAnObservationWithAn": "{0} లో తప్పుడు తేదీ ఉంది.",
+    "containsAnObservationWithNo": "{0} లో {1} న క్లోజింగ్ విలువ లేదు.",
+    "invalidGoldClosingPriceOn": "{0} న తప్పుడు బంగారం క్లోజింగ్ ధర: {1}",
+    "invalidUsdInrExchangeRate": "{0} న తప్పుడు USD/INR మారకం రేటు: {1}",
+    "noHistoricalDataReturnedFor": "టిక్కర్ {0} కోసం పాత డేటా రాలేదు.",
+    "historicalDataForDoesNot": "{0} డేటాలో Close ధర కాలమ్ లేదు.",
+    "noUsableClosingPriceObservations": "{0} కోసం ఉపయోగపడే క్లోజింగ్ ధర నమోదులు లేవు.",
+    "failedToRetrieveData": "{0} డేటా పొందడం విఫలమైంది: {1}",
+    "historicalDataForContainsMultiple": "{0} డేటాలో ఒకటి కంటే ఎక్కువ క్లోజింగ్ ధర కాలమ్‌లు ఉన్నాయి.",
+    "retailChargePctMustBe": "retail_charge_pct సంఖ్య అయి ఉండాలి.",
+    "retailChargePctMustBe2": "retail_charge_pct {0} మరియు {1} మధ్య ఉండాలి.",
+    "theNewsFeedContainedA": "న్యూస్ ఫీడ్‌లో DTD ఉంది.",
+    "theNewsFeedWasLarger": "న్యూస్ ఫీడ్ ఊహించిన దానికంటే పెద్దదిగా ఉంది.",
+    "theNewsFeedWasNot": "న్యూస్ ఫీడ్ సరైన XML కాదు.",
+    "googleNewsCouldNotBe": "Google News చేరుకోలేకపోయాము.",
+    "thereAreNoPricesBetween": "ఆ తేదీల మధ్య ధరలు లేవు.",
+    "chooseEitherAPeriodOr": "ఒక కాలం లేదా తేదీ పరిధిని ఎంచుకోండి.",
+    "theStartDateMustBe": "ప్రారంభ తేదీ ముగింపు తేదీ కంటే ముందు ఉండాలి.",
+    "selectionMustBeOneOf": "selection వీటిలో ఒకటి కావాలి: {0}.",
+    "limitMustBeFrom1": "limit 1 నుండి {0} వరకు ఉండాలి.",
+    "marketDataCouldNotBe": "మార్కెట్ డేటా దొరకలేదు. {0}",
+    "thePricesCouldNotBe": "ధరలను INR పర్ గ్రామ్‌లోకి మార్చలేకపోయాము. {0}",
+    "mustBeBetweenAnd": "{0}, {1} మరియు {2} మధ్య ఉండాలి.",
+    "theTrendAnalysisCouldNot": "అంతర్గత లోపం వల్ల ట్రెండ్ విశ్లేషణ పూర్తి కాలేదు.",
+    "tooManyRequests": "చాలా అభ్యర్థనలు వచ్చాయి. ఒక్క నిమిషం ఆగి మళ్లీ ప్రయత్నించండి.",
+    "serverIsBusy": "సర్వర్ బిజీగా ఉంది. కాసేపట్లో మళ్లీ ప్రయత్నించండి."
+  },
+  "language": {
+    "label": "భాష"
+  },
+  "disclaimer": {
+    "title": "నిరాకరణ",
+    "lead": "ప్రారంభించే ముందు దీన్ని చదవండి. ఇది అన్ని స్క్రీన్లకు వర్తిస్తుంది.",
+    "purpose": "బంగారం ధర ట్రెండ్‌లను అర్థం చేసుకోవడానికి ఈ యాప్ సహాయపడుతుంది. ఇది ఆర్థిక సలహా కాదు.",
+    "accuracy": "ఇక్కడ చూపించే ఏ ధరకూ మేము హామీ ఇవ్వము.",
+    "original": "అసలు ధర: రిటైల్ ఛార్జ్ లేకుండా USD బంగారం ధరను రూపాయి పర్ గ్రామ్‌లోకి మార్చడం.",
+    "retail": "రిటైల్ ధర: అసలు ధర + మీరు మార్చగల స్థిర శాతం.",
+    "views": "రిటైల్ వ్యూలో రూపాయి బంగారం ధరలలోనే ఛార్జ్ కలుస్తుంది. RD పై ప్రభావం ఉండదు.",
+    "estimates": "కొనుగోలు సిగ్నల్స్ పాత ధరలతో పోలిక మాత్రమే.",
+    "ai": "AI సారాంశం గణాంకాలను క్లుప్తంగా చెబుతుంది అంతే.",
+    "news": "వార్తా హెడ్‌లైన్లు తప్పు కావచ్చు. అవి అనువదించబడవు.",
+    "privacy": "మేము కుకీలను వాడము, ట్రాకింగ్ డేటాను సేకరించము.",
+    "accept": "నాకు అర్థమైంది"
+  },
+  "metrics": {
+    "m0": "చెల్లించిన డబ్బు",
+    "m1": "RD కి కావాల్సిన రేటు",
+    "m2": "బంగారం పెరుగుదల vs RD",
+    "m3": "RD ని బంగారం మించిన నెలలు",
+    "m4": "బంగారం ముందున్న రోజులు",
+    "m5": "చౌక కొనుగోలు",
+    "m6": "ఖరీదైన కొనుగోలు",
+    "m7": "తాజా వాస్తవ ధర",
+    "m8": "అత్యధిక అంచనా పాయింట్",
+    "m9": "అత్యల్ప అంచనా పాయింట్",
+    "m10": "అంచనా నిడివి",
+    "m11": "శిక్షణ డేటా",
+    "m12": "1-సెషన్ మార్పు",
+    "m13": "7-రోజుల మార్పు",
+    "m14": "30-రోజుల మార్పు",
+    "m15": "మునుపటి ధర",
+    "m16": "చారిత్రక గరిష్టం కంటే తక్కువ",
+    "m17": "చారిత్రక కనిష్టం కంటే ఎక్కువ",
+    "m18": "పరిధిలో మార్పు",
+    "m19": "అత్యంత లోతైన తగ్గుదల",
+    "m20": "పెరిగిన రోజులు",
+    "m21": "ఉత్తమ రోజు",
+    "m22": "చెడ్డ రోజు",
+    "m23": "చెల్లించిన రిటైల్ ఛార్జ్",
+    "m24": "బంగారం ఒడిదుడుకులు",
+    "m25": "వచ్చిన వడ్డీ",
+    "m26": "బంగారం అత్యధిక విలువ",
+    "m27": "బంగారం అత్యల్ప విలువ",
+    "m28": "ఆశించే మార్పు",
+    "m29": "పరిధి వెడల్పు",
+    "m30": "గరిష్టం కంటే తక్కువ",
+    "m31": "సగటు మార్పు",
+    "extra0": "బంగారం అతిపెద్ద ఆధిక్యం",
+    "extra1": "బంగారం అతిపెద్ద లోటు",
+    "extra2": "చౌక రోజు లాభం",
+    "extra3": "RD వచ్చిన వడ్డీ",
+    "extra4": "పొదుపుకు కావాల్సిన రేటు",
+    "extra5": "బంగారం లెక్కలో పొదుపు",
+    "extra6": "బంగారం అతిపెద్ద తగ్గుదల",
+    "extra7": "బంగారం పెరుగుదల vs పొదుపు",
+    "extra8": "బంగారం vs పొదుపు"
+  },
+  "fallback": {
+    "error": "ఈ దశలో ఏదో తప్పు జరిగింది. వివరాలు సర్వర్ లాగ్‌లో ఉన్నాయి.",
+    "step": "ఒక దశపై పని జరుగుతోంది"
+  },
+  "theme": {
+    "label": "థీమ్",
+    "light": "లైట్",
+    "dark": "డార్క్"
+  },
+  "words": {
+    "w0": "ప్రారంభం",
+    "w1": "దశ",
+    "w2": "విజయం",
+    "w3": "ఫైల్",
+    "w4": "మోడల్",
+    "w5": "హెచ్చరిక",
+    "w6": "సమాచారం",
+    "w7": "లోపం",
+    "w8": "గరిష్టం",
+    "w9": "పెరిగింది",
+    "w10": "పెరుగుదల",
+    "w11": "తగ్గుదల",
+    "w12": "నెల",
+    "w13": "సంవత్సరం",
+    "w14": "సంవత్సరాలు",
+    "w15": "వారం",
+    "w16": "రోజువారీ",
+    "w17": "వారానికొకసారి",
+    "w18": "నెలవారీ",
+    "w19": "అర్ధవార్షిక",
+    "w20": "వార్షిక",
+    "w21": "తీసుకున్న మొత్తం డేటా",
+    "w22": "24K బంగారం",
+    "w23": "గ్రాముకు",
+    "w24": "{0}, మొత్తం డేటా",
+    "w25": "{0} ఫైళ్లు",
+    "w26": "{0} ఫైల్",
+    "w27": "{0} వరుసలు,",
+    "x0": "ఫైళ్లు",
+    "x1": "ఫైల్",
+    "x3": "అందుబాటులో ఉన్న పాత తేదీ",
+    "x4": "తాజా తేదీ",
+    "x5": "త్రైమాసికం",
+    "x6": "అర్ధవార్షిక",
+    "x7": "వార్షిక",
+    "x8": "బలహీనపడింది",
+    "x9": "బలపడింది",
+    "x10": "బలహీన",
+    "x11": "బలమైన",
+    "x12": "విండోలో చౌకైన రోజు",
+    "x13": "విండోలో చౌకైన ధర",
+    "x14": "మొదటి ట్రేడింగ్ రోజు",
+    "x15": "24K బంగారం, {0} గ్రా",
+    "x16": "ఏజెంట్ పని చేస్తున్నప్పుడు మరిన్ని ఫైళ్లు కనిపిస్తాయి.",
+    "lowest_in_window": "విండోలో చౌకైనది",
+    "first_in_window": "విండోలో మొదటిది"
+  },
+  "files": {
+    "gold_usd_per_ounce": "డేటా ఫైల్: gold_usd_per_ounce",
+    "gold_usd_per_gram": "డేటా ఫైల్: gold_usd_per_gram",
+    "usd_inr": "డేటా ఫైల్: usd_inr",
+    "gold_inr_per_ounce": "డేటా ఫైల్: gold_inr_per_ounce",
+    "gold_inr_per_gram": "డేటా ఫైల్: gold_inr_per_gram",
+    "gold_inr_per_ounce_retail": "డేటా ఫైల్: gold_inr_per_ounce_retail",
+    "gold_inr_per_gram_retail": "డేటా ఫైల్: gold_inr_per_gram_retail",
+    "analysis": "డేటా ఫైల్: analysis",
+    "trend_spikes": "డేటా ఫైల్: trend_spikes",
+    "trend_falls": "డేటా ఫైల్: trend_falls",
+    "trend_spike_articles": "డేటా ఫైల్: trend_spike_articles",
+    "trend_fall_articles": "డేటా ఫైల్: trend_fall_articles",
+    "other": "డేటా ఫైల్: other"
+  },
+  "menu": {
+    "open": "మెనూ తెరవండి",
+    "title": "సెట్టింగ్‌లు",
+    "close": "మెనూ మూసివేయండి"
+  },
+  "agentSteps": {
+    "s0": "{0} ({1} వరుసలు) సిద్ధం చేయబడింది",
+    "s1": "{0} సిద్ధం చేయబడింది",
+    "s2": "గణాంకాలు సిద్ధం. AI మోడల్ ఉందో లేదో తనిఖీ చేస్తోంది.",
+    "s3": "'{0}' ను సారాంశం అడుగుతోంది.",
+    "s4": "'{0}' ను సారాంశం అడుగుతోంది.",
+    "s5": "'{0}' {1} సెకన్లలో AI సారాంశాన్ని రాసింది.",
+    "s6": "AI సారాంశం ఆఫ్‌లో ఉంది.",
+    "s7": "AI సారాంశం వదిలివేయబడింది. {0} గణాంకాలు పూర్తిగా ఉన్నాయి.",
+    "s8": "AI సారాంశం రాయలేకపోయాము. {0} గణాంకాలు పూర్తిగా ఉన్నాయి.",
+    "s9": "AI సారాంశం రాయలేకపోయాము. {0}",
+    "s10": "అనుకోని సమస్య వచ్చింది.",
+    "s11": "AI మోడల్‌ను చేరుకోలేకపోయాము.",
+    "s12": "Ollama ను చేరుకోలేకపోయాము. అది రన్ అవుతుందో లేదో చూడండి.",
+    "s13": "Ollama లో '{0}' మోడల్ లేదు.",
+    "s14": "Ollama '{0}' అభ్యర్థనను తిరస్కరించింది (HTTP {1}).",
+    "s15": "మోడల్ '{0}' స్పందించడానికి ఎక్కువ సమయం తీసుకుంది.",
+    "s16": "మోడల్ '{0}' అభ్యర్థన విఫలమైంది.",
+    "s17": "మోడల్ '{0}' సందేశం లేని స్పందన ఇచ్చింది.",
+    "s18": "మోడల్ '{0}' ఉపయోగపడే టెక్స్ట్ ఇవ్వలేదు.",
+    "s19": "మోడల్ '{0}' ఖాళీ జవాబు ఇచ్చింది.",
+    "s20": "మోడల్ '{0}' {1} వ్యూకి టెక్స్ట్ ఇవ్వలేదు.",
+    "s21": "మోడల్ '{0}' అన్నీ ఒకేసారి ఇవ్వలేదు.",
+    "s22": "మోడల్ పేరు సరైనది కాదు.",
+    "s23": "మోడల్ '{0}' Ollama లో లేదు. ఇన్‌స్టాల్ చేయండి: ollama pull {1}",
+    "s24": "Ollama '{0}' మోడల్‌ను వివరించలేకపోయింది (HTTP {1}).",
+    "s25": "మోడల్ '{0}' టెక్స్ట్ తయారు చేయలేదు.",
+    "s26": "బంగారం ఫ్యూచర్స్ చరిత్రను తీసుకుంటోంది (period={0})",
+    "s27": "బంగారం చరిత్ర వచ్చింది: {0} నమోదులు, తాజా తేదీ={1}",
+    "s28": "USD/INR చరిత్రను తీసుకుంటోంది (period={0})",
+    "s29": "USD/INR చరిత్ర వచ్చింది: {0} నమోదులు, తాజా తేదీ={1}",
+    "s30": "బంగారం మరియు USD/INR డేటాను సరిచేస్తోంది",
+    "s31": "డేటా సరిచేయబడింది: {0} INR-per-gram నమోదులు",
+    "s32": "గణాంకాలను లెక్కిస్తోంది",
+    "s33": "ఈరోజు ధరను పాత సగటుతో పోలుస్తోంది",
+    "s34": "{0} కాలానికి కొనుగోలు సిగ్నల్ లెక్కించబడింది",
+    "s35": "{0} కాలానికి కొనుగోలు సిగ్నల్ లెక్కించబడింది; మునుపటి {1}: {2}",
+    "s36": "అసలు మరియు రిటైల్ (+{0}%) గణాంకాలు సిద్ధం",
+    "s37": "ధర విశ్లేషణ ప్రారంభమైంది (period={0}, రిటైల్ +{1}%)",
+    "s38": "విశ్లేషణ పూర్తయింది.",
+    "s39": "గరిష్ట చరిత్రను తీసుకుంటోంది",
+    "s40": "ధర చరిత్ర వచ్చింది: {0} బంగారం, {1} USD/INR",
+    "s41": "{0} రోజువారీ నమోదులు సరిచేయబడ్డాయి",
+    "s42": "{0} శిక్షణ డేటా తయారవుతోంది",
+    "s43": "శిక్షణ డేటా సిద్ధం: {0} {1} నమోదులు",
+    "s44": "{1} నమోదులపై {0} మోడళ్లకు శిక్షణ",
+    "s45": "{0} {1} దశలకు అంచనా సిద్ధం",
+    "s46": "పాత డేటాపై పరీక్షిస్తోంది",
+    "s47": "బ్యాక్‌టెస్ట్ పూర్తయింది",
+    "s48": "బ్యాక్‌టెస్ట్‌కు చరిత్ర సరిపోదు",
+    "s49": "బ్యాక్‌టెస్ట్ విఫలమైంది.",
+    "s50": "అన్ని గణాంకాలు సిద్ధం",
+    "s51": "అంచనా పూర్తయింది.",
+    "s52": "అంచనా ప్రారంభమైంది ({0} వారాలు, {1} దశలు, రిటైల్ +{2}%)",
+    "s53": "పూర్తి ధర చరిత్ర లోడ్ అవుతోంది",
+    "s54": "ధర చరిత్ర సిద్ధం: {1} నుండి {2} వరకు {0} నమోదులు",
+    "s55": "ధర చరిత్ర సిద్ధం: {1} నుండి {2} వరకు {0} నమోదులు (సేవ్ చేసిన కాపీ)",
+    "s56": "{0} నుండి బంగారం మరియు పొదుపును లెక్కిస్తోంది",
+    "s57": "{0} సంవత్సరాల పోలిక సిద్ధం",
+    "s58": "పొదుపు పోలిక పూర్తయింది.",
+    "s59": "పొదుపు పోలిక ప్రారంభమైంది (ప్రారంభం {0}, రిటైల్ +{1}%)",
+    "s60": "నెలవారీ కొనుగోలు రోజులను ఎంచుకుంటోంది ({0})",
+    "s61": "{0} నెలవారీ వాయిదాలు సిద్ధం",
+    "s62": "{0} నెలవారీ వాయిదాలు సిద్ధం, {1} నెల వదిలివేయబడింది",
+    "s63": "బంగారం మరియు RD ని లెక్కిస్తోంది",
+    "s64": "పోలిక సిద్ధం",
+    "s65": "నెలవారీ పొదుపు పోలిక పూర్తయింది.",
+    "s66": "నెలవారీ పొదుపు పోలిక ప్రారంభమైంది (ప్రారంభం {0}, రిటైల్ +{1}%)",
+    "s67": "బంగారం మరియు USD/INR చరిత్రను తీసుకుంటోంది ({0})",
+    "s68": "{0} INR-per-gram నమోదులు సిద్ధం",
+    "s69": "ట్రెండ్ విశ్లేషణ ప్రారంభమైంది ({0}, పెరుగుదల {1}%, తగ్గుదల {2}%)",
+    "s70": "{0} పెరుగుదల, {1} తగ్గుదల దొరికాయి; {2} వాడుతోంది",
+    "s71": "ట్రెండ్ విశ్లేషణ పూర్తయింది.",
+    "s72": "{0} ట్రెండ్ కాలాలకు వార్తలు వెతుకుతోంది",
+    "s73": "{0} ట్రెండ్ కాలాలకు వార్తలు దొరకలేదు",
+    "s74": "{0} నుండి {1}",
+    "s75": "period={0}",
+    "s76": "పాతది",
+    "s77": "తాజాది",
+    "s78": "అడ్మిన్ AI సారాంశాన్ని ఆఫ్ చేశారు."
+  }
+}

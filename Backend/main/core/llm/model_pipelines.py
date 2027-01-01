@@ -247,7 +247,12 @@ def get_default_model_id() -> str:
 def build_ollama_client() -> ollama.Client:
     """The host comes from OLLAMA_HOST, the library's own setting."""
 
-    return ollama.Client(timeout=get_settings().model_timeout_seconds)
+    settings = get_settings()
+    # Every contact with Ollama starts here, so this is where the kill switch
+    # holds, whatever a caller or a request asks for.
+    if not settings.ai_overview_enabled:
+        raise ModelProviderUnavailableError("The AI Overview is disabled by the administrator.")
+    return ollama.Client(timeout=settings.model_timeout_seconds)
 
 
 def describe_ollama_model(

@@ -91,7 +91,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         RateLimitMiddleware,
         runs_per_minute=settings.rate_limit_runs_per_minute,
         lookups_per_minute=settings.rate_limit_lookups_per_minute,
-        trusted_proxy_ips=settings.trusted_proxy_ips,
     )
     application.add_middleware(RequestLoggingMiddleware)
     application.add_middleware(

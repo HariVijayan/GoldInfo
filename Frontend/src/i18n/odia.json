@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "ମୂଲ୍ୟ ବିଶ୍ଳେଷଣ",
+    "trendAnalysis": "ଧାରା ବିଶ୍ଳେଷଣ",
+    "savingsLumpsum": "ସଞ୍ଚୟ (ଏକକାଳୀନ)",
+    "savingsMonthly": "ସଞ୍ଚୟ (ମାସିକ)",
+    "forecast": "ପୂର୍ବାନୁମାନ"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ବିଶ୍ଳେଷଣ ନଥିଲା।",
+    "theAnalysis": "ବିଶ୍ଳେଷଣ"
+  },
+  "common": {
+    "theServerResponseWasNot": "ସର୍ଭର ଉତ୍ତର ଆଶା କରାଯାଇଥିବା ରୂପରେ ନଥିଲା।",
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ତୁଳନା ନଥିଲା।",
+    "theComparison": "ତୁଳନା",
+    "historyPeriod": "ପୁରୁଣା ସମୟ",
+    "analyzing": "ବିଶ୍ଳେଷଣ ଚାଲିଛି…",
+    "okay": "ଠିକ୍ ଅଛି",
+    "buyingSignal": "କିଣିବା ସିଗନାଲ୍",
+    "show": "ଦେଖାନ୍ତୁ",
+    "rose": "ବଢ଼ିଲା",
+    "fell": "କମିଲା",
+    "weekly": "ସାପ୍ତାହିକ",
+    "monthly": "ମାସିକ",
+    "yearly": "ବାର୍ଷିକ",
+    "original": "ମୂଳ",
+    "retail": "ରିଟେଲ",
+    "aiOverview": "AI ଓଭରଭ୍ୟୁ",
+    "notAvailable": "ଉପଲବ୍ଧ ନାହିଁ",
+    "tryAgain": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+    "detail": "ବିବରଣୀ",
+    "daily": "ଦୈନିକ",
+    "usdInr": "USD/INR ({0})",
+    "best": "ସବୁଠୁ ଭଲ",
+    "startDate": "ଆରମ୍ଭ ତାରିଖ",
+    "emptyUsesTheOldestDate": "ଖାଲି ଛାଡ଼ିଲେ ସବୁଠୁ ପୁରୁଣା ତାରିଖ {0} ବ୍ୟବହୃତ ହେବ।",
+    "emptyUsesTheOldestDate2": "ଖାଲି ଥିଲେ ତଥ୍ୟ ଥିବା ସବୁଠୁ ପୁରୁଣା ତାରିଖ।",
+    "oneFlatRateForThe": "ପୂରା ସମୟ ପାଇଁ ଗୋଟିଏ ହାର।",
+    "comparing": "ତୁଳନା ଚାଲିଛି…",
+    "valueOverTime": "ସମୟ ସହ ମୂଲ୍ୟ",
+    "tooFewObservationsToDraw": "ଚାର୍ଟ ପାଇଁ ତଥ୍ୟ ବହୁତ କମ୍।",
+    "inrSavings": "INR ସଞ୍ଚୟ",
+    "aYear": "(ବର୍ଷକୁ {0})",
+    "result": "ଫଳାଫଳ",
+    "retail2": " (ରିଟେଲ, +{0}%)",
+    "keyStatistics": "ମୁଖ୍ୟ ତଥ୍ୟ",
+    "days": "{0} ଦିନ",
+    "aYearToMatchGold": "ବାର୍ଷିକ, ସୁନା ସମାନ ହେବାକୁ",
+    "year": "ବର୍ଷ",
+    "ahead": "ଆଗରେ",
+    "gold": "ସୁନା",
+    "savings": "ସଞ୍ଚୟ",
+    "goldBoughtOn": "ସୁନା କିଣା ତାରିଖ",
+    "paidIn": "ଜମା ହୋଇଛି",
+    "1Month": "1 ମାସ",
+    "3Months": "3 ମାସ",
+    "6Months": "6 ମାସ",
+    "1Year": "1 ବର୍ଷ",
+    "2Years": "2 ବର୍ଷ",
+    "5Years": "5 ବର୍ଷ",
+    "10Years": "10 ବର୍ଷ",
+    "good": "ଭଲ",
+    "bad": "ଖରାପ",
+    "terrible": "ବହୁତ ଖରାପ",
+    "3Years": "3 ବର୍ଷ",
+    "runId": "ରନ୍ ID",
+    "retailCharge": "ରିଟେଲ ଚାର୍ଜ",
+    "generatedAt": "ତିଆରି ସମୟ",
+    "chooseAValidDate": "ସଠିକ୍ ତାରିଖ ବାଛନ୍ତୁ।",
+    "dataBeginsOn": "ତଥ୍ୟ {0} ରୁ ଆରମ୍ଭ।",
+    "chooseADateBefore": "{0} ପୂର୍ବର ତାରିଖ ବାଛନ୍ତୁ।",
+    "enterARateFrom0": "0 ରୁ {0} ମଧ୍ୟରେ ହାର ଲେଖନ୍ତୁ।",
+    "askedFor": "{0} (ମଗାଯାଇଥିଲା {1})",
+    "holdingPeriod": "ରଖିବା ସମୟ",
+    "marketDataFetched": "ବଜାର ତଥ୍ୟ କେବେ ଅଣାଗଲା",
+    "savedCopy": "{0} (ସେଭ୍ ହୋଇଥିବା କପି)",
+    "jan": "ଜାନୁ",
+    "feb": "ଫେବୃ",
+    "mar": "ମାର୍ଚ୍ଚ",
+    "apr": "ଅପ୍ରେ",
+    "may": "ମେ",
+    "jun": "ଜୁନ",
+    "jul": "ଜୁଲାଇ",
+    "aug": "ଅଗ",
+    "sep": "ସେପ୍ଟେ",
+    "oct": "ଅକ୍ଟୋ",
+    "nov": "ନଭେ",
+    "dec": "ଡିସେ",
+    "theFirstRunDownloadsThe": "ପ୍ରଥମ ଥର ପୂରା ଦାମ ଇତିହାସ ଡାଉନଲୋଡ୍ ହୁଏ, କିଛି ସେକେଣ୍ଡ ଲାଗିପାରେ। ତା'ପରେ ମଡେଲ୍ ଥିଲେ AI ଓଭରଭ୍ୟୁ ଲେଖାଯାଏ।",
+    "theFirstRunDownloadsThe2": "ପ୍ରଥମ ଥର ପୂରା ଦାମ ଇତିହାସ ଡାଉନଲୋଡ୍ ହୁଏ, କିଛି ସେକେଣ୍ଡ ଲାଗିପାରେ। ପରେ ସେଇଟା ପୁଣି ବ୍ୟବହାର ହୁଏ।",
+    "comparisonFailed": "ତୁଳନା ବିଫଳ ହେଲା"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "ଅପ୍ରତ୍ୟାଶିତ ତ୍ରୁଟି ଘଟିଛି।"
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ପୂର୍ବାନୁମାନ ନଥିଲା।",
+    "theForecast": "ପୂର୍ବାନୁମାନ"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} ସର୍ଭର ସହ ଯୋଗାଯୋଗ ହେଲା ନାହିଁ। ବ୍ୟାକଏଣ୍ଡ ଚାଲୁଛି ଓ ତାର ଠିକଣା ଠିକ୍ ଅଛି କି ଦେଖନ୍ତୁ।",
+    "theServerReturnedAnError": "ସର୍ଭର ତ୍ରୁଟି ଫେରାଇଲା (HTTP {0})।",
+    "theServerTookTooLong": "ସର୍ଭର ଉତ୍ତର ଦେବାରେ ବହୁତ ସମୟ ନେଲା। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "theServerSentAResponse": "ସର୍ଭର ଉତ୍ତର ଆପ୍ ପଢ଼ିପାରୁନାହିଁ।",
+    "theServerReportedAFailure": "ସର୍ଭର ବିଫଳତା ଜଣାଇଲା।",
+    "theServerDidNotReturn": "ସର୍ଭର ପଢ଼ାଯୋଗ୍ୟ ଷ୍ଟ୍ରିମ୍ ଦେଲା ନାହିଁ।"
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ଉପଲବ୍ଧ ତାରିଖ ରେଞ୍ଜ ନଥିଲା।"
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ମଡେଲ୍ ତାଲିକା ନଥିଲା।"
+  },
+  "runStream": {
+    "failed": "{0} ବିଫଳ ହେଲା।",
+    "theServerSentAnUnreadable": "ସର୍ଭର ପଢ଼ିହେଉନଥିବା ଫଳ ପଠାଇଲା।",
+    "endedBeforeAResultWas": "{0} ଫଳ ଆସିବା ପୂର୍ବରୁ ସରିଗଲା। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "ସର୍ଭର ପଢ଼ିହେଉନଥିବା \"{0}\" ଇଭେଣ୍ଟ ପଠାଇଲା।",
+    "theServerSentMoreData": "ସର୍ଭର ଆପ୍ ସୀମାଠାରୁ ଅଧିକ ତଥ୍ୟ ପଠାଇଲା।"
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ନଥିଲା।",
+    "theTrendAnalysis": "ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ"
+  },
+  "App": {
+    "loading": "{0} ଲୋଡ୍ ହେଉଛି",
+    "oneMoment": "ଏକ କ୍ଷଣ।"
+  },
+  "AnalysisControls": {
+    "analysisSettings": "ବିଶ୍ଳେଷଣ ସେଟିଂ",
+    "analyze": "ବିଶ୍ଳେଷଣ କରନ୍ତୁ"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} ରୁ {2} ଯାଏ {0} ଏଣ୍ଟ୍ରି।",
+    "noPriceHistoryInThis": "ଏହି ଉତ୍ତରରେ ଦାମ ଇତିହାସ ନାହିଁ।",
+    "charts": "ଚାର୍ଟ",
+    "theServerResponseDidNot": "ସର୍ଭର ଉତ୍ତରରେ ଦାମ ଇତିହାସ ନଥିଲା, ତେଣୁ ଚାର୍ଟ ମିଳୁନାହିଁ।",
+    "thisRangeHoldsFewerThan": "ଏହି ରେଞ୍ଜରେ ଦୁଇରୁ କମ୍ ତଥ୍ୟ ଅଛି। ଲମ୍ବା ରେଞ୍ଜ ବାଛନ୍ତୁ।"
+  },
+  "AnalysisHero": {
+    "latestPrice": "ସଦ୍ୟତମ ମୂଲ୍ୟ",
+    "latestPriceIn": "{1} ରେ ସଦ୍ୟତମ {0} ଦାମ, {2}",
+    "selectedDataCoversToAcross": "{0} ବଛାଗଲା। ତଥ୍ୟ {1} ରୁ {2} ଯାଏ, {3} ଟି ଏଣ୍ଟ୍ରି।",
+    "tradingAtOfTheWay": "ଏହି ସମୟର ରେଞ୍ଜରେ {0} ଉପରେ କାରବାର।",
+    "positionWithinHistoricalRange": "ପୁରୁଣା ରେଞ୍ଜରେ ସ୍ଥାନ",
+    "low": "କମ୍",
+    "high": "ଅଧିକ"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} ମଝିର ସବୁକିଛି।",
+    "theChosenPeriodIsToo": "ବଛା ସମୟ ବହୁତ ଛୋଟ, ଆଜିର ଦାମକୁ ପୂର୍ବର ହାରାହାରି ସହ ତୁଳନା ହେବ ନାହିଁ। ଲମ୍ବା ସମୟ ବାଛନ୍ତୁ।",
+    "yourBenchmarks": "ଆପଣଙ୍କ ବେଞ୍ଚମାର୍କ",
+    "defaultBenchmarks": "ଡିଫଲ୍ଟ ବେଞ୍ଚମାର୍କ",
+    "whatCountsAsBestOr": "Best ବା Terrible କାହାକୁ କହିବା?",
+    "resetToDefaults": "ଡିଫଲ୍ଟକୁ ଫେରାନ୍ତୁ",
+    "comparisonWithEachEarlierPeriod": "ପ୍ରତି ପୂର୍ବ ସମୟ ସହ ତୁଳନା",
+    "vsAverage": "ହାରାହାରି ତୁଳନାରେ {0}",
+    "average": "ହାରାହାରି {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "ଚାର୍ଟ ଫିଲ୍ଟର",
+    "timeRange": "ସମୟ ରେଞ୍ଜ",
+    "chartRange": "ଚାର୍ଟ ରେଞ୍ଜ: {0}",
+    "notCoveredByThePeriod": "ଆପଣ ଦେଖିଥିବା ସମୟରେ ଏହା ନାହିଁ। ଏହି ରେଞ୍ଜ ପାଇଁ ଲମ୍ବା ସମୟ ଚଲାନ୍ତୁ।"
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "ଦୈନିକ ଗତି",
+    "spreadOfDailyChanges": "ଦୈନିକ ପରିବର୍ତ୍ତନର ବିସ୍ତାର",
+    "howManyDaysFellInto": "ପ୍ରତି ସାଇଜ୍ ପରିବର୍ତ୍ତନରେ କେତେ ଦିନ ପଡ଼ିଲା। ଅଧିକାଂଶ ଦିନ ଶୂନ ପାଖରେ ଥାଏ।",
+    "histogramOfDailyPercentageChanges": "{0} ର ଦୈନିକ ପ୍ରତିଶତ ପରିବର୍ତ୍ତନର ହିଷ୍ଟୋଗ୍ରାମ",
+    "atLeast30DailyChanges": "ବିସ୍ତାର ଦେଖାଇବା ପାଇଁ ଅତି କମରେ 30 ଟି ଦୈନିକ ପରିବର୍ତ୍ତନ ଦରକାର। ଲମ୍ବା ରେଞ୍ଜ ବାଛନ୍ତୁ।",
+    "upDaysAndDownDays": "ବଢ଼ିବା ଓ ଖସିବା ଦିନ",
+    "unchanged": "ପରିବର୍ତ୍ତନ ନାହିଁ",
+    "donutChartDaysRoseFell": "ଡୋନଟ୍ ଚାର୍ଟ: {0} ଦିନ ବଢ଼ିଲା, {1} ଦିନ ଖସିଲା ଓ {2} ଦିନ ସମାନ ରହିଲା"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "ମୁଖ୍ୟ ସଂଖ୍ୟା",
+    "vs": "ବନାମ {0}",
+    "annualisedTradingDays": "ବାର୍ଷିକ ହିସାବ, {0} ଟ୍ରେଡିଂ ଦିନ",
+    "noDecline": "କୌଣସି ହ୍ରାସ ନାହିଁ",
+    "ofDays": "{1} ମଧ୍ୟରୁ {0} ଦିନ",
+    "statisticsFor": "{0} ର ପରିସଂଖ୍ୟାନ"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} ଦାମକୁ କିଏ ବଦଳାଇଲା",
+    "everyLineStartsAt100": "{0} ରେ ପ୍ରତି ଲାଇନ୍ ରେଞ୍ଜ ଆରମ୍ଭରେ 100 ରୁ ଚାଲେ। ଟଙ୍କାରେ ସୁନା, ଡଲାର ସୁନା ଓ ବିନିମୟ ହାର ଦୁହିଁଙ୍କ ସହ ଚାଲେ।",
+    "lineChartComparingThePercentage": "{0} ରେ ଟଙ୍କା ସୁନା, ଡଲାର ସୁନା ଓ ବିନିମୟ ହାରର ପ୍ରତିଶତ ପରିବର୍ତ୍ତନର ଲାଇନ୍ ଚାର୍ଟ"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} ପରିବର୍ତ୍ତନ",
+    "greenBarsRoseRedBars": "{0}। ସବୁଜ ବାର୍ ବଢ଼ିଲା, ଲାଲ୍ ବାର୍ ଖସିଲା।",
+    "barChartOfLyChange": "{1} ପାଇଁ {0} ପରିବର୍ତ୍ତନର ବାର୍ ଚାର୍ଟ",
+    "notEnoughObservationsToCompare": "ସମୟ ତୁଳନା ପାଇଁ ତଥ୍ୟ ଯଥେଷ୍ଟ ନୁହେଁ।"
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-ଦିନ ହାରାହାରି",
+    "dailyClosingPriceOver": "{0} ର ଦୈନିକ ବନ୍ଦ ଦାମ।",
+    "lineChartOfFromA": "{0} ର ଲାଇନ୍ ଚାର୍ଟ, ସର୍ବାଧିକ {1} ଓ ସର୍ବନିମ୍ନ {2}",
+    "high": "ଅଧିକ {0}",
+    "low": "କମ୍ {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "ଯାତ୍ରା କେତେ ଉଠାପଡ଼ାର ଥିଲା",
+    "bothChartsShareTheSame": "{0}। ଦୁଇ ଚାର୍ଟର ତାରିଖ ସମାନ।",
+    "drawdown": "ଡ୍ରଡାଉନ୍",
+    "howFarThePriceSat": "ଦାମ ପୂର୍ବର ସର୍ବୋଚ୍ଚ ସ୍ତରରୁ କେତେ ତଳେ ରହିଲା। ସବୁଠୁ ଗଭୀର: {0}।",
+    "areaChartOfDrawdownFrom": "{0} ପାଇଁ ଶିଖରରୁ ହ୍ରାସର ଏରିଆ ଚାର୍ଟ",
+    "volatility": "ଅସ୍ଥିରତା",
+    "annualisedMeasuredOverARolling": "{0} ଦିନର ଚଳନ୍ତା ୱିଣ୍ଡୋରେ, ବାର୍ଷିକ ହିସାବରେ।",
+    "areaChartOfRollingDay": "{1} ପାଇଁ {0} ଦିନର ଅସ୍ଥିରତାର ଏରିଆ ଚାର୍ଟ",
+    "volatilityNeedsAtLeastObservations": "ଅସ୍ଥିରତା ପାଇଁ ମୋଟ ଅତି କମରେ {0} ତଥ୍ୟ ଦରକାର।"
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "କ୍ୟାଲେଣ୍ଡର ମାସ ଅନୁସାରେ ହାରାହାରି ପରିବର୍ତ୍ତନ",
+    "showsWhetherSomeMonthsTend": "{0}। କିଛି ମାସ ଅଧିକ ମଜଭୁତ ରହେ କି ନାହିଁ ଦେଖାଏ।",
+    "barChartOfAverageChange": "{0} ପାଇଁ ମାସ ଅନୁସାରେ ହାରାହାରି ପରିବର୍ତ୍ତନର ବାର୍ ଚାର୍ଟ",
+    "thisNeedsAtLeast3": "ଏଥିପାଇଁ ଅତି କମରେ 3 ବର୍ଷର ଇତିହାସ ଦରକାର। 3Y ବା ଅଧିକ ବାଛନ୍ତୁ, ବା ଲମ୍ବା ସମୟ ଦେଖନ୍ତୁ।"
+  },
+  "AgentProgressPanel": {
+    "inS": "{1}s ରେ {0}",
+    "agentProgress": "ଏଜେଣ୍ଟ ପ୍ରଗତି",
+    "working": "କାମ ଚାଲିଛି",
+    "failed": "ବିଫଳ",
+    "complete": "ସମ୍ପୂର୍ଣ୍ଣ",
+    "stepCount": "ପଦକ୍ଷେପ: {0}",
+    "stepsInSeconds": "{0}, {1} s",
+    "failedAt": "{0}% ରେ ତ୍ରୁଟି"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "ଏହି ରନ୍ ପାଇଁ ଓଭରଭ୍ୟୁ ଲେଖାଗଲା ନାହିଁ।",
+    "theStatisticsBelowAreComplete": "{0} ତଳର ପରିସଂଖ୍ୟାନ ସମ୍ପୂର୍ଣ୍ଣ, ଏହା ଉପରେ ନିର୍ଭର କରେ ନାହିଁ।",
+    "prices": "{0} ମୂଲ୍ୟଗୁଡ଼ିକ",
+    "aiOverviewCanBeWrong": "AI ଓଭରଭ୍ୟୁ ଭୁଲ ହୋଇପାରେ। ଠିକ୍ ପାଇଁ ତଳର ସଂଖ୍ୟା ସହ ମିଳାଇ ଦେଖନ୍ତୁ।"
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "ମୁଖ୍ୟ କଥା"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ଡାଉନଲୋଡ୍ ଯୋଗ୍ୟ {1}",
+    "metadata": "ମେଟାଡାଟା",
+    "soFar": "ଏଯାଏ {0}",
+    "metadataSections": "ମେଟାଡାଟା ଭାଗ",
+    "files": "ଫାଇଲ୍ ({0})",
+    "runDetails": "ରନ୍ ବିବରଣୀ",
+    "moreFilesAppearAsThe": " ଏଜେଣ୍ଟ କାମ କରିବା ସହ ଆହୁରି ଫାଇଲ୍ ଆସେ।",
+    "theDataBehindTheResults": "ଫଳାଫଳ ପଛର ତଥ୍ୟ। ଯେକୌଣସି ଫାଇଲ୍ ଡାଉନଲୋଡ୍ କରି ସ୍ପ୍ରେଡସିଟ୍ ବା ଟେକ୍ସଟ୍ ଏଡିଟରରେ ଦେଖନ୍ତୁ।{0}",
+    "rows": "{0} ଧାଡ଼ି, ",
+    "download": "{0} ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "download2": "ଡାଉନଲୋଡ୍"
+  },
+  "ProcedurePanel": {
+    "procedure": "ପ୍ରଣାଳୀ",
+    "whatGoesIn": "କଣ ଦିଆଯାଏ",
+    "howItWorks": "କେମିତି କାମ କରେ",
+    "whatComesOut": "କଣ ମିଳେ"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "ଶେଷ ଯାଏ ଆଶା ପରିବର୍ତ୍ତନ",
+    "forecastChangeByForEach": "ପ୍ରତି ଦାମ ପାଇଁ {0} ପୂର୍ବାନୁମାନ ପରିବର୍ତ୍ତନ।",
+    "barChartOfTheExpected": "ପୂର୍ବାନୁମାନ ଶେଷରେ ପ୍ରତି ଦାମର ଆଶା କରାଯାଉଥିବା ପରିବର୍ତ୍ତନର ବାର୍ ଚାର୍ଟ"
+  },
+  "ForecastControls": {
+    "forecastSettings": "ପୂର୍ବାନୁମାନ ସେଟିଂ",
+    "lookAhead": "କେତେ ଆଗକୁ ଦେଖିବେ",
+    "forecasting": "ପୂର୍ବାନୁମାନ ହେଉଛି…",
+    "generateForecast": "ପୂର୍ବାନୁମାନ କରନ୍ତୁ"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} ପୂର୍ବରୁ",
+    "historyShown": "ଦେଖାଯାଇଥିବା ଇତିହାସ",
+    "pointsFromToTrainedOn": "{0} {2} ରୁ {3} ଯାଏ {1} ପଏଣ୍ଟ, {4} {5} ତଥ୍ୟରେ ଟ୍ରେନ୍ ({6} ରୁ ଆଗକୁ)।",
+    "forecast": "ପୂର୍ବାନୁମାନ: {0} {1}",
+    "rangeTo": "{0}% ରେଞ୍ଜ: {1} ରୁ {2}",
+    "actual": "ପ୍ରକୃତ: {0} {1}",
+    "lineChartOfActualPrices": "{0} ର ଲାଇନ୍ ଚାର୍ଟ: ପ୍ରକୃତ ଦାମ ଓ {1} ପ୍ରତିଶତ ରେଞ୍ଜ ସହ ପୂର୍ବାନୁମାନ",
+    "latestData": "ସଦ୍ୟତମ ତଥ୍ୟ",
+    "actual2": "ପ୍ରକୃତ",
+    "range": "{0}% ରେଞ୍ଜ"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "ଚାର୍ଟ ପାଇଁ ଦାମ ବାଛନ୍ତୁ",
+    "from": "{1} ରୁ {0}",
+    "rangeTo": "ରେଞ୍ଜ {0} ରୁ {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "ପୂର୍ବାନୁମାନ ସାରାଂଶ",
+    "observationsFrom": "{1} ରୁ {0} ଏଣ୍ଟ୍ରି",
+    "shadedBandOnTheCharts": "ଚାର୍ଟରେ ରଙ୍ଗୀନ ପଟି"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} ପୂର୍ବାନୁମାନ ଟେବୁଲ୍",
+    "day": "ଦିନ",
+    "week": "ସପ୍ତାହ",
+    "date": "ତାରିଖ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ପ୍ରତି {0} ରେ ଆଶା ପରିବର୍ତ୍ତନ",
+    "greenBarsRiseRedBars": "{0}। ସବୁଜ ବାର୍ ବଢ଼େ, ଲାଲ୍ ବାର୍ ଖସେ।",
+    "barChartOfTheExpected": "{1} ପାଇଁ ପ୍ରତି {0} ରେ ଆଶା କରାଯାଉଥିବା ପରିବର୍ତ୍ତନର ବାର୍ ଚାର୍ଟ",
+    "theForecastIsTooShort": "ପୂର୍ବାନୁମାନ ସମୟ ଭାଗ କରିବାକୁ ବହୁତ ଛୋଟ।"
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "ଅନୁମାନିତ ପଥ, ପାଖାପାଖି",
+    "everyLineStartsAt100": "ପ୍ରତି ଲାଇନ୍ ସଦ୍ୟତମ ତଥ୍ୟରେ 100 ରୁ ଆରମ୍ଭ ହୁଏ। {1} ରେ {0}, ସୁନାର ଡଲାର ଦାମ ଓ ବିନିମୟ ହାରର ମିଳିତ ପ୍ରଭାବ।",
+    "lineChartComparingTheForecast": "ଟଙ୍କା ସୁନା, ଡଲାର ସୁନା ଓ ବିନିମୟ ହାରର ପୂର୍ବାନୁମାନ ପଥର ଲାଇନ୍ ଚାର୍ଟ, ସବୁ 100 ରୁ ଆରମ୍ଭ"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ପ୍ରତି ଦାମ କେଉଁଠି ପହଞ୍ଚିପାରେ",
+    "byAsAChangeFrom": "{0} ଅନୁସାରେ, ସଦ୍ୟତମ ମୂଲ୍ୟରୁ ପରିବର୍ତ୍ତନ।",
+    "forecastLikelyBetweenAnd": "{0}: ପୂର୍ବାନୁମାନ {1}, ସମ୍ଭାବ୍ୟ {2} ଓ {3} ମଧ୍ୟରେ",
+    "theTickIsTodayS": "ଚିହ୍ନ ଆଜିର ସଦ୍ୟତମ ଦାମ, ବିନ୍ଦୁ ପୂର୍ବାନୁମାନ, ଓ ରଙ୍ଗୀନ ପଟି ସମୟ ଶେଷରେ {0}% ରେଞ୍ଜ।"
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "ରେଞ୍ଜ କେମିତି ଓସାରିଆ ହୁଏ",
+    "widthOfTheRangeAs": "{0}। {1}% ରେଞ୍ଜର ଓସାର ପୂର୍ବାନୁମାନର ଅଂଶ ଭାବେ: ଯେତେ ଆଗକୁ, ସେତେ କମ୍ ନିଶ୍ଚିତ।",
+    "areaChartOfHowThe": "{0} ପାଇଁ ସମୟ ସହ ପୂର୍ବାନୁମାନ ରେଞ୍ଜ ଓସାରିଆ ହେବାର ଏରିଆ ଚାର୍ଟ"
+  },
+  "AppShell": {
+    "trendsInRupees": "ଟଙ୍କାରେ {0} ଟ୍ରେଣ୍ଡ",
+    "skipToMainContent": "ମୁଖ୍ୟ ବିଷୟକୁ ଯାଆନ୍ତୁ",
+    "features": "ଫିଚର",
+    "inrGoldPricesStatisticsAnd": "ଟଙ୍କାରେ ସୁନା ଦାମ, ପରିସଂଖ୍ୟାନ ଓ AI ଓଭରଭ୍ୟୁରେ ରିଟେଲ ଚାର୍ଜ ଅଛି। USD ଦାମ ଓ USD/INR ସେମିତି ଅଛି।",
+    "trendPricesIncludeTheRetail": "ଟ୍ରେଣ୍ଡ ଦାମରେ ରିଟେଲ ଚାର୍ଜ ଅଛି। ତାରିଖ, ପ୍ରତିଶତ ପରିବର୍ତ୍ତନ ଓ ହେଡଲାଇନ୍ ଦୁଇ ଭ୍ୟୁରେ ସମାନ।",
+    "inrPerGramPricesRanges": "ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ଦାମ, ରେଞ୍ଜ ଓ ଇତିହାସରେ ରିଟେଲ ଚାର୍ଜ ଅଛି। ପ୍ରତିଶତ ପରିବର୍ତ୍ତନ, USD ଦାମ ଓ USD/INR ସେମିତି ଅଛି।",
+    "goldIsBoughtAtThe": "ସୁନା ରିଟେଲ ଦାମରେ କିଣାଯାଏ ଓ ମୂଳ ଦାମରେ ମୂଲ୍ୟ ଧରାଯାଏ, ଯେମିତି ଫେରି କିଣୁଥିବା ଲୋକ ପ୍ରାୟ ଦିଏ।",
+    "eachMonthSGoldIs": "ପ୍ରତି ମାସର ସୁନା ରିଟେଲ ଦାମରେ କିଣି ମୂଳ ଦାମରେ ମୂଲ୍ୟ ଧରାଯାଏ। RD ଉପରେ ପ୍ରଭାବ ନାହିଁ।",
+    "inrGoldPricesAreThe": "ଟଙ୍କାରେ ସୁନା ଦାମ ଆନ୍ତର୍ଜାତିକ ଦାମର ରୂପାନ୍ତର (USD ସୁନା ଗୁଣନ USD/INR), ରିଟେଲ ଚାର୍ଜ ବିନା।",
+    "retailPrices": "ରିଟେଲ ଦାମ (+{0}%)",
+    "originalPrices": "ମୂଳ ମୂଲ୍ୟଗୁଡ଼ିକ"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "କିଛି ଭୁଲ୍ ହୋଇଛି",
+    "theSectionCouldNotBe": "{0} ଭାଗ ଦେଖାଇହେଲା ନାହିଁ।"
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "{0} ପରିସଂଖ୍ୟାନ ହିସାବ ପରେ ପ୍ରତି ଟ୍ୟାବରେ AI ଓଭରଭ୍ୟୁ ଲେଖେ। ଏହା ନିଜେ କିଛି ହିସାବ କରେ ନାହିଁ।",
+    "theAiOverviewIsOff": "AI ଓଭରଭ୍ୟୁ ବନ୍ଦ ଅଛି। କୌଣସି ମଡେଲ୍ ଯାଞ୍ଚ ବା ବ୍ୟବହାର ହୁଏନାହିଁ, ପ୍ରତି ଟ୍ୟାବ କେବଳ ପରିସଂଖ୍ୟାନ ଦେଖାଏ।",
+    "noModelsInstalledRunOllama": "କୌଣସି ମଡେଲ୍ ଇନଷ୍ଟଲ୍ ନାହିଁ। ଚଲାନ୍ତୁ: ollama pull <model>",
+    "aiModel": "AI ମଡେଲ୍",
+    "loadingModels": "ମଡେଲ୍ ଲୋଡ୍ ହେଉଛି…",
+    "noModelAvailable": "ମଡେଲ୍ ଉପଲବ୍ଧ ନାହିଁ",
+    "refreshTheModelList": "ମଡେଲ୍ ତାଲିକା ସତେଜ କରନ୍ତୁ",
+    "adminDisabled": "ଆଡମିନ୍ ବନ୍ଦ କରିଛନ୍ତି"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "ରିଟେଲ ଦାମ",
+    "retailCharge": "ରିଟେଲ ଚାର୍ଜ (%)",
+    "addedToInrGoldPrices": "ରିଟେଲ ଭ୍ୟୁରେ ଟଙ୍କା ସୁନା ଦାମରେ ଯୋଗ ହୁଏ",
+    "pricesShown": "ଦେଖାଯାଉଥିବା ଦାମ"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "ଟଙ୍କାରେ ସୁନା କାହିଁକି ବଢ଼ିଲା",
+    "goldIsPricedInDollars": "ସୁନା ଦାମ ଡଲାରରେ ଥାଏ। ଟଙ୍କାରେ ଲାଭରେ ଡଲାର ଗତି, ଡଲାର ତୁଳନାରେ ଟଙ୍କାର ଗତି ଓ ଦିଆଯାଇଥିବା ରିଟେଲ ଚାର୍ଜ ମିଶିଥାଏ।",
+    "inUsd": "USD ରେ {0}",
+    "toPerOz": "${0} ରୁ ${1} ପ୍ରତି oz",
+    "rupeeAgainstTheDollar": "ଡଲାର ତୁଳନାରେ ଟଙ୍କା",
+    "toPerRupee": "{0}{1} ରୁ {2}{3} ପ୍ରତି $ ({4} ଟଙ୍କା)",
+    "boughtAboveValuedAtThe": "ଉପର ଦାମରେ କିଣାଗଲା, ମୂଳ ଦାମରେ ମୂଲ୍ୟ",
+    "in": "{1} ରେ {0}",
+    "allOfTheAboveCombined": "ଉପରର ସବୁ ମିଶାଇ",
+    "theTwoCombined": "ଦୁଇଟି ମିଶାଇ"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: ଶିଖରରୁ ହ୍ରାସ",
+    "howFarTheGoldHolding": "ସୁନା ନିଜର ସର୍ବୋଚ୍ଚ ମୂଲ୍ୟରୁ କେତେ ତଳେ ରହିଲା। ସୁଧ ଥିବା ସଞ୍ଚୟ କେବେ ଖସେ ନାହିଁ।",
+    "fallOfTheGoldHolding": "ସୁନା ନିଜ ଶିଖରରୁ ହ୍ରାସ"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "ସଞ୍ଚୟ ଉପରେ ସୁନାର ଆଗୁଆ",
+    "goldSGrowthDividedBy": "ସୁନାର ବୃଦ୍ଧି ଭାଗ ସଞ୍ଚୟର ବୃଦ୍ଧି। 1× ଉପରେ ସୁନା ଆଗରେ, ତଳେ ସଞ୍ଚୟ ଆଗରେ।",
+    "goldSGrowthRelativeTo": "ସମୟ ସହ ସଞ୍ଚୟ ତୁଳନାରେ ସୁନାର ବୃଦ୍ଧି"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "ଆରମ୍ଭ ତାରିଖରେ ଫରକ ପଡ଼େ କି?",
+    "everyDayInTheChosen": "ବଛା ରେଞ୍ଜର ପ୍ରତି ଦିନକୁ କିଣିବା ତାରିଖ ଧରି ତଳର ପ୍ରତି ସମୟ ଯାଏ ରଖାଗଲା, ସମାନ ହାରର ସଞ୍ଚୟ ତୁଳନାରେ।",
+    "theChosenRangeIsShorter": "ବଛା ରେଞ୍ଜ ଏକ ବର୍ଷରୁ କମ୍, ତେଣୁ କୌଣସି ପୂରା ରଖିବା ସମୟ ହୁଏନାହିଁ।",
+    "heldFor": "ରଖିବା ସମୟ",
+    "startDates": "ଆରମ୍ଭ ତାରିଖ",
+    "goldGained": "ସୁନା ଲାଭ ଦେଲା",
+    "goldBeatSavings": "ସୁନା ସଞ୍ଚୟଠାରୁ ଆଗରେ",
+    "medianGoldAYear": "ସୁନାର ମଧ୍ୟମା ବାର୍ଷିକ",
+    "worst": "ସବୁଠୁ ଖରାପ",
+    "windowsOverlapSoTheseShares": "ୱିଣ୍ଡୋ ପରସ୍ପର ଉପରେ ପଡ଼େ, ତେଣୁ ଏହି ଅଂଶ ସମୟର ପ୍ରଭାବ ଦେଖାଏ, ଅଲଗା ପରୀକ୍ଷା ନୁହେଁ।"
+  },
+  "SavingsControls": {
+    "savingsSettings": "ସଞ୍ଚୟ ସେଟିଂ",
+    "goldBoughtGrams": "କିଣିଥିବା ସୁନା (ଗ୍ରାମ)",
+    "pricedPerGramOnThe": "ଆରମ୍ଭ ତାରିଖର ପ୍ରତି ଗ୍ରାମ ଦାମ।",
+    "inrSavings": "INR ସଞ୍ଚୟ ({0})",
+    "emptyUsesTheCostOf": "ଖାଲି ଛାଡ଼ିଲେ ସୁନାର ଖର୍ଚ୍ଚ ନିଆଯାଏ, ସମାନ ତୁଳନା ପାଇଁ।",
+    "sameAsTheGoldS": "ସୁନା ଖର୍ଚ୍ଚ ସମାନ",
+    "interestRateAYear": "ସୁଧ ହାର (% a ବର୍ଷ)",
+    "interestAdded": "ସୁଧ ଯୋଗ",
+    "compareSavings": "ତୁଳନା କରନ୍ତୁ ସଞ୍ଚୟ"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "ଆରମ୍ଭରୁ ପ୍ରତି ଦିନ ପ୍ରତି ହୋଲ୍ଡିଂର ମୂଲ୍ୟ କେତେ ହୋଇଥାନ୍ତା।",
+    "valueOfTheGoldAnd": "ସମୟ ସହ ସୁନା ଓ ଟଙ୍କା ସଞ୍ଚୟର ମୂଲ୍ୟ",
+    "logScaleEqualSlopesMean": "{0}ଲଗ୍ ସ୍କେଲ୍ (ସମାନ ଢାଲୁ ମାନେ ସମାନ ବୃଦ୍ଧି ହାର)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "ସୁନା ଓ ସଞ୍ଚୟ ସମାନ ରହିଲା।",
+    "goldFinishedAheadByPercentage": "ସୁନା {0} ପ୍ରତିଶତ ପଏଣ୍ଟ ଆଗରେ ରହିଲା।",
+    "savingsFinishedAheadByPercentage": "ସଞ୍ଚୟ {0} ପ୍ରତିଶତ ପଏଣ୍ଟ ଆଗରେ ରହିଲା।",
+    "goldOrSavingsSince": "{0} ରୁ ସୁନା ବା ସଞ୍ଚୟ",
+    "to": "{0} ରୁ {1}।",
+    "boughtFor": "{0} ରେ କିଣାଗଲା{1}",
+    "valuedAtTheOriginalPrice": "ମୂଳ ଦାମରେ ମୂଲ୍ୟ, {0} ପ୍ରତି ଗ୍ରାମ",
+    "inrSavings": "INR ସଞ୍ଚୟ, {0}",
+    "startedWith": "{0} ରୁ ଆରମ୍ଭ"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "ଆରମ୍ଭରୁ ବୃଦ୍ଧି ଅନୁସାରେ",
+    "gAtTheStart": "ଆରମ୍ଭରେ {0} g",
+    "aYearFromDailyMoves": "ବାର୍ଷିକ, ଦୈନିକ ଗତିରୁ",
+    "simpleInterest": "ସାଧାରଣ ସୁଧ",
+    "effectiveYearlyYield": "{0} କାର୍ଯ୍ୟକାରୀ ବାର୍ଷିକ ଆୟ",
+    "goldSMultipleDividedBy": "ସୁନାର ଗୁଣ ଭାଗ ସଞ୍ଚୟର ଗୁଣ"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "ବର୍ଷକୁ ବର୍ଷ",
+    "changeInEachCalendarYear": "ପ୍ରତି କ୍ୟାଲେଣ୍ଡର ବର୍ଷର ପରିବର୍ତ୍ତନ। ସଞ୍ଚୟ ପ୍ରତି ବର୍ଷ ପ୍ରାୟ ସମାନ ଆୟ କରେ; ସୁନା ଉପର-ତଳ ହୁଏ।",
+    "yearlyChangeOfTheGold": "ସୁନା ଓ ଟଙ୍କା ସଞ୍ଚୟର ବାର୍ଷିକ ପରିବର୍ତ୍ତନ",
+    "year": "ବର୍ଷ {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "ବର୍ଷୱାରୀ ଟେବୁଲ୍",
+    "goldAheadInOfYears": "{1} ମଧ୍ୟରୁ {0} ବର୍ଷ ସୁନା ଆଗରେ",
+    "covers": "ଅନ୍ତର୍ଭୁକ୍ତ",
+    "theDataCoversOnlyPart": "* ଏହି ବର୍ଷର କିଛି ଅଂଶ ମାତ୍ର ତଥ୍ୟରେ ଅଛି।"
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "ଆପଣଙ୍କ ପ୍ରତି ଗ୍ରାମ ହାରାହାରି ଖର୍ଚ୍ଚ",
+    "buyingEveryMonthAveragesThe": "ପ୍ରତି ମାସ କିଣିଲେ ଦାମ ହାରାହାରି ହୁଏ। ବଜାର ଦାମ ସହ ଫରକ ପ୍ରତି ଗ୍ରାମ ଲାଭ ବା କ୍ଷତି।",
+    "marketPrice": "ବଜାର ଦାମ",
+    "yourAverageCost": "ଆପଣଙ୍କ ହାରାହାରି ଖର୍ଚ୍ଚ",
+    "goldMarketPricePerGram": "ସୁନାର ପ୍ରତି ଗ୍ରାମ ବଜାର ଦାମ ଓ ଏଯାଏ ହାରାହାରି ଖର୍ଚ୍ଚ"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD ଉପରେ ସୁନାର ଆଗୁଆ",
+    "goldPortfolioMinusRdBalance": "ସୁନା ପୋର୍ଟଫୋଲିଓ ବିଯୋଗ RD ବାଲାନ୍ସ, ଟଙ୍କାରେ। ଦୁହିଁରେ ସମାନ କିସ୍ତି। ଶୂନ ଉପରେ ସୁନା ଆଗରେ।",
+    "goldPortfolioValueMinusThe": "ସମୟ ସହ ସୁନା ମୂଲ୍ୟ ବିଯୋଗ RD ବାଲାନ୍ସ"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "ପ୍ରତି କିସ୍ତି",
+    "monthsWithTheDayEach": "{0} ମାସ, ପ୍ରତିଟିର ସୁନା କିଣା ଦିନ ସହ",
+    "month": "ମାସ",
+    "rdPaidOn": "RD ଜମା ତାରିଖ",
+    "pricePaidAGram": "ପ୍ରତି ଗ୍ରାମ ଦିଆଯାଇଥିବା ଦାମ",
+    "grams": "ଗ୍ରାମ",
+    "goldWorthNow": "ସୁନାର ଆଜିର ମୂଲ୍ୟ",
+    "rdWorthNow": "RD ର ଆଜିର ମୂଲ୍ୟ"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "ମାସିକ ସଞ୍ଚୟ ସେଟିଂ",
+    "monthlyInvestment": "ମାସିକ ନିବେଶ ({0})",
+    "theSameAmountGoesTo": "ପ୍ରତି ମାସ ସୁନା ଓ RD ରେ ସମାନ ଟଙ୍କା ଯାଏ।",
+    "rdInterestRateAYear": "RD ସୁଧ ହାର (% a ବର୍ଷ)",
+    "rdInterestAdded": "RD ସୁଧ ଯୋଗ",
+    "compareMonthlySavings": "ମାସିକ ସଞ୍ଚୟ ତୁଳନା କରନ୍ତୁ"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "ଜମା ଟଙ୍କା, RD ବାଲାନ୍ସ, ଓ ସୁନା ପୋର୍ଟଫୋଲିଓ (ସେ ଦିନର ଦାମରେ ଗ୍ରାମ, ସହ ରଖାଥିବା କିନ୍ତୁ ଖର୍ଚ୍ଚ ନହୋଇଥିବା ଟଙ୍କା)।",
+    "moneyPaidInAndThe": "ସମୟ ସହ ଜମା ଟଙ୍କା, ଓ ସୁନା ଓ RD ର ମୂଲ୍ୟ"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "ସୁନା ଓ RD ସମାନ ରହିଲା।",
+    "goldFinishedAheadBy": "ସୁନା {0} ରେ ଆଗରେ ରହିଲା।",
+    "theRdFinishedAheadBy": "RD {0} ରେ ଆଗରେ ରହିଲା।",
+    "aMonthSince": "{1} ରୁ ପ୍ରତି ମାସ {0}",
+    "installmentsOverValuedOnTotal": "{1} ରେ {0} କିସ୍ତି, {2} ରେ ମୂଲ୍ୟ ଧରାଗଲା। ମୋଟ ଜମା {3}।",
+    "averageCostAGram": "ହାରାହାରି ଖର୍ଚ୍ଚ {0} ପ୍ରତି ଗ୍ରାମ",
+    "boughtAtRetailValuedAt": "ରିଟେଲ (+{0}%) ରେ କିଣା, ମୂଳ ଦାମରେ ମୂଲ୍ୟ",
+    "rd": "RD, {0}",
+    "interestEarned": "ମିଳିଥିବା ସୁଧ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "ପ୍ରଥମ ଦେୟରୁ ଶେଷ ତାରିଖ ଯାଏ",
+    "finalGoldValueFinalRd": "ସୁନା ଶେଷ ମୂଲ୍ୟ ÷ RD ଶେଷ ମୂଲ୍ୟ",
+    "eachInstallmentVsItsRd": "ପ୍ରତି କିସ୍ତି ବନାମ ତାର RD କିସ୍ତି",
+    "portfolioVsRdBalance": "ପୋର୍ଟଫୋଲିଓ ବନାମ RD ବାଲାନ୍ସ",
+    "notUsed": "ବ୍ୟବହୃତ ନୁହେଁ",
+    "moreGoldThanBuyingOn": "ପ୍ରଥମ ଦିନ କିଣିବା ଠାରୁ ଅଧିକ ସୁନା",
+    "goldBoughtOnTheFirst": "ପ୍ରଥମ ଟ୍ରେଡିଂ ଦିନ କିଣା ସୁନା",
+    "aYearOnTheMoney": "ଲଗାଇଥିବା ଟଙ୍କାରେ ବାର୍ଷିକ {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "ବର୍ଷ ଶେଷ ଝଲକ",
+    "goldAheadAtOfYear": "{1} ମଧ୍ୟରୁ {0} ବର୍ଷ ଶେଷରେ ସୁନା ଆଗରେ",
+    "asOf": "ଏହି ତାରିଖ ସୁଦ୍ଧା",
+    "rd": "RD",
+    "goldMinusRd": "ସୁନା ବିଯୋଗ RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} ରୁ {1} ଯାଏ ତଥ୍ୟ।",
+    "retry": "ପୁଣି ଚେଷ୍ଟା",
+    "checkingTheAvailableDates": "ଉପଲବ୍ଧ ତାରିଖ ଯାଞ୍ଚ ହେଉଛି…",
+    "quickRates": "ଶୀଘ୍ର ହାର"
+  },
+  "ConfidenceInfo": {
+    "confidence": "ବିଶ୍ୱାସ",
+    "whatIsTheConfidenceScore": "ବିଶ୍ୱାସ ସ୍କୋର କଣ?",
+    "howLikelyTheHeadlineIs": "ଏକ ଛୋଟ ସ୍ଥାନୀୟ ମଡେଲ୍ ଶବ୍ଦ ଦେଖି କହେ ହେଡଲାଇନ୍ ଏହି ଦିଗର ସୁନା ଦାମ ଗତି ବିଷୟରେ ହେବା କେତେ ସମ୍ଭବ। ଖବର ଯୋଗୁ ଗତି ହେଲା ବୋଲି ପ୍ରମାଣ କରେ ନାହିଁ। {0}% ରୁ କମ୍ ହେଡଲାଇନ୍ ଦେଖାଯାଏ ନାହିଁ।"
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ସେଟିଂ",
+    "emptyUsesTheOldestDate": "ଖାଲି ଥିଲେ ସବୁଠୁ ପୁରୁଣା ତାରିଖ।",
+    "endDate": "ଶେଷ ତାରିଖ",
+    "emptyUsesTheLatestDate": "ଖାଲି ଥିଲେ ସଦ୍ୟତମ ତାରିଖ।",
+    "smallestSpike": "ସର୍ବନିମ୍ନ ବୃଦ୍ଧି (%)",
+    "emptyUsesTheDefault": "ଖାଲି ଥିଲେ ଡିଫଲ୍ଟ।",
+    "smallestFall": "ସର୍ବନିମ୍ନ ହ୍ରାସ (%)",
+    "howManyOfEach": "ପ୍ରତିଟିର କେତୋଟି",
+    "1To25SpikesAnd": "1 ରୁ 25 ବୃଦ୍ଧି, ଓ ସେତିକି ହ୍ରାସ।",
+    "analyzeTrends": "ଟ୍ରେଣ୍ଡ ଦେଖନ୍ତୁ"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ଏହି ସମୟ ପାଇଁ କିଛି ସମ୍ବନ୍ଧିତ ତଥ୍ୟ ମିଳିଲା ନାହିଁ।",
+    "googleNewsCouldNotBe": "ଏହି ସମୟ ପାଇଁ Google News ସହ ଯୋଗାଯୋଗ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା ପାଇଁ ବିଶ୍ଳେଷଣ ଆଉଥରେ ଚଲାନ୍ତୁ।",
+    "to": "ରୁ",
+    "overSessionPricesArePer": "{1} ସେସନ୍{2} ରେ {0}। ଦାମ ପ୍ରତି ଗ୍ରାମ।",
+    "relevanceConfidence": "ସମ୍ବନ୍ଧ ବିଶ୍ୱାସ"
+  },
+  "TrendResults": {
+    "spikes": "ହଠାତ୍ ବୃଦ୍ଧି",
+    "falls": "ହ୍ରାସ",
+    "trendDirection": "ଟ୍ରେଣ୍ଡ ଦିଗ",
+    "sortBy": "ସଜାନ୍ତୁ",
+    "noCompletedOfOrMore": "ଏହି ତାରିଖରେ {1}% ବା ଅଧିକର କୌଣସି ପୂରା {0} ନାହିଁ। ଛୋଟ ପ୍ରତିଶତ ବା ଲମ୍ବା ରେଞ୍ଜ ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "showingOfSOfOr": "{3}% ବା ଅଧିକର {1} {2}s ମଧ୍ୟରୁ {0} ଦେଖାଯାଉଛି।"
+  },
+  "analysisConfig": {
+    "max": "ସର୍ବାଧିକ"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "ପ୍ରତି ଲେବଲ୍ ଆଜିର ଦାମକୁ ପୂର୍ବ ସମୟର ହାରାହାରି ସହ ତୁଳନା କରେ। Best ଓ Good ମାନେ ଆଜିର ଦାମ",
+    "cheaperThanThatAverageBy": "ସେହି ହାରାହାରିରୁ ଅତି କମରେ ବେଞ୍ଚମାର୍କ ପ୍ରତିଶତ ଶସ୍ତା; Bad ଓ Terrible ମାନେ ଅତି କମରେ ସେତିକି",
+    "leastTheBenchmarkOkayIs": "ବେଞ୍ଚମାର୍କ ପ୍ରତିଶତ ମହଙ୍ଗା; Okay ମଝିର ସବୁ। ବେଞ୍ଚମାର୍କ ନିଜ ହିସାବରେ ବଦଳାନ୍ତୁ ଓ",
+    "theLabelsUpdateAtOnce": "ଲେବଲ୍ ସଙ୍ଗେସଙ୍ଗେ ବଦଳେ। ଏହା କେବଳ ପୁରୁଣା ଦାମ ସହ ତୁଳନା, ଭବିଷ୍ୟବାଣୀ ବା ପରାମର୍ଶ ନୁହେଁ।",
+    "atLeast": "ଅତି କମରେ",
+    "cheaperThanTheAverage": "ହାରାହାରିରୁ ଶସ୍ତା",
+    "pricierThanTheAverage": "ହାରାହାରିରୁ ମହଙ୍ଗା",
+    "explanation": "ପ୍ରତି ଲେବଲ୍ ଆଜିର ଦାମକୁ ପୂର୍ବ ସମୟର ହାରାହାରି ସହ ତୁଳନା କରେ। Best ଓ Good ମାନେ ଆଜିର ଦାମ ସେହି ହାରାହାରିରୁ ଅତି କମରେ ବେଞ୍ଚମାର୍କ ପ୍ରତିଶତ ଶସ୍ତା; Bad ଓ Terrible ମାନେ ଅତି କମରେ ସେତିକି ମହଙ୍ଗା; Okay ମଝିର ସବୁ। ବେଞ୍ଚମାର୍କ ନିଜ ହିସାବରେ ବଦଳାନ୍ତୁ ଓ ଲେବଲ୍ ସଙ୍ଗେସଙ୍ଗେ ବଦଳେ।"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "ଆପଣ ବଛା ସମୟରେ ସୁନାର ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ଦାମ କେମିତି ଚାଲିଲା ଦେଖନ୍ତୁ, ମଡେଲ୍ ଥିଲେ AI ର ଛୋଟ ସାରାଂଶ ସହ।",
+    "aHistoryPeriodFrom1": "ଇତିହାସ ସମୟ, 1 ମାସରୁ ସବୁଠୁ ଲମ୍ବା ଉପଲବ୍ଧ ଯାଏ।",
+    "theRetailChargeAndThe": "ରିଟେଲ ଚାର୍ଜ, ଓ ଓଭରଭ୍ୟୁ ଲେଖୁଥିବା AI ମଡେଲ୍ (ବା କୌଣସି ଓଭରଭ୍ୟୁ ନାହିଁ), ଦୁଇଟି ହେଡରରେ।",
+    "downloadGoldFuturesPricesUs": "ସୁନା ଫ୍ୟୁଚର୍ସ ଦାମ (ପ୍ରତି ଟ୍ରୟ ଆଉନ୍ସ US ଡଲାର) ଓ USD ରୁ INR ହାର ଡାଉନଲୋଡ୍ କରନ୍ତୁ।",
+    "lineUpTheDatesThen": "ତାରିଖ ମିଳାନ୍ତୁ, ତା'ପରେ ପ୍ରତି ଗ୍ରାମ ଟଙ୍କାକୁ ବଦଳାନ୍ତୁ।",
+    "calculateTheStatisticsLatestPrice": "ପରିସଂଖ୍ୟାନ ହିସାବ କରନ୍ତୁ: ସଦ୍ୟତମ ଦାମ, ନିକଟ ପରିବର୍ତ୍ତନ, ସର୍ବାଧିକ ଓ ସର୍ବନିମ୍ନ, ଓ ରେଞ୍ଜରେ ଦାମ କେଉଁଠି। ଏହା ଦୁଇଥର ହୁଏ: ମୂଳ ଦାମ ଓ ରିଟେଲ ଚାର୍ଜ ସହ।",
+    "compareTodaySPriceWith": "ଆଜିର ଦାମକୁ ପ୍ରତି ପୂର୍ବ ସମୟ (ସପ୍ତାହ, ମାସ, ବର୍ଷ ଇତ୍ୟାଦି, ତଥ୍ୟ ଯେତେ ପଛକୁ ଅଛି) ର ହାରାହାରି ସହ ତୁଳନା କରନ୍ତୁ ଓ Best ରୁ Terrible ସରଳ ଲେବଲ୍ ଦିଅନ୍ତୁ।",
+    "onlyAfterAllOfThat": "ଏସବୁ ସରିବା ପରେ ହିଁ ଆପ୍ ଦେଖେ AI ମଡେଲ୍ ଅଛି କି ନାହିଁ। ଥିଲେ ତିଆରି ପରିସଂଖ୍ୟାନରୁ ପ୍ରତି ଭ୍ୟୁ ପାଇଁ ଗୋଟିଏ ଓଭରଭ୍ୟୁ ଲେଖେ। ଏହା ସଂଖ୍ୟା ହିସାବ ବା ତିଆରି କରେ ନାହିଁ। ମଡେଲ୍ ନଥିଲେ ବି ସବୁ ପରିସଂଖ୍ୟାନ ମିଳେ।",
+    "anAiOverviewInPlain": "ମଡେଲ୍ ଥିଲେ ସରଳ ଭାଷାରେ AI ଓଭରଭ୍ୟୁ।",
+    "aBuyingSignalWhetherToday": "କିଣିବା ସିଗନାଲ୍: ପ୍ରତି ପୂର୍ବ ସମୟ ତୁଳନାରେ ଆଜିର ଦାମ କିଣିବା ପାଇଁ Best, Good, Okay, Bad ବା Terrible।",
+    "chartsForPriceWhatMoved": "ଦାମ, କିଏ ବଦଳାଇଲା, ଡ୍ରଡାଉନ୍, ଅସ୍ଥିରତା, ସମୟ ପରିବର୍ତ୍ତନ, ଦୈନିକ ଗତି ଓ ଋତୁ ଧାରାର ଚାର୍ଟ, ସମୟ ରେଞ୍ଜ କଣ୍ଟ୍ରୋଲ୍ ସହ।",
+    "keyStatisticsAndDownloadableFiles": "ମୁଖ୍ୟ ପରିସଂଖ୍ୟାନ, ଓ ତଥ୍ୟ ଥିବା ଡାଉନଲୋଡ୍ ଫାଇଲ୍।",
+    "findTheSharpRisesAnd": "ବଛା ସମୟରେ ଟଙ୍କା ସୁନା ଦାମର ତୀବ୍ର ବୃଦ୍ଧି ଓ ହ୍ରାସ ଖୋଜନ୍ତୁ, ଓ ସେତେବେଳେ ଖବରରେ କଣ ଥିଲା ଦେଖନ୍ତୁ।",
+    "aHistoryPeriodOrYour": "ଇତିହାସ ସମୟ, ବା ନିଜର ଆରମ୍ଭ ଓ ଶେଷ ତାରିଖ। ସେହି ରେଞ୍ଜର ଦାମ ହିଁ ନିଆଯାଏ।",
+    "optionallySeparatePercentagesForSpikes": "ଚାହିଁଲେ ବୃଦ୍ଧି ଓ ହ୍ରାସ ପାଇଁ ଅଲଗା ପ୍ରତିଶତ। ଖାଲି ଥିଲେ ସର୍ଭର ଡିଫଲ୍ଟ।",
+    "whichTrendsToShowHighest": "କେଉଁ ଟ୍ରେଣ୍ଡ ଦେଖାଇବ (ସର୍ବାଧିକ % ଫରକ, ଶେଷ ବା ପ୍ରଥମ) ଓ ପ୍ରତିଟିର କେତେ, 1 ରୁ 25।",
+    "convertGoldPricesToRupees": "ସୁନା ଦାମକୁ ପ୍ରତି ଗ୍ରାମ ଟଙ୍କାରେ ବଦଳାଇ ଛୋଟ ରୋଲିଂ ହାରାହାରିରେ ସମତଳ କରନ୍ତୁ।",
+    "markTheDayEachRise": "ପ୍ରତି ବୃଦ୍ଧି ବା ହ୍ରାସ ଯେଉଁ ଦିନ ବୁଲିଲା ସେ ଦିନ ଚିହ୍ନଟ କରନ୍ତୁ। ଟ୍ରେଣ୍ଡ ଆରମ୍ଭରୁ ସେହି ଶିଖର ବା ତଳ ଯାଏ।",
+    "searchGoogleNewsForEach": "ପ୍ରତି ଟ୍ରେଣ୍ଡ ସମୟ ପାଇଁ Google News ଖୋଜି ପ୍ରତି ହେଡଲାଇନ୍‌କୁ ଛୋଟ ସ୍ଥାନୀୟ ମଡେଲ୍‌ରେ ସ୍କୋର ଦିଅନ୍ତୁ।",
+    "ifAnAiModelIs": "AI ମଡେଲ୍ ଥିଲେ ଟ୍ରେଣ୍ଡ ସମୟ ଓ ମୁଖ୍ୟ ହେଡଲାଇନ୍‌ରୁ ଗୋଟିଏ ଓଭରଭ୍ୟୁ ଲେଖନ୍ତୁ।",
+    "spikesAndFallsOnSeparate": "ବୃଦ୍ଧି ଓ ହ୍ରାସ ଅଲଗା ଟ୍ୟାବରେ, ତାରିଖ ବା % ଫରକରେ ସଜାଇହେବ।",
+    "upTo5HeadlinesFor": "ପ୍ରତିଟି ପାଇଁ 5 ଯାଏ ହେଡଲାଇନ୍, ତାରିଖ କ୍ରମରେ, ବିଶ୍ୱାସ, ପ୍ରକାଶକ ଓ ଲିଙ୍କ ସହ। ହେଡଲାଇନ୍ କଣ ଛପିଲା କହେ, ପ୍ରମାଣିତ କାରଣ ନୁହେଁ।",
+    "lookAtWhereGoldIn": "ଆଗାମୀ ସପ୍ତାହରେ ଟଙ୍କା ସୁନା, ଡଲାର ସୁନା ଓ ବିନିମୟ ହାର କେଉଁଆଡ଼େ ଯାଇପାରେ ଦେଖନ୍ତୁ, ଅନିଶ୍ଚିତତା ଦେଖାଉଥିବା ରେଞ୍ଜ ସହ। ଏହା ସମ୍ଭାବ୍ୟ ଦିଗ, ପ୍ରତିଶ୍ରୁତି ନୁହେଁ।",
+    "howFarAheadToLook": "କେତେ ସପ୍ତାହ ଆଗକୁ ଦେଖିବେ।",
+    "howDetailedTheForecastIs": "ପୂର୍ବାନୁମାନ କେତେ ବିସ୍ତୃତ: ଦୈନିକ ବା ସାପ୍ତାହିକ ପଏଣ୍ଟ।",
+    "theRetailChargeAndOptionally": "ରିଟେଲ ଚାର୍ଜ, ଚାହିଁଲେ ଓଭରଭ୍ୟୁ ପାଇଁ AI ମଡେଲ୍, ହେଡରରେ।",
+    "downloadTheFullPriceHistory": "ସୁନା ଓ ବିନିମୟ ହାରର ପୂରା ଦାମ ଇତିହାସ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।",
+    "trainAStatisticalModelOn": "ପ୍ରତି ସିରିଜ୍‌ର ନିକଟ ପରିବର୍ତ୍ତନ ଓ ଗତି ନେଇ ଏକ ପରିସାଂଖ୍ୟିକ ମଡେଲ୍ ଟ୍ରେନ୍ କରନ୍ତୁ।",
+    "projectEachSeriesForwardAnd": "ପ୍ରତି ସିରିଜ୍ ଆଗକୁ ବଢ଼ାଇ ଦୂରତା ଅନୁସାରେ 80% ରେଞ୍ଜ ଓସାରିଆ କରନ୍ତୁ। ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ସୁନା ଅନ୍ୟ ଦୁଇଟିରୁ ବାହାରେ।",
+    "testTheMethodOnPast": "ପଦ୍ଧତିକୁ ପୁରୁଣା ତଥ୍ୟରେ ପରୀକ୍ଷା କରନ୍ତୁ: ନଦେଖିଥିବା ସମୟର ବାରମ୍ବାର ପୂର୍ବାନୁମାନ କରି ଫରକ ଲେଖନ୍ତୁ।",
+    "onlyAfterTheForecastIs": "ପୂର୍ବାନୁମାନ ସରିବା ପରେ ହିଁ AI ମଡେଲ୍ ଅଛି କି ଦେଖନ୍ତୁ, ଥିଲେ ତିଆରି ସଂଖ୍ୟାର ସାରାଂଶ କରାନ୍ତୁ।",
+    "anAiOverviewOfThe": "ମଡେଲ୍ ଥିଲେ ପୂର୍ବାନୁମାନର AI ଓଭରଭ୍ୟୁ।",
+    "forecastCardsAndAChart": "ପୂର୍ବାନୁମାନ କାର୍ଡ ଓ ପ୍ରତି ଦାମ ପାଇଁ 80% ରେଞ୍ଜ ସହ ଚାର୍ଟ।",
+    "sideBySidePathsHow": "ପାଖାପାଖି ପଥ, ରେଞ୍ଜ କେମିତି ଓସାରିଆ ହୁଏ, ଓ ଶେଷ ଯାଏ ଏବଂ ପ୍ରତି ସମୟର ଆଶା ପରିବର୍ତ୍ତନ।",
+    "aTableOfEveryForecast": "ପ୍ରତି ପୂର୍ବାନୁମାନ ପଏଣ୍ଟର ଟେବୁଲ୍, ଓ ଡାଉନଲୋଡ୍ ଫାଇଲ୍।",
+    "comparePuttingAOneTime": "ପୁରୁଣା ତାରିଖରୁ ଆଜି ଯାଏ, ଥରେ ସୁନାରେ ଦିଆଯାଇଥିବା ଟଙ୍କାକୁ ସୁଧ ଥିବା ସେଭିଂ ଖାତାର ସମାନ ଟଙ୍କା ସହ ତୁଳନା କରନ୍ତୁ।",
+    "aStartDateInThe": "ଅତୀତର ଆରମ୍ଭ ତାରିଖ। ଖାଲି ଛାଡ଼ିଲେ ତଥ୍ୟ ଥିବା ସବୁଠୁ ପୁରୁଣା ତାରିଖ।",
+    "howManyGramsOfGold": "ଆପଣ କେତେ ଗ୍ରାମ ସୁନା କିଣନ୍ତି, ଚାହିଁଲେ ସଞ୍ଚୟ ଟଙ୍କା। ଖାଲି ଛାଡ଼ିଲେ ସୁନା ଖର୍ଚ୍ଚ ସମାନ।",
+    "theSavingsInterestRateAnd": "ସଞ୍ଚୟ ସୁଧ ହାର ଓ ସୁଧ କେବେ ଯୋଗ ହୁଏ, ହେଡରରେ ରିଟେଲ ଚାର୍ଜ ଓ ଚାହିଁଲେ AI ମଡେଲ୍।",
+    "buyTheGoldOnThe": "ଆରମ୍ଭ ତାରିଖ ବା ପର ଟ୍ରେଡିଂ ଦିନ ସୁନା କିଣନ୍ତୁ। ରିଟେଲ ଭ୍ୟୁରେ ଦାମରେ ରିଟେଲ ଚାର୍ଜ ଅଛି।",
+    "putTheSameMoneyInto": "ସମାନ ଟଙ୍କା ସଞ୍ଚୟରେ ରଖି ନିଜ ହାରରେ ଆଜି ଯାଏ ସୁଧ ଯୋଗ କରନ୍ତୁ।",
+    "valueTheGoldAtToday": "ସୁନାକୁ ଆଜିର ମୂଳ ଦାମରେ ମୂଲ୍ୟ ଧରନ୍ତୁ, କାରଣ ଫେରି କିଣୁଥିବା ଲୋକ ପ୍ରାୟ ସେତିକି ଦିଏ।",
+    "compareGrowthAndTryEvery": "ବୃଦ୍ଧି ତୁଳନା କରନ୍ତୁ, ଅନ୍ୟ ସବୁ ଆରମ୍ଭ ତାରିଖ ଚେଷ୍ଟା କରି ସମୟ କେତେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଦେଖନ୍ତୁ।",
+    "onlyAfterTheComparisonIs": "ତୁଳନା ସରିବା ପରେ ହିଁ AI ମଡେଲ୍ ଅଛି କି ଦେଖନ୍ତୁ, ଥିଲେ ତିଆରି ସଂଖ୍ୟାର ସାରାଂଶ କରାନ୍ତୁ।",
+    "anAiOverviewOfThe2": "ମଡେଲ୍ ଥିଲେ ତୁଳନାର AI ଓଭରଭ୍ୟୁ।",
+    "theValueOfEachSide": "ଆଜି ପ୍ରତି ପଟର ମୂଲ୍ୟ, ଲାଭ, ଓ ବାର୍ଷିକ ହାର।",
+    "chartsForValueOverTime": "ସମୟ ସହ ମୂଲ୍ୟ, ସୁନାର ଆଗୁଆ, ବର୍ଷକୁ ବର୍ଷ ପରିବର୍ତ୍ତନ ଓ ଶିଖରରୁ ହ୍ରାସର ଚାର୍ଟ।",
+    "statisticsSuchAsTheInterest": "ପରିସଂଖ୍ୟାନ ଯେମିତି ସୁନା ସମାନ ହେବାକୁ ସଞ୍ଚୟର ଦରକାରୀ ସୁଧ, ଟଙ୍କା ଦୁର୍ବଳତା ସୁନା ଲାଭ କେତେ ବଢ଼ାଇଲା, ଓ ରୋଲିଂ ରଖିବା ସମୟ।",
+    "compareInvestingTheSameAmount": "ପୁରୁଣା ତାରିଖରୁ ଆଜି ଯାଏ, ପ୍ରତି ମାସ ସୁନାରେ ସମାନ ଟଙ୍କା ଲଗାଇବାକୁ ମାସିକ ରିକରିଂ ଡିପୋଜିଟ୍ (RD) ସହ ତୁଳନା କରନ୍ତୁ।",
+    "theAmountInvestedEachMonth": "ପ୍ରତି ମାସ ଲଗାଇଥିବା ଟଙ୍କା, RD ସୁଧ ହାର ଓ କେତେ ଥର ଯୋଗ ହୁଏ।",
+    "whenEachMonthSGold": "ପ୍ରତି ମାସ ସୁନା କେବେ କିଣିବେ: 1 ରୁ 10 ତାରିଖର ସବୁଠୁ ଶସ୍ତା ଦିନ, ବା ପ୍ରଥମ ଟ୍ରେଡିଂ ଦିନ। ରିଟେଲ ଚାର୍ଜ ଓ ଚାହିଁଲେ AI ମଡେଲ୍ ହେଡରରେ।",
+    "eachMonthTheRdReceives": "ପ୍ରତି ମାସ RD 1 ତାରିଖରେ ଟଙ୍କା ପାଏ ଓ ଆଜି ଯାଏ ବଢ଼େ।",
+    "eachMonthTheSameAmount": "ପ୍ରତି ମାସ ସମାନ ଟଙ୍କା ଆପଣଙ୍କ ନିୟମର ଦିନ ସୁନା କିଣେ। ରିଟେଲ ଭ୍ୟୁରେ ଦାମରେ ରିଟେଲ ଚାର୍ଜ ଅଛି।",
+    "monthsWhoseBuyingWindowHas": "ଯେଉଁ ମାସର କିଣିବା ୱିଣ୍ଡୋ ସରିନାହିଁ ସେସବୁ ଦୁଇ ପଟୁ ବାଦ, କିସ୍ତି ସମାନ ରହିବା ପାଇଁ।",
+    "addUpAllTheGold": "କିଣିଥିବା ସବୁ ସୁନା ଯୋଗ କରି ଆଜିର ମୂଳ ଦାମରେ ମୂଲ୍ୟ ଧରି RD ବାଲାନ୍ସ ସହ ତୁଳନା କରନ୍ତୁ।",
+    "theValueOfEachSide2": "ଆଜି ପ୍ରତି ପଟର ମୂଲ୍ୟ ଓ ଜମା ଟଙ୍କାର ବାର୍ଷିକ ଆୟ।",
+    "chartsForValueOverTime2": "ସମୟ ସହ ମୂଲ୍ୟ, RD ଉପରେ ସୁନା ଆଗୁଆ, ଓ ବଜାର ତୁଳନାରେ ଆପଣଙ୍କ ପ୍ରତି ଗ୍ରାମ ହାରାହାରି ଖର୍ଚ୍ଚର ଚାର୍ଟ।",
+    "yearEndSnapshotsATable": "ବର୍ଷ ଶେଷ ଝଲକ, ପ୍ରତି କିସ୍ତିର ଟେବୁଲ୍, ଓ ଡାଉନଲୋଡ୍ ଫାଇଲ୍।"
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "ସବୁଠୁ ଶସ୍ତା ଦିନ, 1 ରୁ 10",
+    "firstTradingDay": "ପ୍ରଥମ କାରବାର ଦିନ"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ତ୍ରୈମାସିକ",
+    "simpleNoCompounding": "ସରଳ (ଚକ୍ରବୃଦ୍ଧି ନାହିଁ)"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI ଓଭରଭ୍ୟୁ ନାହିଁ (କେବଳ ପରିସଂଖ୍ୟାନ)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 ସପ୍ତାହ",
+    "2Weeks": "2 ସପ୍ତାହ",
+    "3Weeks": "3 ସପ୍ତାହ",
+    "2Months": "2 ମାସ",
+    "9Months": "9 ମାସ",
+    "allFetchedData": "ସମସ୍ତ ଆଣିଥିବା ତଥ୍ୟ"
+  },
+  "displayLabels": {
+    "24kGold": "24K ସୁନା",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} ପ୍ରତି ଗ୍ରାମରେ {0}",
+    "gram": "{0}, {1}/ଗ୍ରାମ",
+    "perGram": "ପ୍ରତି ଗ୍ରାମ",
+    "inUsdPerOunce": "{0} ପ୍ରତି ଆଉନ୍ସ USD ରେ",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "USD ପ୍ରତି ଆଉନ୍ସ",
+    "usdInrExchangeRate": "USD/INR ({0}) ବିନିମୟ ହାର",
+    "perUsDollar": "ପ୍ରତି US ଡଲାର"
+  },
+  "projectConfig": {
+    "goldTrends": "Gold Trends"
+  },
+  "trendConfig": {
+    "custom": "ନିଜ ପସନ୍ଦ",
+    "highestDifference": "ସର୍ବାଧିକ % ଫରକ",
+    "lastTrends": "ଶେଷ ଟ୍ରେଣ୍ଡ",
+    "firstTrends": "ପ୍ରଥମ ଟ୍ରେଣ୍ଡ",
+    "newestFirst": "ନୂଆ ପ୍ରଥମ",
+    "oldestFirst": "ପୁରୁଣା ପ୍ରଥମ",
+    "highest": "ସର୍ବାଧିକ %",
+    "lowest": "ସର୍ବନିମ୍ନ %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection କୁ ModelCatalogProvider ଭିତରେ ବ୍ୟବହାର କରିବା ଜରୁରୀ।"
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing କୁ RetailPricingProvider ଭିତରେ ବ୍ୟବହାର କରିବା ଜରୁରୀ।"
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 ରୁ ବଡ଼ ସଂଖ୍ୟା ଲେଖନ୍ତୁ, ବା ଖାଲି ଛାଡ଼ନ୍ତୁ।",
+    "pickAStartDateAn": "ଆରମ୍ଭ ତାରିଖ, ଶେଷ ତାରିଖ ବା ସମୟ ବାଛନ୍ତୁ।",
+    "theEndDateMustBe": "ଶେଷ ତାରିଖ ଆରମ୍ଭ ତାରିଖ ପରେ ହେବା ଦରକାର।",
+    "enterAWholeNumberFrom": "1 ରୁ {0} ଯାଏ ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ଲେଖନ୍ତୁ।"
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "ଅନୁରୋଧ ସମୟ",
+    "againstThePrevious": "{0} (ପୂର୍ବ {1} ତୁଳନାରେ)",
+    "notEnoughHistory": "ଇତିହାସ ଯଥେଷ୍ଟ ନୁହେଁ",
+    "unit": "ଏକକ",
+    "goldTicker": "ସୁନା ଟିକର",
+    "exchangeRateTicker": "ବିନିମୟ ହାର ଟିକର",
+    "interval": "ବ୍ୟବଧାନ",
+    "alignedObservations": "ମିଳାଯାଇଥିବା ଏଣ୍ଟ୍ରି"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "ପୂରା ସମୟ",
+    "aboutTheSameAs": "ପ୍ରାୟ ସମାନ",
+    "cheaperComparedTo": "{0}% ଶସ୍ତା ବନାମ",
+    "pricierComparedTo": "{0}% ମହଙ୍ଗା ବନାମ",
+    "comparedToTheFullPeriod": "ପୂରା ସମୟ ତୁଳନାରେ",
+    "comparedToThePrevious": "ପୂର୍ବ {0} ତୁଳନାରେ",
+    "todaySPriceIsFor": "{0}, ଆଜିର ଦାମ ସୁନା କିଣିବା ପାଇଁ {1}, କାରଣ ସୁନା ସେ ସମୟର ହାରାହାରି ଠାରୁ {2}।",
+    "enterANumberAbove0": "ପ୍ରତି ଘରେ 0 ରୁ ବଡ଼ ସଂଖ୍ୟା ଲେଖନ୍ତୁ।",
+    "goodCannotBeMoreThan": "Good, Best ରୁ ଅଧିକ ହେବ ନାହିଁ। Best ମଜଭୁତ ଲେବଲ୍।",
+    "badCannotBeMoreThan": "Bad, Terrible ରୁ ଅଧିକ ହେବ ନାହିଁ। Terrible ମଜଭୁତ ଲେବଲ୍।"
+  },
+  "priceChartLayout": {
+    "price": "ମୂଲ୍ୟ",
+    "dayAverage": "{0}-ଦିନ ହାରାହାରି",
+    "left": "ବାମ",
+    "right": "ଡାହାଣ"
+  },
+  "forecastRunDetails": {
+    "horizon": "ସମୟ ସୀମା",
+    "weeks": "{0} ସପ୍ତାହ",
+    "rangeLevel": "ରେଞ୍ଜ ସ୍ତର",
+    "trainingObservations": "ଟ୍ରେନିଂ ଏଣ୍ଟ୍ରି",
+    "alignedDailyObservations": "ମିଳାଯାଇଥିବା ଦୈନିକ ଏଣ୍ଟ୍ରି",
+    "historyUsed": "ଇତିହାସ ବ୍ୟବହୃତ",
+    "forecastMethod": "ପୂର୍ବାନୁମାନ ପଦ୍ଧତି"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 ରୁ ଅଧିକ ଓ {0} ଯାଏ ଗ୍ରାମ ଲେଖନ୍ତୁ।",
+    "enterAnAmountAbove0": "0 ରୁ ବଡ଼ ଟଙ୍କା ଲେଖନ୍ତୁ, ବା ସୁନା ସମାନ ପାଇଁ ଖାଲି ଛାଡ଼ନ୍ତୁ।"
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "କିଣିବା ତାରିଖ",
+    "comparedUpTo": "କେବେ ଯାଏ ତୁଳନା",
+    "savingsAmount": "ସଞ୍ଚୟ ଟଙ୍କା",
+    "matchedToTheGoldS": "ସୁନା ଖର୍ଚ୍ଚ ସମାନ",
+    "enteredByYou": "ଆପଣ ଲେଖିଥିବା",
+    "interest": "ସୁଧ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2} ରେ {4} ରେ କିଣିଥିବା {1} ର {0} g{3} {6} ରେ {5} ଥିଲା{7}: {8}, ବା ବାର୍ଷିକ {9}।",
+    "atTheRetailPrice": " ରିଟେଲ ଦାମରେ (+{0}%)",
+    "valuedAtTheOriginalPrice": ", ମୂଳ ଦାମରେ ମୂଲ୍ୟ",
+    "theRetailChargeAloneCosts": "କେବଳ ରିଟେଲ ଚାର୍ଜ ପ୍ରଥମ ଦିନ {0} ଖର୍ଚ୍ଚ କରାଏ, କାରଣ ସୁନାର ମୂଲ୍ୟ ମୂଳ ଦାମ, ଦିଆଯାଇଥିବା ଟଙ୍କା ନୁହେଁ।",
+    "inSavingsAtGrewTo": "{1} ରେ ସଞ୍ଚୟର {0} ବଢ଼ି {2} ହେଲା: {3}, ବା ବାର୍ଷିକ {4}।",
+    "comparedByPercentageGrowthBecause": " (ପ୍ରତିଶତ ବୃଦ୍ଧିରେ ତୁଳନା, କାରଣ ଆରମ୍ଭ ଟଙ୍କା ଅଲଗା)",
+    "goldAndSavingsEndedLevel": "ସୁନା ଓ ସଞ୍ଚୟ ସମାନ ରହିଲା{0}।",
+    "finishedAheadByPercentagePoints": "{0} {1} ପ୍ରତିଶତ ପଏଣ୍ଟ ଆଗରେ ରହିଲା{2}।",
+    "toMatchGoldTheSavings": "ସୁନା ସମାନ ହେବାକୁ ସଞ୍ଚୟକୁ ବାର୍ଷିକ ପ୍ରାୟ {0} ଦରକାର ଥିଲା।",
+    "measuredInGoldTheSavings": "ସୁନାରେ ମାପିଲେ ସଞ୍ଚୟ ଆଜି {0} g କିଣିବ, ଆରମ୍ଭରେ {1} g ({2})।",
+    "inUsDollarsGoldMoved": "US ଡଲାରରେ ସୁନା {0} ବଦଳିଲା ଓ ଟଙ୍କା ଡଲାର ତୁଳନାରେ {2}% {1}। ଦୁହେଁ ମିଶି {3} ଦାମକୁ {4} ଦେଲେ।",
+    "goldSGrowthWasAhead": "{0}% ଦିନରେ ସୁନାର ବୃଦ୍ଧି ସଞ୍ଚୟଠାରୁ ଆଗରେ ଥିଲା (ଶେଷରେ ଏହା ସଞ୍ଚୟ ବୃଦ୍ଧିର {1})।"
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "ମାସିକ ନିବେଶ",
+    "firstPayment": "ପ୍ରଥମ ଦେୟ",
+    "valuedOn": "ମୂଲ୍ୟ ଧରା ତାରିଖ",
+    "installments": "କିସ୍ତିଗୁଡ଼ିକ",
+    "rdInterest": "RD ସୁଧ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{1} ମାସ ({2} ରୁ {3}) ପ୍ରତି ମାସ {0} ରେ ପ୍ରତି ବିକଳ୍ପରେ {4} ଗଲା।",
+    "boughtGAtAnAverage": "{0} ହାରାହାରି {2} ପ୍ରତି ଗ୍ରାମରେ {1} g କିଣିଲା{3}। {5} ରେ {4} ପ୍ରତି ଗ୍ରାମରେ{6} ତାହା {7}: ମୋଟ {8}, ବାର୍ଷିକ {9}।",
+    "theOriginalPrice": " (ମୂଳ ଦାମ)",
+    "theRdAtGrewTo": "{0} ରେ RD {1} ହେଲା: ମୋଟ {2}, ବାର୍ଷିକ {3}।",
+    "goldAndTheRdEnded": "ସୁନା ଓ RD ସମାନ ରହିଲା।",
+    "finishedAheadByOfThe": "{0} {1} ରେ ଆଗରେ ରହିଲା (ଜମା ଟଙ୍କାର {2}%)।",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "ସୁନା ସମାନ ହେବାକୁ RD କୁ ବାର୍ଷିକ ପ୍ରାୟ {0} ଦରକାର ଥିଲା।",
+    "eachMonthSGoldBeat": "{0}% ମାସରେ ସେ ମାସର ସୁନା RD କିସ୍ତିଠାରୁ ଆଗରେ ଥିଲା। {1}% ଦିନରେ ସୁନା ପୋର୍ଟଫୋଲିଓ RD ଠାରୁ ଆଗରେ ଥିଲା।",
+    "buyingOnTheCheapestDay": "ପ୍ରତି ୱିଣ୍ଡୋର ଶସ୍ତା ଦିନ କିଣିଲେ ପ୍ରଥମ ଟ୍ରେଡିଂ ଦିନ ତୁଳନାରେ {0} ଅଧିକ ସୁନା ମିଳିଲା।",
+    "goldWasFurthestAheadOn": "ସୁନା ସବୁଠୁ ଆଗରେ {0} ରେ ଥିଲା ({1}) ଓ ସବୁଠୁ ପଛରେ {2} ରେ ({3})।"
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 ରୁ ବଡ଼ ମାସିକ ଟଙ୍କା ଲେଖନ୍ତୁ।"
+  },
+  "savingsFormatters": {
+    "years": "{0} ବର୍ଷ",
+    "simpleInterest": "{0}% ସାଧାରଣ ସୁଧ",
+    "compounded": "{0}% ଚକ୍ରବୃଦ୍ଧି {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "AI ମଡେଲ୍",
+    "writtenBy": "ଲେଖାଯାଇଛି {0}{1}{2}",
+    "turnedOff": "ବନ୍ଦ",
+    "couldNotBeWritten": "ଲେଖାଯାଇ ପାରିଲା ନାହିଁ"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "ପୂର୍ବ {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) ପ୍ରତି ଗ୍ରାମ"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} ରୁ {1} ଯାଏ ସଂଖ୍ୟା ଲେଖନ୍ତୁ।"
+  },
+  "distribution": {
+    "to": "{0}% ରୁ {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} ଯାଏ"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} ମଧ୍ୟରୁ {0} ବର୍ଷ ବଢ଼ିଲା"
+  },
+  "AnalysisView": {
+    "analysisFailed": "ବିଶ୍ଳେଷଣ ବିଫଳ"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "ପୂର୍ବାନୁମାନ ତିଆରି ହେଉଛି",
+    "trainingTheModelsOnThe": "ପୂରା ଦାମ ଇତିହାସରେ ମଡେଲ୍ ଟ୍ରେନ୍ ହେଉଛି, ତା'ପରେ ମଡେଲ୍ ଥିଲେ AI ଓଭରଭ୍ୟୁ ଲେଖାଯିବ। କିଛି ସେକେଣ୍ଡ ଲାଗିପାରେ, ବଡ଼ ମଡେଲ୍‌ରେ ଅଧିକ।",
+    "trainingTheModelsOnThe2": "ପୂରା ଦାମ ଇତିହାସରେ ମଡେଲ୍ ଟ୍ରେନ୍ ହେଉଛି। ସାଧାରଣତଃ କିଛି ସେକେଣ୍ଡ ଲାଗେ।",
+    "forecastFailed": "ପୂର୍ବାନୁମାନ ବିଫଳ"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "ମାସିକ ସୁନା ଓ RD ତୁଳନା"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "ସୁନା ଓ ସଞ୍ଚୟ ତୁଳନା"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ବିଫଳ",
+    "run": "ରନ୍",
+    "data": "ତଥ୍ୟ",
+    "headlineThreshold": "ହେଡଲାଇନ୍ ସୀମା"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} କୁ ସଂଖ୍ୟା ରୂପ ଦେଇହେବ ନାହିଁ।",
+    "isNotAList": "'{0}' ଏକ ତାଲିକା ନୁହେଁ।",
+    "theTemplateRefersToWhich": "ଟେମ୍ପଲେଟ୍ '{0}' ଉଲ୍ଲେଖ କରେ, ଯାହା ନାହିଁ।",
+    "unknownFormat": "ଅଜଣା ଫର୍ମାଟ୍ '{0}'।",
+    "aBuyingSignalNeedsAt": "କିଣିବା ସିଗନାଲ୍ ପାଇଁ ଅତି କମରେ ଗୋଟିଏ ଦାମ ଦରକାର।",
+    "returnedNoUsableObservations": "{0} ରୁ ବ୍ୟବହାର ଯୋଗ୍ୟ ତଥ୍ୟ ମିଳିଲା ନାହିଁ।",
+    "periodMustBeOneOf": "period ଏଥିରୁ ଗୋଟିଏ ହେବା ଦରକାର: {0}।",
+    "goldMarketDataCouldNot": "ସୁନା ବଜାର ତଥ୍ୟ ମିଳିପାରିଲା ନାହିଁ। {0}",
+    "usdInrExchangeRateData": "USD/INR ବିନିମୟ ହାର ତଥ୍ୟ ମିଳିପାରିଲା ନାହିଁ। {0}",
+    "goldAndUsdInrData": "ସୁନା ଓ USD/INR ତଥ୍ୟକୁ ପ୍ରତି ଗ୍ରାମ ଟଙ୍କାରେ ବଦଳାଇହେଲା ନାହିଁ। {0}",
+    "theInrPerGramStatistics": "ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ପରିସଂଖ୍ୟାନ ହିସାବ ହେଲା ନାହିଁ। {0}",
+    "theBuyingSignalCouldNot": "କିଣିବା ସିଗନାଲ୍ ହିସାବ ହେଲା ନାହିଁ। {0}",
+    "theAnalysisCouldNotBe": "ଭିତର ତ୍ରୁଟି ଯୋଗୁ ବିଶ୍ଳେଷଣ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ବିବରଣୀ ସର୍ଭର ଲଗ୍‌ରେ ଲେଖାଗଲା।",
+    "cannotAnalyzeAnEmptyInr": "ଖାଲି ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ତଥ୍ୟ ବିଶ୍ଳେଷଣ ହେବ ନାହିଁ।",
+    "onlyObservationsAreAvailableAt": "କେବଳ {0} {1} ତଥ୍ୟ ଅଛି; ଅତି କମରେ {2} ଦରକାର।",
+    "residualEstimationFailed": "ରେସିଡୁଆଲ୍ ଆକଳନ ବିଫଳ।",
+    "horizonWeeksMustBeBetween": "horizon_weeks 1 ଓ {0} ମଧ୍ୟରେ ହେବା ଦରକାର।",
+    "frequencyMustBeOneOf": "frequency ଏଥିରୁ ଗୋଟିଏ ହେବା ଦରକାର: {0}।",
+    "theModelProducedNonFinite": "ମଡେଲ୍ {0} ପାଇଁ ଅବୈଧ (ଅସୀମ) ମୂଲ୍ୟ ଦେଲା।",
+    "marketDataRetrievalFailed": "ବଜାର ତଥ୍ୟ ଆଣିବା ବିଫଳ: {0}",
+    "dataConversionFailed": "ତଥ୍ୟ ରୂପାନ୍ତର ବିଫଳ: {0}",
+    "theForecastCouldNotBe": "ଭିତର ତ୍ରୁଟି ଯୋଗୁ ପୂର୍ବାନୁମାନ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ବିବରଣୀ ସର୍ଭର ଲଗ୍‌ରେ ଲେଖାଗଲା।",
+    "notEnoughHistoryToBuild": "ଫିଚର ତିଆରି ପାଇଁ ଇତିହାସ ଯଥେଷ୍ଟ ନୁହେଁ।",
+    "goldGramsMustBeGreater": "gold_grams 0 ରୁ ବଡ଼ ଓ ସର୍ବାଧିକ {0} ହେବା ଦରକାର।",
+    "inrSavingsAmountMustBe": "inr_savings_amount 0 ରୁ ବଡ଼ ଓ ସର୍ବାଧିକ {0} ହେବା ଦରକାର।",
+    "annualInterestRatePctMust": "annual_interest_rate_pct 0 ଓ {0} ମଧ୍ୟରେ ହେବା ଦରକାର।",
+    "compoundingMustBeOneOf": "compounding ଏଥିରୁ ଗୋଟିଏ ହେବା ଦରକାର: {0}।",
+    "startDateIsAfterThe": "start_date {0} ସଦ୍ୟତମ ତଥ୍ୟ ({1}) ପରେ ଅଛି।",
+    "theCalculationProducedNonFinite": "ହିସାବରେ ଅବୈଧ (ଅସୀମ) ମୂଲ୍ୟ ଆସିଲା।",
+    "theStartDateIsToo": "ଆରମ୍ଭ ତାରିଖ ବହୁତ ନିକଟ: କିଣିବା ଓ ସଦ୍ୟତମ ତଥ୍ୟ ମଧ୍ୟରେ ଅତି କମରେ ଗୋଟିଏ ଟ୍ରେଡିଂ ଦିନ ଦରକାର।",
+    "theComparisonCouldNotBe": "ଭିତର ତ୍ରୁଟି ଯୋଗୁ ତୁଳନା ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ବିବରଣୀ ସର୍ଭର ଲଗ୍‌ରେ ଲେଖାଗଲା।",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr 0 ରୁ ବଡ଼ ଓ ସର୍ବାଧିକ {0} ହେବା ଦରକାର।",
+    "buyRuleMustBeOne": "buy_rule ଏଥିରୁ ଗୋଟିଏ ହେବା ଦରକାର: {0}।",
+    "theDailyTimelineDoesNot": "ଦୈନିକ ଟାଇମଲାଇନ୍ ଶେଷ ମୂଲ୍ୟରେ ସରୁନାହିଁ।",
+    "noMonthInTheChosen": "ବଛା ରେଞ୍ଜର କୌଣସି ମାସର କିଣିବା ୱିଣ୍ଡୋ (1 ରୁ {0} ତାରିଖ) ସରିନାହିଁ। ପୂର୍ବ ଆରମ୍ଭ ତାରିଖ ବାଛନ୍ତୁ।",
+    "containsNoObservations": "{0} ରେ କୌଣସି ତଥ୍ୟ ନାହିଁ।",
+    "observationsAreNotSortedChronologically": "{0} ତଥ୍ୟ ତାରିଖ କ୍ରମରେ ନାହିଁ।",
+    "containsDuplicateObservationDates": "{0} ରେ ତାରିଖ ଦୋହରାଯାଇଛି।",
+    "goldAndUsdInrHistories": "ସୁନା ଓ USD/INR ଇତିହାସରେ କୌଣସି ସମାନ ତାରିଖ ନାହିଁ।",
+    "cannotBuildMetadataForEmpty": "ଖାଲି ଡାଟାସେଟ୍‌ର ମେଟାଡାଟା ହେବ ନାହିଁ: {0}",
+    "inrOunceAndInrGram": "INR/ଆଉନ୍ସ ଓ INR/ଗ୍ରାମ ତଥ୍ୟର ତାରିଖ ଅଲଗା।",
+    "containsAnObservationWithAn": "{0} ରେ ଭୁଲ ତାରିଖର ଏଣ୍ଟ୍ରି ଅଛି।",
+    "containsAnObservationWithNo": "{0} ରେ {1} ରେ ବନ୍ଦ ଦାମ ବିନା ଏଣ୍ଟ୍ରି ଅଛି।",
+    "invalidGoldClosingPriceOn": "{0} ରେ ଭୁଲ ସୁନା ବନ୍ଦ ଦାମ: {1}",
+    "invalidUsdInrExchangeRate": "{0} ରେ ଭୁଲ USD/INR ହାର: {1}",
+    "noHistoricalDataReturnedFor": "ଟିକର {0} ର କୌଣସି ପୁରୁଣା ତଥ୍ୟ ମିଳିଲା ନାହିଁ।",
+    "historicalDataForDoesNot": "{0} ତଥ୍ୟରେ Close ଦାମ କଲମ ନାହିଁ।",
+    "noUsableClosingPriceObservations": "{0} ପାଇଁ ବ୍ୟବହାର ଯୋଗ୍ୟ ବନ୍ଦ ଦାମ ମିଳିଲା ନାହିଁ।",
+    "failedToRetrieveData": "{0} ତଥ୍ୟ ଆଣିବା ବିଫଳ: {1}",
+    "historicalDataForContainsMultiple": "{0} ତଥ୍ୟରେ ଏକାଧିକ ବନ୍ଦ ଦାମ କଲମ ଅଛି।",
+    "retailChargePctMustBe": "retail_charge_pct ସଂଖ୍ୟା ହେବା ଦରକାର।",
+    "retailChargePctMustBe2": "retail_charge_pct {0} ଓ {1} ମଧ୍ୟରେ ହେବା ଦରକାର।",
+    "theNewsFeedContainedA": "ନ୍ୟୁଜ୍ ଫିଡ୍‌ରେ ଡକ୍ୟୁମେଣ୍ଟ ଟାଇପ୍ ଘୋଷଣା ଥିଲା।",
+    "theNewsFeedWasLarger": "ନ୍ୟୁଜ୍ ଫିଡ୍ ଆଶାଠାରୁ ବଡ଼ ଥିଲା।",
+    "theNewsFeedWasNot": "ନ୍ୟୁଜ୍ ଫିଡ୍ ଠିକ୍ XML ନଥିଲା।",
+    "googleNewsCouldNotBe": "Google News ସହ ଯୋଗାଯୋଗ ହେଲା ନାହିଁ।",
+    "thereAreNoPricesBetween": "ଏହି ତାରିଖ ମଧ୍ୟରେ କୌଣସି ଦାମ ନାହିଁ।",
+    "chooseEitherAPeriodOr": "ସମୟ ବା ତାରିଖ ରେଞ୍ଜ, ଗୋଟିଏ ବାଛନ୍ତୁ।",
+    "theStartDateMustBe": "ଆରମ୍ଭ ତାରିଖ ଶେଷ ତାରିଖ ପୂର୍ବରୁ ହେବା ଦରକାର।",
+    "selectionMustBeOneOf": "selection ଏଥିରୁ ଗୋଟିଏ ହେବା ଦରକାର: {0}।",
+    "limitMustBeFrom1": "limit 1 ରୁ {0} ଯାଏ ହେବା ଦରକାର।",
+    "marketDataCouldNotBe": "ବଜାର ତଥ୍ୟ ମିଳିପାରିଲା ନାହିଁ। {0}",
+    "thePricesCouldNotBe": "ଦାମକୁ ପ୍ରତି ଗ୍ରାମ ଟଙ୍କାରେ ବଦଳାଇହେଲା ନାହିଁ। {0}",
+    "mustBeBetweenAnd": "{0} {1} ଓ {2} ମଧ୍ୟରେ ହେବା ଦରକାର।",
+    "theTrendAnalysisCouldNot": "ଭିତର ତ୍ରୁଟି ଯୋଗୁ ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ବିବରଣୀ ସର୍ଭର ଲଗ୍‌ରେ ଲେଖାଗଲା।",
+    "tooManyRequests": "ବହୁତ ଅଧିକ ଅନୁରୋଧ। ଗୋଟିଏ ମିନିଟ୍ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+    "serverIsBusy": "ସର୍ଭର ବ୍ୟସ୍ତ ଅଛି। ଟିକେ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  },
+  "language": {
+    "label": "ଭାଷା"
+  },
+  "disclaimer": {
+    "title": "ଦାବିତ୍ୟାଗ",
+    "lead": "ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ଏହା ପଢ଼ନ୍ତୁ। ଏହା ପ୍ରତି ସ୍କ୍ରିନ୍ ପାଇଁ ଲାଗୁ।",
+    "purpose": "ଏହି ଆପ୍ ସୁନା ଦାମର ଧାରା ବୁଝିବାରେ ସାହାଯ୍ୟ କରେ। ଏହା ଆର୍ଥିକ ପରାମର୍ଶ ନୁହେଁ।",
+    "accuracy": "ଦେଖାଯାଇଥିବା କୌଣସି ଦାମର ଆମେ ଗ୍ୟାରେଣ୍ଟି ଦେଉନାହୁଁ। ଏଗୁଡ଼ିକ ଆନ୍ତର୍ଜାତିକ ଗୋଲ୍ଡ ଫ୍ୟୁଚର୍ସ ଓ ବିନିମୟ ହାରରୁ ଆକଳନ, ତେଣୁ ଉଦ୍ଧୃତି ବା ପ୍ରମାଣ ଭାବେ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ।",
+    "original": "ମୂଳ ଦାମ: ଡଲାର ସୁନା ପ୍ରତି ଗ୍ରାମ ଟଙ୍କାରେ ବଦଳାଯାଇଛି, ରିଟେଲ ଚାର୍ଜ ବିନା।",
+    "retail": "ରିଟେଲ ଦାମ: ମୂଳ ଦାମରେ ଏକ ସ୍ଥିର ପ୍ରତିଶତ ଯାହା ଆପଣ ବଦଳାଇପାରିବେ। ପ୍ରକୃତ ଦୋକାନ ଦାମ ସ୍ଥିର ପ୍ରତିଶତରେ ଚାଲେ ନାହିଁ। ଆମ ପାଖରେ ଦୈନିକ ପ୍ରକୃତ ରିଟେଲ ଦାମ ନାହିଁ, ତେଣୁ ଏମିତି କରୁ।",
+    "views": "ରିଟେଲ ଭ୍ୟୁରେ କେବଳ ଟଙ୍କା ସୁନା ଦାମରେ ଚାର୍ଜ ଅଛି। ସଞ୍ଚୟ ତୁଳନାରେ ସୁନା ରିଟେଲ ଦାମରେ କିଣି ମୂଳ ଦାମରେ ମୂଲ୍ୟ ଧରାଯାଏ; ସେଭିଂ ଖାତା ବା RD ଉପରେ ପ୍ରଭାବ ନାହିଁ।",
+    "estimates": "କିଣିବା ସିଗନାଲ୍ କେବଳ ପୁରୁଣା ଦାମ ସହ ତୁଳନା, ପୂର୍ବାନୁମାନ ଏକ ସମ୍ଭାବ୍ୟ ରେଞ୍ଜ ଦେଖାଏ। କୌଣସିଟି ନିଶ୍ଚିତ ଭବିଷ୍ୟବାଣୀ ନୁହେଁ।",
+    "ai": "AI ଓଭରଭ୍ୟୁ କେବଳ ପରିସଂଖ୍ୟାନର ସାରାଂଶ ଦିଏ। ବଛା ମଡେଲ୍ ଅନୁସାରେ ସଠିକତା ବଦଳେ, ତେଣୁ ସଂଖ୍ୟା ସହ ମିଳାଇ ଦେଖନ୍ତୁ।",
+    "news": "ଖବର ହେଡଲାଇନ୍ ଭୁଲ ହୋଇପାରେ ଓ ଦାମ ଗତିର କାରଣ ପ୍ରମାଣ କରେ ନାହିଁ। ହେଡଲାଇନ୍ ଓ AI ଓଭରଭ୍ୟୁ ଅନୁବାଦ ହୁଏନାହିଁ।",
+    "privacy": "ଆମେ କୁକି ବ୍ୟବହାର କରୁନାହୁଁ ଓ କୌଣସି ଟ୍ରାକିଂ ତଥ୍ୟ ନେଉନାହୁଁ। ଆପଣ ଲେଖୁଥିବା ମୂଲ୍ୟ ଆପଣଙ୍କ IP ଠିକଣା ବିନା ସର୍ଭରରେ ଲଗ୍ ହୁଏ। ଡିସପ୍ଲେ ସେଟିଂ ଆପଣଙ୍କ ବ୍ରାଉଜରରେ ରହେ।",
+    "accept": "ମୁଁ ବୁଝିଲି"
+  },
+  "metrics": {
+    "m0": "ଜମା ଟଙ୍କା",
+    "m1": "RD ର ଦରକାରୀ ହାର",
+    "m2": "RD ତୁଳନାରେ ସୁନା ବୃଦ୍ଧି",
+    "m3": "ସୁନା RD ଠାରୁ ଆଗରେ ଥିବା ମାସ",
+    "m4": "ସୁନା ଆଗରେ ଥିବା ଦିନ",
+    "m5": "ସବୁଠୁ ଶସ୍ତା କିଣା",
+    "m6": "ସବୁଠୁ ମହଙ୍ଗା କିଣା",
+    "m7": "ସଦ୍ୟତମ ପ୍ରକୃତ",
+    "m8": "ସର୍ବୋଚ୍ଚ ପୂର୍ବାନୁମାନ ପଏଣ୍ଟ",
+    "m9": "ସର୍ବନିମ୍ନ ପୂର୍ବାନୁମାନ ପଏଣ୍ଟ",
+    "m10": "ପୂର୍ବାନୁମାନ ଲମ୍ବ",
+    "m11": "ଟ୍ରେନିଂ ତଥ୍ୟ",
+    "m12": "1 ସେସନ୍ ପରିବର୍ତ୍ତନ",
+    "m13": "7-ଦିନ ପରିବର୍ତ୍ତନ",
+    "m14": "30-ଦିନ ପରିବର୍ତ୍ତନ",
+    "m15": "ପୂର୍ବ ଦାମ",
+    "m16": "ପୂର୍ବ ସର୍ବୋଚ୍ଚରୁ ତଳେ",
+    "m17": "ପୂର୍ବ ସର୍ବନିମ୍ନରୁ ଉପରେ",
+    "m18": "ରେଞ୍ଜରେ ପରିବର୍ତ୍ତନ",
+    "m19": "ସବୁଠୁ ଗଭୀର ଡ୍ରଡାଉନ୍",
+    "m20": "ବଢ଼ିଥିବା ଦିନ",
+    "m21": "ସବୁଠୁ ଭଲ ଦିନ",
+    "m22": "ସବୁଠୁ ଖରାପ ଦିନ",
+    "m23": "ଦିଆଯାଇଥିବା ରିଟେଲ ଚାର୍ଜ",
+    "m24": "ସୁନା ଅସ୍ଥିରତା",
+    "m25": "ମିଳିଥିବା ସୁଧ",
+    "m26": "ସୁନାର ସର୍ବୋଚ୍ଚ ମୂଲ୍ୟ",
+    "m27": "ସୁନାର ସର୍ବନିମ୍ନ ମୂଲ୍ୟ",
+    "m28": "ଆଶା ପରିବର୍ତ୍ତନ",
+    "m29": "ରେଞ୍ଜ ଓସାର",
+    "m30": "ଶିଖରରୁ ତଳେ",
+    "m31": "ହାରାହାରି ପରିବର୍ତ୍ତନ",
+    "extra0": "ସୁନାର ସବୁଠୁ ବଡ଼ ଆଗୁଆ",
+    "extra1": "ସୁନାର ସବୁଠୁ ବଡ଼ କମି",
+    "extra2": "ଶସ୍ତା ଦିନର ଲାଭ",
+    "extra3": "RD ସୁଧ",
+    "extra4": "ସଞ୍ଚୟର ଦରକାରୀ ହାର",
+    "extra5": "ସୁନା ହିସାବରେ ସଞ୍ଚୟ",
+    "extra6": "ସୁନା's ସବୁଠୁ ଖରାପ ହ୍ରାସ",
+    "extra7": "ସଞ୍ଚୟ ତୁଳନାରେ ସୁନା ବୃଦ୍ଧି",
+    "extra8": "ସୁନା ବନାମ ସଞ୍ଚୟ"
+  },
+  "fallback": {
+    "error": "ଏହି ପଦକ୍ଷେପରେ କିଛି ଭୁଲ ହେଲା। ବିବରଣୀ ସର୍ଭର ଲଗ୍‌ରେ ଅଛି।",
+    "step": "ଗୋଟିଏ ପଦକ୍ଷେପରେ କାମ ଚାଲିଛି"
+  },
+  "theme": {
+    "label": "ଥିମ୍",
+    "light": "ଲାଇଟ୍",
+    "dark": "ଡାର୍କ"
+  },
+  "words": {
+    "w0": "ଆରମ୍ଭ",
+    "w1": "ପଦକ୍ଷେପ",
+    "w2": "ସଫଳ",
+    "w3": "ଫାଇଲ୍",
+    "w4": "ମଡେଲ୍",
+    "w5": "ସତର୍କ",
+    "w6": "ସୂଚନା",
+    "w7": "ତ୍ରୁଟି",
+    "w8": "MAX",
+    "w9": "ବଢ଼ିଲା",
+    "w10": "ବୃଦ୍ଧି",
+    "w11": "ହ୍ରାସ",
+    "w12": "ମାସ",
+    "w13": "ବର୍ଷ",
+    "w14": "ବର୍ଷ",
+    "w15": "ସପ୍ତାହ",
+    "w16": "ଦୈନିକ",
+    "w17": "ସାପ୍ତାହିକ",
+    "w18": "ମାସିକ",
+    "w19": "ଅର୍ଦ୍ଧବାର୍ଷିକ",
+    "w20": "ବାର୍ଷିକ",
+    "w21": "ସମସ୍ତ ଆଣିଥିବା ତଥ୍ୟ",
+    "w22": "24K ସୁନା",
+    "w23": "ପ୍ରତି ଗ୍ରାମ",
+    "w24": "{0}, ସମସ୍ତ ଆଣିଥିବା ତଥ୍ୟ",
+    "w25": "{0} ଟି ଫାଇଲ୍",
+    "w26": "{0} ଟି ଫାଇଲ୍",
+    "w27": "{0} ଧାଡ଼ି,",
+    "x0": "ଫାଇଲ୍",
+    "x1": "ଫାଇଲ୍",
+    "x3": "ସବୁଠୁ ପୁରୁଣା ଉପଲବ୍ଧ ତାରିଖ",
+    "x4": "ସଦ୍ୟତମ ଉପଲବ୍ଧ ତାରିଖ",
+    "x5": "ତ୍ରୈମାସିକ",
+    "x6": "ଅର୍ଦ୍ଧବାର୍ଷିକ",
+    "x7": "ବାର୍ଷିକ",
+    "x8": "ଦୁର୍ବଳ ହେଲା",
+    "x9": "ମଜଭୁତ ହେଲା",
+    "x10": "ଅଧିକ ଦୁର୍ବଳ",
+    "x11": "ଅଧିକ ମଜଭୁତ",
+    "x12": "ୱିଣ୍ଡୋରେ ସବୁଠୁ କମ୍",
+    "x13": "ୱିଣ୍ଡୋର ସର୍ବନିମ୍ନ ଦାମ",
+    "x14": "ପ୍ରଥମ କାରବାର ଦିନ",
+    "x15": "24K ସୁନା, {0} g",
+    "x16": "ଏଜେଣ୍ଟ କାମ କରିବା ସହ ଆହୁରି ଫାଇଲ୍ ଆସେ।",
+    "lowest_in_window": "ୱିଣ୍ଡୋରେ ସବୁଠୁ କମ୍",
+    "first_in_window": "ୱିଣ୍ଡୋରେ ପ୍ରଥମ"
+  },
+  "files": {
+    "gold_usd_per_ounce": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଆଉନ୍ସ (USD)",
+    "gold_usd_per_gram": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଗ୍ରାମ (USD)",
+    "usd_inr": "ତଥ୍ୟ ଫାଇଲ୍: USD/INR ହାର",
+    "gold_inr_per_ounce": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଆଉନ୍ସ (INR)",
+    "gold_inr_per_gram": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଗ୍ରାମ (INR)",
+    "gold_inr_per_ounce_retail": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଆଉନ୍ସ (INR, ରିଟେଲ)",
+    "gold_inr_per_gram_retail": "ତଥ୍ୟ ଫାଇଲ୍: ସୁନା ପ୍ରତି ଗ୍ରାମ (INR, ରିଟେଲ)",
+    "analysis": "ତଥ୍ୟ ଫାଇଲ୍: ବିଶ୍ଳେଷଣ ରିପୋର୍ଟ",
+    "trend_spikes": "ତଥ୍ୟ ଫାଇଲ୍: ବୃଦ୍ଧି",
+    "trend_falls": "ତଥ୍ୟ ଫାଇଲ୍: ହ୍ରାସ",
+    "trend_spike_articles": "ତଥ୍ୟ ଫାଇଲ୍: ବୃଦ୍ଧି ଖବର",
+    "trend_fall_articles": "ତଥ୍ୟ ଫାଇଲ୍: ହ୍ରାସ ଖବର",
+    "other": "ତଥ୍ୟ ଫାଇଲ୍: ଅନ୍ୟ"
+  },
+  "menu": {
+    "open": "ମେନୁ ଖୋଲନ୍ତୁ",
+    "title": "ସେଟିଂ",
+    "close": "ମେନୁ ବନ୍ଦ କରନ୍ତୁ"
+  },
+  "agentSteps": {
+    "s0": "{0} ପ୍ରସ୍ତୁତ ({1} ଧାଡ଼ି)",
+    "s1": "{0} ପ୍ରସ୍ତୁତ",
+    "s2": "ପରିସଂଖ୍ୟାନ ତିଆରି। AI ମଡେଲ୍ ଅଛି କି ଦେଖାଯାଉଛି।",
+    "s3": "'{0}' କୁ ଶେଷ ପରିସଂଖ୍ୟାନର ସାରାଂଶ ପାଇଁ କୁହାଯାଉଛି (ମୂଳ ଓ ରିଟେଲ ଭ୍ୟୁ ଏକ ଅନୁରୋଧରେ)।",
+    "s4": "'{0}' କୁ ଶେଷ ପରିସଂଖ୍ୟାନର ସାରାଂଶ ପାଇଁ କୁହାଯାଉଛି (ଗୋଟିଏ ଅନୁରୋଧ)।",
+    "s5": "'{0}' {1}s ରେ AI ଓଭରଭ୍ୟୁ ଲେଖିଲା।",
+    "s6": "AI ଓଭରଭ୍ୟୁ ବନ୍ଦ ଅଛି। ମଡେଲ୍ ଯାଞ୍ଚ କରାଯାଉନାହିଁ।",
+    "s7": "AI ଓଭରଭ୍ୟୁ ଛାଡ଼ି ଦିଆଗଲା। {0} ପରିସଂଖ୍ୟାନ ତଥାପି ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s8": "AI ଓଭରଭ୍ୟୁ ଲେଖାଯାଇପାରିଲା ନାହିଁ। {0} ପରିସଂଖ୍ୟାନ ତଥାପି ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s9": "AI ଓଭରଭ୍ୟୁ ଲେଖାଯାଇପାରିଲା ନାହିଁ। {0}",
+    "s10": "ଏକ ଅପ୍ରତ୍ୟାଶିତ ସମସ୍ୟା ହେଲା।",
+    "s11": "ଅପ୍ରତ୍ୟାଶିତ ସମସ୍ୟା ଯୋଗୁ AI ମଡେଲ୍ ସହ ଯୋଗାଯୋଗ ହେଲା ନାହିଁ।",
+    "s12": "Ollama ସହ ଯୋଗାଯୋଗ ହେଲା ନାହିଁ। ଏହା ଚାଲୁଛି କି ଦେଖନ୍ତୁ।",
+    "s13": "Ollama ରେ ମଡେଲ୍ '{0}' ନାହିଁ।",
+    "s14": "Ollama ମଡେଲ୍ '{0}' ର ଅନୁରୋଧ ନାକଚ କଲା (HTTP {1})।",
+    "s15": "ମଡେଲ୍ '{0}' ଉତ୍ତର ଦେବାରେ ବହୁତ ସମୟ ନେଲା।",
+    "s16": "ମଡେଲ୍ '{0}' ଅନୁରୋଧ ବିଫଳ।",
+    "s17": "ମଡେଲ୍ '{0}' ଉତ୍ତରରେ ବାର୍ତ୍ତା ନଥିଲା।",
+    "s18": "ମଡେଲ୍ '{0}' ବାର୍ତ୍ତାରେ ବ୍ୟବହାର ଯୋଗ୍ୟ ଲେଖା ନଥିଲା।",
+    "s19": "ମଡେଲ୍ '{0}' ଖାଲି ଉତ୍ତର ଦେଲା।",
+    "s20": "ମଡେଲ୍ '{0}' {1} ଭ୍ୟୁ ପାଇଁ ପଢ଼ାଯାଉଥିବା ଲେଖା ଦେଲା ନାହିଁ।",
+    "s21": "ମଡେଲ୍ '{0}' ଏକ ଉତ୍ତରରେ ସବୁ ଭାଗ ଦେଲା ନାହିଁ। ପ୍ରତି ଭ୍ୟୁ ଅଲଗା ମଗାଯାଉଛି।",
+    "s22": "ମଡେଲ୍ ନାମ ଠିକ୍ ନୁହେଁ। ମଡେଲ୍ ତାଲିକାର ନାମ ଲେଖନ୍ତୁ।",
+    "s23": "ମଡେଲ୍ '{0}' Ollama ରେ ଇନଷ୍ଟଲ୍ ନାହିଁ। ଇନଷ୍ଟଲ୍ କରନ୍ତୁ: ollama pull {1}",
+    "s24": "Ollama ମଡେଲ୍ '{0}' ର ବିବରଣୀ ଦେଇପାରିଲା ନାହିଁ (HTTP {1})।",
+    "s25": "ମଡେଲ୍ '{0}' ଲେଖା ତିଆରି କରିପାରେନାହିଁ, ତେଣୁ ଓଭରଭ୍ୟୁ ଲେଖିପାରିବ ନାହିଁ।",
+    "s26": "ସୁନା ଫ୍ୟୁଚର୍ସ ଇତିହାସ ଆଣାଯାଉଛି (ସମୟ={0})",
+    "s27": "ସୁନା ଇତିହାସ ମିଳିଲା: {0} ଏଣ୍ଟ୍ରି, ସଦ୍ୟତମ ତାରିଖ={1}",
+    "s28": "USD/INR ହାର ଇତିହାସ ଆଣାଯାଉଛି (ସମୟ={0})",
+    "s29": "USD/INR ଇତିହାସ ମିଳିଲା: {0} ଏଣ୍ଟ୍ରି, ସଦ୍ୟତମ ତାରିଖ={1}",
+    "s30": "ସୁନା ଓ USD/INR ତଥ୍ୟ ବଦଳାଇ ମିଳାଯାଉଛି",
+    "s31": "ସୁନା ଓ USD/INR ତଥ୍ୟ ମିଳାଗଲା: {0} ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ଏଣ୍ଟ୍ରି",
+    "s32": "ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ତଥ୍ୟରୁ ପରିସଂଖ୍ୟାନ ହିସାବ ହେଉଛି",
+    "s33": "ଆଜିର ଦାମକୁ ପୂର୍ବ ସମୟର ହାରାହାରି ସହ ତୁଳନା",
+    "s34": "{0} ସମୟ ପାଇଁ କିଣିବା ସିଗନାଲ୍ ହିସାବ ହେଲା",
+    "s35": "{0} ସମୟ ପାଇଁ କିଣିବା ସିଗନାଲ୍ ହିସାବ ହେଲା; ପୂର୍ବ {1} ରେ ଏହା {2}",
+    "s36": "ମୂଳ ଓ ରିଟେଲ (+{0}%) ଭ୍ୟୁର ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ପରିସଂଖ୍ୟାନ ହିସାବ ହେଲା",
+    "s37": "ଦାମ ବିଶ୍ଳେଷଣ ଆରମ୍ଭ (ସମୟ={0}, ରିଟେଲ ଚାର୍ଜ +{1}%)",
+    "s38": "ବିଶ୍ଳେଷଣ ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s39": "ସୁନା ଓ USD/INR ର ସର୍ବାଧିକ ଦାମ ଇତିହାସ ଆଣାଯାଉଛି",
+    "s40": "ଦାମ ଇତିହାସ ମିଳିଲା: {0} ସୁନା ଓ {1} USD/INR ଏଣ୍ଟ୍ରି",
+    "s41": "{0} ଦୈନିକ ଏଣ୍ଟ୍ରି ମିଳାଗଲା",
+    "s42": "{0} ଟ୍ରେନିଂ ତଥ୍ୟ ତିଆରି ହେଉଛି",
+    "s43": "ଟ୍ରେନିଂ ତଥ୍ୟ ପ୍ରସ୍ତୁତ: {0} {1} ଏଣ୍ଟ୍ରି",
+    "s44": "{1} ଏଣ୍ଟ୍ରିରେ {0} ପୂର୍ବାନୁମାନ ମଡେଲ୍ ଟ୍ରେନ୍ ହେଉଛି",
+    "s45": "{0} {1} ପଦକ୍ଷେପର ପୂର୍ବାନୁମାନ ହିସାବ ହେଲା",
+    "s46": "ପଦ୍ଧତିକୁ ପୁରୁଣା ତଥ୍ୟରେ ପରୀକ୍ଷା (ବ୍ୟାକଟେଷ୍ଟ)",
+    "s47": "ବ୍ୟାକଟେଷ୍ଟ ସମ୍ପୂର୍ଣ୍ଣ",
+    "s48": "ଏହି ବ୍ୟବଧାନରେ ବ୍ୟାକଟେଷ୍ଟ ପାଇଁ ଇତିହାସ ଯଥେଷ୍ଟ ନୁହେଁ",
+    "s49": "ବ୍ୟାକଟେଷ୍ଟ ବିଫଳ। ପୂର୍ବାନୁମାନ ତା ବିନା ଦେଖାଯାଉଛି।",
+    "s50": "ସବୁ ପରିସଂଖ୍ୟାନ ତିଆରି",
+    "s51": "ପୂର୍ବାନୁମାନ ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s52": "ପୂର୍ବାନୁମାନ ଆରମ୍ଭ ({0} ସପ୍ତାହ, {1} ପଦକ୍ଷେପ, ରିଟେଲ ଚାର୍ଜ +{2}%)",
+    "s53": "ସୁନା ଓ USD/INR ର ସର୍ବାଧିକ ଦାମ ଇତିହାସ ଲୋଡ୍ ହେଉଛି",
+    "s54": "ଦାମ ଇତିହାସ ପ୍ରସ୍ତୁତ: {1} ରୁ {2} ଯାଏ {0} ଦୈନିକ ଏଣ୍ଟ୍ରି",
+    "s55": "ଦାମ ଇତିହାସ ପ୍ରସ୍ତୁତ: {1} ରୁ {2} ଯାଏ {0} ଦୈନିକ ଏଣ୍ଟ୍ରି (ସେଭ୍ କପି, ସତେଜ ବିଫଳ)",
+    "s56": "{0} ରୁ ସୁନା ଓ ସଞ୍ଚୟ ଖାତାର ଦିନକୁ ଦିନ ମୂଲ୍ୟ ଧରାଯାଉଛି (ମୂଳ ଓ ରିଟେଲ ଭ୍ୟୁ)",
+    "s57": "{0} ବର୍ଷର ତୁଳନା ହିସାବ ହେଲା",
+    "s58": "ସଞ୍ଚୟ ତୁଳନା ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s59": "ସଞ୍ଚୟ ତୁଳନା ଆରମ୍ଭ (ଆରମ୍ଭ {0}, ରିଟେଲ ଚାର୍ଜ +{1}%)",
+    "s60": "ମାସିକ କିଣିବା ଦିନ ବଛାଯାଉଛି ({0})",
+    "s61": "{0} ମାସିକ କିସ୍ତି ସ୍ଥିର",
+    "s62": "{0} ମାସିକ କିସ୍ତି ସ୍ଥିର, {1} ମାସ ବାଦ",
+    "s63": "ସୁନା ଓ ରିକରିଂ ଡିପୋଜିଟ୍‌ର ମୂଲ୍ୟ ଧରାଯାଉଛି (ମୂଳ ଓ ରିଟେଲ ଭ୍ୟୁ)",
+    "s64": "ତୁଳନା ହିସାବ ହେଲା",
+    "s65": "ମାସିକ ସଞ୍ଚୟ ତୁଳନା ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s66": "ମାସିକ ସଞ୍ଚୟ ତୁଳନା ଆରମ୍ଭ (ଆରମ୍ଭ {0}, ରିଟେଲ ଚାର୍ଜ +{1}%)",
+    "s67": "ସୁନା ଓ USD/INR ଇତିହାସ ଆଣାଯାଉଛି ({0})",
+    "s68": "{0} ପ୍ରତି ଗ୍ରାମ ଟଙ୍କା ଏଣ୍ଟ୍ରି ପ୍ରସ୍ତୁତ",
+    "s69": "ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ଆରମ୍ଭ ({0}, ବୃଦ୍ଧି {1}%, ହ୍ରାସ {2}%)",
+    "s70": "{0} ବୃଦ୍ଧି ଓ {1} ହ୍ରାସ ମିଳିଲା; {2} ବ୍ୟବହାର ହେଉଛି",
+    "s71": "ଟ୍ରେଣ୍ଡ ବିଶ୍ଳେଷଣ ସମ୍ପୂର୍ଣ୍ଣ।",
+    "s72": "{0} ଟ୍ରେଣ୍ଡ ସମୟ ପାଇଁ ଖବର ଖୋଜି ହେଡଲାଇନ୍ ସ୍କୋର କରାଯାଉଛି",
+    "s73": "{0} ଟ୍ରେଣ୍ଡ ସମୟର ଖବର ମିଳିପାରିଲା ନାହିଁ",
+    "s74": "{0} ରୁ {1}",
+    "s75": "ସମୟ={0}",
+    "s76": "ସବୁଠୁ ପୁରୁଣା",
+    "s77": "ସଦ୍ୟତମ",
+    "s78": "ଆଡମିନ୍ AI ଓଭରଭ୍ୟୁ ବନ୍ଦ କରିଛନ୍ତି।"
+  }
+}

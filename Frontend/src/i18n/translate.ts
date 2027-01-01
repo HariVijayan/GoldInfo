@@ -1,8 +1,8 @@
 /**
  * In-browser translation. Nothing here talks to the server.
  *
- * tr / trx   look up a fixed piece of screen text by its key in english.json,
- *            tamil.json or hindi.json.
+ * tr / trx   look up a fixed piece of screen text by its key in the
+ *            selected language's .json file.
  * tv         translates text built elsewhere (config lists, sentences with
  *            numbers, the server's progress and error messages) by matching it
  *            against the English templates. Anything unknown stays as it is.
@@ -13,13 +13,35 @@ import { createElement, Fragment, useSyncExternalStore, type ReactNode } from "r
 import english from "./english.json";
 import hindi from "./hindi.json";
 import tamil from "./tamil.json";
+import assamese from "./assamese.json";
+import bengali from "./bengali.json";
+import gujarati from "./gujarati.json";
+import kannada from "./kannada.json";
+import malayalam from "./malayalam.json";
+import manipuri from "./manipuri.json";
+import marathi from "./marathi.json";
+import odia from "./odia.json";
+import punjabi from "./punjabi.json";
+import telugu from "./telugu.json";
+import urdu from "./urdu.json";
 
-export type Language = "english" | "tamil" | "hindi";
+export type Language = "english" | "tamil" | "hindi" | "assamese" | "bengali" | "gujarati" | "kannada" | "malayalam" | "manipuri" | "marathi" | "odia" | "punjabi" | "telugu" | "urdu";
 
 export const LANGUAGE_OPTIONS: { value: Language; label: string; htmlLang: string; locale: string }[] = [
   { value: "english", label: "English", htmlLang: "en", locale: "en-IN" },
   { value: "tamil", label: "தமிழ்", htmlLang: "ta", locale: "ta-IN-u-nu-latn" },
+  { value: "assamese", label: "অসমীয়া", htmlLang: "as", locale: "as-IN-u-nu-latn" },
+  { value: "bengali", label: "বাংলা", htmlLang: "bn", locale: "bn-IN-u-nu-latn" },
+  { value: "gujarati", label: "ગુજરાતી", htmlLang: "gu", locale: "gu-IN-u-nu-latn" },
   { value: "hindi", label: "हिन्दी", htmlLang: "hi", locale: "hi-IN-u-nu-latn" },
+  { value: "kannada", label: "ಕನ್ನಡ", htmlLang: "kn", locale: "kn-IN-u-nu-latn" },
+  { value: "malayalam", label: "മലയാളം", htmlLang: "ml", locale: "ml-IN-u-nu-latn" },
+  { value: "manipuri", label: "ꯃꯤꯇꯩꯂꯣꯟ", htmlLang: "mni", locale: "mni-IN-u-nu-latn" },
+  { value: "marathi", label: "मराठी", htmlLang: "mr", locale: "mr-IN-u-nu-latn" },
+  { value: "odia", label: "ଓଡ଼ିଆ", htmlLang: "or", locale: "or-IN-u-nu-latn" },
+  { value: "punjabi", label: "ਪੰਜਾਬੀ", htmlLang: "pa", locale: "pa-IN-u-nu-latn" },
+  { value: "telugu", label: "తెలుగు", htmlLang: "te", locale: "te-IN-u-nu-latn" },
+  { value: "urdu", label: "اردو", htmlLang: "ur", locale: "ur-IN-u-nu-latn" },
 ];
 
 const STORAGE_KEY = "goldTrends.language";
@@ -38,6 +60,17 @@ const TABLES: Record<Language, Map<string, string>> = {
   english: flatten(english as Tree),
   tamil: flatten(tamil as Tree),
   hindi: flatten(hindi as Tree),
+  assamese: flatten(assamese as Tree),
+  bengali: flatten(bengali as Tree),
+  gujarati: flatten(gujarati as Tree),
+  kannada: flatten(kannada as Tree),
+  malayalam: flatten(malayalam as Tree),
+  manipuri: flatten(manipuri as Tree),
+  marathi: flatten(marathi as Tree),
+  odia: flatten(odia as Tree),
+  punjabi: flatten(punjabi as Tree),
+  telugu: flatten(telugu as Tree),
+  urdu: flatten(urdu as Tree),
 };
 
 const PLACEHOLDER = /\{(\d+)\}/;

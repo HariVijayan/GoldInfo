@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "ಬೆಲೆ ವಿಶ್ಲೇಷಣೆ",
+    "trendAnalysis": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ",
+    "savingsLumpsum": "ಉಳಿತಾಯ (ಒಂದೇ ಮೊತ್ತ)",
+    "savingsMonthly": "ಉಳಿತಾಯ (ಮಾಸಿಕ)",
+    "forecast": "ಮುನ್ಸೂಚನೆ"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ವಿಶ್ಲೇಷಣೆ ಇರಲಿಲ್ಲ.",
+    "theAnalysis": "ವಿಶ್ಲೇಷಣೆ"
+  },
+  "common": {
+    "theServerResponseWasNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆ ಸರಿಯಾದ ರೂಪದಲ್ಲಿರಲಿಲ್ಲ.",
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಹೋಲಿಕೆ ಇರಲಿಲ್ಲ.",
+    "theComparison": "ಹೋಲಿಕೆ",
+    "historyPeriod": "ಇತಿಹಾಸ ಅವಧಿ",
+    "analyzing": "ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ…",
+    "okay": "ಸರಿ",
+    "buyingSignal": "ಖರೀದಿ ಸಿಗ್ನಲ್",
+    "show": "ತೋರಿಸಿ",
+    "rose": "ಏರಿತು",
+    "fell": "ಇಳಿಯಿತು",
+    "weekly": "ವಾರಕ್ಕೊಮ್ಮೆ",
+    "monthly": "ತಿಂಗಳಿಗೊಮ್ಮೆ",
+    "yearly": "ವಾರ್ಷಿಕ",
+    "original": "ಮೂಲ",
+    "retail": "ರಿಟೇಲ್",
+    "aiOverview": "AI ಸಾರಾಂಶ",
+    "notAvailable": "ಲಭ್ಯವಿಲ್ಲ",
+    "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "detail": "ವಿವರ",
+    "daily": "ದೈನಂದಿನ",
+    "usdInr": "USD/INR ({0})",
+    "best": "ಬೆಸ್ಟ್",
+    "startDate": "ಪ್ರಾರಂಭದ ದಿನಾಂಕ",
+    "emptyUsesTheOldestDate": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಹಳೆಯ ದಿನಾಂಕ, {0}.",
+    "emptyUsesTheOldestDate2": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಡೇಟಾ ಇರುವ ಹಳೆಯ ದಿನಾಂಕ.",
+    "oneFlatRateForThe": "ಪೂರ್ತಿ ಅವಧಿಗೆ ಒಂದೇ ದರ.",
+    "comparing": "ಹೋಲಿಸಲಾಗುತ್ತಿದೆ…",
+    "valueOverTime": "ಕಾಲಕ್ರಮೇಣ ಮೌಲ್ಯ",
+    "tooFewObservationsToDraw": "ಚಾರ್ಟ್ ಬಿಡಿಸಲು ಡೇಟಾ ಸಾಕಾಗುತ್ತಿಲ್ಲ.",
+    "inrSavings": "ರೂಪಾಯಿ ಉಳಿತಾಯ",
+    "aYear": "(ವರ್ಷಕ್ಕೆ {0})",
+    "result": "ಫಲಿತಾಂಶ",
+    "retail2": " (ರಿಟೇಲ್, +{0}%)",
+    "keyStatistics": "ಮುಖ್ಯ ಅಂಕಿಅಂಶಗಳು",
+    "days": "{0} ದಿನಗಳು",
+    "aYearToMatchGold": "ಚಿನ್ನಕ್ಕೆ ಸರಿಸಮಾನವಾಗಲು, ವರ್ಷಕ್ಕೆ",
+    "year": "ವರ್ಷ",
+    "ahead": "ಮುಂದಿದೆ",
+    "gold": "ಚಿನ್ನ",
+    "savings": "ಉಳಿತಾಯ",
+    "goldBoughtOn": "ಚಿನ್ನ ಖರೀದಿಸಿದ ದಿನ",
+    "paidIn": "ಪಾವತಿಸಿದ ಮೊತ್ತ",
+    "1Month": "1 ತಿಂಗಳು",
+    "3Months": "3 ತಿಂಗಳು",
+    "6Months": "6 ತಿಂಗಳು",
+    "1Year": "1 ವರ್ಷ",
+    "2Years": "2 ವರ್ಷಗಳು",
+    "5Years": "5 ವರ್ಷಗಳು",
+    "10Years": "10 ವರ್ಷಗಳು",
+    "good": "ಚೆನ್ನಾಗಿದೆ",
+    "bad": "ಕೆಟ್ಟದು",
+    "terrible": "ತುಂಬಾ ಕೆಟ್ಟದು",
+    "3Years": "3 ವರ್ಷಗಳು",
+    "runId": "ರನ್ ID",
+    "retailCharge": "ರಿಟೇಲ್ ಶುಲ್ಕ",
+    "generatedAt": "ರಚಿಸಿದ ಸಮಯ",
+    "chooseAValidDate": "ಸರಿಯಾದ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "dataBeginsOn": "ಡೇಟಾ {0} ರಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+    "chooseADateBefore": "{0} ಕ್ಕಿಂತ ಮುಂಚಿನ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "enterARateFrom0": "0 ರಿಂದ {0} ರವರೆಗೆ ದರವನ್ನು ನಮೂದಿಸಿ.",
+    "askedFor": "{0} (ಕೇಳಿದ್ದು {1})",
+    "holdingPeriod": "ಹಿಡಿದಿಟ್ಟುಕೊಂಡ ಅವಧಿ",
+    "marketDataFetched": "ಮಾರುಕಟ್ಟೆ ಡೇಟಾ ತೆಗೆದುಕೊಂಡ ಸಮಯ",
+    "savedCopy": "{0} (ಉಳಿಸಿದ ಪ್ರತಿ)",
+    "jan": "ಜನ",
+    "feb": "ಫೆಬ್ರ",
+    "mar": "ಮಾರ್ಚ್",
+    "apr": "ಏಪ್ರಿ",
+    "may": "ಮೇ",
+    "jun": "ಜೂನ್",
+    "jul": "ಜುಲೈ",
+    "aug": "ಆಗ",
+    "sep": "ಸೆಪ್ಟೆಂ",
+    "oct": "ಅಕ್ಟೋ",
+    "nov": "ನವೆಂ",
+    "dec": "ಡಿಸೆಂ",
+    "theFirstRunDownloadsThe": "ಮೊದಲ ಬಾರಿ ರನ್ ಮಾಡಿದಾಗ ಪೂರ್ತಿ ಬೆಲೆ ಇತಿಹಾಸ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ, ಇದಕ್ಕೆ ಕೆಲವು ಸೆಕೆಂಡುಗಳು ಬೇಕಾಗಬಹುದು. ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ ಆಮೇಲೆ AI ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತದೆ.",
+    "theFirstRunDownloadsThe2": "ಮೊದಲ ಬಾರಿ ರನ್ ಮಾಡಿದಾಗ ಪೂರ್ತಿ ಬೆಲೆ ಇತಿಹಾಸ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ. ನಂತರದ ರನ್‌ಗಳು ಅದನ್ನೇ ಬಳಸುತ್ತವೆ.",
+    "comparisonFailed": "ಹೋಲಿಕೆ ವಿಫಲವಾಗಿದೆ"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "ಅನಿರೀಕ್ಷಿತ ದೋಷ ಉಂಟಾಗಿದೆ."
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಮುನ್ಸೂಚನೆ ಇರಲಿಲ್ಲ.",
+    "theForecast": "ಮುನ್ಸೂಚನೆ"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} ಸರ್ವರ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬ್ಯಾಕೆಂಡ್ ರನ್ ಆಗುತ್ತಿದೆಯೇ ಮತ್ತು ಅದರ ವಿಳಾಸ ಸರಿಯಾಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
+    "theServerReturnedAnError": "ಸರ್ವರ್ ದೋಷವನ್ನು ಕಳುಹಿಸಿದೆ (HTTP {0}).",
+    "theServerTookTooLong": "ಸರ್ವರ್ ಉತ್ತರಿಸಲು ತುಂಬಾ ಸಮಯ ತೆಗೆದುಕೊಂಡಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "theServerSentAResponse": "ಆ್ಯಪ್ ಓದಲು ಸಾಧ್ಯವಾಗದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸರ್ವರ್ ಕಳುಹಿಸಿದೆ.",
+    "theServerReportedAFailure": "ಸರ್ವರ್ ವಿಫಲವಾಗಿದೆ ಎಂದು ತಿಳಿಸಿದೆ.",
+    "theServerDidNotReturn": "ಸರ್ವರ್ ಲೈವ್ ಸ್ಟ್ರೀಮ್ ಕಳುಹಿಸಲಿಲ್ಲ."
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಲಭ್ಯವಿರುವ ದಿನಾಂಕ ಶ್ರೇಣಿ ಇರಲಿಲ್ಲ."
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಮಾಡೆಲ್ ಪಟ್ಟಿ ಇರಲಿಲ್ಲ."
+  },
+  "runStream": {
+    "failed": "{0} ವಿಫಲವಾಗಿದೆ.",
+    "theServerSentAnUnreadable": "ಸರ್ವರ್ ಓದಲು ಸಾಧ್ಯವಾಗದ ಫಲಿತಾಂಶವನ್ನು ಕಳುಹಿಸಿದೆ.",
+    "endedBeforeAResultWas": "ಫಲಿತಾಂಶ ಬರುವ ಮೊದಲೇ {0} ನಿಂತುಹೋಯಿತು. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "ಸರ್ವರ್ ಓದಲು ಸಾಧ್ಯವಾಗದ \"{0}\" ಈವೆಂಟ್ ಕಳುಹಿಸಿದೆ.",
+    "theServerSentMoreData": "ಆ್ಯಪ್ ಸ್ವೀಕರಿಸುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಡೇಟಾವನ್ನು ಸರ್ವರ್ ಕಳುಹಿಸಿದೆ."
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ಇರಲಿಲ್ಲ.",
+    "theTrendAnalysis": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ"
+  },
+  "App": {
+    "loading": "{0} ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+    "oneMoment": "ಒಂದು ಕ್ಷಣ."
+  },
+  "AnalysisControls": {
+    "analysisSettings": "ವಿಶ್ಲೇಷಣೆ ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "analyze": "ವಿಶ್ಲೇಷಿಸಿ"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} ರಿಂದ {2} ರವರೆಗೆ {0} ದಾಖಲೆಗಳು.",
+    "noPriceHistoryInThis": "ಈ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಬೆಲೆ ಇತಿಹಾಸವಿಲ್ಲ.",
+    "charts": "ಚಾರ್ಟ್‌ಗಳು",
+    "theServerResponseDidNot": "ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯೆಯಲ್ಲಿ ಬೆಲೆ ಇತಿಹಾಸ ಇಲ್ಲದ ಕಾರಣ ಚಾರ್ಟ್‌ಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+    "thisRangeHoldsFewerThan": "ಈ ಶ್ರೇಣಿಯಲ್ಲಿ ಎರಡಕ್ಕಿಂತ ಕಡಿಮೆ ದಾಖಲೆಗಳಿವೆ. ದೊಡ್ಡ ಶ್ರೇಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "AnalysisHero": {
+    "latestPrice": "ಇತ್ತೀಚಿನ ಬೆಲೆ",
+    "latestPriceIn": "{1} ನಲ್ಲಿ ಇತ್ತೀಚಿನ {0} ಬೆಲೆ, {2}",
+    "selectedDataCoversToAcross": "{0} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ. {1} ರಿಂದ {2} ರವರೆಗೆ {3} ದಾಖಲೆಗಳು.",
+    "tradingAtOfTheWay": "ಈ ಅವಧಿಯ ಶ್ರೇಣಿಯಲ್ಲಿ ಬೆಲೆ {0} ಎತ್ತರದಲ್ಲಿದೆ.",
+    "positionWithinHistoricalRange": "ಐತಿಹಾಸಿಕ ಶ್ರೇಣಿಯಲ್ಲಿ ಸ್ಥಾನ",
+    "low": "ಕಡಿಮೆ",
+    "high": "ಹೆಚ್ಚು"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} ಮಧ್ಯದಲ್ಲಿದೆ.",
+    "theChosenPeriodIsToo": "ಇಂದಿನ ಬೆಲೆಯನ್ನು ಹಳೆಯ ಸರಾಸರಿಯೊಂದಿಗೆ ಹೋಲಿಸಲು ಈ ಅವಧಿ ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ. ದೊಡ್ಡ ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "yourBenchmarks": "ನಿಮ್ಮ ಮಾನದಂಡಗಳು",
+    "defaultBenchmarks": "ಡೀಫಾಲ್ಟ್ ಮಾನದಂಡಗಳು",
+    "whatCountsAsBestOr": "ಬೆಸ್ಟ್ ಅಥವಾ ತುಂಬಾ ಕೆಟ್ಟದು ಎಂದು ಯಾವುದನ್ನು ಪರಿಗಣಿಸಬೇಕು?",
+    "resetToDefaults": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ",
+    "comparisonWithEachEarlierPeriod": "ಪ್ರತಿ ಹಿಂದಿನ ಅವಧಿಯೊಂದಿಗೆ ಹೋಲಿಕೆ",
+    "vsAverage": "{0} ಸರಾಸರಿಗೆ ಹೋಲಿಸಿದರೆ",
+    "average": "ಸರಾಸರಿ {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "ಚಾರ್ಟ್ ಫಿಲ್ಟರ್‌ಗಳು",
+    "timeRange": "ಸಮಯ ಶ್ರೇಣಿ",
+    "chartRange": "ಚಾರ್ಟ್ ಶ್ರೇಣಿ: {0}",
+    "notCoveredByThePeriod": "ನೀವು ವಿಶ್ಲೇಷಿಸಿದ ಅವಧಿಯಲ್ಲಿ ಇದು ಇಲ್ಲ. ಇದನ್ನು ಬಳಸಲು ದೊಡ್ಡ ಅವಧಿಯನ್ನು ರನ್ ಮಾಡಿ."
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "ದೈನಂದಿನ ಬದಲಾವಣೆಗಳು",
+    "spreadOfDailyChanges": "ದೈನಂದಿನ ಬದಲಾವಣೆಗಳ ಹರಡುವಿಕೆ",
+    "howManyDaysFellInto": "ಪ್ರತಿ ಗಾತ್ರದ ಬದಲಾವಣೆಯಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳಿದ್ದವು. ಹೆಚ್ಚಿನ ದಿನಗಳು ಸೊನ್ನೆಯ ಹತ್ತಿರ ಇರುತ್ತವೆ.",
+    "histogramOfDailyPercentageChanges": "{0} ದೈನಂದಿನ % ಬದಲಾವಣೆಗಳ ಹಿಸ್ಟೋಗ್ರಾಮ್",
+    "atLeast30DailyChanges": "ಹರಡುವಿಕೆಯನ್ನು ಬಿಡಿಸಲು ಕನಿಷ್ಠ 30 ದೈನಂದಿನ ಬದಲಾವಣೆಗಳು ಬೇಕು. ದೊಡ್ಡ ಶ್ರೇಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "upDaysAndDownDays": "ಏರಿಕೆಯ ಮತ್ತು ಇಳಿಕೆಯ ದಿನಗಳು",
+    "unchanged": "ಬದಲಾವಣೆಯಿಲ್ಲ",
+    "donutChartDaysRoseFell": "ಡೋನಟ್ ಚಾರ್ಟ್: {0} ದಿನಗಳು ಏರಿಕೆ, {1} ಇಳಿಕೆ ಮತ್ತು {2} ಬದಲಾವಣೆಯಿಲ್ಲ"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "ಮುಖ್ಯ ಅಳತೆಗಳು",
+    "vs": "{0} ಹೋಲಿಸಿದರೆ",
+    "annualisedTradingDays": "ವಾರ್ಷಿಕ ಆಧಾರ, {0} ವ್ಯಾಪಾರ ದಿನಗಳು",
+    "noDecline": "ಯಾವುದೇ ಇಳಿಕೆಯಿಲ್ಲ",
+    "ofDays": "{1} ದಿನಗಳಲ್ಲಿ {0}",
+    "statisticsFor": "{0} ಅಂಕಿಅಂಶಗಳು"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} ಬೆಲೆ ಏಕೆ ಬದಲಾಯಿತು",
+    "everyLineStartsAt100": "ಪ್ರತಿ ಗೆರೆಯೂ {0} ಅವಧಿಯ ಆರಂಭದಲ್ಲಿ 100 ರಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ರೂಪಾಯಿಯಲ್ಲಿ ಚಿನ್ನದ ಬೆಲೆ ಡಾಲರ್ ಬೆಲೆ ಮತ್ತು ವಿನಿಮಯ ದರವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+    "lineChartComparingThePercentage": "{0} ಅವಧಿಯಲ್ಲಿ ರೂಪಾಯಿ ಚಿನ್ನ, ಡಾಲರ್ ಚಿನ್ನ ಮತ್ತು ವಿನಿಮಯ ದರದ % ಬದಲಾವಣೆ ಹೋಲಿಸುವ ಚಾರ್ಟ್"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} ಬದಲಾವಣೆ",
+    "greenBarsRoseRedBars": "{0}. ಹಸಿರು ಏರಿಕೆ, ಕೆಂಪು ಇಳಿಕೆ.",
+    "barChartOfLyChange": "{1} ನ {0} ಬದಲಾವಣೆಯ ಬಾರ್ ಚಾರ್ಟ್",
+    "notEnoughObservationsToCompare": "ಅವಧಿಗಳನ್ನು ಹೋಲಿಸಲು ಸಾಕಷ್ಟು ದಾಖಲೆಗಳಿಲ್ಲ."
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-ದಿನದ ಸರಾಸರಿ",
+    "dailyClosingPriceOver": "{0} ಅವಧಿಯಲ್ಲಿ ದೈನಂದಿನ ಮುಕ್ತಾಯದ ಬೆಲೆ.",
+    "lineChartOfFromA": "{0} ಲೈನ್ ಚಾರ್ಟ್, ಹೆಚ್ಚು {1}, ಕಡಿಮೆ {2}",
+    "high": "ಹೆಚ್ಚು {0}",
+    "low": "ಕಡಿಮೆ {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "ಪಯಣ ಎಷ್ಟು ಏರಿಳಿತದಿಂದ ಕೂಡಿತ್ತು",
+    "bothChartsShareTheSame": "{0}. ಎರಡೂ ಚಾರ್ಟ್‌ಗಳಿಗೂ ಒಂದೇ ದಿನಾಂಕಗಳಿವೆ.",
+    "drawdown": "ಗರಿಷ್ಠದಿಂದ ಇಳಿಕೆ",
+    "howFarThePriceSat": "ಹಿಂದಿನ ಗರಿಷ್ಠ ಬೆಲೆಗಿಂತ ಬೆಲೆ ಎಷ್ಟು ಕೆಳಗಿತ್ತು. ಅತ್ಯಂತ ಆಳ: {0}.",
+    "areaChartOfDrawdownFrom": "{0} ಗರಿಷ್ಠದಿಂದ ಇಳಿಕೆಯ ಚಾರ್ಟ್",
+    "volatility": "ಏರಿಳಿತ",
+    "annualisedMeasuredOverARolling": "ವಾರ್ಷಿಕ ಆಧಾರ, {0}-ದಿನಗಳ ಅವಧಿಯಲ್ಲಿ.",
+    "areaChartOfRollingDay": "{1} ನ {0}-ದಿನದ ಏರಿಳಿತದ ಚಾರ್ಟ್",
+    "volatilityNeedsAtLeastObservations": "ಏರಿಳಿತಕ್ಕೆ ಒಟ್ಟು ಕನಿಷ್ಠ {0} ದಾಖಲೆಗಳು ಬೇಕು."
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "ತಿಂಗಳವಾರು ಸರಾಸರಿ ಬದಲಾವಣೆ",
+    "showsWhetherSomeMonthsTend": "{0}. ಕೆಲವು ತಿಂಗಳುಗಳು ಹೆಚ್ಚು ಬಲವಾಗಿರುತ್ತವೆಯೇ ಎಂದು ತೋರಿಸುತ್ತದೆ.",
+    "barChartOfAverageChange": "{0} ನ ತಿಂಗಳವಾರು ಸರಾಸರಿ ಬದಲಾವಣೆಯ ಬಾರ್ ಚಾರ್ಟ್",
+    "thisNeedsAtLeast3": "ಇದಕ್ಕೆ ಕನಿಷ್ಠ 3 ವರ್ಷಗಳ ಇತಿಹಾಸ ಬೇಕು. 3Y ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನದನ್ನು ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "AgentProgressPanel": {
+    "inS": "{1} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ {0}",
+    "agentProgress": "ಏಜೆಂಟ್ ಪ್ರಗತಿ",
+    "working": "ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ",
+    "failed": "ವಿಫಲ",
+    "complete": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "stepCount": "ಹಂತಗಳು: {0}",
+    "stepsInSeconds": "{0}, {1} ಸೆ",
+    "failedAt": "{0}% ನಲ್ಲಿ ದೋಷ"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "ಈ ರನ್‌ಗೆ ಯಾವುದೇ ಸಾರಾಂಶ ಬರೆಯಲಾಗಿಲ್ಲ.",
+    "theStatisticsBelowAreComplete": "{0} ಕೆಳಗಿನ ಅಂಕಿಅಂಶಗಳು ಪೂರ್ಣವಾಗಿವೆ ಮತ್ತು ಇದನ್ನು ಅವಲಂಬಿಸಿಲ್ಲ.",
+    "prices": "{0} ಬೆಲೆಗಳು",
+    "aiOverviewCanBeWrong": "AI ಸಾರಾಂಶ ತಪ್ಪಾಗಿರಬಹುದು. ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಅಂಕಿಅಂಶಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ."
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "ಮುಖ್ಯ ಅಂಶಗಳು"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ {1}",
+    "metadata": "ಮೆಟಾಡೇಟಾ",
+    "soFar": "ಇಲ್ಲಿಯವರೆಗೆ {0}",
+    "metadataSections": "ಮೆಟಾಡೇಟಾ ವಿಭಾಗಗಳು",
+    "files": "ಫೈಲ್‌ಗಳು ({0})",
+    "runDetails": "ರನ್ ವಿವರಗಳು",
+    "moreFilesAppearAsThe": " ಏಜೆಂಟ್ ಕೆಲಸ ಮಾಡಿದಂತೆ ಇನ್ನಷ್ಟು ಫೈಲ್‌ಗಳು ಕಾಣಿಸುತ್ತವೆ.",
+    "theDataBehindTheResults": "ಫಲಿತಾಂಶದ ಹಿಂದಿನ ಡೇಟಾ. ಸ್ಪ್ರೆಡ್‌ಶೀಟ್ ಅಥವಾ ಟೆಕ್ಸ್ಟ್ ಎಡಿಟರ್‌ನಲ್ಲಿ ನೋಡಲು ಯಾವುದೇ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.{0}",
+    "rows": "{0} ಸಾಲುಗಳು, ",
+    "download": "{0} ಡೌನ್‌ಲೋಡ್",
+    "download2": "ಡೌನ್‌ಲೋಡ್"
+  },
+  "ProcedurePanel": {
+    "procedure": "ವಿಧಾನ",
+    "whatGoesIn": "ಏನು ನೀಡಬೇಕು",
+    "howItWorks": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+    "whatComesOut": "ಏನು ಸಿಗುತ್ತದೆ"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "ಕೊನೆಯಲ್ಲಿ ನಿರೀಕ್ಷಿತ ಬದಲಾವಣೆ",
+    "forecastChangeByForEach": "ಪ್ರತಿ ಬೆಲೆಗೆ {0} ರ ವೇಳೆಗೆ ಮುನ್ಸೂಚನೆಯ ಬದಲಾವಣೆ.",
+    "barChartOfTheExpected": "ಪ್ರತಿ ಬೆಲೆಯ ಮುನ್ಸೂಚನೆಯ ಕೊನೆಯ ನಿರೀಕ್ಷಿತ ಬದಲಾವಣೆಯ ಬಾರ್ ಚಾರ್ಟ್"
+  },
+  "ForecastControls": {
+    "forecastSettings": "ಮುನ್ಸೂಚನೆ ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "lookAhead": "ಮುಂದಿನ ಅವಧಿ",
+    "forecasting": "ಮುನ್ಸೂಚಿಸಲಾಗುತ್ತಿದೆ…",
+    "generateForecast": "ಮುನ್ಸೂಚನೆ ರಚಿಸಿ"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} ಹಿಂದೆ",
+    "historyShown": "ತೋರಿಸಿದ ಇತಿಹಾಸ",
+    "pointsFromToTrainedOn": "{2} ರಿಂದ {3} ರವರೆಗೆ {0} {1} ಪಾಯಿಂಟ್‌ಗಳು, {4} {5} ದಾಖಲೆಗಳ ಮೇಲೆ ತರಬೇತಿ ({6} ರಿಂದ).",
+    "forecast": "ಮುನ್ಸೂಚನೆ: {0} {1}",
+    "rangeTo": "{0}% ಶ್ರೇಣಿ: {1} ರಿಂದ {2}",
+    "actual": "ವಾಸ್ತವ: {0} {1}",
+    "lineChartOfActualPrices": "{0} ಲೈನ್ ಚಾರ್ಟ್: ವಾಸ್ತವ ಬೆಲೆಗಳು ಮತ್ತು {1}% ಶ್ರೇಣಿಯೊಂದಿಗೆ ಮುನ್ಸೂಚನೆ",
+    "latestData": "ಇತ್ತೀಚಿನ ಡೇಟಾ",
+    "actual2": "ವಾಸ್ತವ",
+    "range": "{0}% ಶ್ರೇಣಿ"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "ಚಾರ್ಟ್‌ಗಾಗಿ ಬೆಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "from": "{1} ರಿಂದ {0}",
+    "rangeTo": "ಶ್ರೇಣಿ {0} ರಿಂದ {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "ಮುನ್ಸೂಚನೆ ಸಾರಾಂಶ",
+    "observationsFrom": "{1} ರಿಂದ {0} ದಾಖಲೆಗಳು",
+    "shadedBandOnTheCharts": "ಚಾರ್ಟ್‌ನಲ್ಲಿ ಶೇಡ್ ಮಾಡಿದ ಪಟ್ಟಿ"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} ಮುನ್ಸೂಚನೆ ಕೋಷ್ಟಕ",
+    "day": "ದಿನ",
+    "week": "ವಾರ",
+    "date": "ದಿನಾಂಕ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ಪ್ರತಿ {0} ನಿರೀಕ್ಷಿತ ಬದಲಾವಣೆ",
+    "greenBarsRiseRedBars": "{0}. ಹಸಿರು ಏರಿಕೆ, ಕೆಂಪು ಇಳಿಕೆ.",
+    "barChartOfTheExpected": "{1} ಗಾಗಿ ಪ್ರತಿ {0} ನಿರೀಕ್ಷಿತ ಬದಲಾವಣೆಯ ಬಾರ್ ಚಾರ್ಟ್",
+    "theForecastIsTooShort": "ಅವಧಿಗಳಾಗಿ ವಿಭಜಿಸಲು ಮುನ್ಸೂಚನೆ ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ."
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "ಅಂದಾಜಿಸಿದ ಹಾದಿಗಳು",
+    "everyLineStartsAt100": "ಪ್ರತಿ ಗೆರೆಯೂ ಇತ್ತೀಚಿನ ಡೇಟಾದಲ್ಲಿ 100 ರಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ. {1} ನಲ್ಲಿ {0} ಎಂದರೆ ಚಿನ್ನದ ಡಾಲರ್ ಬೆಲೆ ಮತ್ತು ವಿನಿಮಯ ದರ ಸೇರಿದ್ದು.",
+    "lineChartComparingTheForecast": "ರೂಪಾಯಿ ಚಿನ್ನ, ಡಾಲರ್ ಚಿನ್ನ ಮತ್ತು ವಿನಿಮಯ ದರದ ಮುನ್ಸೂಚನೆಯ ಹಾದಿಯನ್ನು ಹೋಲಿಸುವ ಚಾರ್ಟ್"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ಪ್ರತಿ ಬೆಲೆ ಎಲ್ಲಿಗೆ ತಲುಪಬಹುದು",
+    "byAsAChangeFrom": "{0} ವೇಳೆಗೆ, ಇತ್ತೀಚಿನ ಮೌಲ್ಯದಿಂದ ಬದಲಾವಣೆ.",
+    "forecastLikelyBetweenAnd": "{0}: ಮುನ್ಸೂಚನೆ {1}, ಬಹುಶಃ {2} ಮತ್ತು {3} ನಡುವೆ",
+    "theTickIsTodayS": "ಗೆರೆ ಇಂದಿನ ಇತ್ತೀಚಿನ ಮೌಲ್ಯ, ಚುಕ್ಕೆ ಮುನ್ಸೂಚನೆ, ಶೇಡ್ ಪಟ್ಟಿ ಕೊನೆಯ {0}% ಶ್ರೇಣಿ."
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "ಶ್ರೇಣಿ ಹೇಗೆ ವಿಸ್ತಾರವಾಗುತ್ತದೆ",
+    "widthOfTheRangeAs": "{0}. ಮುನ್ಸೂಚನೆಯ ಪಾಲಾಗಿ {1}% ಶ್ರೇಣಿಯ ಅಗಲ: ದೂರ ಹೋದಂತೆ ಖಚಿತತೆ ಕಡಿಮೆ.",
+    "areaChartOfHowThe": "{0} ಮುನ್ಸೂಚನೆ ಶ್ರೇಣಿ ವಿಸ್ತಾರವಾಗುವ ಚಾರ್ಟ್"
+  },
+  "AppShell": {
+    "trendsInRupees": "ರೂಪಾಯಿಯಲ್ಲಿ {0} ಟ್ರೆಂಡ್‌ಗಳು",
+    "skipToMainContent": "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ",
+    "features": "ವೈಶಿಷ್ಟ್ಯಗಳು",
+    "inrGoldPricesStatisticsAnd": "INR ಚಿನ್ನದ ಬೆಲೆಗಳು, ಅಂಕಿಅಂಶಗಳು ಮತ್ತು AI ಸಾರಾಂಶದಲ್ಲಿ ರಿಟೇಲ್ ಶುಲ್ಕ ಸೇರಿರುತ್ತದೆ. USD ಬೆಲೆಗಳು ಮತ್ತು USD/INR ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "trendPricesIncludeTheRetail": "ಟ್ರೆಂಡ್ ಬೆಲೆಗಳಲ್ಲಿ ರಿಟೇಲ್ ಶುಲ್ಕ ಸೇರಿರುತ್ತದೆ. ದಿನಾಂಕಗಳು, ಶೇಕಡಾವಾರು ಬದಲಾವಣೆಗಳು ಮತ್ತು ಹೆಡ್‌ಲೈನ್‌ಗಳು ಎರಡೂ ವ್ಯೂಗಳಲ್ಲಿ ಒಂದೇ ಆಗಿರುತ್ತವೆ.",
+    "inrPerGramPricesRanges": "INR ಪ್ರತಿ ಗ್ರಾಂ ಬೆಲೆಗಳು, ಶ್ರೇಣಿಗಳು ಮತ್ತು ಇತಿಹಾಸದಲ್ಲಿ ರಿಟೇಲ್ ಶುಲ್ಕ ಸೇರಿರುತ್ತದೆ. USD ಬೆಲೆಗಳು ಮತ್ತು USD/INR ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "goldIsBoughtAtThe": "ಚಿನ್ನವನ್ನು ರಿಟೇಲ್ ಬೆಲೆಗೆ ಖರೀದಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗುತ್ತದೆ.",
+    "eachMonthSGoldIs": "ಪ್ರತಿ ತಿಂಗಳ ಚಿನ್ನವನ್ನು ರಿಟೇಲ್ ಬೆಲೆಗೆ ಖರೀದಿಸಿ ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗುತ್ತದೆ. RD ಮೇಲೆ ಯಾವುದೇ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.",
+    "inrGoldPricesAreThe": "INR ಚಿನ್ನದ ಬೆಲೆಗಳು ರಿಟೇಲ್ ಶುಲ್ಕವಿಲ್ಲದ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಬೆಲೆಗಳಾಗಿವೆ (USD ಚಿನ್ನ × USD/INR).",
+    "retailPrices": "ರಿಟೇಲ್ ಬೆಲೆಗಳು (+{0}%)",
+    "originalPrices": "ಮೂಲ ಬೆಲೆಗಳು"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
+    "theSectionCouldNotBe": "{0} ವಿಭಾಗವನ್ನು ತೋರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "ಅಂಕಿಅಂಶಗಳು ಲೆಕ್ಕಹಾಕಿದ ನಂತರ ಪ್ರತಿ ಟ್ಯಾಬ್‌ನಲ್ಲಿ {0} AI ಸಾರಾಂಶ ಬರೆಯುತ್ತದೆ. ಅದು ತಾನಾಗಿಯೇ ಏನನ್ನೂ ಲೆಕ್ಕಹಾಕುವುದಿಲ್ಲ.",
+    "theAiOverviewIsOff": "AI ಸಾರಾಂಶ ಆಫ್ ಆಗಿದೆ. ಪ್ರತಿ ಟ್ಯಾಬ್ ಕೇವಲ ಅಂಕಿಅಂಶಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.",
+    "noModelsInstalledRunOllama": "ಯಾವುದೇ ಮಾಡೆಲ್‌ಗಳಿಲ್ಲ. ರನ್ ಮಾಡಿ: ollama pull <model>",
+    "aiModel": "AI ಮಾಡೆಲ್",
+    "loadingModels": "ಮಾಡೆಲ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…",
+    "noModelAvailable": "ಯಾವುದೇ ಮಾಡೆಲ್ ಲಭ್ಯವಿಲ್ಲ",
+    "refreshTheModelList": "ಮಾಡೆಲ್ ಪಟ್ಟಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+    "adminDisabled": "ಅಡ್ಮಿನ್ ಆಫ್ ಮಾಡಿದ್ದಾರೆ"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "ರಿಟೇಲ್ ಬೆಲೆ",
+    "retailCharge": "ರಿಟೇಲ್ ಶುಲ್ಕ (%)",
+    "addedToInrGoldPrices": "ರಿಟೇಲ್ ವ್ಯೂನಲ್ಲಿ INR ಚಿನ್ನದ ಬೆಲೆಗಳಿಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ",
+    "pricesShown": "ತೋರಿಸಿದ ಬೆಲೆಗಳು"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "ರೂಪಾಯಿಯಲ್ಲಿ ಚಿನ್ನ ಏಕೆ ಏರಿತು",
+    "goldIsPricedInDollars": "ಚಿನ್ನದ ಬೆಲೆ ಡಾಲರ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ. ರೂಪಾಯಿ ಲಾಭವು ಡಾಲರ್ ಬದಲಾವಣೆ, ರೂಪಾಯಿ ಬದಲಾವಣೆ ಮತ್ತು ರಿಟೇಲ್ ಶುಲ್ಕವನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ.",
+    "inUsd": "USD ನಲ್ಲಿ {0}",
+    "toPerOz": "ಪ್ರತಿ ಔನ್ಸ್‌ಗೆ ${0} ರಿಂದ ${1}",
+    "rupeeAgainstTheDollar": "ಡಾಲರ್ ವಿರುದ್ಧ ರೂಪಾಯಿ",
+    "toPerRupee": "ಪ್ರತಿ $ ಗೆ {0}{1} ರಿಂದ {2}{3} ({4} ರೂಪಾಯಿ)",
+    "boughtAboveValuedAtThe": "ಮೇಲೆ ಖರೀದಿಸಿದ್ದು, ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ",
+    "in": "{1} ನಲ್ಲಿ {0}",
+    "allOfTheAboveCombined": "ಮೇಲಿನ ಎಲ್ಲವೂ ಸೇರಿ",
+    "theTwoCombined": "ಎರಡೂ ಸೇರಿ"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: ಗರಿಷ್ಠದಿಂದ ಇಳಿಕೆಗಳು",
+    "howFarTheGoldHolding": "ಚಿನ್ನದ ಮೌಲ್ಯ ಹಿಂದಿನ ಗರಿಷ್ಠಕ್ಕಿಂತ ಎಷ್ಟು ಕೆಳಗಿತ್ತು. ಬಡ್ಡಿ ಇರುವ ಉಳಿತಾಯ ಎಂದಿಗೂ ಇಳಿಯುವುದಿಲ್ಲ.",
+    "fallOfTheGoldHolding": "ಚಿನ್ನದ ಗರಿಷ್ಠದಿಂದ ಇಳಿಕೆ"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "ಉಳಿತಾಯಕ್ಕಿಂತ ಚಿನ್ನದ ಮುನ್ನಡೆ",
+    "goldSGrowthDividedBy": "ಚಿನ್ನದ ಬೆಳವಣಿಗೆ ÷ ಉಳಿತಾಯದ ಬೆಳವಣಿಗೆ. 1× ಗಿಂತ ಮೇಲೆ ಚಿನ್ನ ಮುಂದಿದೆ.",
+    "goldSGrowthRelativeTo": "ಉಳಿತಾಯಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಚಿನ್ನದ ಬೆಳವಣಿಗೆ"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "ಪ್ರಾರಂಭದ ದಿನಾಂಕ ಮುಖ್ಯವೇ?",
+    "everyDayInTheChosen": "ಆಯ್ಕೆಮಾಡಿದ ಶ್ರೇಣಿಯ ಪ್ರತಿ ದಿನವನ್ನು ಖರೀದಿ ದಿನವಾಗಿ ತೆಗೆದುಕೊಂಡು ಅದೇ ದರದ ಉಳಿತಾಯದೊಂದಿಗೆ ಹೋಲಿಕೆ.",
+    "theChosenRangeIsShorter": "ಶ್ರೇಣಿಯು ಒಂದು ವರ್ಷಕ್ಕಿಂತ ಚಿಕ್ಕದಾಗಿದೆ, ಆದ್ದರಿಂದ ಪೂರ್ಣ ಅವಧಿಗಳು ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.",
+    "heldFor": "ಇರಿಸಿದ ಅವಧಿ",
+    "startDates": "ಪ್ರಾರಂಭದ ದಿನಾಂಕಗಳು",
+    "goldGained": "ಚಿನ್ನದ ಲಾಭ",
+    "goldBeatSavings": "ಉಳಿತಾಯವನ್ನು ಮೀರಿಸಿದ ಚಿನ್ನ",
+    "medianGoldAYear": "ವರ್ಷಕ್ಕೆ ಮೀಡಿಯನ್ ಚಿನ್ನ",
+    "worst": "ತುಂಬಾ ಕೆಟ್ಟದು",
+    "windowsOverlapSoTheseShares": "ಅವಧಿಗಳು ಒಂದಕ್ಕೊಂದು ಬೆರೆಯುತ್ತವೆ, ಆದ್ದರಿಂದ ಇವು ಸ್ವತಂತ್ರ ಪ್ರಯೋಗಗಳಲ್ಲ."
+  },
+  "SavingsControls": {
+    "savingsSettings": "ಉಳಿತಾಯ ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "goldBoughtGrams": "ಖರೀದಿಸಿದ ಚಿನ್ನ (ಗ್ರಾಂ)",
+    "pricedPerGramOnThe": "ಪ್ರಾರಂಭದ ದಿನಾಂಕದ ಪ್ರತಿ ಗ್ರಾಂ ಬೆಲೆಗೆ.",
+    "inrSavings": "INR ಉಳಿತಾಯ ({0})",
+    "emptyUsesTheCostOf": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಚಿನ್ನದ ಬೆಲೆಯನ್ನೇ ಬಳಸುತ್ತದೆ.",
+    "sameAsTheGoldS": "ಚಿನ್ನದ ಬೆಲೆಯಷ್ಟೇ",
+    "interestRateAYear": "ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)",
+    "interestAdded": "ಬಡ್ಡಿ ಸೇರಿಸುವಿಕೆ",
+    "compareSavings": "ಉಳಿತಾಯ ಹೋಲಿಸಿ"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "ಪ್ರಾರಂಭದಿಂದ ಪ್ರತಿ ದಿನ ಪ್ರತಿಯೊಂದರ ಮೌಲ್ಯ.",
+    "valueOfTheGoldAnd": "ಕಾಲಕ್ರಮೇಣ ಚಿನ್ನ ಮತ್ತು INR ಉಳಿತಾಯದ ಮೌಲ್ಯ",
+    "logScaleEqualSlopesMean": "{0}Log scale (ಸಮ ಇಳಿಜಾರು = ಸಮ ಬೆಳವಣಿಗೆ)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "ಚಿನ್ನ ಮತ್ತು ಉಳಿತಾಯ ಸಮನಾಗಿವೆ.",
+    "goldFinishedAheadByPercentage": "ಚಿನ್ನ {0} ಶೇಕಡಾವಾರು ಅಂಕ ಮುಂದಿದೆ.",
+    "savingsFinishedAheadByPercentage": "ಉಳಿತಾಯ {0} ಶೇಕಡಾವಾರು ಅಂಕ ಮುಂದಿದೆ.",
+    "goldOrSavingsSince": "{0} ರಿಂದ ಚಿನ್ನ ಅಥವಾ ಉಳಿತಾಯ",
+    "to": "{0} ರಿಂದ {1}.",
+    "boughtFor": "{0}{1} ಗೆ ಖರೀದಿ",
+    "valuedAtTheOriginalPrice": "ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ, ಗ್ರಾಂಗೆ {0}",
+    "inrSavings": "INR ಉಳಿತಾಯ, {0}",
+    "startedWith": "{0} ದಿಂದ ಪ್ರಾರಂಭ"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "ಪ್ರಾರಂಭದಿಂದ ಬೆಳವಣಿಗೆಯ ಪ್ರಕಾರ",
+    "gAtTheStart": "ಪ್ರಾರಂಭದಲ್ಲಿ {0} ಗ್ರಾಂ",
+    "aYearFromDailyMoves": "ವರ್ಷಕ್ಕೆ, ದೈನಂದಿನ ಬದಲಾವಣೆಗಳಿಂದ",
+    "simpleInterest": "ಸರಳ ಬಡ್ಡಿ",
+    "effectiveYearlyYield": "{0} ಪರಿಣಾಮಕಾರಿ ವಾರ್ಷಿಕ ಇಳುವರಿ",
+    "goldSMultipleDividedBy": "ಚಿನ್ನದ ಗುಣಕ ÷ ಉಳಿತಾಯದ ಗುಣಕ"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "ವರ್ಷದಿಂದ ವರ್ಷಕ್ಕೆ",
+    "changeInEachCalendarYear": "ಪ್ರತಿ ವರ್ಷದ ಬದಲಾವಣೆ. ಉಳಿತಾಯ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ; ಚಿನ್ನ ಏರಿಳಿಯುತ್ತದೆ.",
+    "yearlyChangeOfTheGold": "ಚಿನ್ನ ಮತ್ತು INR ಉಳಿತಾಯದ ವಾರ್ಷಿಕ ಬದಲಾವಣೆ",
+    "year": "ವರ್ಷ {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "ವಾರ್ಷಿಕ ಕೋಷ್ಟಕ",
+    "goldAheadInOfYears": "{1} ವರ್ಷಗಳಲ್ಲಿ {0} ವರ್ಷ ಚಿನ್ನ ಮುಂದಿದೆ",
+    "covers": "ಅವಧಿ",
+    "theDataCoversOnlyPart": "* ಡೇಟಾ ಈ ವರ್ಷದ ಒಂದು ಭಾಗವನ್ನು ಮಾತ್ರ ಒಳಗೊಂಡಿದೆ."
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "ಪ್ರತಿ ಗ್ರಾಂಗೆ ನಿಮ್ಮ ಸರಾಸರಿ ವೆಚ್ಚ",
+    "buyingEveryMonthAveragesThe": "ಪ್ರತಿ ತಿಂಗಳು ಖರೀದಿಸಿದರೆ ಬೆಲೆ ಸರಾಸರಿಯಾಗುತ್ತದೆ. ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗೂ ಇದಕ್ಕೂ ಇರುವ ವ್ಯತ್ಯಾಸವೇ ಲಾಭ ಅಥವಾ ನಷ್ಟ.",
+    "marketPrice": "ಮಾರುಕಟ್ಟೆ ಬೆಲೆ",
+    "yourAverageCost": "ನಿಮ್ಮ ಸರಾಸರಿ ವೆಚ್ಚ",
+    "goldMarketPricePerGram": "ಚಿನ್ನದ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಮತ್ತು ಸರಾಸರಿ ವೆಚ್ಚ"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD ಗಿಂತ ಚಿನ್ನದ ಮುನ್ನಡೆ",
+    "goldPortfolioMinusRdBalance": "ಚಿನ್ನದ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ ಮೈನಸ್ RD ಬ್ಯಾಲೆನ್ಸ್. ಸೊನ್ನೆಗಿಂತ ಮೇಲೆ ಚಿನ್ನ ಮುಂದಿದೆ.",
+    "goldPortfolioValueMinusThe": "ಕಾಲಕ್ರಮೇಣ ಚಿನ್ನದ ಮೌಲ್ಯ ಮೈನಸ್ RD ಬ್ಯಾಲೆನ್ಸ್"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "ಪ್ರತಿ ಕಂತು",
+    "monthsWithTheDayEach": "{0} ತಿಂಗಳುಗಳು, ಚಿನ್ನ ಖರೀದಿಸಿದ ದಿನದೊಂದಿಗೆ",
+    "month": "ತಿಂಗಳು",
+    "rdPaidOn": "RD ಪಾವತಿಸಿದ ದಿನ",
+    "pricePaidAGram": "ಪ್ರತಿ ಗ್ರಾಂ ಬೆಲೆ",
+    "grams": "ಗ್ರಾಂ",
+    "goldWorthNow": "ಚಿನ್ನದ ಈಗಿನ ಮೌಲ್ಯ",
+    "rdWorthNow": "RD ಈಗಿನ ಮೌಲ್ಯ"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "ಮಾಸಿಕ ಉಳಿತಾಯ ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "monthlyInvestment": "ಮಾಸಿಕ ಹೂಡಿಕೆ ({0})",
+    "theSameAmountGoesTo": "ಪ್ರತಿ ತಿಂಗಳು ಒಂದೇ ಮೊತ್ತ ಚಿನ್ನ ಮತ್ತು RD ಗೆ ಹೋಗುತ್ತದೆ.",
+    "rdInterestRateAYear": "RD ಬಡ್ಡಿ ದರ (ವರ್ಷಕ್ಕೆ %)",
+    "rdInterestAdded": "RD ಬಡ್ಡಿ ಸೇರಿಸುವಿಕೆ",
+    "compareMonthlySavings": "ಮಾಸಿಕ ಉಳಿತಾಯ ಹೋಲಿಸಿ"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "ಪಾವತಿಸಿದ ಹಣ, RD ಬ್ಯಾಲೆನ್ಸ್ ಮತ್ತು ಚಿನ್ನದ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",
+    "moneyPaidInAndThe": "ಪಾವತಿಸಿದ ಹಣ ಮತ್ತು ಚಿನ್ನ ಹಾಗೂ RD ಮೌಲ್ಯ"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "ಚಿನ್ನ ಮತ್ತು RD ಸಮನಾಗಿವೆ.",
+    "goldFinishedAheadBy": "ಚಿನ್ನ {0} ಮುಂದಿದೆ.",
+    "theRdFinishedAheadBy": "RD {0} ಮುಂದಿದೆ.",
+    "aMonthSince": "{1} ರಿಂದ ತಿಂಗಳಿಗೆ {0}",
+    "installmentsOverValuedOnTotal": "{1} ನಲ್ಲಿ {0} ಕಂತುಗಳು, {2} ರಂದು ಮೌಲ್ಯಮಾಪನ. ಒಟ್ಟು ಪಾವತಿ {3}.",
+    "averageCostAGram": "ಸರಾಸರಿ ವೆಚ್ಚ ಗ್ರಾಂಗೆ {0}",
+    "boughtAtRetailValuedAt": "ರಿಟೇಲ್ ಬೆಲೆಗೆ ಖರೀದಿ (+{0}%), ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ",
+    "rd": "RD, {0}",
+    "interestEarned": "ಗಳಿಸಿದ ಬಡ್ಡಿ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "ಮೊದಲ ಪಾವತಿಯಿಂದ ಕೊನೆಯ ದಿನಾಂಕದವರೆಗೆ",
+    "finalGoldValueFinalRd": "ಅಂತಿಮ ಚಿನ್ನದ ಮೌಲ್ಯ ÷ ಅಂತಿಮ RD ಮೌಲ್ಯ",
+    "eachInstallmentVsItsRd": "ಪ್ರತಿ ಕಂತು ಮತ್ತು ಅದರ RD ಜೋಡಿ",
+    "portfolioVsRdBalance": "ಪೋರ್ಟ್‌ಫೋಲಿಯೋ vs RD ಬ್ಯಾಲೆನ್ಸ್",
+    "notUsed": "ಬಳಸಿಲ್ಲ",
+    "moreGoldThanBuyingOn": "ಮೊದಲ ದಿನ ಖರೀದಿಸುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಚಿನ್ನ",
+    "goldBoughtOnTheFirst": "ಮೊದಲ ವ್ಯಾಪಾರ ದಿನದಂದು ಖರೀದಿಸಿದ ಚಿನ್ನ",
+    "aYearOnTheMoney": "ಹಾಕಿದ ಹಣದ ಮೇಲೆ ವರ್ಷಕ್ಕೆ {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "ವರ್ಷಾಂತ್ಯದ ಚಿತ್ರಣ",
+    "goldAheadAtOfYear": "{1} ವರ್ಷಾಂತ್ಯಗಳಲ್ಲಿ {0} ರಲ್ಲಿ ಚಿನ್ನ ಮುಂದಿದೆ",
+    "asOf": "ಈ ದಿನಾಂಕದಂತೆ",
+    "rd": "RD",
+    "goldMinusRd": "ಚಿನ್ನ ಮೈನಸ್ RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} ರಿಂದ {1} ರವರೆಗೆ ಡೇಟಾ.",
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "checkingTheAvailableDates": "ಲಭ್ಯವಿರುವ ದಿನಾಂಕಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
+    "quickRates": "ತ್ವರಿತ ದರಗಳು"
+  },
+  "ConfidenceInfo": {
+    "confidence": "ನಂಬಿಕೆ ಸ್ಕೋರ್",
+    "whatIsTheConfidenceScore": "ನಂಬಿಕೆ ಸ್ಕೋರ್ ಎಂದರೇನು?",
+    "howLikelyTheHeadlineIs": "ಈ ಹೆಡ್‌ಲೈನ್ ಚಿನ್ನದ ಬೆಲೆಯ ಬದಲಾವಣೆಗೆ ಸಂಬಂಧಿಸಿದ್ದಾಗುವ ಸಾಧ್ಯತೆ. ಇದನ್ನು ಸಣ್ಣ ಲೋಕಲ್ ಮಾಡೆಲ್ ಅಳೆಯುತ್ತದೆ. {0}% ಗಿಂತ ಕಡಿಮೆ ಇರುವ ಹೆಡ್‌ಲೈನ್‌ಗಳನ್ನು ತೋರಿಸುವುದಿಲ್ಲ."
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "emptyUsesTheOldestDate": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಹಳೆಯ ದಿನಾಂಕ.",
+    "endDate": "ಕೊನೆಯ ದಿನಾಂಕ",
+    "emptyUsesTheLatestDate": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಇತ್ತೀಚಿನ ದಿನಾಂಕ.",
+    "smallestSpike": "ಕನಿಷ್ಠ ಏರಿಕೆ (%)",
+    "emptyUsesTheDefault": "ಖಾಲಿ ಬಿಟ್ಟರೆ ಡೀಫಾಲ್ಟ್.",
+    "smallestFall": "ಕನಿಷ್ಠ ಇಳಿಕೆ (%)",
+    "howManyOfEach": "ಪ್ರತಿಯೊಂದರಲ್ಲಿ ಎಷ್ಟು",
+    "1To25SpikesAnd": "1 ರಿಂದ 25 ಏರಿಕೆಗಳು ಮತ್ತು ಅಷ್ಟೇ ಇಳಿಕೆಗಳು.",
+    "analyzeTrends": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಿಸಿ"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ಈ ಅವಧಿಗೆ ಯಾವುದೇ ಸಂಬಂಧಿತ ಮಾಹಿತಿ ಸಿಗಲಿಲ್ಲ.",
+    "googleNewsCouldNotBe": "ಈ ಅವಧಿಗೆ Google News ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ರನ್ ಮಾಡಿ.",
+    "to": "ರಿಂದ",
+    "overSessionPricesArePer": "{1} ಸೆಷನ್{2} ನಲ್ಲಿ {0}. ಬೆಲೆಗಳು ಪ್ರತಿ ಗ್ರಾಂಗೆ.",
+    "relevanceConfidence": "ಸಂಬಂಧಿತ ನಂಬಿಕೆ"
+  },
+  "TrendResults": {
+    "spikes": "ಏರಿಕೆಗಳು",
+    "falls": "ಇಳಿಕೆಗಳು",
+    "trendDirection": "ಟ್ರೆಂಡ್ ದಿಕ್ಕು",
+    "sortBy": "ವಿಂಗಡಿಸಿ",
+    "noCompletedOfOrMore": "ಈ ದಿನಾಂಕಗಳಲ್ಲಿ {1}% ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನ {0} ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಚಿಕ್ಕ ಶೇಕಡಾವಾರು ಅಥವಾ ದೊಡ್ಡ ಶ್ರೇಣಿ ಪ್ರಯತ್ನಿಸಿ.",
+    "showingOfSOfOr": "{3}% ಅಥವಾ ಹೆಚ್ಚಿನ {1} {2} ಗಳಲ್ಲಿ {0} ತೋರಿಸಲಾಗುತ್ತಿದೆ."
+  },
+  "analysisConfig": {
+    "max": "ಗರಿಷ್ಠ"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "ಪ್ರತಿ ಲೇಬಲ್ ಇಂದಿನ ಬೆಲೆಯನ್ನು ಹಿಂದಿನ ಅವಧಿಯ ಸರಾಸರಿ ಬೆಲೆಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ. ಬೆಸ್ಟ್ ಮತ್ತು ಚೆನ್ನಾಗಿದೆ ಎಂದರೆ ಇಂದಿನ ಬೆಲೆ ",
+    "cheaperThanThatAverageBy": "ಆ ಸರಾಸರಿಗಿಂತ ಕನಿಷ್ಠ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಶೇಕಡಾವಾರಿನಷ್ಟು ಕಡಿಮೆ ಇದೆ; ಕೆಟ್ಟದು ಮತ್ತು ತುಂಬಾ ಕೆಟ್ಟದು ಎಂದರೆ ",
+    "leastTheBenchmarkOkayIs": "ಕನಿಷ್ಠ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ನಷ್ಟು ದುಬಾರಿಯಾಗಿದೆ; ಸರಿ ಎಂದರೆ ಮಧ್ಯದಲ್ಲಿದೆ. ಮಾನದಂಡಗಳನ್ನು ಬದಲಾಯಿಸಿದರೆ ",
+    "theLabelsUpdateAtOnce": "ಲೇಬಲ್‌ಗಳು ತಕ್ಷಣ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತವೆ. ಇದು ಕೇವಲ ಹಳೆಯ ಬೆಲೆಗಳ ಹೋಲಿಕೆ, ಸಲಹೆಯಲ್ಲ.",
+    "atLeast": "ಕನಿಷ್ಠ",
+    "cheaperThanTheAverage": "ಸರಾಸರಿಗಿಂತ ಅಗ್ಗ",
+    "pricierThanTheAverage": "ಸರಾಸರಿಗಿಂತ ದುಬಾರಿ",
+    "explanation": "ಪ್ರತಿ ಲೇಬಲ್ ಇಂದಿನ ಬೆಲೆಯನ್ನು ಹಿಂದಿನ ಅವಧಿಯ ಸರಾಸರಿ ಬೆಲೆಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ. ಬೆಸ್ಟ್ ಮತ್ತು ಚೆನ್ನಾಗಿದೆ ಎಂದರೆ ಅಗ್ಗ; ಕೆಟ್ಟದು ಮತ್ತು ತುಂಬಾ ಕೆಟ್ಟದು ಎಂದರೆ ದುಬಾರಿ; ಸರಿ ಎಂದರೆ ಮಧ್ಯದಲ್ಲಿದೆ."
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಅವಧಿಯಲ್ಲಿ ರೂಪಾಯಿಯಲ್ಲಿ ಚಿನ್ನದ ಬೆಲೆ ಹೇಗೆ ಬದಲಾಗಿದೆ ನೋಡಿ; ಮಾಡೆಲ್ ಇದ್ದರೆ AI ಸಾರಾಂಶವೂ ಸಿಗುತ್ತದೆ.",
+    "aHistoryPeriodFrom1": "1 ತಿಂಗಳಿನಿಂದ ಲಭ್ಯವಿರುವ ಗರಿಷ್ಠ ಅವಧಿಯವರೆಗೆ.",
+    "theRetailChargeAndThe": "ರಿಟೇಲ್ ಶುಲ್ಕ ಮತ್ತು AI ಮಾಡೆಲ್ ಹೆಡರ್‌ನಲ್ಲಿರುತ್ತವೆ.",
+    "downloadGoldFuturesPricesUs": "ಚಿನ್ನದ ಫ್ಯೂಚರ್ಸ್ ಬೆಲೆ (USD) ಮತ್ತು USD-INR ವಿನಿಮಯ ದರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+    "lineUpTheDatesThen": "ದಿನಾಂಕಗಳನ್ನು ಹೊಂದಿಸಿ, ರೂಪಾಯಿ ಪ್ರತಿ ಗ್ರಾಂಗೆ ಪರಿವರ್ತಿಸಿ.",
+    "calculateTheStatisticsLatestPrice": "ಮೂಲ ಮತ್ತು ರಿಟೇಲ್ ಬೆಲೆಗಳಿಗೆ ಅಂಕಿಅಂಶಗಳನ್ನು ಲೆಕ್ಕಹಾಕಿ.",
+    "compareTodaySPriceWith": "ಇಂದಿನ ಬೆಲೆಯನ್ನು ಹಳೆಯ ಸರಾಸರಿಯೊಂದಿಗೆ ಹೋಲಿಸಿ ಬೆಸ್ಟ್‌ನಿಂದ ತುಂಬಾ ಕೆಟ್ಟದು ವರೆಗೆ ಲೇಬಲ್ ನೀಡಿ.",
+    "onlyAfterAllOfThat": "ಇದೆಲ್ಲ ಮುಗಿದ ಮೇಲೆಯೇ AI ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತದೆ.",
+    "anAiOverviewInPlain": "ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ ಸರಳ ಭಾಷೆಯಲ್ಲಿ AI ಸಾರಾಂಶ.",
+    "aBuyingSignalWhetherToday": "ಖರೀದಿ ಸಿಗ್ನಲ್: ಹಳೆಯ ಅವಧಿಗಳಿಗೆ ಹೋಲಿಸಿದರೆ ಇಂದಿನ ಬೆಲೆ ಹೇಗಿದೆ.",
+    "chartsForPriceWhatMoved": "ಬೆಲೆ, ಏರಿಳಿತ, ಇಳಿಕೆ ಮತ್ತು ತಿಂಗಳವಾರು ಬದಲಾವಣೆಯ ಚಾರ್ಟ್‌ಗಳು.",
+    "keyStatisticsAndDownloadableFiles": "ಮುಖ್ಯ ಅಂಕಿಅಂಶಗಳು ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಫೈಲ್‌ಗಳು.",
+    "findTheSharpRisesAnd": "ಚಿನ್ನದ ಬೆಲೆಯಲ್ಲಿನ ತೀವ್ರ ಏರಿಕೆ ಮತ್ತು ಇಳಿಕೆಗಳನ್ನು ಹುಡುಕಿ ಮತ್ತು ಆಗಿನ ಸುದ್ದಿಗಳನ್ನು ನೋಡಿ.",
+    "aHistoryPeriodOrYour": "ಇತಿಹಾಸ ಅವಧಿ, ಅಥವಾ ನಿಮ್ಮದೇ ಪ್ರಾರಂಭ ಮತ್ತು ಕೊನೆಯ ದಿನಾಂಕಗಳು.",
+    "optionallySeparatePercentagesForSpikes": "ಐಚ್ಛಿಕವಾಗಿ, ಏರಿಕೆ ಮತ್ತು ಇಳಿಕೆಗೆ ಬೇರೆ ಶೇಕಡಾವಾರು.",
+    "whichTrendsToShowHighest": "ಯಾವ ಟ್ರೆಂಡ್‌ಗಳನ್ನು ತೋರಿಸಬೇಕು ಮತ್ತು ಪ್ರತಿಯೊಂದರಲ್ಲಿ ಎಷ್ಟು (1-25).",
+    "convertGoldPricesToRupees": "ಚಿನ್ನದ ಬೆಲೆಗಳನ್ನು ರೂಪಾಯಿ ಪ್ರತಿ ಗ್ರಾಂಗೆ ಪರಿವರ್ತಿಸಿ.",
+    "markTheDayEachRise": "ಪ್ರತಿ ಏರಿಕೆ ಅಥವಾ ಇಳಿಕೆ ತಿರುಗಿದ ದಿನವನ್ನು ಗುರುತಿಸಿ.",
+    "searchGoogleNewsForEach": "ಪ್ರತಿ ಅವಧಿಗೂ Google News ಹುಡುಕಿ ಹೆಡ್‌ಲೈನ್‌ಗಳನ್ನು ಸ್ಕೋರ್ ಮಾಡಿ.",
+    "ifAnAiModelIs": "AI ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ, ಟ್ರೆಂಡ್‌ಗಳಿಂದ ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತದೆ.",
+    "spikesAndFallsOnSeparate": "ಏರಿಕೆ ಮತ್ತು ಇಳಿಕೆಗಳು ಬೇರೆ ಬೇರೆ ಟ್ಯಾಬ್‌ಗಳಲ್ಲಿ.",
+    "upTo5HeadlinesFor": "ಪ್ರತಿಯೊಂದಕ್ಕೂ 5 ಹೆಡ್‌ಲೈನ್‌ಗಳವರೆಗೆ, ದಿನಾಂಕ ಮತ್ತು ಲಿಂಕ್‌ನೊಂದಿಗೆ.",
+    "lookAtWhereGoldIn": "ಮುಂದಿನ ವಾರಗಳಲ್ಲಿ ಚಿನ್ನ ಮತ್ತು ವಿನಿಮಯ ದರ ಎಲ್ಲಿಗೆ ಹೋಗಬಹುದು ನೋಡಿ. ಇದು ಭರವಸೆಯಲ್ಲ.",
+    "howFarAheadToLook": "ಎಷ್ಟು ವಾರಗಳ ಮುಂದೆ ನೋಡಬೇಕು.",
+    "howDetailedTheForecastIs": "ದೈನಂದಿನ ಅಥವಾ ವಾರದ ಪಾಯಿಂಟ್‌ಗಳು.",
+    "theRetailChargeAndOptionally": "ಹೆಡರ್‌ನಲ್ಲಿ ರಿಟೇಲ್ ಶುಲ್ಕ ಮತ್ತು AI ಮಾಡೆಲ್.",
+    "downloadTheFullPriceHistory": "ಪೂರ್ತಿ ಬೆಲೆ ಇತಿಹಾಸವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+    "trainAStatisticalModelOn": "ಪ್ರತಿ ಸರಣಿಯ ಮೇಲೆ ಅಂಕಿಅಂಶಗಳ ಮಾಡೆಲ್‌ಗೆ ತರಬೇತಿ ನೀಡಿ.",
+    "projectEachSeriesForwardAnd": "80% ಶ್ರೇಣಿಯೊಂದಿಗೆ ಮುಂದಕ್ಕೆ ಅಂದಾಜಿಸಿ.",
+    "testTheMethodOnPast": "ಹಳೆಯ ಡೇಟಾದ ಮೇಲೆ ಈ ವಿಧಾನವನ್ನು ಪರೀಕ್ಷಿಸಿ.",
+    "onlyAfterTheForecastIs": "ಮುನ್ಸೂಚನೆ ಮುಗಿದ ಮೇಲೆಯೇ AI ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತದೆ.",
+    "anAiOverviewOfThe": "ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ ಮುನ್ಸೂಚನೆಯ AI ಸಾರಾಂಶ.",
+    "forecastCardsAndAChart": "80% ಶ್ರೇಣಿಯೊಂದಿಗೆ ಮುನ್ಸೂಚನೆ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಚಾರ್ಟ್.",
+    "sideBySidePathsHow": "ಹಾದಿಗಳ ಹೋಲಿಕೆ ಮತ್ತು ಶ್ರೇಣಿ ವಿಸ್ತಾರ.",
+    "aTableOfEveryForecast": "ಪ್ರತಿ ಪಾಯಿಂಟ್‌ನ ಕೋಷ್ಟಕ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಫೈಲ್‌ಗಳು.",
+    "comparePuttingAOneTime": "ಒಂದೇ ಮೊತ್ತದ ಚಿನ್ನ ಮತ್ತು ಬಡ್ಡಿ ಬರುವ ಉಳಿತಾಯ ಖಾತೆಯನ್ನು ಹೋಲಿಸಿ.",
+    "aStartDateInThe": "ಹಿಂದಿನ ಪ್ರಾರಂಭದ ದಿನಾಂಕ.",
+    "howManyGramsOfGold": "ಎಷ್ಟು ಗ್ರಾಂ ಚಿನ್ನ, ಮತ್ತು ಐಚ್ಛಿಕವಾಗಿ ಉಳಿತಾಯದ ಮೊತ್ತ.",
+    "theSavingsInterestRateAnd": "ಬಡ್ಡಿ ದರ, ರಿಟೇಲ್ ಶುಲ್ಕ ಮತ್ತು AI ಮಾಡೆಲ್.",
+    "buyTheGoldOnThe": "ಪ್ರಾರಂಭದ ದಿನಾಂಕದಂದು ಚಿನ್ನ ಖರೀದಿಸಿ.",
+    "putTheSameMoneyInto": "ಅದೇ ಹಣವನ್ನು ಉಳಿತಾಯದಲ್ಲಿ ಇಟ್ಟು ಬಡ್ಡಿ ಸೇರಿಸಿ.",
+    "valueTheGoldAtToday": "ಇಂದಿನ ಮೂಲ ಬೆಲೆಗೆ ಚಿನ್ನವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ.",
+    "compareGrowthAndTryEvery": "ಬೆಳವಣಿಗೆಯನ್ನು ಹೋಲಿಸಿ ಮತ್ತು ಎಲ್ಲಾ ಪ್ರಾರಂಭದ ದಿನಾಂಕಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ.",
+    "onlyAfterTheComparisonIs": "ಹೋಲಿಕೆ ಮುಗಿದ ಮೇಲೆಯೇ AI ಸಾರಾಂಶ ಬರೆಯಲಾಗುತ್ತದೆ.",
+    "anAiOverviewOfThe2": "ಮಾಡೆಲ್ ಲಭ್ಯವಿದ್ದರೆ ಹೋಲಿಕೆಯ AI ಸಾರಾಂಶ.",
+    "theValueOfEachSide": "ಇಂದು ಎರಡೂ ಕಡೆಯ ಮೌಲ್ಯ, ಲಾಭ ಮತ್ತು ವಾರ್ಷಿಕ ದರ.",
+    "chartsForValueOverTime": "ಮೌಲ್ಯ, ಮುನ್ನಡೆ ಮತ್ತು ವಾರ್ಷಿಕ ಬದಲಾವಣೆಯ ಚಾರ್ಟ್‌ಗಳು.",
+    "statisticsSuchAsTheInterest": "ಸರಿಸಮಾನವಾಗಲು ಬೇಕಾದ ಬಡ್ಡಿ ದರ ಮುಂತಾದ ಅಂಕಿಅಂಶಗಳು.",
+    "compareInvestingTheSameAmount": "ಪ್ರತಿ ತಿಂಗಳು ಒಂದೇ ಮೊತ್ತವನ್ನು ಚಿನ್ನ ಮತ್ತು RD ಯಲ್ಲಿ ಹೂಡಿಕೆ ಮಾಡುವುದನ್ನು ಹೋಲಿಸಿ.",
+    "theAmountInvestedEachMonth": "ಮಾಸಿಕ ಹೂಡಿಕೆ, RD ಬಡ್ಡಿ ದರ.",
+    "whenEachMonthSGold": "ಪ್ರತಿ ತಿಂಗಳು ಚಿನ್ನ ಖರೀದಿಸುವ ದಿನ.",
+    "eachMonthTheRdReceives": "ಪ್ರತಿ ತಿಂಗಳು 1 ರಂದು RD ಗೆ ಹಣ ಜಮಾ ಆಗುತ್ತದೆ.",
+    "eachMonthTheSameAmount": "ಅದೇ ಮೊತ್ತವು ನಿಮ್ಮ ನಿಯಮದ ಪ್ರಕಾರ ಚಿನ್ನ ಖರೀದಿಸುತ್ತದೆ.",
+    "monthsWhoseBuyingWindowHas": "ಖರೀದಿ ಅವಧಿ ಮುಗಿಯದ ತಿಂಗಳುಗಳನ್ನು ಬಿಡಲಾಗುತ್ತದೆ.",
+    "addUpAllTheGold": "ಎಲ್ಲಾ ಚಿನ್ನವನ್ನು ಒಟ್ಟುಗೂಡಿಸಿ RD ಬ್ಯಾಲೆನ್ಸ್ ಜೊತೆ ಹೋಲಿಸಿ.",
+    "theValueOfEachSide2": "ಇಂದಿನ ಮೌಲ್ಯ ಮತ್ತು ವಾರ್ಷಿಕ ಲಾಭ.",
+    "chartsForValueOverTime2": "ಮೌಲ್ಯ, RD ಮೇಲಿನ ಮುನ್ನಡೆ ಮತ್ತು ಸರಾಸರಿ ವೆಚ್ಚದ ಚಾರ್ಟ್‌ಗಳು.",
+    "yearEndSnapshotsATable": "ವರ್ಷಾಂತ್ಯದ ಚಿತ್ರಣ, ಕಂತುಗಳ ಕೋಷ್ಟಕ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಫೈಲ್‌ಗಳು."
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "1 ರಿಂದ 10 ರೊಳಗಿನ ಅಗ್ಗದ ದಿನ",
+    "firstTradingDay": "ಮೊದಲ ವ್ಯಾಪಾರ ದಿನ"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ತ್ರೈಮಾಸಿಕ",
+    "simpleNoCompounding": "ಸರಳ ಬಡ್ಡಿ"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI ಸಾರಾಂಶ ಬೇಡ (ಅಂಕಿಅಂಶಗಳು ಮಾತ್ರ)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 ವಾರ",
+    "2Weeks": "2 ವಾರಗಳು",
+    "3Weeks": "3 ವಾರಗಳು",
+    "2Months": "2 ತಿಂಗಳು",
+    "9Months": "9 ತಿಂಗಳು",
+    "allFetchedData": "ತೆಗೆದುಕೊಂಡ ಎಲ್ಲಾ ಡೇಟಾ"
+  },
+  "displayLabels": {
+    "24kGold": "24K ಚಿನ್ನ",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} ನಲ್ಲಿ {0} ಪ್ರತಿ ಗ್ರಾಂಗೆ",
+    "gram": "{0}, {1}/ಗ್ರಾಂ",
+    "perGram": "ಪ್ರತಿ ಗ್ರಾಂಗೆ",
+    "inUsdPerOunce": "ಪ್ರತಿ ಔನ್ಸ್‌ಗೆ USD ನಲ್ಲಿ {0}",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "ಪ್ರತಿ ಔನ್ಸ್‌ಗೆ USD",
+    "usdInrExchangeRate": "USD/INR ({0}) ವಿನಿಮಯ ದರ",
+    "perUsDollar": "ಪ್ರತಿ US ಡಾಲರ್‌ಗೆ"
+  },
+  "projectConfig": {
+    "goldTrends": "ಚಿನ್ನದ ಟ್ರೆಂಡ್‌ಗಳು"
+  },
+  "trendConfig": {
+    "custom": "ಕಸ್ಟಮ್",
+    "highestDifference": "ಗರಿಷ್ಠ % ವ್ಯತ್ಯಾಸ",
+    "lastTrends": "ಕೊನೆಯ ಟ್ರೆಂಡ್‌ಗಳು",
+    "firstTrends": "ಮೊದಲ ಟ್ರೆಂಡ್‌ಗಳು",
+    "newestFirst": "ಹೊಸವು ಮೊದಲು",
+    "oldestFirst": "ಹಳೆಯವು ಮೊದಲು",
+    "highest": "ಗರಿಷ್ಠ %",
+    "lowest": "ಕನಿಷ್ಠ %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection ಅನ್ನು ModelCatalogProvider ಒಳಗೆ ಬಳಸಬೇಕು."
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing ಅನ್ನು RetailPricingProvider ಒಳಗೆ ಬಳಸಬೇಕು."
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.",
+    "pickAStartDateAn": "ಪ್ರಾರಂಭದ ದಿನಾಂಕ, ಕೊನೆಯ ದಿನಾಂಕ ಅಥವಾ ಅವಧಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "theEndDateMustBe": "ಕೊನೆಯ ದಿನಾಂಕ ಪ್ರಾರಂಭದ ದಿನಾಂಕದ ನಂತರ ಇರಬೇಕು.",
+    "enterAWholeNumberFrom": "1 ರಿಂದ {0} ರವರೆಗೆ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ."
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "ಕೇಳಿದ ಅವಧಿ",
+    "againstThePrevious": "{0} (ಹಿಂದಿನ {1} ಹೋಲಿಸಿದರೆ)",
+    "notEnoughHistory": "ಸಾಕಷ್ಟು ಇತಿಹಾಸವಿಲ್ಲ",
+    "unit": "ಘಟಕ",
+    "goldTicker": "ಚಿನ್ನದ ಟಿಕ್ಕರ್",
+    "exchangeRateTicker": "ವಿನಿಮಯ ದರ ಟಿಕ್ಕರ್",
+    "interval": "ಅಂತರ",
+    "alignedObservations": "ಹೊಂದಾಣಿಕೆಯ ದಾಖಲೆಗಳು"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "ಪೂರ್ತಿ ಅವಧಿ",
+    "aboutTheSameAs": "ಸುಮಾರು ಸಮನಾಗಿದೆ",
+    "cheaperComparedTo": "{0}% ಅಗ್ಗ, ಹೋಲಿಸಿದರೆ",
+    "pricierComparedTo": "{0}% ದುಬಾರಿ, ಹೋಲಿಸಿದರೆ",
+    "comparedToTheFullPeriod": "ಪೂರ್ತಿ ಅವಧಿಗೆ ಹೋಲಿಸಿದರೆ",
+    "comparedToThePrevious": "ಹಿಂದಿನ {0} ಗೆ ಹೋಲಿಸಿದರೆ",
+    "todaySPriceIsFor": "{0}: ಇಂದು ಚಿನ್ನ ಖರೀದಿಸಲು ಬೆಲೆ \"{1}\" ಆಗಿದೆ. ಆ ಅವಧಿಯ ಸರಾಸರಿಗಿಂತ {2}.",
+    "enterANumberAbove0": "ಪ್ರತಿ ಬಾಕ್ಸ್‌ನಲ್ಲಿ 0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.",
+    "goodCannotBeMoreThan": "ಚೆನ್ನಾಗಿದೆ, ಬೆಸ್ಟ್‌ಗಿಂತ ಹೆಚ್ಚಿರಬಾರದು.",
+    "badCannotBeMoreThan": "ಕೆಟ್ಟದು, ತುಂಬಾ ಕೆಟ್ಟದಕ್ಕಿಂತ ಹೆಚ್ಚಿರಬಾರದು."
+  },
+  "priceChartLayout": {
+    "price": "ಬೆಲೆ",
+    "dayAverage": "{0}-ದಿನದ ಸರಾಸರಿ",
+    "left": "ಎಡ",
+    "right": "ಬಲ"
+  },
+  "forecastRunDetails": {
+    "horizon": "ಮುನ್ಸೂಚನೆ ಅವಧಿ",
+    "weeks": "{0} ವಾರಗಳು",
+    "rangeLevel": "ಶ್ರೇಣಿ ಮಟ್ಟ",
+    "trainingObservations": "ತರಬೇತಿ ದಾಖಲೆಗಳು",
+    "alignedDailyObservations": "ಹೊಂದಾಣಿಕೆಯ ದೈನಂದಿನ ದಾಖಲೆಗಳು",
+    "historyUsed": "ಬಳಸಿದ ಇತಿಹಾಸ",
+    "forecastMethod": "ಮುನ್ಸೂಚನೆ ವಿಧಾನ"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮತ್ತು {0} ವರೆಗೆ ಗ್ರಾಂ ನಮೂದಿಸಿ.",
+    "enterAnAmountAbove0": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಮೊತ್ತ ನಮೂದಿಸಿ ಅಥವಾ ಖಾಲಿ ಬಿಡಿ."
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "ಖರೀದಿ ದಿನಾಂಕ",
+    "comparedUpTo": "ಹೋಲಿಸಿದ ಕೊನೆಯ ದಿನಾಂಕ",
+    "savingsAmount": "ಉಳಿತಾಯ ಮೊತ್ತ",
+    "matchedToTheGoldS": "ಚಿನ್ನದ ಬೆಲೆಗೆ ಸಮನಾಗಿದೆ",
+    "enteredByYou": "ನೀವು ನಮೂದಿಸಿದ್ದು",
+    "interest": "ಬಡ್ಡಿ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} ರಂದು {4} ಗೆ ಖರೀದಿಸಿದ {0} ಗ್ರಾಂ {1}, {6}{7} ರಂದು {5} ಆಗಿತ್ತು: {8}, ವರ್ಷಕ್ಕೆ {9}.",
+    "atTheRetailPrice": " ರಿಟೇಲ್ ಬೆಲೆಗೆ (+{0}%)",
+    "valuedAtTheOriginalPrice": ", ಮೂಲ ಬೆಲೆಗೆ ಮೌಲ್ಯಮಾಪನ",
+    "theRetailChargeAloneCosts": "ರಿಟೇಲ್ ಶುಲ್ಕದಿಂದಲೇ ಮೊದಲ ದಿನ {0} ನಷ್ಟವಾಗುತ್ತದೆ.",
+    "inSavingsAtGrewTo": "{1} ದರದಲ್ಲಿ {0} ಉಳಿತಾಯ {2} ಆಯಿತು: {3}, ವರ್ಷಕ್ಕೆ {4}.",
+    "comparedByPercentageGrowthBecause": " (ಪ್ರಾರಂಭದ ಮೊತ್ತ ಬೇರೆ ಇರುವುದರಿಂದ % ಬೆಳವಣಿಗೆಯಲ್ಲಿ ಹೋಲಿಕೆ)",
+    "goldAndSavingsEndedLevel": "ಚಿನ್ನ ಮತ್ತು ಉಳಿತಾಯ ಸಮನಾಗಿವೆ{0}.",
+    "finishedAheadByPercentagePoints": "{0} {1} ಶೇಕಡಾವಾರು ಅಂಕ ಮುಂದಿದೆ{2}.",
+    "toMatchGoldTheSavings": "ಚಿನ್ನಕ್ಕೆ ಸರಿಸಮಾನವಾಗಲು ಉಳಿತಾಯಕ್ಕೆ ವರ್ಷಕ್ಕೆ ಸುಮಾರು {0} ಬೇಕಿತ್ತು.",
+    "measuredInGoldTheSavings": "ಚಿನ್ನದಲ್ಲಿ ಅಳೆದರೆ ಉಳಿತಾಯ ಇಂದು {0} ಗ್ರಾಂ ಖರೀದಿಸುತ್ತದೆ, ಆರಂಭದಲ್ಲಿ {1} ಗ್ರಾಂ ({2}).",
+    "inUsDollarsGoldMoved": "USD ನಲ್ಲಿ ಚಿನ್ನ {0}, ರೂಪಾಯಿ {2}% {1}. ಒಟ್ಟಾಗಿ {3} ಬೆಲೆ {4}.",
+    "goldSGrowthWasAhead": "{0}% ದಿನಗಳಲ್ಲಿ ಚಿನ್ನದ ಬೆಳವಣಿಗೆ ಮುಂದಿತ್ತು (ಕೊನೆಯಲ್ಲಿ {1})."
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "ಮಾಸಿಕ ಹೂಡಿಕೆ",
+    "firstPayment": "ಮೊದಲ ಪಾವತಿ",
+    "valuedOn": "ಮೌಲ್ಯಮಾಪನ ದಿನಾಂಕ",
+    "installments": "ಕಂತುಗಳು",
+    "rdInterest": "RD ಬಡ್ಡಿ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{2} ರಿಂದ {3} ರವರೆಗೆ {1} ತಿಂಗಳು, ತಿಂಗಳಿಗೆ {0}; ಪ್ರತಿಯೊಂದರಲ್ಲೂ {4}.",
+    "boughtGAtAnAverage": "{0}: {1} ಗ್ರಾಂ, ಸರಾಸರಿ {2}{3}. {5}{6} ರಂದು {4} ಬೆಲೆಗೆ {7}: ಒಟ್ಟು {8}, ವರ್ಷಕ್ಕೆ {9}.",
+    "theOriginalPrice": " (ಮೂಲ ಬೆಲೆ)",
+    "theRdAtGrewTo": "{0} ದರದ RD {1} ಆಯಿತು: ಒಟ್ಟು {2}, ವರ್ಷಕ್ಕೆ {3}.",
+    "goldAndTheRdEnded": "ಚಿನ್ನ ಮತ್ತು RD ಸಮನಾಗಿವೆ.",
+    "finishedAheadByOfThe": "{0} {1} ಮುಂದಿದೆ (ಪಾವತಿಸಿದ ಹಣದ {2}%).",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "ಚಿನ್ನಕ್ಕೆ ಸರಿಸಮಾನವಾಗಲು RD ಗೆ ವರ್ಷಕ್ಕೆ ಸುಮಾರು {0} ಬೇಕಿತ್ತು.",
+    "eachMonthSGoldBeat": "{0}% ತಿಂಗಳುಗಳಲ್ಲಿ ಚಿನ್ನ RD ಕಂತನ್ನು ಮೀರಿಸಿದೆ. {1}% ದಿನಗಳಲ್ಲಿ ಚಿನ್ನ ಮುಂದಿತ್ತು.",
+    "buyingOnTheCheapestDay": "ಅಗ್ಗದ ದಿನ ಖರೀದಿಸಿದರೆ {0} ಹೆಚ್ಚು ಚಿನ್ನ ಸಿಗುತ್ತಿತ್ತು.",
+    "goldWasFurthestAheadOn": "ಚಿನ್ನ {0} ರಂದು ಅತಿ ಹೆಚ್ಚು ಮುಂದಿತ್ತು ({1}) ಮತ್ತು {2} ರಂದು ಅತಿ ಹೆಚ್ಚು ಹಿಂದಿತ್ತು ({3})."
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಮಾಸಿಕ ಮೊತ್ತ ನಮೂದಿಸಿ."
+  },
+  "savingsFormatters": {
+    "years": "{0} ವರ್ಷಗಳು",
+    "simpleInterest": "{0}% ಸರಳ ಬಡ್ಡಿ",
+    "compounded": "{0}% ಚಕ್ರಬಡ್ಡಿ {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "ಒಂದು AI ಮಾಡೆಲ್",
+    "writtenBy": "{0}{1}{2} ಬರೆದಿದೆ",
+    "turnedOff": "ಆಫ್ ಆಗಿದೆ",
+    "couldNotBeWritten": "ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "ಕೊನೆಯ {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) ಪ್ರತಿ ಗ್ರಾಂ"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} ರಿಂದ {1} ರವರೆಗೆ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ."
+  },
+  "distribution": {
+    "to": "{0}% ರಿಂದ {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} ವರೆಗೆ"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} ವರ್ಷಗಳಲ್ಲಿ {0} ವರ್ಷ ಏರಿಕೆ"
+  },
+  "AnalysisView": {
+    "analysisFailed": "ವಿಶ್ಲೇಷಣೆ ವಿಫಲವಾಗಿದೆ"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "ಮುನ್ಸೂಚನೆ ರಚಿಸಲಾಗುತ್ತಿದೆ",
+    "trainingTheModelsOnThe": "ಪೂರ್ತಿ ಇತಿಹಾಸದಲ್ಲಿ ಮಾಡೆಲ್‌ಗಳಿಗೆ ತರಬೇತಿ ನೀಡಲಾಗುತ್ತಿದೆ, ಆಮೇಲೆ AI ಸಾರಾಂಶ.",
+    "trainingTheModelsOnThe2": "ಪೂರ್ತಿ ಇತಿಹಾಸದಲ್ಲಿ ಮಾಡೆಲ್‌ಗಳಿಗೆ ತರಬೇತಿ ನೀಡಲಾಗುತ್ತಿದೆ.",
+    "forecastFailed": "ಮುನ್ಸೂಚನೆ ವಿಫಲವಾಗಿದೆ"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "ಮಾಸಿಕ ಚಿನ್ನ ಮತ್ತು RD ಹೋಲಿಕೆ"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "ಚಿನ್ನ ಮತ್ತು ಉಳಿತಾಯ ಹೋಲಿಕೆ"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ವಿಫಲವಾಗಿದೆ",
+    "run": "ರನ್",
+    "data": "ಡೇಟಾ",
+    "headlineThreshold": "ಹೆಡ್‌ಲೈನ್ ಮಿತಿ"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} ಅನ್ನು ಸಂಖ್ಯೆಯಾಗಿ ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "isNotAList": "'{0}' ಪಟ್ಟಿಯಲ್ಲ.",
+    "theTemplateRefersToWhich": "ಟೆಂಪ್ಲೇಟ್ '{0}' ಅನ್ನು ಸೂಚಿಸುತ್ತದೆ, ಅದು ಇಲ್ಲ.",
+    "unknownFormat": "ಅಪರಿಚಿತ ಫಾರ್ಮ್ಯಾಟ್ '{0}'.",
+    "aBuyingSignalNeedsAt": "ಖರೀದಿ ಸಿಗ್ನಲ್‌ಗೆ ಕನಿಷ್ಠ ಒಂದು ಬೆಲೆ ಬೇಕು.",
+    "returnedNoUsableObservations": "{0} ಯಾವುದೇ ಉಪಯುಕ್ತ ದಾಖಲೆಗಳನ್ನು ನೀಡಿಲ್ಲ.",
+    "periodMustBeOneOf": "period ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು: {0}.",
+    "goldMarketDataCouldNot": "ಚಿನ್ನದ ಮಾರುಕಟ್ಟೆ ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "usdInrExchangeRateData": "USD/INR ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "goldAndUsdInrData": "ಚಿನ್ನ ಮತ್ತು USD/INR ಡೇಟಾವನ್ನು INR ಪ್ರತಿ ಗ್ರಾಂಗೆ ಪರಿವರ್ತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "theInrPerGramStatistics": "INR ಪ್ರತಿ ಗ್ರಾಂ ಅಂಕಿಅಂಶಗಳನ್ನು ಲೆಕ್ಕಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "theBuyingSignalCouldNot": "ಖರೀದಿ ಸಿಗ್ನಲ್ ಲೆಕ್ಕಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "theAnalysisCouldNotBe": "ಆಂತರಿಕ ದೋಷದಿಂದಾಗಿ ವಿಶ್ಲೇಷಣೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "cannotAnalyzeAnEmptyInr": "ಖಾಲಿ INR-per-gram ಡೇಟಾವನ್ನು ವಿಶ್ಲೇಷಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "onlyObservationsAreAvailableAt": "ಕೇವಲ {0} {1} ದಾಖಲೆಗಳು ಲಭ್ಯವಿವೆ; ಕನಿಷ್ಠ {2} ಬೇಕು.",
+    "residualEstimationFailed": "Residual estimation ವಿಫಲವಾಗಿದೆ.",
+    "horizonWeeksMustBeBetween": "horizon_weeks 1 ಮತ್ತು {0} ನಡುವೆ ಇರಬೇಕು.",
+    "frequencyMustBeOneOf": "frequency ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು: {0}.",
+    "theModelProducedNonFinite": "{0} ಗಾಗಿ ಮಾಡೆಲ್ ಅಸಮರ್ಪಕ ಮೌಲ್ಯಗಳನ್ನು ನೀಡಿದೆ.",
+    "marketDataRetrievalFailed": "ಮಾರುಕಟ್ಟೆ ಡೇಟಾ ಪಡೆಯುವುದು ವಿಫಲವಾಗಿದೆ: {0}",
+    "dataConversionFailed": "ಡೇಟಾ ಪರಿವರ್ತನೆ ವಿಫಲವಾಗಿದೆ: {0}",
+    "theForecastCouldNotBe": "ಆಂತರಿಕ ದೋಷದಿಂದಾಗಿ ಮುನ್ಸೂಚನೆ ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "notEnoughHistoryToBuild": "ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ರಚಿಸಲು ಸಾಕಷ್ಟು ಇತಿಹಾಸವಿಲ್ಲ.",
+    "goldGramsMustBeGreater": "gold_grams 0 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮತ್ತು ಗರಿಷ್ಠ {0} ಇರಬೇಕು.",
+    "inrSavingsAmountMustBe": "inr_savings_amount 0 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮತ್ತು ಗರಿಷ್ಠ {0} ಇರಬೇಕು.",
+    "annualInterestRatePctMust": "annual_interest_rate_pct 0 ಮತ್ತು {0} ನಡುವೆ ಇರಬೇಕು.",
+    "compoundingMustBeOneOf": "compounding ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು: {0}.",
+    "startDateIsAfterThe": "start_date {0} ಇತ್ತೀಚಿನ ಡೇಟಾಗಿಂತ ({1}) ನಂತರದಲ್ಲಿದೆ.",
+    "theCalculationProducedNonFinite": "ಲೆಕ್ಕಾಚಾರವು ಅಸಮರ್ಪಕ ಮೌಲ್ಯಗಳನ್ನು ನೀಡಿದೆ.",
+    "theStartDateIsToo": "ಪ್ರಾರಂಭದ ದಿನಾಂಕ ತುಂಬಾ ಹತ್ತಿರದಲ್ಲಿದೆ.",
+    "theComparisonCouldNotBe": "ಆಂತರಿಕ ದೋಷದಿಂದಾಗಿ ಹೋಲಿಕೆ ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr 0 ಕ್ಕಿಂತ ಹೆಚ್ಚು ಮತ್ತು ಗರಿಷ್ಠ {0} ಇರಬೇಕು.",
+    "buyRuleMustBeOne": "buy_rule ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು: {0}.",
+    "theDailyTimelineDoesNot": "ದೈನಂದಿನ ಟೈಮ್‌ಲೈನ್ ಅಂತಿಮ ಮೌಲ್ಯಗಳಲ್ಲಿ ಕೊನೆಗೊಳ್ಳುವುದಿಲ್ಲ.",
+    "noMonthInTheChosen": "ಆಯ್ಕೆಮಾಡಿದ ಶ್ರೇಣಿಯಲ್ಲಿ ಯಾವುದೇ ತಿಂಗಳ ಖರೀದಿ ಅವಧಿ (1 ರಿಂದ {0} ನೇ ತಾರೀಖು) ಪೂರ್ಣಗೊಂಡಿಲ್ಲ. ಹಿಂದಿನ ಆರಂಭ ದಿನಾಂಕ ಆರಿಸಿ.",
+    "containsNoObservations": "{0} ನಲ್ಲಿ ಯಾವುದೇ ದಾಖಲೆಗಳಿಲ್ಲ.",
+    "observationsAreNotSortedChronologically": "{0} ದಾಖಲೆಗಳು ಕಾಲಾನುಕ್ರಮದಲ್ಲಿಲ್ಲ.",
+    "containsDuplicateObservationDates": "{0} ನಲ್ಲಿ ನಕಲಿ ದಿನಾಂಕಗಳಿವೆ.",
+    "goldAndUsdInrHistories": "ಚಿನ್ನ ಮತ್ತು USD/INR ಇತಿಹಾಸಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುವ ದಿನಾಂಕಗಳಿಲ್ಲ.",
+    "cannotBuildMetadataForEmpty": "ಖಾಲಿ ಡೇಟಾಸೆಟ್‌ಗೆ ಮೆಟಾಡೇಟಾ ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ: {0}",
+    "inrOunceAndInrGram": "INR/ounce ಮತ್ತು INR/gram ಡೇಟಾಸೆಟ್‌ಗಳ ದಿನಾಂಕಗಳು ಬೇರೆ ಬೇರೆಯಾಗಿವೆ.",
+    "containsAnObservationWithAn": "{0} ನಲ್ಲಿ ತಪ್ಪಾದ ದಿನಾಂಕವಿದೆ.",
+    "containsAnObservationWithNo": "{0} ನಲ್ಲಿ {1} ರಂದು ಕ್ಲೋಸಿಂಗ್ ಮೌಲ್ಯವಿಲ್ಲ.",
+    "invalidGoldClosingPriceOn": "{0} ರಂದು ತಪ್ಪಾದ ಚಿನ್ನದ ಕ್ಲೋಸಿಂಗ್ ಬೆಲೆ: {1}",
+    "invalidUsdInrExchangeRate": "{0} ರಂದು ತಪ್ಪಾದ USD/INR ವಿನಿಮಯ ದರ: {1}",
+    "noHistoricalDataReturnedFor": "ಟಿಕ್ಕರ್ {0} ಗಾಗಿ ಯಾವುದೇ ಹಳೆಯ ಡೇಟಾ ಸಿಗಲಿಲ್ಲ.",
+    "historicalDataForDoesNot": "{0} ಡೇಟಾದಲ್ಲಿ Close ಬೆಲೆ ಕಾಲಂ ಇಲ್ಲ.",
+    "noUsableClosingPriceObservations": "{0} ಗಾಗಿ ಯಾವುದೇ ಉಪಯುಕ್ತ ಕ್ಲೋಸಿಂಗ್ ಬೆಲೆ ದಾಖಲೆಗಳಿಲ್ಲ.",
+    "failedToRetrieveData": "{0} ಡೇಟಾ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ: {1}",
+    "historicalDataForContainsMultiple": "{0} ಡೇಟಾದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ಕ್ಲೋಸಿಂಗ್ ಬೆಲೆ ಕಾಲಂಗಳಿವೆ.",
+    "retailChargePctMustBe": "retail_charge_pct ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು.",
+    "retailChargePctMustBe2": "retail_charge_pct {0} ಮತ್ತು {1} ನಡುವೆ ಇರಬೇಕು.",
+    "theNewsFeedContainedA": "ನ್ಯೂಸ್ ಫೀಡ್‌ನಲ್ಲಿ DTD ಇತ್ತು.",
+    "theNewsFeedWasLarger": "ನ್ಯೂಸ್ ಫೀಡ್ ನಿರೀಕ್ಷೆಗಿಂತ ದೊಡ್ಡದಾಗಿತ್ತು.",
+    "theNewsFeedWasNot": "ನ್ಯೂಸ್ ಫೀಡ್ ಸರಿಯಾದ XML ಆಗಿರಲಿಲ್ಲ.",
+    "googleNewsCouldNotBe": "Google News ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "thereAreNoPricesBetween": "ಆ ದಿನಾಂಕಗಳ ನಡುವೆ ಯಾವುದೇ ಬೆಲೆಗಳಿಲ್ಲ.",
+    "chooseEitherAPeriodOr": "ಅವಧಿ ಅಥವಾ ದಿನಾಂಕ ಶ್ರೇಣಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "theStartDateMustBe": "ಪ್ರಾರಂಭದ ದಿನಾಂಕ ಕೊನೆಯ ದಿನಾಂಕಕ್ಕಿಂತ ಮೊದಲಿರಬೇಕು.",
+    "selectionMustBeOneOf": "selection ಇವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬೇಕು: {0}.",
+    "limitMustBeFrom1": "limit 1 ರಿಂದ {0} ವರೆಗೆ ಇರಬೇಕು.",
+    "marketDataCouldNotBe": "ಮಾರುಕಟ್ಟೆ ಡೇಟಾ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "thePricesCouldNotBe": "ಬೆಲೆಗಳನ್ನು INR ಪ್ರತಿ ಗ್ರಾಂಗೆ ಪರಿವರ್ತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "mustBeBetweenAnd": "{0}, {1} ಮತ್ತು {2} ನಡುವೆ ಇರಬೇಕು.",
+    "theTrendAnalysisCouldNot": "ಆಂತರಿಕ ದೋಷದಿಂದಾಗಿ ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "tooManyRequests": "ತುಂಬಾ ವಿನಂತಿಗಳು ಬಂದಿವೆ. ಒಂದು ನಿಮಿಷ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "serverIsBusy": "ಸರ್ವರ್ ಬ್ಯುಸಿಯಾಗಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "language": {
+    "label": "ಭಾಷೆ"
+  },
+  "disclaimer": {
+    "title": "ಹಕ್ಕುತ್ಯಾಗ",
+    "lead": "ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಇದನ್ನು ಓದಿ. ಇದು ಎಲ್ಲಾ ಸ್ಕ್ರೀನ್‌ಗಳಿಗೂ ಅನ್ವಯಿಸುತ್ತದೆ.",
+    "purpose": "ಈ ಆ್ಯಪ್ ಚಿನ್ನದ ಬೆಲೆ ಟ್ರೆಂಡ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಇದು ಹಣಕಾಸು ಸಲಹೆಯಲ್ಲ.",
+    "accuracy": "ಇಲ್ಲಿ ತೋರಿಸುವ ಯಾವುದೇ ಬೆಲೆಗೆ ನಾವು ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಇವು ಅಂತಾರಾಷ್ಟ್ರೀಯ ಚಿನ್ನದ ಫ್ಯೂಚರ್ಸ್ ಮತ್ತು ವಿನಿಮಯ ದರಗಳಿಂದ ಮಾಡಿದ ಅಂದಾಜುಗಳು.",
+    "original": "ಮೂಲ ಬೆಲೆ: USD ಚಿನ್ನದ ಬೆಲೆಯನ್ನು ರಿಟೇಲ್ ಶುಲ್ಕವಿಲ್ಲದೆ ರೂಪಾಯಿ ಪ್ರತಿ ಗ್ರಾಂಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.",
+    "retail": "ರಿಟೇಲ್ ಬೆಲೆ: ಮೂಲ ಬೆಲೆ + ನೀವು ಬದಲಾಯಿಸಬಹುದಾದ ನಿಗದಿತ ಶೇಕಡಾವಾರು.",
+    "views": "ರಿಟೇಲ್ ವ್ಯೂನಲ್ಲಿ ಕೇವಲ ರೂಪಾಯಿ ಚಿನ್ನದ ಬೆಲೆಗಳಲ್ಲಿ ಶುಲ್ಕ ಸೇರಿರುತ್ತದೆ. ಉಳಿತಾಯ ಖಾತೆ ಅಥವಾ RD ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.",
+    "estimates": "ಖರೀದಿ ಸಿಗ್ನಲ್‌ಗಳು ಹಳೆಯ ಬೆಲೆಗಳೊಂದಿಗೆ ಹೋಲಿಕೆ ಮಾತ್ರ, ಮುನ್ಸೂಚನೆಗಳು ಸಂಭವನೀಯ ಶ್ರೇಣಿ ಮಾತ್ರ.",
+    "ai": "AI ಸಾರಾಂಶ ಕೇವಲ ಅಂಕಿಅಂಶಗಳನ್ನು ಸಂಕ್ಷಿಪ್ತಗೊಳಿಸುತ್ತದೆ. ದಯವಿಟ್ಟು ಸಂಖ್ಯೆಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ.",
+    "news": "ಸುದ್ದಿ ಹೆಡ್‌ಲೈನ್‌ಗಳು ತಪ್ಪಾಗಿರಬಹುದು. ಹೆಡ್‌ಲೈನ್‌ಗಳು ಮತ್ತು AI ಸಾರಾಂಶವನ್ನು ಅನುವಾದಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "privacy": "ನಾವು ಕುಕೀಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ ಮತ್ತು ಟ್ರ್ಯಾಕಿಂಗ್ ಡೇಟಾವನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.",
+    "accept": "ನನಗೆ ಅರ್ಥವಾಯಿತು"
+  },
+  "metrics": {
+    "m0": "ಪಾವತಿಸಿದ ಹಣ",
+    "m1": "RD ಗೆ ಬೇಕಾದ ದರ",
+    "m2": "ಚಿನ್ನದ ಬೆಳವಣಿಗೆ vs RD",
+    "m3": "RD ಮೀರಿಸಿದ ತಿಂಗಳುಗಳು",
+    "m4": "ಚಿನ್ನ ಮುಂದಿದ್ದ ದಿನಗಳು",
+    "m5": "ಅಗ್ಗದ ಖರೀದಿ",
+    "m6": "ದುಬಾರಿ ಖರೀದಿ",
+    "m7": "ಇತ್ತೀಚಿನ ವಾಸ್ತವ ಬೆಲೆ",
+    "m8": "ಗರಿಷ್ಠ ಮುನ್ಸೂಚನೆ ಪಾಯಿಂಟ್",
+    "m9": "ಕನಿಷ್ಠ ಮುನ್ಸೂಚನೆ ಪಾಯಿಂಟ್",
+    "m10": "ಮುನ್ಸೂಚನೆ ಅವಧಿ",
+    "m11": "ತರಬೇತಿ ಡೇಟಾ",
+    "m12": "1-ಸೆಷನ್ ಬದಲಾವಣೆ",
+    "m13": "7-ದಿನದ ಬದಲಾವಣೆ",
+    "m14": "30-ದಿನದ ಬದಲಾವಣೆ",
+    "m15": "ಹಿಂದಿನ ಬೆಲೆ",
+    "m16": "ಐತಿಹಾಸಿಕ ಗರಿಷ್ಠಕ್ಕಿಂತ ಕೆಳಗೆ",
+    "m17": "ಐತಿಹಾಸಿಕ ಕನಿಷ್ಠಕ್ಕಿಂತ ಮೇಲೆ",
+    "m18": "ಶ್ರೇಣಿಯಲ್ಲಿನ ಬದಲಾವಣೆ",
+    "m19": "ಅತ್ಯಂತ ಆಳದ ಇಳಿಕೆ",
+    "m20": "ಏರಿಕೆಯಾದ ದಿನಗಳು",
+    "m21": "ಅತ್ಯುತ್ತಮ ದಿನ",
+    "m22": "ಕೆಟ್ಟ ದಿನ",
+    "m23": "ಪಾವತಿಸಿದ ರಿಟೇಲ್ ಶುಲ್ಕ",
+    "m24": "ಚಿನ್ನದ ಏರಿಳಿತ",
+    "m25": "ಗಳಿಸಿದ ಬಡ್ಡಿ",
+    "m26": "ಚಿನ್ನದ ಗರಿಷ್ಠ ಮೌಲ್ಯ",
+    "m27": "ಚಿನ್ನದ ಕನಿಷ್ಠ ಮೌಲ್ಯ",
+    "m28": "ನಿರೀಕ್ಷಿತ ಬದಲಾವಣೆ",
+    "m29": "ಶ್ರೇಣಿ ಅಗಲ",
+    "m30": "ಗರಿಷ್ಠಕ್ಕಿಂತ ಕೆಳಗೆ",
+    "m31": "ಸರಾಸರಿ ಬದಲಾವಣೆ",
+    "extra0": "ಚಿನ್ನದ ಅತಿ ದೊಡ್ಡ ಮುನ್ನಡೆ",
+    "extra1": "ಚಿನ್ನದ ಅತಿ ದೊಡ್ಡ ಹಿನ್ನಡೆ",
+    "extra2": "ಅಗ್ಗದ ದಿನದ ಲಾಭ",
+    "extra3": "RD ಗಳಿಸಿದ ಬಡ್ಡಿ",
+    "extra4": "ಉಳಿತಾಯಕ್ಕೆ ಬೇಕಾದ ದರ",
+    "extra5": "ಚಿನ್ನದ ಲೆಕ್ಕದಲ್ಲಿ ಉಳಿತಾಯ",
+    "extra6": "ಚಿನ್ನದ ಅತಿ ದೊಡ್ಡ ಇಳಿಕೆ",
+    "extra7": "ಚಿನ್ನದ ಬೆಳವಣಿಗೆ vs ಉಳಿತಾಯ",
+    "extra8": "ಚಿನ್ನ vs ಉಳಿತಾಯ"
+  },
+  "fallback": {
+    "error": "ಈ ಹಂತದಲ್ಲಿ ಏನೋ ತಪ್ಪಾಗಿದೆ. ವಿವರಗಳು ಸರ್ವರ್ ಲಾಗ್‌ನಲ್ಲಿವೆ.",
+    "step": "ಹಂತದ ಮೇಲೆ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ"
+  },
+  "theme": {
+    "label": "ಥೀಮ್",
+    "light": "ಲೈಟ್",
+    "dark": "ಡಾರ್ಕ್"
+  },
+  "words": {
+    "w0": "ಪ್ರಾರಂಭ",
+    "w1": "ಹಂತ",
+    "w2": "ಯಶಸ್ಸು",
+    "w3": "ಫೈಲ್",
+    "w4": "ಮಾಡೆಲ್",
+    "w5": "ಎಚ್ಚರಿಕೆ",
+    "w6": "ಮಾಹಿತಿ",
+    "w7": "ದೋಷ",
+    "w8": "ಗರಿಷ್ಠ",
+    "w9": "ಏರಿತು",
+    "w10": "ಏರಿಕೆ",
+    "w11": "ಇಳಿಕೆ",
+    "w12": "ತಿಂಗಳು",
+    "w13": "ವರ್ಷ",
+    "w14": "ವರ್ಷಗಳು",
+    "w15": "ವಾರ",
+    "w16": "ದೈನಂದಿನ",
+    "w17": "ವಾರಕ್ಕೊಮ್ಮೆ",
+    "w18": "ತಿಂಗಳಿಗೊಮ್ಮೆ",
+    "w19": "ಅರ್ಧವಾರ್ಷಿಕ",
+    "w20": "ವಾರ್ಷಿಕ",
+    "w21": "ತೆಗೆದುಕೊಂಡ ಎಲ್ಲಾ ಡೇಟಾ",
+    "w22": "24K ಚಿನ್ನ",
+    "w23": "ಪ್ರತಿ ಗ್ರಾಂಗೆ",
+    "w24": "{0}, ಎಲ್ಲಾ ಡೇಟಾ",
+    "w25": "{0} ಫೈಲ್‌ಗಳು",
+    "w26": "{0} ಫೈಲ್",
+    "w27": "{0} ಸಾಲುಗಳು,",
+    "x0": "ಫೈಲ್‌ಗಳು",
+    "x1": "ಫೈಲ್",
+    "x3": "ಲಭ್ಯವಿರುವ ಹಳೆಯ ದಿನಾಂಕ",
+    "x4": "ಇತ್ತೀಚಿನ ದಿನಾಂಕ",
+    "x5": "ತ್ರೈಮಾಸಿಕ",
+    "x6": "ಅರ್ಧವಾರ್ಷಿಕ",
+    "x7": "ವಾರ್ಷಿಕ",
+    "x8": "ದುರ್ಬಲವಾಯಿತು",
+    "x9": "ಬಲವಾಯಿತು",
+    "x10": "ದುರ್ಬಲ",
+    "x11": "ಬಲವಾದ",
+    "x12": "ವಿಂಡೋದಲ್ಲಿ ಅಗ್ಗದ ದಿನ",
+    "x13": "ವಿಂಡೋದಲ್ಲಿ ಅಗ್ಗದ ಬೆಲೆ",
+    "x14": "ಮೊದಲ ವ್ಯಾಪಾರ ದಿನ",
+    "x15": "24K ಚಿನ್ನ, {0} ಗ್ರಾಂ",
+    "x16": "ಏಜೆಂಟ್ ಕೆಲಸ ಮಾಡಿದಂತೆ ಇನ್ನಷ್ಟು ಫೈಲ್‌ಗಳು ಕಾಣಿಸುತ್ತವೆ.",
+    "lowest_in_window": "ವಿಂಡೋದಲ್ಲಿ ಅಗ್ಗದ ದಿನ",
+    "first_in_window": "ಮೊದಲ ವ್ಯಾಪಾರ ದಿನ"
+  },
+  "files": {
+    "gold_usd_per_ounce": "ಡೇಟಾ ಫೈಲ್: gold_usd_per_ounce",
+    "gold_usd_per_gram": "ಡೇಟಾ ಫೈಲ್: gold_usd_per_gram",
+    "usd_inr": "ಡೇಟಾ ಫೈಲ್: usd_inr",
+    "gold_inr_per_ounce": "ಡೇಟಾ ಫೈಲ್: gold_inr_per_ounce",
+    "gold_inr_per_gram": "ಡೇಟಾ ಫೈಲ್: gold_inr_per_gram",
+    "gold_inr_per_ounce_retail": "ಡೇಟಾ ಫೈಲ್: gold_inr_per_ounce_retail",
+    "gold_inr_per_gram_retail": "ಡೇಟಾ ಫೈಲ್: gold_inr_per_gram_retail",
+    "analysis": "ಡೇಟಾ ಫೈಲ್: analysis",
+    "trend_spikes": "ಡೇಟಾ ಫೈಲ್: trend_spikes",
+    "trend_falls": "ಡೇಟಾ ಫೈಲ್: trend_falls",
+    "trend_spike_articles": "ಡೇಟಾ ಫೈಲ್: trend_spike_articles",
+    "trend_fall_articles": "ಡೇಟಾ ಫೈಲ್: trend_fall_articles",
+    "other": "ಡೇಟಾ ಫೈಲ್: other"
+  },
+  "menu": {
+    "open": "ಮೆನು ತೆರೆಯಿರಿ",
+    "title": "ಸೆಟ್ಟಿಂಗ್ಸ್",
+    "close": "ಮೆನು ಮುಚ್ಚಿ"
+  },
+  "agentSteps": {
+    "s0": "{0} ({1} ಸಾಲುಗಳು) ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ",
+    "s1": "{0} ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ",
+    "s2": "ಅಂಕಿಅಂಶಗಳು ಸಿದ್ಧ. AI ಮಾಡೆಲ್ ಲಭ್ಯವಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.",
+    "s3": "'{0}' ಗೆ ಸಾರಾಂಶ ಬರೆಯಲು ಕೇಳಲಾಗುತ್ತಿದೆ.",
+    "s4": "'{0}' ಗೆ ಸಾರಾಂಶ ಬರೆಯಲು ಕೇಳಲಾಗುತ್ತಿದೆ.",
+    "s5": "'{0}' {1} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ AI ಸಾರಾಂಶ ಬರೆದಿದೆ.",
+    "s6": "AI ಸಾರಾಂಶ ಆಫ್ ಆಗಿದೆ.",
+    "s7": "AI ಸಾರಾಂಶ ಬಿಡಲಾಗಿದೆ. {0} ಅಂಕಿಅಂಶಗಳು ಪೂರ್ಣವಾಗಿವೆ.",
+    "s8": "AI ಸಾರಾಂಶ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0} ಅಂಕಿಅಂಶಗಳು ಪೂರ್ಣವಾಗಿವೆ.",
+    "s9": "AI ಸಾರಾಂಶ ಬರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. {0}",
+    "s10": "ಅನಿರೀಕ್ಷಿತ ಸಮಸ್ಯೆ ಉಂಟಾಗಿದೆ.",
+    "s11": "AI ಮಾಡೆಲ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+    "s12": "Ollama ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅದು ರನ್ ಆಗುತ್ತಿದೆಯೇ ಎಂದು ನೋಡಿ.",
+    "s13": "Ollama ನಲ್ಲಿ '{0}' ಮಾಡೆಲ್ ಇಲ್ಲ.",
+    "s14": "Ollama '{0}' ವಿನಂತಿಯನ್ನು ತಿರಸ್ಕರಿಸಿದೆ (HTTP {1}).",
+    "s15": "ಮಾಡೆಲ್ '{0}' ಉತ್ತರಿಸಲು ತುಂಬಾ ಸಮಯ ತೆಗೆದುಕೊಂಡಿತು.",
+    "s16": "ಮಾಡೆಲ್ '{0}' ವಿನಂತಿ ವಿಫಲವಾಗಿದೆ.",
+    "s17": "ಮಾಡೆಲ್ '{0}' ಸಂದೇಶವಿಲ್ಲದ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿದೆ.",
+    "s18": "ಮಾಡೆಲ್ '{0}' ಉಪಯುಕ್ತ ಟೆಕ್ಸ್ಟ್ ನೀಡಿಲ್ಲ.",
+    "s19": "ಮಾಡೆಲ್ '{0}' ಖಾಲಿ ಉತ್ತರ ನೀಡಿದೆ.",
+    "s20": "ಮಾಡೆಲ್ '{0}' {1} ವ್ಯೂಗೆ ಓದಬಹುದಾದ ಟೆಕ್ಸ್ಟ್ ನೀಡಿಲ್ಲ.",
+    "s21": "ಮಾಡೆಲ್ '{0}' ಒಂದೇ ಉತ್ತರದಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ನೀಡಿಲ್ಲ. ಪ್ರತ್ಯೇಕವಾಗಿ ಕೇಳಲಾಗುತ್ತಿದೆ.",
+    "s22": "ಮಾಡೆಲ್ ಹೆಸರು ಸರಿಯಾಗಿಲ್ಲ.",
+    "s23": "ಮಾಡೆಲ್ '{0}' Ollama ನಲ್ಲಿ ಇಲ್ಲ. ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ: ollama pull {1}",
+    "s24": "Ollama '{0}' ಮಾಡೆಲ್ ವಿವರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ (HTTP {1}).",
+    "s25": "ಮಾಡೆಲ್ '{0}' ಟೆಕ್ಸ್ಟ್ ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+    "s26": "ಚಿನ್ನದ ಫ್ಯೂಚರ್ಸ್ ಇತಿಹಾಸ ತರಲಾಗುತ್ತಿದೆ (period={0})",
+    "s27": "ಚಿನ್ನದ ಇತಿಹಾಸ ಸಿಕ್ಕಿತು: {0} ದಾಖಲೆಗಳು, ಇತ್ತೀಚಿನ ದಿನಾಂಕ={1}",
+    "s28": "USD/INR ವಿನಿಮಯ ದರ ಇತಿಹಾಸ ತರಲಾಗುತ್ತಿದೆ (period={0})",
+    "s29": "USD/INR ಇತಿಹಾಸ ಸಿಕ್ಕಿತು: {0} ದಾಖಲೆಗಳು, ಇತ್ತೀಚಿನ ದಿನಾಂಕ={1}",
+    "s30": "ಚಿನ್ನ ಮತ್ತು USD/INR ಡೇಟಾವನ್ನು ಹೊಂದಿಸಲಾಗುತ್ತಿದೆ",
+    "s31": "ಡೇಟಾ ಹೊಂದಾಣಿಕೆಯಾಗಿದೆ: {0} INR-per-gram ದಾಖಲೆಗಳು",
+    "s32": "INR-per-gram ಡೇಟಾದಿಂದ ಅಂಕಿಅಂಶಗಳನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತಿದೆ",
+    "s33": "ಇಂದಿನ ಬೆಲೆಯನ್ನು ಹಿಂದಿನ ಅವಧಿಗಳ ಸರಾಸರಿಯೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತಿದೆ",
+    "s34": "{0} ಅವಧಿಗೆ ಖರೀದಿ ಸಿಗ್ನಲ್ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ",
+    "s35": "{0} ಅವಧಿಗೆ ಖರೀದಿ ಸಿಗ್ನಲ್ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ; ಹಿಂದಿನ {1} ಗೆ: {2}",
+    "s36": "ಮೂಲ ಮತ್ತು ರಿಟೇಲ್ (+{0}%) ಅಂಕಿಅಂಶಗಳು ಸಿದ್ಧ",
+    "s37": "ಬೆಲೆ ವಿಶ್ಲೇಷಣೆ ಪ್ರಾರಂಭ (period={0}, ರಿಟೇಲ್ +{1}%)",
+    "s38": "ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+    "s39": "ಪೂರ್ತಿ ಚಿನ್ನ ಮತ್ತು USD/INR ಇತಿಹಾಸ ತರಲಾಗುತ್ತಿದೆ",
+    "s40": "ಬೆಲೆ ಇತಿಹಾಸ ಸಿಕ್ಕಿತು: {0} ಚಿನ್ನ, {1} USD/INR",
+    "s41": "{0} ದೈನಂದಿನ ದಾಖಲೆಗಳು ಹೊಂದಾಣಿಕೆಯಾಗಿವೆ",
+    "s42": "{0} ತರಬೇತಿ ಡೇಟಾ ರಚಿಸಲಾಗುತ್ತಿದೆ",
+    "s43": "ತರಬೇತಿ ಡೇಟಾ ಸಿದ್ಧ: {0} {1} ದಾಖಲೆಗಳು",
+    "s44": "{1} ದಾಖಲೆಗಳ ಮೇಲೆ {0} ಮಾಡೆಲ್‌ಗಳಿಗೆ ತರಬೇತಿ",
+    "s45": "{0} {1} ಹಂತಗಳಿಗೆ ಮುನ್ಸೂಚನೆ ಸಿದ್ಧ",
+    "s46": "ಹಳೆಯ ಡೇಟಾದ ಮೇಲೆ ವಿಧಾನವನ್ನು ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿದೆ",
+    "s47": "ಬ್ಯಾಕ್‌ಟೆಸ್ಟ್ ಮುಗಿದಿದೆ",
+    "s48": "ಬ್ಯಾಕ್‌ಟೆಸ್ಟ್‌ಗೆ ಇತಿಹಾಸ ಸಾಕಾಗುತ್ತಿಲ್ಲ",
+    "s49": "ಬ್ಯಾಕ್‌ಟೆಸ್ಟ್ ವಿಫಲವಾಗಿದೆ.",
+    "s50": "ಎಲ್ಲಾ ಅಂಕಿಅಂಶಗಳು ಸಿದ್ಧ",
+    "s51": "ಮುನ್ಸೂಚನೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+    "s52": "ಮುನ್ಸೂಚನೆ ಪ್ರಾರಂಭ ({0} ವಾರಗಳು, {1} ಹಂತಗಳು, ರಿಟೇಲ್ +{2}%)",
+    "s53": "ಪೂರ್ತಿ ಬೆಲೆ ಇತಿಹಾಸ ಲೋಡ್ ಆಗುತ್ತಿದೆ",
+    "s54": "ಬೆಲೆ ಇತಿಹಾಸ ಸಿದ್ಧ: {1} ರಿಂದ {2} ವರೆಗೆ {0} ದಾಖಲೆಗಳು",
+    "s55": "ಬೆಲೆ ಇತಿಹಾಸ ಸಿದ್ಧ: {1} ರಿಂದ {2} ವರೆಗೆ {0} ದಾಖಲೆಗಳು (ಉಳಿಸಿದ ಪ್ರತಿ)",
+    "s56": "{0} ರಿಂದ ಚಿನ್ನ ಮತ್ತು ಉಳಿತಾಯ ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗುತ್ತಿದೆ",
+    "s57": "{0} ವರ್ಷಗಳ ಹೋಲಿಕೆ ಸಿದ್ಧ",
+    "s58": "ಉಳಿತಾಯ ಹೋಲಿಕೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+    "s59": "ಉಳಿತಾಯ ಹೋಲಿಕೆ ಪ್ರಾರಂಭ (ಪ್ರಾರಂಭ {0}, ರಿಟೇಲ್ +{1}%)",
+    "s60": "ಮಾಸಿಕ ಖರೀದಿ ದಿನಗಳನ್ನು ಆಯ್ಕೆಮಾಡಲಾಗುತ್ತಿದೆ ({0})",
+    "s61": "{0} ಮಾಸಿಕ ಕಂತುಗಳು ನಿಗದಿಪಡಿಸಲಾಗಿದೆ",
+    "s62": "{0} ಮಾಸಿಕ ಕಂತುಗಳು ನಿಗದಿಪಡಿಸಲಾಗಿದೆ, {1} ತಿಂಗಳು ಬಿಡಲಾಗಿದೆ",
+    "s63": "ಚಿನ್ನ ಮತ್ತು RD ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗುತ್ತಿದೆ",
+    "s64": "ಹೋಲಿಕೆ ಸಿದ್ಧ",
+    "s65": "ಮಾಸಿಕ ಉಳಿತಾಯ ಹೋಲಿಕೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+    "s66": "ಮಾಸಿಕ ಉಳಿತಾಯ ಹೋಲಿಕೆ ಪ್ರಾರಂಭ (ಪ್ರಾರಂಭ {0}, ರಿಟೇಲ್ +{1}%)",
+    "s67": "ಚಿನ್ನ ಮತ್ತು USD/INR ಇತಿಹಾಸ ತರಲಾಗುತ್ತಿದೆ ({0})",
+    "s68": "{0} INR-per-gram ದಾಖಲೆಗಳು ಸಿದ್ಧ",
+    "s69": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ಪ್ರಾರಂಭ ({0}, ಏರಿಕೆ {1}%, ಇಳಿಕೆ {2}%)",
+    "s70": "{0} ಏರಿಕೆ ಮತ್ತು {1} ಇಳಿಕೆ ಸಿಕ್ಕಿದೆ; {2} ಬಳಸಲಾಗುತ್ತಿದೆ",
+    "s71": "ಟ್ರೆಂಡ್ ವಿಶ್ಲೇಷಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ.",
+    "s72": "{0} ಟ್ರೆಂಡ್ ಅವಧಿಗಳಿಗೆ ಸುದ್ದಿ ಹುಡುಕಲಾಗುತ್ತಿದೆ",
+    "s73": "{0} ಟ್ರೆಂಡ್ ಅವಧಿಗಳಿಗೆ ಸುದ್ದಿ ಸಿಗಲಿಲ್ಲ",
+    "s74": "{0} ರಿಂದ {1}",
+    "s75": "period={0}",
+    "s76": "ಹಳೆಯದು",
+    "s77": "ಇತ್ತೀಚಿನದು",
+    "s78": "ಅಡ್ಮಿನ್ AI ಸಾರಾಂಶವನ್ನು ಆಫ್ ಮಾಡಿದ್ದಾರೆ."
+  }
+}

@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "ਕੀਮਤ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "trendAnalysis": "ਰੁਝਾਨ ਵਿਸ਼ਲੇਸ਼ਣ",
+    "savingsLumpsum": "ਬੱਚਤ (ਇੱਕਮੁਸ਼ਤ)",
+    "savingsMonthly": "ਬੱਚਤ (ਮਹੀਨਾਵਾਰ)",
+    "forecast": "ਫੋਰਕਾਸਟ"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਐਨਾਲਿਸਿਸ ਨਹੀਂ ਸੀ।",
+    "theAnalysis": "ਐਨਾਲਿਸਿਸ"
+  },
+  "common": {
+    "theServerResponseWasNot": "ਸਰਵਰ ਦਾ ਜਵਾਬ ਉਮੀਦ ਮੁਤਾਬਕ ਨਹੀਂ ਸੀ।",
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਮੁਕਾਬਲਾ ਨਹੀਂ ਸੀ।",
+    "theComparison": "ਮੁਕਾਬਲਾ",
+    "historyPeriod": "ਪੁਰਾਣਾ ਸਮਾਂ",
+    "analyzing": "ਵਿਸ਼ਲੇਸ਼ਣ ਹੋ ਰਿਹਾ ਹੈ…",
+    "okay": "ਠੀਕ ਹੈ",
+    "buyingSignal": "ਖਰੀਦ ਸਿਗਨਲ",
+    "show": "ਦਿਖਾਓ",
+    "rose": "ਵਧਿਆ",
+    "fell": "ਘਟਿਆ",
+    "weekly": "ਹਫ਼ਤਾਵਾਰ",
+    "monthly": "ਮਹੀਨਾਵਾਰ",
+    "yearly": "ਸਾਲਾਨਾ",
+    "original": "ਅਸਲੀ",
+    "retail": "ਰਿਟੇਲ",
+    "aiOverview": "AI ਓਵਰਵਿਊ",
+    "notAvailable": "ਉਪਲਬਧ ਨਹੀਂ",
+    "tryAgain": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+    "detail": "ਵੇਰਵਾ",
+    "daily": "ਰੋਜ਼ਾਨਾ",
+    "usdInr": "USD/INR ({0})",
+    "best": "ਬਹੁਤ ਵਧੀਆ",
+    "startDate": "ਸ਼ੁਰੂ ਦੀ ਤਰੀਕ",
+    "emptyUsesTheOldestDate": "ਖ਼ਾਲੀ ਛੱਡਣ 'ਤੇ ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤਰੀਕ {0} ਵਰਤੀ ਜਾਵੇਗੀ।",
+    "emptyUsesTheOldestDate2": "ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਡਾਟਾ ਵਾਲੀ ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤਾਰੀਖ।",
+    "oneFlatRateForThe": "ਪੂਰੇ ਸਮੇਂ ਲਈ ਇੱਕੋ ਦਰ।",
+    "comparing": "ਤੁਲਨਾ ਹੋ ਰਹੀ ਹੈ…",
+    "valueOverTime": "ਸਮੇਂ ਦੇ ਨਾਲ ਕੀਮਤ",
+    "tooFewObservationsToDraw": "ਚਾਰਟ ਬਣਾਉਣ ਲਈ ਡਾਟਾ ਬਹੁਤ ਘੱਟ ਹੈ।",
+    "inrSavings": "INR ਬੱਚਤ",
+    "aYear": "(ਸਾਲਾਨਾ {0})",
+    "result": "ਨਤੀਜਾ",
+    "retail2": " (ਰਿਟੇਲ, +{0}%)",
+    "keyStatistics": "ਮੁੱਖ ਅੰਕੜੇ",
+    "days": "{0} ਦਿਨ",
+    "aYearToMatchGold": "ਸਾਲਾਨਾ, ਸੋਨੇ ਦੀ ਬਰਾਬਰੀ ਲਈ",
+    "year": "ਸਾਲ",
+    "ahead": "ਅੱਗੇ",
+    "gold": "ਸੋਨਾ",
+    "savings": "ਬੱਚਤ",
+    "goldBoughtOn": "ਸੋਨਾ ਖ਼ਰੀਦਿਆ ਗਿਆ",
+    "paidIn": "ਭਰਿਆ ਗਿਆ",
+    "1Month": "1 ਮਹੀਨਾ",
+    "3Months": "3 ਮਹੀਨੇ",
+    "6Months": "6 ਮਹੀਨੇ",
+    "1Year": "1 ਸਾਲ",
+    "2Years": "2 ਸਾਲ",
+    "5Years": "5 ਸਾਲ",
+    "10Years": "10 ਸਾਲ",
+    "good": "ਵਧੀਆ",
+    "bad": "ਮਾੜਾ",
+    "terrible": "ਬਹੁਤ ਮਾੜਾ",
+    "3Years": "3 ਸਾਲ",
+    "runId": "ਰਨ ID",
+    "retailCharge": "ਰਿਟੇਲ ਚਾਰਜ",
+    "generatedAt": "ਬਣਿਆ ਸਮਾਂ",
+    "chooseAValidDate": "ਸਹੀ ਤਰੀਕ ਚੁਣੋ।",
+    "dataBeginsOn": "ਡਾਟਾ {0} ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।",
+    "chooseADateBefore": "{0} ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਤਰੀਕ ਚੁਣੋ।",
+    "enterARateFrom0": "0 ਤੋਂ {0} ਤੱਕ ਦੀ ਦਰ ਭਰੋ।",
+    "askedFor": "{0} (ਮੰਗਿਆ ਸੀ {1})",
+    "holdingPeriod": "ਰੱਖਣ ਦਾ ਸਮਾਂ",
+    "marketDataFetched": "ਮਾਰਕੀਟ ਡਾਟਾ ਕਦੋਂ ਲਿਆ",
+    "savedCopy": "{0} (ਸੇਵ ਕੀਤੀ ਕਾਪੀ)",
+    "jan": "ਜਨ",
+    "feb": "ਫ਼ਰ",
+    "mar": "ਮਾਰ",
+    "apr": "ਅਪ੍ਰੈ",
+    "may": "ਮਈ",
+    "jun": "ਜੂਨ",
+    "jul": "ਜੁਲਾ",
+    "aug": "ਅਗ",
+    "sep": "ਸਤੰ",
+    "oct": "ਅਕਤੂ",
+    "nov": "ਨਵੰ",
+    "dec": "ਦਸੰ",
+    "theFirstRunDownloadsThe": "ਪਹਿਲੀ ਵਾਰ ਪੂਰੀ ਕੀਮਤ ਹਿਸਟਰੀ ਡਾਊਨਲੋਡ ਹੁੰਦੀ ਹੈ, ਕੁਝ ਸਕਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ। ਫਿਰ ਮਾਡਲ ਹੋਵੇ ਤਾਂ AI ਓਵਰਵਿਊ ਲਿਖਿਆ ਜਾਂਦਾ ਹੈ।",
+    "theFirstRunDownloadsThe2": "ਪਹਿਲੀ ਵਾਰ ਪੂਰੀ ਕੀਮਤ ਹਿਸਟਰੀ ਡਾਊਨਲੋਡ ਹੁੰਦੀ ਹੈ, ਕੁਝ ਸਕਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ। ਬਾਅਦ ਵਿੱਚ ਉਹੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।",
+    "comparisonFailed": "ਤੁਲਨਾ ਫ਼ੇਲ੍ਹ ਹੋਈ"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "ਅਚਾਨਕ ਗ਼ਲਤੀ ਆ ਗਈ।"
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਫੋਰਕਾਸਟ ਨਹੀਂ ਸੀ।",
+    "theForecast": "ਫੋਰਕਾਸਟ"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} ਸਰਵਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਵੇਖੋ ਕਿ ਬੈਕਐਂਡ ਚੱਲ ਰਿਹਾ ਹੈ ਅਤੇ ਉਸਦਾ ਪਤਾ ਸਹੀ ਹੈ।",
+    "theServerReturnedAnError": "ਸਰਵਰ ਨੇ ਗਲਤੀ ਵਾਪਸ ਭੇਜੀ (HTTP {0})।",
+    "theServerTookTooLong": "ਸਰਵਰ ਨੇ ਜਵਾਬ ਦੇਣ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "theServerSentAResponse": "ਸਰਵਰ ਦਾ ਜਵਾਬ ਐਪ ਪੜ੍ਹ ਨਹੀਂ ਸਕਦੀ।",
+    "theServerReportedAFailure": "ਸਰਵਰ ਨੇ ਫੇਲ੍ਹ ਹੋਣ ਦੀ ਖ਼ਬਰ ਦਿੱਤੀ।",
+    "theServerDidNotReturn": "ਸਰਵਰ ਨੇ ਪੜ੍ਹਨਯੋਗ ਸਟ੍ਰੀਮ ਨਹੀਂ ਦਿੱਤੀ।"
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਉਪਲਬਧ ਤਾਰੀਖਾਂ ਦੀ ਰੇਂਜ ਨਹੀਂ ਸੀ।"
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਮਾਡਲਾਂ ਦੀ ਲਿਸਟ ਨਹੀਂ ਸੀ।"
+  },
+  "runStream": {
+    "failed": "{0} ਫ਼ੇਲ੍ਹ ਹੋਇਆ।",
+    "theServerSentAnUnreadable": "ਸਰਵਰ ਨੇ ਨਾ ਪੜ੍ਹਿਆ ਜਾਣ ਵਾਲਾ ਨਤੀਜਾ ਭੇਜਿਆ।",
+    "endedBeforeAResultWas": "{0} ਨਤੀਜਾ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਖ਼ਤਮ ਹੋ ਗਿਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "ਸਰਵਰ ਨੇ ਨਾ ਪੜ੍ਹਿਆ ਜਾਣ ਵਾਲਾ \"{0}\" ਇਵੈਂਟ ਭੇਜਿਆ।",
+    "theServerSentMoreData": "ਸਰਵਰ ਨੇ ਐਪ ਦੀ ਹੱਦ ਤੋਂ ਵੱਧ ਡਾਟਾ ਭੇਜਿਆ।"
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਨਹੀਂ ਸੀ।",
+    "theTrendAnalysis": "ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ"
+  },
+  "App": {
+    "loading": "{0} ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ",
+    "oneMoment": "ਇੱਕ ਪਲ।"
+  },
+  "AnalysisControls": {
+    "analysisSettings": "ਐਨਾਲਿਸਿਸ ਸੈਟਿੰਗਾਂ",
+    "analyze": "ਐਨਾਲਿਸਿਸ ਕਰੋ"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} ਤੋਂ {2} ਤੱਕ {0} ਐਂਟਰੀਆਂ।",
+    "noPriceHistoryInThis": "ਇਸ ਜਵਾਬ ਵਿੱਚ ਕੀਮਤ ਹਿਸਟਰੀ ਨਹੀਂ ਹੈ।",
+    "charts": "ਚਾਰਟ",
+    "theServerResponseDidNot": "ਸਰਵਰ ਦੇ ਜਵਾਬ ਵਿੱਚ ਕੀਮਤ ਹਿਸਟਰੀ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ ਚਾਰਟ ਉਪਲਬਧ ਨਹੀਂ।",
+    "thisRangeHoldsFewerThan": "ਇਸ ਰੇਂਜ ਵਿੱਚ ਦੋ ਤੋਂ ਘੱਟ ਡਾਟਾ ਹਨ। ਲੰਬੀ ਰੇਂਜ ਚੁਣੋ।"
+  },
+  "AnalysisHero": {
+    "latestPrice": "ਤਾਜ਼ਾ ਕੀਮਤ",
+    "latestPriceIn": "{1} ਵਿੱਚ ਤਾਜ਼ਾ {0} ਕੀਮਤ, {2}",
+    "selectedDataCoversToAcross": "{0} ਚੁਣਿਆ। ਡਾਟਾ {1} ਤੋਂ {2} ਤੱਕ, {3} ਐਂਟਰੀਆਂ।",
+    "tradingAtOfTheWay": "ਇਸ ਸਮੇਂ ਦੀ ਰੇਂਜ ਵਿੱਚ {0} ਉੱਪਰ ਤੇ ਟ੍ਰੇਡ।",
+    "positionWithinHistoricalRange": "ਪੁਰਾਣੀ ਰੇਂਜ ਵਿੱਚ ਥਾਂ",
+    "low": "ਨੀਵਾਂ",
+    "high": "ਉੱਚਾ"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} ਵਿਚਕਾਰ ਦਾ ਸਭ ਕੁਝ।",
+    "theChosenPeriodIsToo": "ਚੁਣਿਆ ਸਮਾਂ ਬਹੁਤ ਛੋਟਾ ਹੈ, ਅੱਜ ਦੀ ਕੀਮਤ ਦਾ ਪਹਿਲਾਂ ਦੀ ਔਸਤ ਨਾਲ ਮੁਕਾਬਲਾ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਲੰਬਾ ਸਮਾਂ ਚੁਣੋ।",
+    "yourBenchmarks": "ਤੁਹਾਡੇ ਬੈਂਚਮਾਰਕ",
+    "defaultBenchmarks": "ਡਿਫਾਲਟ ਬੈਂਚਮਾਰਕ",
+    "whatCountsAsBestOr": "Best ਜਾਂ Terrible ਕਿਸਨੂੰ ਕਹੀਏ?",
+    "resetToDefaults": "ਡਿਫਾਲਟ ਤੇ ਵਾਪਸ ਕਰੋ",
+    "comparisonWithEachEarlierPeriod": "ਹਰ ਪਿਛਲੇ ਸਮੇਂ ਨਾਲ ਮੁਕਾਬਲਾ",
+    "vsAverage": "ਔਸਤ ਨਾਲੋਂ {0}",
+    "average": "ਔਸਤ {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "ਚਾਰਟ ਫਿਲਟਰ",
+    "timeRange": "ਸਮਾਂ ਰੇਂਜ",
+    "chartRange": "ਚਾਰਟ ਰੇਂਜ: {0}",
+    "notCoveredByThePeriod": "ਤੁਸੀਂ ਜੋ ਸਮਾਂ ਵੇਖਿਆ ਉਸ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ। ਇਹ ਰੇਂਜ ਵੇਖਣ ਲਈ ਲੰਬਾ ਸਮਾਂ ਚਲਾਓ।"
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "ਰੋਜ਼ ਦੀ ਹਰਕਤ",
+    "spreadOfDailyChanges": "ਰੋਜ਼ ਦੇ ਬਦਲਾਅ ਦਾ ਫੈਲਾਅ",
+    "howManyDaysFellInto": "ਹਰ ਸਾਈਜ਼ ਦੇ ਬਦਲਾਅ ਵਾਲੇ ਕਿੰਨੇ ਦਿਨ ਸਨ। ਜ਼ਿਆਦਾਤਰ ਦਿਨ ਸਿਫ਼ਰ ਦੇ ਨੇੜੇ ਹੁੰਦੇ ਹਨ।",
+    "histogramOfDailyPercentageChanges": "{0} ਦੇ ਰੋਜ਼ਾਨਾ ਫੀਸਦ ਬਦਲਾਅ ਦਾ ਹਿਸਟੋਗ੍ਰਾਮ",
+    "atLeast30DailyChanges": "ਫੈਲਾਅ ਵਿਖਾਉਣ ਲਈ ਘੱਟੋ-ਘੱਟ 30 ਰੋਜ਼ਾਨਾ ਬਦਲਾਅ ਚਾਹੀਦੇ ਹਨ। ਲੰਬੀ ਰੇਂਜ ਚੁਣੋ।",
+    "upDaysAndDownDays": "ਵਧਣ ਤੇ ਡਿੱਗਣ ਵਾਲੇ ਦਿਨ",
+    "unchanged": "ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ",
+    "donutChartDaysRoseFell": "ਡੋਨਟ ਚਾਰਟ: {0} ਦਿਨ ਵਧਿਆ, {1} ਦਿਨ ਡਿੱਗਿਆ ਅਤੇ {2} ਦਿਨ ਉਵੇਂ ਰਿਹਾ"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "ਮੁੱਖ ਅੰਕੜੇ",
+    "vs": "ਬਨਾਮ {0}",
+    "annualisedTradingDays": "ਸਾਲਾਨਾ ਹਿਸਾਬ, {0} ਟ੍ਰੇਡਿੰਗ ਦਿਨ",
+    "noDecline": "ਕੋਈ ਗਿਰਾਵਟ ਨਹੀਂ",
+    "ofDays": "{1} ਵਿੱਚੋਂ {0} ਦਿਨ",
+    "statisticsFor": "{0} ਦੇ ਅੰਕੜੇ"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} ਕੀਮਤ ਨੂੰ ਕਿਸ ਨੇ ਹਿਲਾਇਆ",
+    "everyLineStartsAt100": "{0} ਵਿੱਚ ਹਰ ਲਾਈਨ ਰੇਂਜ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ 100 ਤੋਂ ਚੱਲਦੀ ਹੈ। ਰੁਪਏ ਵਾਲਾ ਸੋਨਾ, ਡਾਲਰ ਵਾਲੇ ਸੋਨੇ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਦੋਵਾਂ ਨਾਲ ਚੱਲਦਾ ਹੈ।",
+    "lineChartComparingThePercentage": "{0} ਵਿੱਚ ਰੁਪਏ ਵਾਲੇ ਸੋਨੇ, ਡਾਲਰ ਵਾਲੇ ਸੋਨੇ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਦੇ ਫੀਸਦੀ ਬਦਲਾਅ ਦਾ ਲਾਈਨ ਚਾਰਟ"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} ਬਦਲਾਅ",
+    "greenBarsRoseRedBars": "{0}। ਹਰੀਆਂ ਬਾਰਾਂ ਵਧੀਆਂ, ਲਾਲ ਡਿੱਗੀਆਂ।",
+    "barChartOfLyChange": "{1} ਲਈ {0} ਬਦਲਾਅ ਦਾ ਬਾਰ ਚਾਰਟ",
+    "notEnoughObservationsToCompare": "ਸਮਿਆਂ ਦਾ ਮੁਕਾਬਲਾ ਕਰਨ ਲਈ ਡਾਟਾ ਕਾਫ਼ੀ ਨਹੀਂ।"
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-ਦਿਨ ਔਸਤ",
+    "dailyClosingPriceOver": "{0} ਦੀ ਰੋਜ਼ਾਨਾ ਬੰਦ ਕੀਮਤ।",
+    "lineChartOfFromA": "{0} ਦਾ ਲਾਈਨ ਚਾਰਟ, ਸਭ ਤੋਂ ਉੱਚਾ {1} ਅਤੇ ਸਭ ਤੋਂ ਨੀਵਾਂ {2}",
+    "high": "ਉੱਚਾ {0}",
+    "low": "ਨੀਵਾਂ {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "ਸਫ਼ਰ ਕਿੰਨਾ ਉਤਾਰ-ਚੜ੍ਹਾਅ ਵਾਲਾ ਸੀ",
+    "bothChartsShareTheSame": "{0}। ਦੋਵੇਂ ਚਾਰਟਾਂ ਦੀਆਂ ਤਾਰੀਖਾਂ ਇੱਕੋ ਹਨ।",
+    "drawdown": "ਡ੍ਰਾਡਾਊਨ",
+    "howFarThePriceSat": "ਕੀਮਤ ਆਪਣੇ ਪਿਛਲੇ ਸਭ ਤੋਂ ਉੱਚੇ ਪੱਧਰ ਤੋਂ ਕਿੰਨੀ ਹੇਠਾਂ ਰਹੀ। ਸਭ ਤੋਂ ਡੂੰਘੀ: {0}।",
+    "areaChartOfDrawdownFrom": "{0} ਲਈ ਚੋਟੀ ਤੋਂ ਗਿਰਾਵਟ ਦਾ ਏਰੀਆ ਚਾਰਟ",
+    "volatility": "ਵੋਲੈਟਿਲਿਟੀ",
+    "annualisedMeasuredOverARolling": "{0} ਦਿਨਾਂ ਦੀ ਚੱਲਦੀ ਵਿੰਡੋ ਤੇ, ਸਾਲਾਨਾ ਹਿਸਾਬ ਨਾਲ।",
+    "areaChartOfRollingDay": "{1} ਲਈ {0} ਦਿਨਾਂ ਦੀ ਵੋਲੈਟਿਲਿਟੀ ਦਾ ਏਰੀਆ ਚਾਰਟ",
+    "volatilityNeedsAtLeastObservations": "ਵੋਲੈਟਿਲਿਟੀ ਲਈ ਕੁੱਲ ਘੱਟੋ-ਘੱਟ {0} ਡਾਟਾ ਚਾਹੀਦੇ ਹਨ।"
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "ਕੈਲੰਡਰ ਮਹੀਨੇ ਮੁਤਾਬਕ ਔਸਤ ਬਦਲਾਅ",
+    "showsWhetherSomeMonthsTend": "{0}। ਵਿਖਾਉਂਦਾ ਹੈ ਕਿ ਕੀ ਕੁਝ ਮਹੀਨੇ ਜ਼ਿਆਦਾ ਮਜ਼ਬੂਤ ਰਹਿੰਦੇ ਹਨ।",
+    "barChartOfAverageChange": "{0} ਲਈ ਮਹੀਨੇ ਮੁਤਾਬਕ ਔਸਤ ਬਦਲਾਅ ਦਾ ਬਾਰ ਚਾਰਟ",
+    "thisNeedsAtLeast3": "ਇਸ ਲਈ ਘੱਟੋ-ਘੱਟ 3 ਸਾਲ ਦੀ ਹਿਸਟਰੀ ਚਾਹੀਦੀ ਹੈ। 3Y ਜਾਂ ਵੱਧ ਚੁਣੋ, ਜਾਂ ਲੰਬਾ ਸਮਾਂ ਵੇਖੋ।"
+  },
+  "AgentProgressPanel": {
+    "inS": "{1}s ਵਿੱਚ {0}",
+    "agentProgress": "ਏਜੰਟ ਦੀ ਤਰੱਕੀ",
+    "working": "ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
+    "failed": "ਫੇਲ੍ਹ",
+    "complete": "ਪੂਰਾ",
+    "stepCount": "ਕਦਮ: {0}",
+    "stepsInSeconds": "{0}, {1} s",
+    "failedAt": "{0}% ਤੇ ਗਲਤੀ"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "ਇਸ ਰਨ ਲਈ ਓਵਰਵਿਊ ਨਹੀਂ ਲਿਖਿਆ ਗਿਆ।",
+    "theStatisticsBelowAreComplete": "{0} ਹੇਠਲੇ ਅੰਕੜੇ ਪੂਰੇ ਹਨ ਅਤੇ ਇਸ ਤੇ ਨਿਰਭਰ ਨਹੀਂ।",
+    "prices": "{0} ਕੀਮਤਾਂ",
+    "aiOverviewCanBeWrong": "AI ਓਵਰਵਿਊ ਗਲਤ ਹੋ ਸਕਦਾ ਹੈ। ਸਹੀ ਹੋਣ ਲਈ ਹੇਠਲੇ ਅੰਕੜਿਆਂ ਨਾਲ ਮਿਲਾ ਕੇ ਵੇਖੋ।"
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "ਮੁੱਖ ਗੱਲਾਂ"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ਡਾਊਨਲੋਡ ਕਰਨਯੋਗ {1}",
+    "metadata": "ਮੈਟਾਡਾਟਾ",
+    "soFar": "ਹੁਣ ਤੱਕ {0}",
+    "metadataSections": "ਮੈਟਾਡਾਟਾ ਦੇ ਹਿੱਸੇ",
+    "files": "ਫਾਈਲਾਂ ({0})",
+    "runDetails": "ਰਨ ਦੀ ਜਾਣਕਾਰੀ",
+    "moreFilesAppearAsThe": " ਏਜੰਟ ਦੇ ਕੰਮ ਨਾਲ ਹੋਰ ਫਾਈਲਾਂ ਆਉਂਦੀਆਂ ਹਨ।",
+    "theDataBehindTheResults": "ਨਤੀਜਿਆਂ ਦੇ ਪਿੱਛੇ ਦਾ ਡਾਟਾ। ਕੋਈ ਵੀ ਫਾਈਲ ਡਾਊਨਲੋਡ ਕਰਕੇ ਸਪ੍ਰੈਡਸ਼ੀਟ ਜਾਂ ਟੈਕਸਟ ਐਡੀਟਰ ਵਿੱਚ ਵੇਖੋ।{0}",
+    "rows": "{0} ਕਤਾਰਾਂ, ",
+    "download": "{0} ਡਾਊਨਲੋਡ ਕਰੋ",
+    "download2": "ਡਾਊਨਲੋਡ"
+  },
+  "ProcedurePanel": {
+    "procedure": "ਤਰੀਕਾ",
+    "whatGoesIn": "ਕੀ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ",
+    "howItWorks": "ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+    "whatComesOut": "ਕੀ ਮਿਲਦਾ ਹੈ"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "ਅੰਤ ਤੱਕ ਉਮੀਦੀ ਬਦਲਾਅ",
+    "forecastChangeByForEach": "ਹਰ ਕੀਮਤ ਲਈ {0} ਫੋਰਕਾਸਟ ਬਦਲਾਅ।",
+    "barChartOfTheExpected": "ਫੋਰਕਾਸਟ ਦੇ ਅੰਤ ਤੇ ਹਰ ਕੀਮਤ ਦੇ ਉਮੀਦੀ ਬਦਲਾਅ ਦਾ ਬਾਰ ਚਾਰਟ"
+  },
+  "ForecastControls": {
+    "forecastSettings": "ਫੋਰਕਾਸਟ ਸੈਟਿੰਗਾਂ",
+    "lookAhead": "ਕਿੰਨਾ ਅੱਗੇ ਵੇਖੀਏ",
+    "forecasting": "ਫੋਰਕਾਸਟ ਬਣ ਰਿਹਾ ਹੈ…",
+    "generateForecast": "ਫੋਰਕਾਸਟ ਬਣਾਓ"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} ਪਹਿਲਾਂ",
+    "historyShown": "ਵਿਖਾਈ ਹਿਸਟਰੀ",
+    "pointsFromToTrainedOn": "{0} {2} ਤੋਂ {3} ਤੱਕ {1} ਪੁਆਇੰਟ, {4} {5} ਡਾਟਾ ਤੇ ਟ੍ਰੇਨ ({6} ਤੋਂ ਅੱਗੇ)।",
+    "forecast": "ਫੋਰਕਾਸਟ: {0} {1}",
+    "rangeTo": "{0}% ਰੇਂਜ: {1} ਤੋਂ {2}",
+    "actual": "ਅਸਲ: {0} {1}",
+    "lineChartOfActualPrices": "{0} ਦਾ ਲਾਈਨ ਚਾਰਟ: ਅਸਲ ਕੀਮਤਾਂ ਅਤੇ {1} ਫੀਸਦੀ ਰੇਂਜ ਵਾਲਾ ਫੋਰਕਾਸਟ",
+    "latestData": "ਤਾਜ਼ਾ ਡਾਟਾ",
+    "actual2": "ਅਸਲ",
+    "range": "{0}% ਰੇਂਜ"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "ਚਾਰਟ ਲਈ ਕੀਮਤ ਚੁਣੋ",
+    "from": "{1} ਤੋਂ {0}",
+    "rangeTo": "ਰੇਂਜ {0} ਤੋਂ {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "ਫੋਰਕਾਸਟ ਸਾਰ",
+    "observationsFrom": "{1} ਤੋਂ {0} ਐਂਟਰੀਆਂ",
+    "shadedBandOnTheCharts": "ਚਾਰਟਾਂ ਤੇ ਰੰਗਦਾਰ ਪੱਟੀ"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} ਫੋਰਕਾਸਟ ਟੇਬਲ",
+    "day": "ਦਿਨ",
+    "week": "ਹਫ਼ਤਾ",
+    "date": "ਤਰੀਕ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ਹਰ {0} ਵਿੱਚ ਉਮੀਦੀ ਬਦਲਾਅ",
+    "greenBarsRiseRedBars": "{0}। ਹਰੀਆਂ ਬਾਰਾਂ ਵਧਦੀਆਂ ਹਨ, ਲਾਲ ਡਿੱਗਦੀਆਂ ਹਨ।",
+    "barChartOfTheExpected": "{1} ਲਈ ਹਰ {0} ਵਿੱਚ ਉਮੀਦੀ ਬਦਲਾਅ ਦਾ ਬਾਰ ਚਾਰਟ",
+    "theForecastIsTooShort": "ਫੋਰਕਾਸਟ ਸਮਿਆਂ ਵਿੱਚ ਵੰਡਣ ਲਈ ਬਹੁਤ ਛੋਟਾ ਹੈ।"
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "ਉਮੀਦੀ ਰਾਹ, ਨਾਲ-ਨਾਲ",
+    "everyLineStartsAt100": "ਹਰ ਲਾਈਨ ਤਾਜ਼ਾ ਡਾਟਾ ਤੇ 100 ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। {1} ਵਿੱਚ {0}, ਸੋਨੇ ਦੀ ਡਾਲਰ ਕੀਮਤ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਦਾ ਰਲਵਾਂ ਅਸਰ ਹੈ।",
+    "lineChartComparingTheForecast": "ਰੁਪਏ ਵਾਲੇ ਸੋਨੇ, ਡਾਲਰ ਵਾਲੇ ਸੋਨੇ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਦੇ ਫੋਰਕਾਸਟ ਰਾਹ ਦਾ ਲਾਈਨ ਚਾਰਟ, ਸਾਰੇ 100 ਤੋਂ ਸ਼ੁਰੂ"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ਹਰ ਕੀਮਤ ਕਿੱਥੇ ਪਹੁੰਚ ਸਕਦੀ ਹੈ",
+    "byAsAChangeFrom": "{0} ਮੁਤਾਬਕ, ਤਾਜ਼ਾ ਕੀਮਤ ਤੋਂ ਬਦਲਾਅ।",
+    "forecastLikelyBetweenAnd": "{0}: ਫੋਰਕਾਸਟ {1}, ਸੰਭਾਵਨਾ {2} ਅਤੇ {3} ਵਿਚਕਾਰ",
+    "theTickIsTodayS": "ਨਿਸ਼ਾਨ ਅੱਜ ਦੀ ਤਾਜ਼ਾ ਕੀਮਤ ਹੈ, ਬਿੰਦੀ ਫੋਰਕਾਸਟ ਹੈ, ਅਤੇ ਰੰਗਦਾਰ ਪੱਟੀ ਸਮੇਂ ਦੇ ਅੰਤ ਤੇ {0}% ਰੇਂਜ ਹੈ।"
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "ਰੇਂਜ ਕਿਵੇਂ ਚੌੜੀ ਹੁੰਦੀ ਹੈ",
+    "widthOfTheRangeAs": "{0}। {1}% ਰੇਂਜ ਦੀ ਚੌੜਾਈ ਫੋਰਕਾਸਟ ਦੇ ਹਿੱਸੇ ਵਜੋਂ: ਜਿੰਨਾ ਅੱਗੇ, ਓਨਾ ਘੱਟ ਪੱਕਾ।",
+    "areaChartOfHowThe": "{0} ਲਈ ਸਮੇਂ ਨਾਲ ਫੋਰਕਾਸਟ ਰੇਂਜ ਦੇ ਚੌੜੇ ਹੋਣ ਦਾ ਏਰੀਆ ਚਾਰਟ"
+  },
+  "AppShell": {
+    "trendsInRupees": "ਰੁਪਏ ਵਿੱਚ {0} ਟ੍ਰੈਂਡ",
+    "skipToMainContent": "ਮੁੱਖ ਸਮੱਗਰੀ ਤੇ ਜਾਓ",
+    "features": "ਫੀਚਰ",
+    "inrGoldPricesStatisticsAnd": "ਰੁਪਏ ਵਿੱਚ ਸੋਨੇ ਦੀ ਕੀਮਤ, ਅੰਕੜੇ ਅਤੇ AI ਓਵਰਵਿਊ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ। USD ਕੀਮਤਾਂ ਅਤੇ USD/INR ਉਵੇਂ ਹਨ।",
+    "trendPricesIncludeTheRetail": "ਟ੍ਰੈਂਡ ਕੀਮਤਾਂ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ। ਤਾਰੀਖਾਂ, ਫੀਸਦੀ ਬਦਲਾਅ ਅਤੇ ਖ਼ਬਰਾਂ ਦੋਵੇਂ ਵਿਊ ਵਿੱਚ ਇੱਕੋ ਹਨ।",
+    "inrPerGramPricesRanges": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਕੀਮਤਾਂ, ਰੇਂਜ ਅਤੇ ਹਿਸਟਰੀ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ। ਫੀਸਦੀ ਬਦਲਾਅ, USD ਕੀਮਤਾਂ ਅਤੇ USD/INR ਉਵੇਂ ਹਨ।",
+    "goldIsBoughtAtThe": "ਸੋਨਾ ਰਿਟੇਲ ਕੀਮਤ ਤੇ ਖਰੀਦਿਆ ਤੇ ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ, ਜਿਵੇਂ ਵਾਪਸ ਖਰੀਦਣ ਵਾਲਾ ਲਗਭਗ ਦਿੰਦਾ ਹੈ।",
+    "eachMonthSGoldIs": "ਹਰ ਮਹੀਨੇ ਦਾ ਸੋਨਾ ਰਿਟੇਲ ਕੀਮਤ ਤੇ ਖਰੀਦਿਆ ਤੇ ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। RD ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ।",
+    "inrGoldPricesAreThe": "ਰੁਪਏ ਵਿੱਚ ਸੋਨੇ ਦੀ ਕੀਮਤ ਇੰਟਰਨੈਸ਼ਨਲ ਕੀਮਤ ਦੀ ਬਦਲੀ ਹੈ (USD ਵਾਲਾ ਸੋਨਾ ਗੁਣਾ USD/INR), ਬਿਨਾਂ ਰਿਟੇਲ ਚਾਰਜ।",
+    "retailPrices": "ਰਿਟੇਲ ਕੀਮਤਾਂ (+{0}%)",
+    "originalPrices": "ਅਸਲੀ ਕੀਮਤਾਂ"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ",
+    "theSectionCouldNotBe": "{0} ਹਿੱਸਾ ਵਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "{0} ਅੰਕੜੇ ਨਿਕਲਣ ਤੋਂ ਬਾਅਦ ਹਰ ਟੈਬ ਤੇ AI ਓਵਰਵਿਊ ਲਿਖਦਾ ਹੈ। ਇਹ ਖੁਦ ਕੋਈ ਹਿਸਾਬ ਨਹੀਂ ਕਰਦਾ।",
+    "theAiOverviewIsOff": "AI ਓਵਰਵਿਊ ਬੰਦ ਹੈ। ਕੋਈ ਮਾਡਲ ਚੈੱਕ ਜਾਂ ਵਰਤਿਆ ਨਹੀਂ ਜਾਂਦਾ, ਹਰ ਟੈਬ ਸਿਰਫ਼ ਅੰਕੜੇ ਵਿਖਾਉਂਦੀ ਹੈ।",
+    "noModelsInstalledRunOllama": "ਕੋਈ ਮਾਡਲ ਇੰਸਟਾਲ ਨਹੀਂ। ਚਲਾਓ: ollama pull <model>",
+    "aiModel": "AI ਮਾਡਲ",
+    "loadingModels": "ਮਾਡਲ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…",
+    "noModelAvailable": "ਕੋਈ ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ",
+    "refreshTheModelList": "ਮਾਡਲ ਲਿਸਟ ਤਾਜ਼ਾ ਕਰੋ",
+    "adminDisabled": "ਐਡਮਿਨ ਨੇ ਬੰਦ ਕੀਤਾ"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "ਰਿਟੇਲ ਕੀਮਤ",
+    "retailCharge": "ਰਿਟੇਲ ਚਾਰਜ (%)",
+    "addedToInrGoldPrices": "ਰਿਟੇਲ ਵਿਊ ਵਿੱਚ ਰੁਪਏ ਵਾਲੀ ਸੋਨੇ ਦੀ ਕੀਮਤ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ",
+    "pricesShown": "ਵਿਖਾਈਆਂ ਕੀਮਤਾਂ"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "ਰੁਪਏ ਵਿੱਚ ਸੋਨਾ ਕਿਉਂ ਵਧਿਆ",
+    "goldIsPricedInDollars": "ਸੋਨੇ ਦੀ ਕੀਮਤ ਡਾਲਰ ਵਿੱਚ ਹੁੰਦੀ ਹੈ। ਰੁਪਏ ਵਿੱਚ ਮੁਨਾਫ਼ੇ ਵਿੱਚ ਡਾਲਰ ਦੀ ਹਰਕਤ, ਡਾਲਰ ਮੁਕਾਬਲੇ ਰੁਪਏ ਦੀ ਹਰਕਤ ਅਤੇ ਦਿੱਤਾ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ।",
+    "inUsd": "USD ਵਿੱਚ {0}",
+    "toPerOz": "${0} ਤੋਂ ${1} ਪ੍ਰਤੀ oz",
+    "rupeeAgainstTheDollar": "ਡਾਲਰ ਮੁਕਾਬਲੇ ਰੁਪਿਆ",
+    "toPerRupee": "{0}{1} ਤੋਂ {2}{3} ਪ੍ਰਤੀ $ ({4} ਰੁਪਿਆ)",
+    "boughtAboveValuedAtThe": "ਉੱਪਰਲੀ ਕੀਮਤ ਤੇ ਖਰੀਦਿਆ, ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ",
+    "in": "{1} ਵਿੱਚ {0}",
+    "allOfTheAboveCombined": "ਉੱਪਰਲਾ ਸਭ ਮਿਲਾ ਕੇ",
+    "theTwoCombined": "ਦੋਵੇਂ ਮਿਲਾ ਕੇ"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: ਚੋਟੀ ਤੋਂ ਗਿਰਾਵਟ",
+    "howFarTheGoldHolding": "ਸੋਨਾ ਆਪਣੀ ਹੁਣ ਤੱਕ ਦੀ ਸਭ ਤੋਂ ਉੱਚੀ ਕੀਮਤ ਤੋਂ ਕਿੰਨਾ ਹੇਠਾਂ ਰਿਹਾ। ਵਿਆਜ ਵਾਲੀ ਬੱਚਤ ਕਦੇ ਨਹੀਂ ਡਿੱਗਦੀ।",
+    "fallOfTheGoldHolding": "ਸੋਨੇ ਦੀ ਆਪਣੀ ਚੋਟੀ ਤੋਂ ਗਿਰਾਵਟ"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "ਬੱਚਤ ਤੇ ਸੋਨੇ ਦੀ ਲੀਡ",
+    "goldSGrowthDividedBy": "ਸੋਨੇ ਦਾ ਵਾਧਾ ਭਾਗ ਬੱਚਤ ਦਾ ਵਾਧਾ। 1× ਤੋਂ ਉੱਪਰ ਸੋਨਾ ਅੱਗੇ, ਹੇਠਾਂ ਬੱਚਤ ਅੱਗੇ।",
+    "goldSGrowthRelativeTo": "ਸਮੇਂ ਨਾਲ ਬੱਚਤ ਮੁਕਾਬਲੇ ਸੋਨੇ ਦਾ ਵਾਧਾ"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "ਕੀ ਸ਼ੁਰੂ ਦੀ ਤਾਰੀਖ ਨਾਲ ਫ਼ਰਕ ਪੈਂਦਾ ਹੈ?",
+    "everyDayInTheChosen": "ਚੁਣੀ ਰੇਂਜ ਦੇ ਹਰ ਦਿਨ ਨੂੰ ਖਰੀਦ ਦੀ ਤਾਰੀਖ ਮੰਨ ਕੇ ਹੇਠਲੇ ਹਰ ਸਮੇਂ ਤੱਕ ਰੱਖਿਆ ਗਿਆ, ਉਸੇ ਰੇਟ ਵਾਲੀ ਬੱਚਤ ਮੁਕਾਬਲੇ।",
+    "theChosenRangeIsShorter": "ਚੁਣੀ ਰੇਂਜ ਇੱਕ ਸਾਲ ਤੋਂ ਘੱਟ ਹੈ, ਇਸ ਲਈ ਕੋਈ ਪੂਰਾ ਹੋਲਡਿੰਗ ਸਮਾਂ ਨਹੀਂ ਬਣਦਾ।",
+    "heldFor": "ਰੱਖਣ ਦਾ ਸਮਾਂ",
+    "startDates": "ਸ਼ੁਰੂ ਤਾਰੀਖਾਂ",
+    "goldGained": "ਸੋਨੇ ਨੇ ਨਫ਼ਾ ਦਿੱਤਾ",
+    "goldBeatSavings": "ਸੋਨਾ ਬੱਚਤ ਤੋਂ ਅੱਗੇ",
+    "medianGoldAYear": "ਸੋਨੇ ਦਾ ਮੀਡੀਅਨ ਸਾਲਾਨਾ",
+    "worst": "ਸਭ ਤੋਂ ਮਾੜਾ",
+    "windowsOverlapSoTheseShares": "ਵਿੰਡੋਆਂ ਇੱਕ ਦੂਜੇ ਉੱਤੇ ਚੜ੍ਹਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਇਹ ਹਿੱਸੇ ਟਾਈਮਿੰਗ ਦਾ ਅਸਰ ਵਿਖਾਉਂਦੇ ਹਨ, ਵੱਖਰੇ ਟ੍ਰਾਇਲ ਨਹੀਂ।"
+  },
+  "SavingsControls": {
+    "savingsSettings": "ਬੱਚਤ ਸੈਟਿੰਗਾਂ",
+    "goldBoughtGrams": "ਖਰੀਦਿਆ ਸੋਨਾ (ਗ੍ਰਾਮ)",
+    "pricedPerGramOnThe": "ਸ਼ੁਰੂ ਤਾਰੀਖ ਤੇ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਕੀਮਤ।",
+    "inrSavings": "INR ਬੱਚਤ ({0})",
+    "emptyUsesTheCostOf": "ਖਾਲੀ ਛੱਡਣ ਤੇ ਸੋਨੇ ਦੀ ਲਾਗਤ ਵਰਤੀ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਜੋ ਬਰਾਬਰ ਮੁਕਾਬਲਾ ਹੋਵੇ।",
+    "sameAsTheGoldS": "ਸੋਨੇ ਦੀ ਲਾਗਤ ਜਿੰਨੀ",
+    "interestRateAYear": "ਵਿਆਜ ਦਰ (% a ਸਾਲ)",
+    "interestAdded": "ਵਿਆਜ ਜੋੜਨਾ",
+    "compareSavings": "ਤੁਲਨਾ ਕਰੋ ਬੱਚਤ"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "ਸ਼ੁਰੂ ਤੋਂ ਹਰ ਦਿਨ ਹਰ ਹੋਲਡਿੰਗ ਦੀ ਕੀ ਕੀਮਤ ਹੁੰਦੀ।",
+    "valueOfTheGoldAnd": "ਸਮੇਂ ਨਾਲ ਸੋਨੇ ਅਤੇ ਰੁਪਏ ਬੱਚਤ ਦੀ ਕੀਮਤ",
+    "logScaleEqualSlopesMean": "{0}ਲੌਗ ਸਕੇਲ (ਬਰਾਬਰ ਢਲਾਣ ਮਤਲਬ ਬਰਾਬਰ ਵਾਧਾ ਦਰ)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "ਸੋਨਾ ਅਤੇ ਬੱਚਤ ਬਰਾਬਰ ਰਹੇ।",
+    "goldFinishedAheadByPercentage": "ਸੋਨਾ {0} ਫੀਸਦੀ ਅੰਕ ਅੱਗੇ ਰਿਹਾ।",
+    "savingsFinishedAheadByPercentage": "ਬੱਚਤ {0} ਫੀਸਦੀ ਅੰਕ ਅੱਗੇ ਰਹੀ।",
+    "goldOrSavingsSince": "{0} ਤੋਂ ਸੋਨਾ ਜਾਂ ਬੱਚਤ",
+    "to": "{0} ਤੋਂ {1}।",
+    "boughtFor": "{0} ਵਿੱਚ ਖਰੀਦਿਆ{1}",
+    "valuedAtTheOriginalPrice": "ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ, {0} ਪ੍ਰਤੀ ਗ੍ਰਾਮ",
+    "inrSavings": "INR ਬੱਚਤ, {0}",
+    "startedWith": "{0} ਨਾਲ ਸ਼ੁਰੂ"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "ਸ਼ੁਰੂ ਤੋਂ ਵਾਧੇ ਮੁਤਾਬਕ",
+    "gAtTheStart": "ਸ਼ੁਰੂ ਵਿੱਚ {0} g",
+    "aYearFromDailyMoves": "ਸਾਲਾਨਾ, ਰੋਜ਼ ਦੀ ਹਰਕਤ ਤੋਂ",
+    "simpleInterest": "ਸਧਾਰਨ ਵਿਆਜ",
+    "effectiveYearlyYield": "{0} ਅਸਰਦਾਰ ਸਾਲਾਨਾ ਮੁਨਾਫ਼ਾ",
+    "goldSMultipleDividedBy": "ਸੋਨੇ ਦਾ ਗੁਣਾ ਭਾਗ ਬੱਚਤ ਦਾ ਗੁਣਾ"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "ਸਾਲ ਦਰ ਸਾਲ",
+    "changeInEachCalendarYear": "ਹਰ ਕੈਲੰਡਰ ਸਾਲ ਦਾ ਬਦਲਾਅ। ਬੱਚਤ ਹਰ ਸਾਲ ਲਗਭਗ ਇੱਕੋ ਕਮਾਉਂਦੀ ਹੈ; ਸੋਨਾ ਉੱਪਰ-ਹੇਠਾਂ ਹੁੰਦਾ ਹੈ।",
+    "yearlyChangeOfTheGold": "ਸੋਨੇ ਅਤੇ ਰੁਪਏ ਬੱਚਤ ਦਾ ਸਾਲਾਨਾ ਬਦਲਾਅ",
+    "year": "ਸਾਲ {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "ਸਾਲ ਦਰ ਸਾਲ ਟੇਬਲ",
+    "goldAheadInOfYears": "{1} ਵਿੱਚੋਂ {0} ਸਾਲ ਸੋਨਾ ਅੱਗੇ",
+    "covers": "ਸ਼ਾਮਲ",
+    "theDataCoversOnlyPart": "* ਇਸ ਸਾਲ ਦਾ ਸਿਰਫ਼ ਕੁਝ ਹਿੱਸਾ ਡਾਟਾ ਵਿੱਚ ਹੈ।"
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "ਤੁਹਾਡੀ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਔਸਤ ਲਾਗਤ",
+    "buyingEveryMonthAveragesThe": "ਹਰ ਮਹੀਨੇ ਖਰੀਦਣ ਨਾਲ ਕੀਮਤ ਔਸਤ ਹੋ ਜਾਂਦੀ ਹੈ। ਮਾਰਕੀਟ ਕੀਮਤ ਨਾਲ ਫ਼ਰਕ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਨਫ਼ਾ ਜਾਂ ਘਾਟਾ ਹੈ।",
+    "marketPrice": "ਮਾਰਕੀਟ ਕੀਮਤ",
+    "yourAverageCost": "ਤੁਹਾਡੀ ਔਸਤ ਲਾਗਤ",
+    "goldMarketPricePerGram": "ਸੋਨੇ ਦੀ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਮਾਰਕੀਟ ਕੀਮਤ ਅਤੇ ਹੁਣ ਤੱਕ ਦੀ ਔਸਤ ਲਾਗਤ"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD ਤੇ ਸੋਨੇ ਦੀ ਲੀਡ",
+    "goldPortfolioMinusRdBalance": "ਸੋਨਾ ਪੋਰਟਫੋਲੀਓ ਘਟਾਓ RD ਬੈਲੰਸ, ਰੁਪਏ ਵਿੱਚ। ਦੋਵਾਂ ਵਿੱਚ ਬਰਾਬਰ ਕਿਸ਼ਤਾਂ ਗਈਆਂ। ਸਿਫ਼ਰ ਤੋਂ ਉੱਪਰ ਸੋਨਾ ਅੱਗੇ ਹੈ।",
+    "goldPortfolioValueMinusThe": "ਸਮੇਂ ਨਾਲ ਸੋਨੇ ਦੀ ਕੀਮਤ ਘਟਾਓ RD ਬੈਲੰਸ"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "ਹਰ ਕਿਸ਼ਤ",
+    "monthsWithTheDayEach": "{0} ਮਹੀਨੇ, ਹਰ ਇੱਕ ਵਿੱਚ ਸੋਨਾ ਖਰੀਦਣ ਦੇ ਦਿਨ ਨਾਲ",
+    "month": "ਮਹੀਨਾ",
+    "rdPaidOn": "RD ਜਮ੍ਹਾਂ ਦੀ ਤਾਰੀਖ",
+    "pricePaidAGram": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਦਿੱਤੀ ਕੀਮਤ",
+    "grams": "ਗ੍ਰਾਮ",
+    "goldWorthNow": "ਸੋਨੇ ਦੀ ਅੱਜ ਦੀ ਕੀਮਤ",
+    "rdWorthNow": "RD ਦੀ ਅੱਜ ਦੀ ਕੀਮਤ"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਸੈਟਿੰਗਾਂ",
+    "monthlyInvestment": "ਮਹੀਨਾਵਾਰ ਨਿਵੇਸ਼ ({0})",
+    "theSameAmountGoesTo": "ਹਰ ਮਹੀਨੇ ਸੋਨੇ ਅਤੇ RD ਵਿੱਚ ਇੱਕੋ ਰਕਮ ਜਾਂਦੀ ਹੈ।",
+    "rdInterestRateAYear": "RD ਵਿਆਜ ਦਰ (% a ਸਾਲ)",
+    "rdInterestAdded": "RD ਵਿਆਜ ਜੋੜਨਾ",
+    "compareMonthlySavings": "ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਦਾ ਮੁਕਾਬਲਾ ਕਰੋ"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "ਜਮ੍ਹਾਂ ਕੀਤੀ ਰਕਮ, RD ਬੈਲੰਸ, ਅਤੇ ਸੋਨਾ ਪੋਰਟਫੋਲੀਓ (ਉਸ ਦਿਨ ਦੀ ਕੀਮਤ ਤੇ ਗ੍ਰਾਮ, ਅਤੇ ਰੱਖੀ ਪਰ ਨਾ ਖਰਚੀ ਰਕਮ)।",
+    "moneyPaidInAndThe": "ਸਮੇਂ ਨਾਲ ਜਮ੍ਹਾਂ ਰਕਮ, ਅਤੇ ਸੋਨੇ ਤੇ RD ਦੀ ਕੀਮਤ"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "ਸੋਨਾ ਅਤੇ RD ਬਰਾਬਰ ਰਹੇ।",
+    "goldFinishedAheadBy": "ਸੋਨਾ {0} ਨਾਲ ਅੱਗੇ ਰਿਹਾ।",
+    "theRdFinishedAheadBy": "RD {0} ਨਾਲ ਅੱਗੇ ਰਹੀ।",
+    "aMonthSince": "{1} ਤੋਂ ਹਰ ਮਹੀਨੇ {0}",
+    "installmentsOverValuedOnTotal": "{1} ਵਿੱਚ {0} ਕਿਸ਼ਤਾਂ, {2} ਨੂੰ ਗਿਣੀਆਂ। ਕੁੱਲ ਜਮ੍ਹਾਂ {3}।",
+    "averageCostAGram": "ਔਸਤ ਲਾਗਤ {0} ਪ੍ਰਤੀ ਗ੍ਰਾਮ",
+    "boughtAtRetailValuedAt": "ਰਿਟੇਲ (+{0}%) ਤੇ ਖਰੀਦਿਆ, ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ",
+    "rd": "RD, {0}",
+    "interestEarned": "ਮਿਲਿਆ ਵਿਆਜ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "ਪਹਿਲੀ ਅਦਾਇਗੀ ਤੋਂ ਆਖ਼ਰੀ ਤਾਰੀਖ ਤੱਕ",
+    "finalGoldValueFinalRd": "ਸੋਨੇ ਦੀ ਆਖ਼ਰੀ ਕੀਮਤ ÷ RD ਦੀ ਆਖ਼ਰੀ ਕੀਮਤ",
+    "eachInstallmentVsItsRd": "ਹਰ ਕਿਸ਼ਤ ਬਨਾਮ ਉਸਦੀ RD ਕਿਸ਼ਤ",
+    "portfolioVsRdBalance": "ਪੋਰਟਫੋਲੀਓ ਬਨਾਮ RD ਬੈਲੰਸ",
+    "notUsed": "ਨਹੀਂ ਵਰਤਿਆ",
+    "moreGoldThanBuyingOn": "ਪਹਿਲੇ ਦਿਨ ਖਰੀਦਣ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਸੋਨਾ",
+    "goldBoughtOnTheFirst": "ਪਹਿਲੇ ਟ੍ਰੇਡਿੰਗ ਦਿਨ ਖਰੀਦਿਆ ਸੋਨਾ",
+    "aYearOnTheMoney": "ਲਾਈ ਰਕਮ ਤੇ ਸਾਲਾਨਾ {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "ਸਾਲ ਦੇ ਅੰਤ ਦੀ ਝਲਕ",
+    "goldAheadAtOfYear": "{1} ਵਿੱਚੋਂ {0} ਸਾਲ-ਅੰਤ ਤੇ ਸੋਨਾ ਅੱਗੇ",
+    "asOf": "ਮਿਤੀ ਤੱਕ",
+    "rd": "RD",
+    "goldMinusRd": "ਸੋਨਾ ਘਟਾਓ RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} ਤੋਂ {1} ਤੱਕ ਦਾ ਡਾਟਾ।",
+    "retry": "ਮੁੜ ਕੋਸ਼ਿਸ਼",
+    "checkingTheAvailableDates": "ਉਪਲਬਧ ਤਾਰੀਖਾਂ ਵੇਖੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ…",
+    "quickRates": "ਛੇਤੀ ਰੇਟ"
+  },
+  "ConfidenceInfo": {
+    "confidence": "ਭਰੋਸਾ",
+    "whatIsTheConfidenceScore": "ਭਰੋਸਾ ਸਕੋਰ ਕੀ ਹੈ?",
+    "howLikelyTheHeadlineIs": "ਇੱਕ ਛੋਟਾ ਲੋਕਲ ਮਾਡਲ ਸ਼ਬਦ ਵੇਖ ਕੇ ਦੱਸਦਾ ਹੈ ਕਿ ਸੁਰਖੀ ਇਸ ਦਿਸ਼ਾ ਦੀ ਸੋਨੇ ਦੀ ਕੀਮਤ ਹਰਕਤ ਬਾਰੇ ਹੋਣ ਦੀ ਕਿੰਨੀ ਸੰਭਾਵਨਾ ਹੈ। ਇਹ ਸਾਬਤ ਨਹੀਂ ਕਰਦਾ ਕਿ ਖ਼ਬਰ ਨਾਲ ਹਰਕਤ ਹੋਈ। {0}% ਤੋਂ ਘੱਟ ਵਾਲੀਆਂ ਸੁਰਖੀਆਂ ਨਹੀਂ ਵਿਖਾਈਆਂ ਜਾਂਦੀਆਂ।"
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਸੈਟਿੰਗਾਂ",
+    "emptyUsesTheOldestDate": "ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤਾਰੀਖ।",
+    "endDate": "ਅੰਤ ਤਾਰੀਖ",
+    "emptyUsesTheLatestDate": "ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਤਾਜ਼ਾ ਤਾਰੀਖ।",
+    "smallestSpike": "ਘੱਟੋ-ਘੱਟ ਉਛਾਲ (%)",
+    "emptyUsesTheDefault": "ਖਾਲੀ ਹੋਵੇ ਤਾਂ ਡਿਫਾਲਟ।",
+    "smallestFall": "ਘੱਟੋ-ਘੱਟ ਗਿਰਾਵਟ (%)",
+    "howManyOfEach": "ਹਰ ਇੱਕ ਦੀਆਂ ਕਿੰਨੀਆਂ",
+    "1To25SpikesAnd": "1 ਤੋਂ 25 ਉਛਾਲ, ਅਤੇ ਓਨੀਆਂ ਗਿਰਾਵਟਾਂ।",
+    "analyzeTrends": "ਟ੍ਰੈਂਡ ਵੇਖੋ"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ਇਸ ਸਮੇਂ ਲਈ ਕੋਈ ਸੰਬੰਧਿਤ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮਿਲੀ।",
+    "googleNewsCouldNotBe": "ਇਸ ਸਮੇਂ ਲਈ Google News ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਐਨਾਲਿਸਿਸ ਫਿਰ ਚਲਾਓ।",
+    "to": "ਤੋਂ",
+    "overSessionPricesArePer": "{1} ਸੈਸ਼ਨ{2} ਵਿੱਚ {0}। ਕੀਮਤਾਂ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਹਨ।",
+    "relevanceConfidence": "ਸੰਬੰਧ ਦਾ ਭਰੋਸਾ"
+  },
+  "TrendResults": {
+    "spikes": "ਉਛਾਲ",
+    "falls": "ਗਿਰਾਵਟਾਂ",
+    "trendDirection": "ਟ੍ਰੈਂਡ ਦੀ ਦਿਸ਼ਾ",
+    "sortBy": "ਤਰਤੀਬ",
+    "noCompletedOfOrMore": "ਇਨ੍ਹਾਂ ਤਾਰੀਖਾਂ ਵਿੱਚ {1}% ਜਾਂ ਵੱਧ ਦਾ ਕੋਈ ਪੂਰਾ {0} ਨਹੀਂ। ਛੋਟਾ ਫੀਸਦ ਜਾਂ ਲੰਬੀ ਰੇਂਜ ਅਜ਼ਮਾਓ।",
+    "showingOfSOfOr": "{3}% ਜਾਂ ਵੱਧ ਦੇ {1} {2}s ਵਿੱਚੋਂ {0} ਵਿਖਾਏ ਜਾ ਰਹੇ ਹਨ।"
+  },
+  "analysisConfig": {
+    "max": "ਵੱਧ ਤੋਂ ਵੱਧ"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "ਹਰ ਲੇਬਲ ਅੱਜ ਦੀ ਕੀਮਤ ਦਾ ਪਿਛਲੇ ਸਮੇਂ ਦੀ ਔਸਤ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰਦਾ ਹੈ। Best ਅਤੇ Good ਦਾ ਮਤਲਬ ਅੱਜ ਦੀ ਕੀਮਤ",
+    "cheaperThanThatAverageBy": "ਉਸ ਔਸਤ ਤੋਂ ਘੱਟੋ-ਘੱਟ ਬੈਂਚਮਾਰਕ ਫੀਸਦ ਸਸਤੀ ਹੈ; Bad ਅਤੇ Terrible ਦਾ ਮਤਲਬ ਘੱਟੋ-ਘੱਟ ਓਨੀ",
+    "leastTheBenchmarkOkayIs": "ਬੈਂਚਮਾਰਕ ਫੀਸਦ ਮਹਿੰਗੀ ਹੈ; Okay ਵਿਚਕਾਰ ਦਾ ਸਭ ਕੁਝ ਹੈ। ਬੈਂਚਮਾਰਕ ਆਪਣੇ ਹਿਸਾਬ ਨਾਲ ਬਦਲੋ ਅਤੇ",
+    "theLabelsUpdateAtOnce": "ਲੇਬਲ ਤੁਰੰਤ ਬਦਲ ਜਾਂਦੇ ਹਨ। ਇਹ ਸਿਰਫ਼ ਪੁਰਾਣੀਆਂ ਕੀਮਤਾਂ ਨਾਲ ਮੁਕਾਬਲਾ ਹੈ, ਭਵਿੱਖਬਾਣੀ ਜਾਂ ਸਲਾਹ ਨਹੀਂ।",
+    "atLeast": "ਘੱਟੋ-ਘੱਟ",
+    "cheaperThanTheAverage": "ਔਸਤ ਨਾਲੋਂ ਸਸਤਾ",
+    "pricierThanTheAverage": "ਔਸਤ ਨਾਲੋਂ ਮਹਿੰਗਾ",
+    "explanation": "ਹਰ ਲੇਬਲ ਅੱਜ ਦੀ ਕੀਮਤ ਦਾ ਪਿਛਲੇ ਸਮੇਂ ਦੀ ਔਸਤ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰਦਾ ਹੈ। Best ਅਤੇ Good ਦਾ ਮਤਲਬ ਅੱਜ ਦੀ ਕੀਮਤ ਉਸ ਔਸਤ ਤੋਂ ਘੱਟੋ-ਘੱਟ ਬੈਂਚਮਾਰਕ ਫੀਸਦ ਸਸਤੀ ਹੈ; Bad ਅਤੇ Terrible ਦਾ ਮਤਲਬ ਘੱਟੋ-ਘੱਟ ਓਨੀ ਮਹਿੰਗੀ ਹੈ; Okay ਵਿਚਕਾਰ ਦਾ ਸਭ ਕੁਝ ਹੈ। ਬੈਂਚਮਾਰਕ ਆਪਣੇ ਹਿਸਾਬ ਨਾਲ ਬਦਲੋ ਅਤੇ ਲੇਬਲ ਤੁਰੰਤ ਬਦਲ ਜਾਂਦੇ ਹਨ।"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "ਵੇਖੋ ਕਿ ਤੁਹਾਡੇ ਚੁਣੇ ਸਮੇਂ ਵਿੱਚ ਸੋਨੇ ਦੀ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਕੀਮਤ ਕਿਵੇਂ ਚੱਲੀ, ਅਤੇ ਮਾਡਲ ਹੋਵੇ ਤਾਂ AI ਦਾ ਛੋਟਾ ਸਾਰ ਵੀ।",
+    "aHistoryPeriodFrom1": "ਹਿਸਟਰੀ ਦਾ ਸਮਾਂ, 1 ਮਹੀਨੇ ਤੋਂ ਸਭ ਤੋਂ ਲੰਬੇ ਉਪਲਬਧ ਤੱਕ।",
+    "theRetailChargeAndThe": "ਰਿਟੇਲ ਚਾਰਜ, ਅਤੇ ਓਵਰਵਿਊ ਲਿਖਣ ਵਾਲਾ AI ਮਾਡਲ (ਜਾਂ ਕੋਈ ਓਵਰਵਿਊ ਨਹੀਂ), ਦੋਵੇਂ ਹੈਡਰ ਵਿੱਚ।",
+    "downloadGoldFuturesPricesUs": "ਸੋਨੇ ਦੇ ਫਿਊਚਰਜ਼ ਕੀਮਤਾਂ (ਪ੍ਰਤੀ ਟ੍ਰੌਏ ਔਂਸ ਅਮਰੀਕੀ ਡਾਲਰ) ਅਤੇ USD ਤੋਂ INR ਰੇਟ ਡਾਊਨਲੋਡ ਕਰੋ।",
+    "lineUpTheDatesThen": "ਤਾਰੀਖਾਂ ਮਿਲਾਓ, ਫਿਰ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਵਿੱਚ ਬਦਲੋ।",
+    "calculateTheStatisticsLatestPrice": "ਅੰਕੜੇ ਕੱਢੋ: ਤਾਜ਼ਾ ਕੀਮਤ, ਹਾਲ ਦੇ ਬਦਲਾਅ, ਸਭ ਤੋਂ ਉੱਚੀ ਤੇ ਨੀਵੀਂ, ਅਤੇ ਰੇਂਜ ਵਿੱਚ ਕੀਮਤ ਕਿੱਥੇ ਹੈ। ਇਹ ਦੋ ਵਾਰ ਹੁੰਦਾ ਹੈ: ਅਸਲ ਕੀਮਤ ਲਈ ਅਤੇ ਰਿਟੇਲ ਚਾਰਜ ਜੋੜ ਕੇ।",
+    "compareTodaySPriceWith": "ਅੱਜ ਦੀ ਕੀਮਤ ਦਾ ਹਰ ਪਿਛਲੇ ਸਮੇਂ (ਹਫ਼ਤਾ, ਮਹੀਨਾ, ਸਾਲ ਆਦਿ, ਜਿੱਥੇ ਤੱਕ ਡਾਟਾ ਹੈ) ਦੀ ਔਸਤ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰੋ ਅਤੇ ਹਰ ਇੱਕ ਨੂੰ Best ਤੋਂ Terrible ਤੱਕ ਸੌਖਾ ਲੇਬਲ ਦਿਓ।",
+    "onlyAfterAllOfThat": "ਇਹ ਸਭ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਐਪ ਵੇਖਦੀ ਹੈ ਕਿ AI ਮਾਡਲ ਉਪਲਬਧ ਹੈ ਜਾਂ ਨਹੀਂ। ਹੋਵੇ ਤਾਂ ਤਿਆਰ ਅੰਕੜਿਆਂ ਤੋਂ ਹਰ ਵਿਊ ਦਾ ਇੱਕ ਓਵਰਵਿਊ ਲਿਖਦਾ ਹੈ। ਇਹ ਅੰਕੜੇ ਨਾ ਕੱਢਦਾ ਹੈ ਨਾ ਬਣਾਉਂਦਾ ਹੈ। ਮਾਡਲ ਨਾ ਹੋਵੇ ਤਾਂ ਵੀ ਸਾਰੇ ਅੰਕੜੇ ਮਿਲਦੇ ਹਨ।",
+    "anAiOverviewInPlain": "ਮਾਡਲ ਹੋਵੇ ਤਾਂ ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ AI ਓਵਰਵਿਊ।",
+    "aBuyingSignalWhetherToday": "ਖਰੀਦ ਸਿਗਨਲ: ਹਰ ਪਿਛਲੇ ਸਮੇਂ ਮੁਕਾਬਲੇ ਅੱਜ ਦੀ ਕੀਮਤ ਖਰੀਦਣ ਲਈ Best, Good, Okay, Bad ਜਾਂ Terrible ਹੈ।",
+    "chartsForPriceWhatMoved": "ਕੀਮਤ, ਕਿਸਨੇ ਹਿਲਾਇਆ, ਡ੍ਰਾਡਾਊਨ, ਵੋਲੈਟਿਲਿਟੀ, ਸਮੇਂ ਦੇ ਬਦਲਾਅ, ਰੋਜ਼ ਦੀ ਹਰਕਤ ਅਤੇ ਮੌਸਮੀ ਰੁਝਾਨ ਦੇ ਚਾਰਟ, ਸਮਾਂ ਰੇਂਜ ਕੰਟਰੋਲ ਨਾਲ।",
+    "keyStatisticsAndDownloadableFiles": "ਮੁੱਖ ਅੰਕੜੇ, ਅਤੇ ਡਾਟਾ ਵਾਲੀਆਂ ਡਾਊਨਲੋਡ ਫਾਈਲਾਂ।",
+    "findTheSharpRisesAnd": "ਆਪਣੇ ਚੁਣੇ ਸਮੇਂ ਵਿੱਚ ਰੁਪਏ ਵਾਲੇ ਸੋਨੇ ਦੇ ਤੇਜ਼ ਉਤਾਰ-ਚੜ੍ਹਾਅ ਲੱਭੋ, ਅਤੇ ਵੇਖੋ ਉਸ ਵੇਲੇ ਖ਼ਬਰਾਂ ਵਿੱਚ ਕੀ ਸੀ।",
+    "aHistoryPeriodOrYour": "ਹਿਸਟਰੀ ਸਮਾਂ, ਜਾਂ ਤੁਹਾਡੀ ਆਪਣੀ ਸ਼ੁਰੂ ਤੇ ਅੰਤ ਤਾਰੀਖ। ਸਿਰਫ਼ ਉਸੇ ਰੇਂਜ ਦੀਆਂ ਕੀਮਤਾਂ ਲਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+    "optionallySeparatePercentagesForSpikes": "ਚਾਹੋ ਤਾਂ ਉਛਾਲ ਅਤੇ ਗਿਰਾਵਟ ਲਈ ਵੱਖਰੇ ਫੀਸਦ। ਖਾਲੀ ਛੱਡੋ ਤਾਂ ਸਰਵਰ ਦਾ ਡਿਫਾਲਟ।",
+    "whichTrendsToShowHighest": "ਕਿਹੜੇ ਟ੍ਰੈਂਡ ਵਿਖਾਉਣੇ ਹਨ (ਸਭ ਤੋਂ ਵੱਧ % ਫ਼ਰਕ, ਆਖ਼ਰੀ ਜਾਂ ਪਹਿਲੇ) ਅਤੇ ਹਰ ਇੱਕ ਦੇ ਕਿੰਨੇ, 1 ਤੋਂ 25।",
+    "convertGoldPricesToRupees": "ਸੋਨੇ ਦੀ ਕੀਮਤ ਨੂੰ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਵਿੱਚ ਬਦਲੋ ਅਤੇ ਛੋਟੀ ਰੋਲਿੰਗ ਔਸਤ ਨਾਲ ਪੱਧਰਾ ਕਰੋ।",
+    "markTheDayEachRise": "ਹਰ ਉਛਾਲ ਜਾਂ ਗਿਰਾਵਟ ਜਿਸ ਦਿਨ ਪਲਟੀ ਉਸਨੂੰ ਨਿਸ਼ਾਨ ਲਾਓ। ਟ੍ਰੈਂਡ ਸ਼ੁਰੂ ਤੋਂ ਉਸ ਚੋਟੀ ਜਾਂ ਹੇਠਲੇ ਪੱਧਰ ਤੱਕ ਚੱਲਦਾ ਹੈ।",
+    "searchGoogleNewsForEach": "ਹਰ ਟ੍ਰੈਂਡ ਸਮੇਂ ਲਈ Google News ਖੋਜੋ ਅਤੇ ਹਰ ਸੁਰਖੀ ਨੂੰ ਛੋਟੇ ਲੋਕਲ ਮਾਡਲ ਨਾਲ ਸਕੋਰ ਦਿਓ।",
+    "ifAnAiModelIs": "AI ਮਾਡਲ ਹੋਵੇ ਤਾਂ ਟ੍ਰੈਂਡ ਸਮਿਆਂ ਅਤੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਮੁੱਖ ਸੁਰਖੀਆਂ ਤੋਂ ਇੱਕ ਓਵਰਵਿਊ ਲਿਖੋ।",
+    "spikesAndFallsOnSeparate": "ਉਛਾਲ ਅਤੇ ਗਿਰਾਵਟ ਵੱਖਰੀਆਂ ਟੈਬਾਂ ਵਿੱਚ, ਤਾਰੀਖ ਜਾਂ % ਫ਼ਰਕ ਨਾਲ ਤਰਤੀਬ।",
+    "upTo5HeadlinesFor": "ਹਰ ਇੱਕ ਲਈ 5 ਤੱਕ ਸੁਰਖੀਆਂ, ਤਾਰੀਖ ਮੁਤਾਬਕ, ਭਰੋਸਾ, ਪ੍ਰਕਾਸ਼ਕ ਅਤੇ ਲਿੰਕ ਨਾਲ। ਸੁਰਖੀ ਦੱਸਦੀ ਹੈ ਕੀ ਛਪਿਆ, ਸਾਬਤ ਕਾਰਨ ਨਹੀਂ।",
+    "lookAtWhereGoldIn": "ਵੇਖੋ ਕਿ ਅਗਲੇ ਹਫ਼ਤਿਆਂ ਵਿੱਚ ਰੁਪਏ ਵਾਲਾ ਸੋਨਾ, ਡਾਲਰ ਵਾਲਾ ਸੋਨਾ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਕਿੱਧਰ ਜਾ ਸਕਦੇ ਹਨ, ਅਨਿਸ਼ਚਿਤਤਾ ਵਿਖਾਉਂਦੀ ਰੇਂਜ ਨਾਲ। ਇਹ ਸੰਭਵ ਦਿਸ਼ਾ ਹੈ, ਵਾਅਦਾ ਨਹੀਂ।",
+    "howFarAheadToLook": "ਕਿੰਨੇ ਹਫ਼ਤੇ ਅੱਗੇ ਵੇਖਣਾ ਹੈ।",
+    "howDetailedTheForecastIs": "ਫੋਰਕਾਸਟ ਕਿੰਨਾ ਵੇਰਵੇ ਵਾਲਾ ਹੋਵੇ: ਰੋਜ਼ਾਨਾ ਜਾਂ ਹਫ਼ਤਾਵਾਰ ਪੁਆਇੰਟ।",
+    "theRetailChargeAndOptionally": "ਰਿਟੇਲ ਚਾਰਜ, ਅਤੇ ਚਾਹੋ ਤਾਂ ਓਵਰਵਿਊ ਲਈ AI ਮਾਡਲ, ਹੈਡਰ ਵਿੱਚ।",
+    "downloadTheFullPriceHistory": "ਸੋਨੇ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਦੀ ਪੂਰੀ ਕੀਮਤ ਹਿਸਟਰੀ ਡਾਊਨਲੋਡ ਕਰੋ।",
+    "trainAStatisticalModelOn": "ਹਰ ਸੀਰੀਜ਼ ਤੇ ਉਸਦੇ ਹਾਲ ਦੇ ਬਦਲਾਅ ਅਤੇ ਰਫ਼ਤਾਰ ਨਾਲ ਇੱਕ ਸਟੈਟਿਸਟੀਕਲ ਮਾਡਲ ਟ੍ਰੇਨ ਕਰੋ।",
+    "projectEachSeriesForwardAnd": "ਹਰ ਸੀਰੀਜ਼ ਨੂੰ ਅੱਗੇ ਵਧਾਓ ਅਤੇ ਜਿੰਨਾ ਦੂਰ ਵੇਖੋ 80% ਰੇਂਜ ਓਨੀ ਚੌੜੀ ਕਰੋ। ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਸੋਨਾ ਬਾਕੀ ਦੋ ਤੋਂ ਨਿਕਲਦਾ ਹੈ।",
+    "testTheMethodOnPast": "ਤਰੀਕੇ ਨੂੰ ਪੁਰਾਣੇ ਡਾਟਾ ਤੇ ਪਰਖੋ: ਨਾ ਵੇਖੇ ਸਮੇਂ ਦਾ ਵਾਰ-ਵਾਰ ਫੋਰਕਾਸਟ ਕਰੋ ਅਤੇ ਫ਼ਰਕ ਲਿਖੋ।",
+    "onlyAfterTheForecastIs": "ਫੋਰਕਾਸਟ ਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਵੇਖੋ ਕਿ AI ਮਾਡਲ ਹੈ, ਅਤੇ ਹੋਵੇ ਤਾਂ ਤਿਆਰ ਅੰਕੜਿਆਂ ਦਾ ਸਾਰ ਕਰਵਾਓ।",
+    "anAiOverviewOfThe": "ਮਾਡਲ ਹੋਵੇ ਤਾਂ ਫੋਰਕਾਸਟ ਦਾ AI ਓਵਰਵਿਊ।",
+    "forecastCardsAndAChart": "ਫੋਰਕਾਸਟ ਕਾਰਡ ਅਤੇ ਹਰ ਕੀਮਤ ਲਈ 80% ਰੇਂਜ ਵਾਲਾ ਚਾਰਟ।",
+    "sideBySidePathsHow": "ਨਾਲ-ਨਾਲ ਰਾਹ, ਰੇਂਜ ਕਿਵੇਂ ਚੌੜੀ ਹੁੰਦੀ ਹੈ, ਅਤੇ ਅੰਤ ਤੱਕ ਤੇ ਹਰ ਸਮੇਂ ਵਿੱਚ ਉਮੀਦੀ ਬਦਲਾਅ।",
+    "aTableOfEveryForecast": "ਹਰ ਫੋਰਕਾਸਟ ਪੁਆਇੰਟ ਦਾ ਟੇਬਲ, ਅਤੇ ਡਾਊਨਲੋਡ ਫਾਈਲਾਂ।",
+    "comparePuttingAOneTime": "ਪੁਰਾਣੀ ਤਾਰੀਖ ਤੋਂ ਅੱਜ ਤੱਕ, ਇੱਕ ਵਾਰ ਸੋਨੇ ਵਿੱਚ ਲਾਈ ਰਕਮ ਦਾ ਵਿਆਜ ਵਾਲੇ ਸੇਵਿੰਗ ਖਾਤੇ ਵਿੱਚ ਉਸੇ ਰਕਮ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰੋ।",
+    "aStartDateInThe": "ਪਿਛਲੀ ਸ਼ੁਰੂ ਤਾਰੀਖ। ਖਾਲੀ ਛੱਡੋ ਤਾਂ ਡਾਟਾ ਵਾਲੀ ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਤਾਰੀਖ।",
+    "howManyGramsOfGold": "ਤੁਸੀਂ ਕਿੰਨੇ ਗ੍ਰਾਮ ਸੋਨਾ ਖਰੀਦਦੇ ਹੋ, ਅਤੇ ਚਾਹੋ ਤਾਂ ਬੱਚਤ ਦੀ ਰਕਮ। ਖਾਲੀ ਛੱਡੋ ਤਾਂ ਸੋਨੇ ਦੀ ਲਾਗਤ ਦੇ ਬਰਾਬਰ।",
+    "theSavingsInterestRateAnd": "ਬੱਚਤ ਦਾ ਵਿਆਜ ਰੇਟ ਅਤੇ ਵਿਆਜ ਕਦੋਂ ਜੁੜਦਾ ਹੈ, ਅਤੇ ਹੈਡਰ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਤੇ ਚਾਹੋ ਤਾਂ AI ਮਾਡਲ।",
+    "buyTheGoldOnThe": "ਸ਼ੁਰੂ ਤਾਰੀਖ ਜਾਂ ਅਗਲੇ ਟ੍ਰੇਡਿੰਗ ਦਿਨ ਸੋਨਾ ਖਰੀਦੋ। ਰਿਟੇਲ ਵਿਊ ਵਿੱਚ ਕੀਮਤ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ।",
+    "putTheSameMoneyInto": "ਉਹੀ ਰਕਮ ਬੱਚਤ ਵਿੱਚ ਰੱਖੋ ਅਤੇ ਆਪਣੇ ਰੇਟ ਨਾਲ ਅੱਜ ਤੱਕ ਵਿਆਜ ਜੋੜੋ।",
+    "valueTheGoldAtToday": "ਸੋਨੇ ਨੂੰ ਅੱਜ ਦੀ ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣੋ, ਕਿਉਂਕਿ ਵਾਪਸ ਖਰੀਦਣ ਵਾਲਾ ਲਗਭਗ ਇਹੀ ਦਿੰਦਾ ਹੈ।",
+    "compareGrowthAndTryEvery": "ਵਾਧੇ ਦਾ ਮੁਕਾਬਲਾ ਕਰੋ, ਅਤੇ ਹਰ ਹੋਰ ਸ਼ੁਰੂ ਤਾਰੀਖ ਅਜ਼ਮਾ ਕੇ ਵੇਖੋ ਟਾਈਮਿੰਗ ਕਿੰਨੀ ਮਹੱਤਵਪੂਰਨ ਸੀ।",
+    "onlyAfterTheComparisonIs": "ਮੁਕਾਬਲਾ ਪੂਰਾ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਵੇਖੋ ਕਿ AI ਮਾਡਲ ਹੈ, ਅਤੇ ਹੋਵੇ ਤਾਂ ਤਿਆਰ ਅੰਕੜਿਆਂ ਦਾ ਸਾਰ ਕਰਵਾਓ।",
+    "anAiOverviewOfThe2": "ਮਾਡਲ ਹੋਵੇ ਤਾਂ ਮੁਕਾਬਲੇ ਦਾ AI ਓਵਰਵਿਊ।",
+    "theValueOfEachSide": "ਅੱਜ ਹਰ ਪਾਸੇ ਦੀ ਕੀਮਤ, ਨਫ਼ਾ, ਅਤੇ ਸਾਲਾਨਾ ਰੇਟ।",
+    "chartsForValueOverTime": "ਸਮੇਂ ਨਾਲ ਕੀਮਤ, ਸੋਨੇ ਦੀ ਲੀਡ, ਸਾਲ-ਦਰ-ਸਾਲ ਬਦਲਾਅ ਅਤੇ ਚੋਟੀ ਤੋਂ ਗਿਰਾਵਟ ਦੇ ਚਾਰਟ।",
+    "statisticsSuchAsTheInterest": "ਅੰਕੜੇ ਜਿਵੇਂ ਸੋਨੇ ਦੀ ਬਰਾਬਰੀ ਲਈ ਬੱਚਤ ਨੂੰ ਕਿੰਨਾ ਵਿਆਜ ਚਾਹੀਦਾ ਸੀ, ਰੁਪਏ ਦੀ ਕਮਜ਼ੋਰੀ ਨੇ ਸੋਨੇ ਦਾ ਨਫ਼ਾ ਕਿੰਨਾ ਵਧਾਇਆ, ਅਤੇ ਰੋਲਿੰਗ ਹੋਲਡਿੰਗ ਸਮੇਂ।",
+    "compareInvestingTheSameAmount": "ਪੁਰਾਣੀ ਤਾਰੀਖ ਤੋਂ ਅੱਜ ਤੱਕ, ਹਰ ਮਹੀਨੇ ਸੋਨੇ ਵਿੱਚ ਉਹੀ ਰਕਮ ਲਾਉਣ ਦਾ ਮਹੀਨਾਵਾਰ ਰਿਕਰਿੰਗ ਡਿਪਾਜ਼ਿਟ (RD) ਨਾਲ ਮੁਕਾਬਲਾ ਕਰੋ।",
+    "theAmountInvestedEachMonth": "ਹਰ ਮਹੀਨੇ ਲਾਈ ਰਕਮ, RD ਵਿਆਜ ਰੇਟ ਅਤੇ ਉਹ ਕਿੰਨੀ ਵਾਰ ਜੁੜਦਾ ਹੈ।",
+    "whenEachMonthSGold": "ਹਰ ਮਹੀਨੇ ਸੋਨਾ ਕਦੋਂ ਖਰੀਦਣਾ: 1 ਤੋਂ 10 ਤਾਰੀਖ ਦਾ ਸਭ ਤੋਂ ਸਸਤਾ ਦਿਨ, ਜਾਂ ਪਹਿਲਾ ਟ੍ਰੇਡਿੰਗ ਦਿਨ। ਰਿਟੇਲ ਚਾਰਜ ਅਤੇ ਚਾਹੋ ਤਾਂ AI ਮਾਡਲ ਹੈਡਰ ਵਿੱਚ।",
+    "eachMonthTheRdReceives": "ਹਰ ਮਹੀਨੇ RD ਨੂੰ 1 ਤਾਰੀਖ ਨੂੰ ਰਕਮ ਮਿਲਦੀ ਹੈ ਅਤੇ ਅੱਜ ਤੱਕ ਵਧਦੀ ਹੈ।",
+    "eachMonthTheSameAmount": "ਹਰ ਮਹੀਨੇ ਉਸੇ ਰਕਮ ਨਾਲ ਤੁਹਾਡੇ ਨਿਯਮ ਵਾਲੇ ਦਿਨ ਸੋਨਾ ਖਰੀਦਿਆ ਜਾਂਦਾ ਹੈ। ਰਿਟੇਲ ਵਿਊ ਵਿੱਚ ਕੀਮਤ ਵਿੱਚ ਰਿਟੇਲ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ।",
+    "monthsWhoseBuyingWindowHas": "ਜਿਨ੍ਹਾਂ ਮਹੀਨਿਆਂ ਦੀ ਖਰੀਦ ਵਿੰਡੋ ਅਜੇ ਪੂਰੀ ਨਹੀਂ ਹੋਈ ਉਹ ਦੋਵੇਂ ਪਾਸੇ ਛੱਡੇ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਜੋ ਕਿਸ਼ਤਾਂ ਬਰਾਬਰ ਰਹਿਣ।",
+    "addUpAllTheGold": "ਖਰੀਦਿਆ ਸਾਰਾ ਸੋਨਾ ਜੋੜੋ, ਅੱਜ ਦੀ ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣੋ, ਅਤੇ RD ਬੈਲੰਸ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰੋ।",
+    "theValueOfEachSide2": "ਅੱਜ ਹਰ ਪਾਸੇ ਦੀ ਕੀਮਤ ਅਤੇ ਜਮ੍ਹਾਂ ਰਕਮ ਤੇ ਸਾਲਾਨਾ ਮੁਨਾਫ਼ਾ।",
+    "chartsForValueOverTime2": "ਸਮੇਂ ਨਾਲ ਕੀਮਤ, RD ਤੇ ਸੋਨੇ ਦੀ ਲੀਡ, ਅਤੇ ਮਾਰਕੀਟ ਮੁਕਾਬਲੇ ਤੁਹਾਡੀ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਔਸਤ ਲਾਗਤ ਦੇ ਚਾਰਟ।",
+    "yearEndSnapshotsATable": "ਸਾਲ ਦੇ ਅੰਤ ਦੀ ਝਲਕ, ਹਰ ਕਿਸ਼ਤ ਦਾ ਟੇਬਲ, ਅਤੇ ਡਾਊਨਲੋਡ ਫਾਈਲਾਂ।"
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "ਸਭ ਤੋਂ ਸਸਤਾ ਦਿਨ, 1 ਤੋਂ 10",
+    "firstTradingDay": "ਪਹਿਲਾ ਵਪਾਰ ਦਿਨ"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ਤਿਮਾਹੀ",
+    "simpleNoCompounding": "ਸਧਾਰਨ (ਕੰਪਾਊਂਡਿੰਗ ਨਹੀਂ)"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI ਓਵਰਵਿਊ ਨਹੀਂ (ਸਿਰਫ਼ ਅੰਕੜੇ)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 ਹਫ਼ਤਾ",
+    "2Weeks": "2 ਹਫ਼ਤੇ",
+    "3Weeks": "3 ਹਫ਼ਤੇ",
+    "2Months": "2 ਮਹੀਨੇ",
+    "9Months": "9 ਮਹੀਨੇ",
+    "allFetchedData": "ਸਾਰਾ ਲਿਆ ਡਾਟਾ"
+  },
+  "displayLabels": {
+    "24kGold": "24K ਸੋਨਾ",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਵਿੱਚ {0}",
+    "gram": "{0}, {1}/ਗ੍ਰਾਮ",
+    "perGram": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ",
+    "inUsdPerOunce": "{0} ਪ੍ਰਤੀ ਔਂਸ USD ਵਿੱਚ",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "USD ਪ੍ਰਤੀ ਔਂਸ",
+    "usdInrExchangeRate": "USD/INR ({0}) ਐਕਸਚੇਂਜ ਰੇਟ",
+    "perUsDollar": "ਪ੍ਰਤੀ ਅਮਰੀਕੀ ਡਾਲਰ"
+  },
+  "projectConfig": {
+    "goldTrends": "Gold Trends"
+  },
+  "trendConfig": {
+    "custom": "ਆਪਣਾ",
+    "highestDifference": "ਸਭ ਤੋਂ ਵੱਧ % ਫ਼ਰਕ",
+    "lastTrends": "ਆਖ਼ਰੀ ਟ੍ਰੈਂਡ",
+    "firstTrends": "ਪਹਿਲੇ ਟ੍ਰੈਂਡ",
+    "newestFirst": "ਨਵਾਂ ਪਹਿਲਾ",
+    "oldestFirst": "ਪੁਰਾਣਾ ਪਹਿਲਾ",
+    "highest": "ਸਭ ਤੋਂ ਵੱਧ %",
+    "lowest": "ਸਭ ਤੋਂ ਘੱਟ %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection ਨੂੰ ModelCatalogProvider ਦੇ ਅੰਦਰ ਵਰਤਣਾ ਜ਼ਰੂਰੀ ਹੈ।"
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing ਨੂੰ RetailPricingProvider ਦੇ ਅੰਦਰ ਵਰਤਣਾ ਜ਼ਰੂਰੀ ਹੈ।"
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 ਤੋਂ ਵੱਡਾ ਨੰਬਰ ਲਿਖੋ, ਜਾਂ ਖਾਲੀ ਛੱਡੋ।",
+    "pickAStartDateAn": "ਸ਼ੁਰੂ ਤਾਰੀਖ, ਅੰਤ ਤਾਰੀਖ ਜਾਂ ਸਮਾਂ ਚੁਣੋ।",
+    "theEndDateMustBe": "ਅੰਤ ਤਾਰੀਖ ਸ਼ੁਰੂ ਤਾਰੀਖ ਤੋਂ ਬਾਅਦ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "enterAWholeNumberFrom": "1 ਤੋਂ {0} ਤੱਕ ਪੂਰਾ ਨੰਬਰ ਲਿਖੋ।"
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "ਮੰਗਿਆ ਸਮਾਂ",
+    "againstThePrevious": "{0} (ਪਿਛਲੇ {1} ਮੁਕਾਬਲੇ)",
+    "notEnoughHistory": "ਹਿਸਟਰੀ ਕਾਫ਼ੀ ਨਹੀਂ",
+    "unit": "ਇਕਾਈ",
+    "goldTicker": "ਸੋਨੇ ਦਾ ਟਿੱਕਰ",
+    "exchangeRateTicker": "ਐਕਸਚੇਂਜ ਰੇਟ ਟਿੱਕਰ",
+    "interval": "ਵਕਫ਼ਾ",
+    "alignedObservations": "ਮਿਲਾਈਆਂ ਐਂਟਰੀਆਂ"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "ਪੂਰਾ ਸਮਾਂ",
+    "aboutTheSameAs": "ਲਗਭਗ ਬਰਾਬਰ",
+    "cheaperComparedTo": "{0}% ਸਸਤਾ ਬਨਾਮ",
+    "pricierComparedTo": "{0}% ਮਹਿੰਗਾ ਬਨਾਮ",
+    "comparedToTheFullPeriod": "ਪੂਰੇ ਸਮੇਂ ਮੁਕਾਬਲੇ",
+    "comparedToThePrevious": "ਪਿਛਲੇ {0} ਮੁਕਾਬਲੇ",
+    "todaySPriceIsFor": "{0}, ਅੱਜ ਦੀ ਕੀਮਤ ਸੋਨਾ ਖਰੀਦਣ ਲਈ {1} ਹੈ ਕਿਉਂਕਿ ਸੋਨਾ ਉਸ ਸਮੇਂ ਦੀ ਔਸਤ ਨਾਲੋਂ {2} ਹੈ।",
+    "enterANumberAbove0": "ਹਰ ਖਾਨੇ ਵਿੱਚ 0 ਤੋਂ ਵੱਡਾ ਨੰਬਰ ਲਿਖੋ।",
+    "goodCannotBeMoreThan": "Good, Best ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ। Best ਮਜ਼ਬੂਤ ਲੇਬਲ ਹੈ।",
+    "badCannotBeMoreThan": "Bad, Terrible ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ। Terrible ਮਜ਼ਬੂਤ ਲੇਬਲ ਹੈ।"
+  },
+  "priceChartLayout": {
+    "price": "ਕੀਮਤ",
+    "dayAverage": "{0}-ਦਿਨ ਔਸਤ",
+    "left": "ਖੱਬਾ",
+    "right": "ਸੱਜਾ"
+  },
+  "forecastRunDetails": {
+    "horizon": "ਸਮਾਂ",
+    "weeks": "{0} ਹਫ਼ਤੇ",
+    "rangeLevel": "ਰੇਂਜ ਲੈਵਲ",
+    "trainingObservations": "ਟ੍ਰੇਨਿੰਗ ਐਂਟਰੀਆਂ",
+    "alignedDailyObservations": "ਮਿਲਾਈਆਂ ਰੋਜ਼ਾਨਾ ਐਂਟਰੀਆਂ",
+    "historyUsed": "ਇਤਿਹਾਸ ਵਰਤਿਆ",
+    "forecastMethod": "ਫੋਰਕਾਸਟ ਦਾ ਤਰੀਕਾ"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 ਤੋਂ ਵੱਧ ਅਤੇ {0} ਤੱਕ ਗ੍ਰਾਮ ਲਿਖੋ।",
+    "enterAnAmountAbove0": "0 ਤੋਂ ਵੱਡੀ ਰਕਮ ਲਿਖੋ, ਜਾਂ ਸੋਨੇ ਦੇ ਬਰਾਬਰ ਲਈ ਖਾਲੀ ਛੱਡੋ।"
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "ਖਰੀਦ ਦੀ ਤਾਰੀਖ",
+    "comparedUpTo": "ਕਦੋਂ ਤੱਕ ਮੁਕਾਬਲਾ",
+    "savingsAmount": "ਬੱਚਤ ਦੀ ਰਕਮ",
+    "matchedToTheGoldS": "ਸੋਨੇ ਦੀ ਲਾਗਤ ਦੇ ਬਰਾਬਰ",
+    "enteredByYou": "ਤੁਹਾਡਾ ਲਿਖਿਆ",
+    "interest": "ਵਿਆਜ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2} ਨੂੰ {4} ਵਿੱਚ {1} ਦਾ ਖਰੀਦਿਆ {0} g{3} {6} ਨੂੰ {5} ਦਾ ਸੀ{7}: {8}, ਜਾਂ ਸਾਲਾਨਾ {9}।",
+    "atTheRetailPrice": " ਰਿਟੇਲ ਕੀਮਤ ਤੇ (+{0}%)",
+    "valuedAtTheOriginalPrice": ", ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਿਆ",
+    "theRetailChargeAloneCosts": "ਸਿਰਫ਼ ਰਿਟੇਲ ਚਾਰਜ ਨਾਲ ਪਹਿਲੇ ਦਿਨ {0} ਦਾ ਖਰਚ ਹੁੰਦਾ ਹੈ, ਕਿਉਂਕਿ ਸੋਨੇ ਦੀ ਕੀਮਤ ਅਸਲ ਕੀਮਤ ਹੈ, ਦਿੱਤੀ ਰਕਮ ਨਹੀਂ।",
+    "inSavingsAtGrewTo": "{1} ਤੇ ਬੱਚਤ ਵਿੱਚ {0} ਵਧ ਕੇ {2} ਹੋ ਗਏ: {3}, ਜਾਂ ਸਾਲਾਨਾ {4}।",
+    "comparedByPercentageGrowthBecause": " (ਫੀਸਦ ਵਾਧੇ ਨਾਲ ਮੁਕਾਬਲਾ, ਕਿਉਂਕਿ ਸ਼ੁਰੂ ਦੀਆਂ ਰਕਮਾਂ ਵੱਖਰੀਆਂ ਹਨ)",
+    "goldAndSavingsEndedLevel": "ਸੋਨਾ ਅਤੇ ਬੱਚਤ ਬਰਾਬਰ ਰਹੇ{0}।",
+    "finishedAheadByPercentagePoints": "{0} {1} ਫੀਸਦੀ ਅੰਕ ਅੱਗੇ ਰਿਹਾ{2}।",
+    "toMatchGoldTheSavings": "ਸੋਨੇ ਦੀ ਬਰਾਬਰੀ ਲਈ ਬੱਚਤ ਨੂੰ ਸਾਲਾਨਾ ਲਗਭਗ {0} ਚਾਹੀਦਾ ਸੀ।",
+    "measuredInGoldTheSavings": "ਸੋਨੇ ਵਿੱਚ ਨਾਪੀਏ ਤਾਂ ਬੱਚਤ ਅੱਜ {0} g ਖਰੀਦੇਗੀ ਜਦਕਿ ਸ਼ੁਰੂ ਵਿੱਚ {1} g ({2})।",
+    "inUsDollarsGoldMoved": "ਅਮਰੀਕੀ ਡਾਲਰ ਵਿੱਚ ਸੋਨਾ {0} ਬਦਲਿਆ ਅਤੇ ਰੁਪਿਆ ਡਾਲਰ ਮੁਕਾਬਲੇ {2}% {1}। ਦੋਵਾਂ ਨੇ ਮਿਲ ਕੇ {3} ਕੀਮਤ ਨੂੰ {4} ਦਿੱਤਾ।",
+    "goldSGrowthWasAhead": "{0}% ਦਿਨਾਂ ਵਿੱਚ ਸੋਨੇ ਦਾ ਵਾਧਾ ਬੱਚਤ ਤੋਂ ਅੱਗੇ ਸੀ (ਅੰਤ ਤੱਕ ਇਹ ਬੱਚਤ ਦੇ ਵਾਧੇ ਦਾ {1} ਸੀ)।"
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "ਮਹੀਨਾਵਾਰ ਨਿਵੇਸ਼",
+    "firstPayment": "ਪਹਿਲੀ ਅਦਾਇਗੀ",
+    "valuedOn": "ਗਿਣਨ ਦੀ ਤਾਰੀਖ",
+    "installments": "ਕਿਸ਼ਤਾਂ",
+    "rdInterest": "RD ਵਿਆਜ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{1} ਮਹੀਨੇ ({2} ਤੋਂ {3}) ਹਰ ਮਹੀਨੇ {0} ਨਾਲ ਹਰ ਆਪਸ਼ਨ ਵਿੱਚ {4} ਗਏ।",
+    "boughtGAtAnAverage": "{0} ਨੇ ਔਸਤ {2} ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਤੇ {1} g ਖਰੀਦਿਆ{3}। {5} ਨੂੰ {4} ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਤੇ{6} ਉਹ {7} ਹੈ: ਕੁੱਲ {8}, ਸਾਲਾਨਾ {9}।",
+    "theOriginalPrice": " (ਅਸਲ ਕੀਮਤ)",
+    "theRdAtGrewTo": "{0} ਤੇ RD {1} ਹੋ ਗਈ: ਕੁੱਲ {2}, ਸਾਲਾਨਾ {3}।",
+    "goldAndTheRdEnded": "ਸੋਨਾ ਅਤੇ RD ਬਰਾਬਰ ਰਹੇ।",
+    "finishedAheadByOfThe": "{0} {1} ਨਾਲ ਅੱਗੇ ਰਿਹਾ (ਜਮ੍ਹਾਂ ਰਕਮ ਦਾ {2}%)।",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "ਸੋਨੇ ਦੀ ਬਰਾਬਰੀ ਲਈ RD ਨੂੰ ਸਾਲਾਨਾ ਲਗਭਗ {0} ਚਾਹੀਦਾ ਸੀ।",
+    "eachMonthSGoldBeat": "{0}% ਮਹੀਨਿਆਂ ਵਿੱਚ ਉਸ ਮਹੀਨੇ ਦਾ ਸੋਨਾ RD ਕਿਸ਼ਤ ਤੋਂ ਅੱਗੇ ਰਿਹਾ। {1}% ਦਿਨਾਂ ਵਿੱਚ ਸੋਨਾ ਪੋਰਟਫੋਲੀਓ RD ਤੋਂ ਅੱਗੇ ਸੀ।",
+    "buyingOnTheCheapestDay": "ਹਰ ਵਿੰਡੋ ਦੇ ਸਭ ਤੋਂ ਸਸਤੇ ਦਿਨ ਖਰੀਦਣ ਨਾਲ ਪਹਿਲੇ ਟ੍ਰੇਡਿੰਗ ਦਿਨ ਨਾਲੋਂ {0} ਜ਼ਿਆਦਾ ਸੋਨਾ ਮਿਲਿਆ।",
+    "goldWasFurthestAheadOn": "ਸੋਨਾ ਸਭ ਤੋਂ ਅੱਗੇ {0} ਨੂੰ ਸੀ ({1}) ਅਤੇ ਸਭ ਤੋਂ ਪਿੱਛੇ {2} ਨੂੰ ({3})।"
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 ਤੋਂ ਵੱਡੀ ਮਹੀਨਾਵਾਰ ਰਕਮ ਲਿਖੋ।"
+  },
+  "savingsFormatters": {
+    "years": "{0} ਸਾਲ",
+    "simpleInterest": "{0}% ਸਧਾਰਨ ਵਿਆਜ",
+    "compounded": "{0}% ਚੱਕਰਵਰਤੀ {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "AI ਮਾਡਲ",
+    "writtenBy": "ਲਿਖਿਆ {0}{1}{2}",
+    "turnedOff": "ਬੰਦ",
+    "couldNotBeWritten": "ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "ਪਿਛਲੇ {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) ਪ੍ਰਤੀ ਗ੍ਰਾਮ"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} ਤੋਂ {1} ਤੱਕ ਨੰਬਰ ਲਿਖੋ।"
+  },
+  "distribution": {
+    "to": "{0}% ਤੋਂ {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} ਤੱਕ"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} ਵਿੱਚੋਂ {0} ਸਾਲ ਵਧਿਆ"
+  },
+  "AnalysisView": {
+    "analysisFailed": "ਐਨਾਲਿਸਿਸ ਫੇਲ੍ਹ"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "ਫੋਰਕਾਸਟ ਬਣ ਰਿਹਾ ਹੈ",
+    "trainingTheModelsOnThe": "ਪੂਰੀ ਕੀਮਤ ਹਿਸਟਰੀ ਤੇ ਮਾਡਲ ਟ੍ਰੇਨ ਹੋ ਰਹੇ ਹਨ, ਫਿਰ ਮਾਡਲ ਹੋਵੇ ਤਾਂ AI ਓਵਰਵਿਊ ਲਿਖਿਆ ਜਾਵੇਗਾ। ਕੁਝ ਸਕਿੰਟ ਲੱਗ ਸਕਦੇ ਹਨ, ਵੱਡੇ ਮਾਡਲ ਨਾਲ ਵੱਧ।",
+    "trainingTheModelsOnThe2": "ਪੂਰੀ ਕੀਮਤ ਹਿਸਟਰੀ ਤੇ ਮਾਡਲ ਟ੍ਰੇਨ ਹੋ ਰਹੇ ਹਨ। ਆਮ ਤੌਰ ਤੇ ਕੁਝ ਸਕਿੰਟ ਲੱਗਦੇ ਹਨ।",
+    "forecastFailed": "ਫੋਰਕਾਸਟ ਫੇਲ੍ਹ"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "ਮਹੀਨਾਵਾਰ ਸੋਨੇ ਅਤੇ RD ਦਾ ਮੁਕਾਬਲਾ"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "ਸੋਨੇ ਅਤੇ ਬੱਚਤ ਦਾ ਮੁਕਾਬਲਾ"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਫੇਲ੍ਹ",
+    "run": "ਰਨ",
+    "data": "ਡਾਟਾ",
+    "headlineThreshold": "ਸੁਰਖੀ ਦੀ ਹੱਦ"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} ਨੂੰ ਨੰਬਰ ਵਜੋਂ ਫਾਰਮੈਟ ਨਹੀਂ ਕਰ ਸਕਦੇ।",
+    "isNotAList": "'{0}' ਲਿਸਟ ਨਹੀਂ ਹੈ।",
+    "theTemplateRefersToWhich": "ਟੈਂਪਲੇਟ '{0}' ਦਾ ਹਵਾਲਾ ਦਿੰਦਾ ਹੈ, ਜੋ ਮੌਜੂਦ ਨਹੀਂ।",
+    "unknownFormat": "ਅਣਜਾਣ ਫਾਰਮੈਟ '{0}'।",
+    "aBuyingSignalNeedsAt": "ਖਰੀਦ ਸਿਗਨਲ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕੀਮਤ ਚਾਹੀਦੀ ਹੈ।",
+    "returnedNoUsableObservations": "{0} ਤੋਂ ਵਰਤਣਯੋਗ ਡਾਟਾ ਨਹੀਂ ਮਿਲਿਆ।",
+    "periodMustBeOneOf": "period ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ: {0}।",
+    "goldMarketDataCouldNot": "ਸੋਨੇ ਦਾ ਮਾਰਕੀਟ ਡਾਟਾ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। {0}",
+    "usdInrExchangeRateData": "USD/INR ਐਕਸਚੇਂਜ ਰੇਟ ਡਾਟਾ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। {0}",
+    "goldAndUsdInrData": "ਸੋਨੇ ਅਤੇ USD/INR ਡਾਟਾ ਨੂੰ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਵਿੱਚ ਨਹੀਂ ਬਦਲ ਸਕੇ। {0}",
+    "theInrPerGramStatistics": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਅੰਕੜੇ ਨਹੀਂ ਨਿਕਲ ਸਕੇ। {0}",
+    "theBuyingSignalCouldNot": "ਖਰੀਦ ਸਿਗਨਲ ਨਹੀਂ ਨਿਕਲ ਸਕਿਆ। {0}",
+    "theAnalysisCouldNotBe": "ਅੰਦਰੂਨੀ ਗਲਤੀ ਕਾਰਨ ਐਨਾਲਿਸਿਸ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਲਿਖੇ ਗਏ।",
+    "cannotAnalyzeAnEmptyInr": "ਖਾਲੀ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਡਾਟਾ ਦਾ ਐਨਾਲਿਸਿਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
+    "onlyObservationsAreAvailableAt": "ਸਿਰਫ਼ {0} {1} ਡਾਟਾ ਉਪਲਬਧ ਹਨ; ਘੱਟੋ-ਘੱਟ {2} ਚਾਹੀਦੇ ਹਨ।",
+    "residualEstimationFailed": "ਰੈਜ਼ੀਡਿਊਅਲ ਅੰਦਾਜ਼ਾ ਫੇਲ੍ਹ ਹੋਇਆ।",
+    "horizonWeeksMustBeBetween": "horizon_weeks 1 ਅਤੇ {0} ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "frequencyMustBeOneOf": "frequency ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ: {0}।",
+    "theModelProducedNonFinite": "ਮਾਡਲ ਨੇ {0} ਲਈ ਗਲਤ (ਅਨੰਤ) ਕੀਮਤਾਂ ਦਿੱਤੀਆਂ।",
+    "marketDataRetrievalFailed": "ਮਾਰਕੀਟ ਡਾਟਾ ਲੈਣ ਵਿੱਚ ਫੇਲ੍ਹ: {0}",
+    "dataConversionFailed": "ਡਾਟਾ ਬਦਲਣ ਵਿੱਚ ਫੇਲ੍ਹ: {0}",
+    "theForecastCouldNotBe": "ਅੰਦਰੂਨੀ ਗਲਤੀ ਕਾਰਨ ਫੋਰਕਾਸਟ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਲਿਖੇ ਗਏ।",
+    "notEnoughHistoryToBuild": "ਫੀਚਰ ਬਣਾਉਣ ਲਈ ਹਿਸਟਰੀ ਕਾਫ਼ੀ ਨਹੀਂ।",
+    "goldGramsMustBeGreater": "gold_grams 0 ਤੋਂ ਵੱਡਾ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ {0} ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "inrSavingsAmountMustBe": "inr_savings_amount 0 ਤੋਂ ਵੱਡੀ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ {0} ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "annualInterestRatePctMust": "annual_interest_rate_pct 0 ਅਤੇ {0} ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "compoundingMustBeOneOf": "compounding ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ: {0}।",
+    "startDateIsAfterThe": "start_date {0} ਉਪਲਬਧ ਤਾਜ਼ਾ ਡਾਟਾ ({1}) ਤੋਂ ਬਾਅਦ ਹੈ।",
+    "theCalculationProducedNonFinite": "ਹਿਸਾਬ ਵਿੱਚ ਗਲਤ (ਅਨੰਤ) ਕੀਮਤਾਂ ਆਈਆਂ।",
+    "theStartDateIsToo": "ਸ਼ੁਰੂ ਤਾਰੀਖ ਬਹੁਤ ਨੇੜੇ ਹੈ: ਖਰੀਦ ਅਤੇ ਤਾਜ਼ਾ ਡਾਟਾ ਵਿਚਕਾਰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਟ੍ਰੇਡਿੰਗ ਦਿਨ ਚਾਹੀਦਾ ਹੈ।",
+    "theComparisonCouldNotBe": "ਅੰਦਰੂਨੀ ਗਲਤੀ ਕਾਰਨ ਮੁਕਾਬਲਾ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਲਿਖੇ ਗਏ।",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr 0 ਤੋਂ ਵੱਡੀ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ {0} ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "buyRuleMustBeOne": "buy_rule ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ: {0}।",
+    "theDailyTimelineDoesNot": "ਰੋਜ਼ਾਨਾ ਟਾਈਮਲਾਈਨ ਆਖ਼ਰੀ ਕੀਮਤਾਂ ਤੇ ਖ਼ਤਮ ਨਹੀਂ ਹੁੰਦੀ।",
+    "noMonthInTheChosen": "ਚੁਣੀ ਰੇਂਜ ਦੇ ਕਿਸੇ ਮਹੀਨੇ ਦੀ ਖਰੀਦ ਵਿੰਡੋ (1 ਤੋਂ {0} ਤਾਰੀਖ) ਪੂਰੀ ਨਹੀਂ ਹੋਈ। ਪਹਿਲਾਂ ਦੀ ਸ਼ੁਰੂ ਤਾਰੀਖ ਚੁਣੋ।",
+    "containsNoObservations": "{0} ਵਿੱਚ ਕੋਈ ਡਾਟਾ ਨਹੀਂ।",
+    "observationsAreNotSortedChronologically": "{0} ਦਾ ਡਾਟਾ ਤਾਰੀਖ ਮੁਤਾਬਕ ਤਰਤੀਬ ਵਿੱਚ ਨਹੀਂ।",
+    "containsDuplicateObservationDates": "{0} ਵਿੱਚ ਤਾਰੀਖਾਂ ਦੁਹਰਾਈਆਂ ਗਈਆਂ ਹਨ।",
+    "goldAndUsdInrHistories": "ਸੋਨੇ ਅਤੇ USD/INR ਹਿਸਟਰੀ ਵਿੱਚ ਕੋਈ ਸਾਂਝੀ ਤਾਰੀਖ ਨਹੀਂ।",
+    "cannotBuildMetadataForEmpty": "ਖਾਲੀ ਡਾਟਾਸੈੱਟ ਦਾ ਮੈਟਾਡਾਟਾ ਨਹੀਂ ਬਣ ਸਕਦਾ: {0}",
+    "inrOunceAndInrGram": "INR/ਔਂਸ ਅਤੇ INR/ਗ੍ਰਾਮ ਡਾਟਾ ਦੀਆਂ ਤਾਰੀਖਾਂ ਵੱਖਰੀਆਂ ਹਨ।",
+    "containsAnObservationWithAn": "{0} ਵਿੱਚ ਗਲਤ ਤਾਰੀਖ ਵਾਲੀ ਐਂਟਰੀ ਹੈ।",
+    "containsAnObservationWithNo": "{0} ਵਿੱਚ {1} ਨੂੰ ਬੰਦ ਕੀਮਤ ਤੋਂ ਬਿਨਾਂ ਐਂਟਰੀ ਹੈ।",
+    "invalidGoldClosingPriceOn": "{0} ਨੂੰ ਸੋਨੇ ਦੀ ਗਲਤ ਬੰਦ ਕੀਮਤ: {1}",
+    "invalidUsdInrExchangeRate": "{0} ਨੂੰ ਗਲਤ USD/INR ਰੇਟ: {1}",
+    "noHistoricalDataReturnedFor": "ਟਿੱਕਰ {0} ਦਾ ਕੋਈ ਪੁਰਾਣਾ ਡਾਟਾ ਨਹੀਂ ਮਿਲਿਆ।",
+    "historicalDataForDoesNot": "{0} ਦੇ ਡਾਟਾ ਵਿੱਚ Close ਕੀਮਤ ਦਾ ਕਾਲਮ ਨਹੀਂ।",
+    "noUsableClosingPriceObservations": "{0} ਲਈ ਵਰਤਣਯੋਗ ਬੰਦ ਕੀਮਤਾਂ ਨਹੀਂ ਮਿਲੀਆਂ।",
+    "failedToRetrieveData": "{0} ਡਾਟਾ ਲੈਣ ਵਿੱਚ ਫੇਲ੍ਹ: {1}",
+    "historicalDataForContainsMultiple": "{0} ਦੇ ਡਾਟਾ ਵਿੱਚ ਬੰਦ ਕੀਮਤ ਦੇ ਕਈ ਕਾਲਮ ਹਨ।",
+    "retailChargePctMustBe": "retail_charge_pct ਨੰਬਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "retailChargePctMustBe2": "retail_charge_pct {0} ਅਤੇ {1} ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "theNewsFeedContainedA": "ਨਿਊਜ਼ ਫੀਡ ਵਿੱਚ ਡਾਕੂਮੈਂਟ ਟਾਈਪ ਡੈਕਲੇਰੇਸ਼ਨ ਸੀ।",
+    "theNewsFeedWasLarger": "ਨਿਊਜ਼ ਫੀਡ ਉਮੀਦ ਨਾਲੋਂ ਵੱਡੀ ਸੀ।",
+    "theNewsFeedWasNot": "ਨਿਊਜ਼ ਫੀਡ ਸਹੀ XML ਨਹੀਂ ਸੀ।",
+    "googleNewsCouldNotBe": "Google News ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ।",
+    "thereAreNoPricesBetween": "ਇਨ੍ਹਾਂ ਤਾਰੀਖਾਂ ਵਿਚਕਾਰ ਕੋਈ ਕੀਮਤ ਨਹੀਂ।",
+    "chooseEitherAPeriodOr": "ਸਮਾਂ ਜਾਂ ਤਾਰੀਖ ਰੇਂਜ, ਇੱਕ ਚੁਣੋ।",
+    "theStartDateMustBe": "ਸ਼ੁਰੂ ਤਾਰੀਖ ਅੰਤ ਤਾਰੀਖ ਤੋਂ ਪਹਿਲਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "selectionMustBeOneOf": "selection ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ: {0}।",
+    "limitMustBeFrom1": "limit 1 ਤੋਂ {0} ਤੱਕ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "marketDataCouldNotBe": "ਮਾਰਕੀਟ ਡਾਟਾ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। {0}",
+    "thePricesCouldNotBe": "ਕੀਮਤਾਂ ਨੂੰ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਵਿੱਚ ਨਹੀਂ ਬਦਲ ਸਕੇ। {0}",
+    "mustBeBetweenAnd": "{0} {1} ਅਤੇ {2} ਵਿਚਕਾਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+    "theTrendAnalysisCouldNot": "ਅੰਦਰੂਨੀ ਗਲਤੀ ਕਾਰਨ ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਲਿਖੇ ਗਏ।",
+    "tooManyRequests": "ਬਹੁਤ ਜ਼ਿਆਦਾ ਰਿਕਵੈਸਟਾਂ। ਇੱਕ ਮਿੰਟ ਰੁਕ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "serverIsBusy": "ਸਰਵਰ ਵਿਅਸਤ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਵਿੱਚ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+  },
+  "language": {
+    "label": "ਭਾਸ਼ਾ"
+  },
+  "disclaimer": {
+    "title": "ਡਿਸਕਲੇਮਰ",
+    "lead": "ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਹ ਪੜ੍ਹੋ। ਇਹ ਹਰ ਸਕ੍ਰੀਨ ਤੇ ਲਾਗੂ ਹੈ।",
+    "purpose": "ਇਹ ਐਪ ਸੋਨੇ ਦੀ ਕੀਮਤ ਦਾ ਰੁਝਾਨ ਸਮਝਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ। ਇਹ ਵਿੱਤੀ ਸਲਾਹ ਨਹੀਂ।",
+    "accuracy": "ਵਿਖਾਈ ਕਿਸੇ ਕੀਮਤ ਦੀ ਅਸੀਂ ਗਾਰੰਟੀ ਨਹੀਂ ਦਿੰਦੇ। ਇਹ ਇੰਟਰਨੈਸ਼ਨਲ ਗੋਲਡ ਫਿਊਚਰਜ਼ ਅਤੇ ਐਕਸਚੇਂਜ ਰੇਟ ਤੋਂ ਕੱਢੇ ਅੰਦਾਜ਼ੇ ਹਨ, ਇਸ ਲਈ ਇਨ੍ਹਾਂ ਨੂੰ ਹਵਾਲੇ ਜਾਂ ਸਬੂਤ ਵਜੋਂ ਨਾ ਵਰਤੋ।",
+    "original": "ਅਸਲ ਕੀਮਤ: ਡਾਲਰ ਵਾਲਾ ਸੋਨਾ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਵਿੱਚ ਬਦਲਿਆ, ਬਿਨਾਂ ਰਿਟੇਲ ਚਾਰਜ।",
+    "retail": "ਰਿਟੇਲ ਕੀਮਤ: ਅਸਲ ਕੀਮਤ ਵਿੱਚ ਇੱਕ ਪੱਕਾ ਫੀਸਦ ਜੋ ਤੁਸੀਂ ਬਦਲ ਸਕਦੇ ਹੋ। ਅਸਲੀ ਦੁਕਾਨ ਕੀਮਤਾਂ ਪੱਕੇ ਫੀਸਦ ਤੇ ਨਹੀਂ ਚੱਲਦੀਆਂ। ਸਾਡੇ ਕੋਲ ਰੋਜ਼ ਦੀਆਂ ਅਸਲੀ ਰਿਟੇਲ ਕੀਮਤਾਂ ਨਹੀਂ, ਇਸ ਲਈ ਇੰਝ ਕਰਦੇ ਹਾਂ।",
+    "views": "ਰਿਟੇਲ ਵਿਊ ਵਿੱਚ ਸਿਰਫ਼ ਰੁਪਏ ਵਾਲੀ ਸੋਨੇ ਦੀ ਕੀਮਤ ਵਿੱਚ ਚਾਰਜ ਸ਼ਾਮਲ ਹੈ। ਬੱਚਤ ਮੁਕਾਬਲੇ ਸੋਨਾ ਰਿਟੇਲ ਕੀਮਤ ਤੇ ਖਰੀਦ ਕੇ ਅਸਲ ਕੀਮਤ ਤੇ ਗਿਣਦੇ ਹਨ; ਸੇਵਿੰਗ ਖਾਤੇ ਜਾਂ RD ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ।",
+    "estimates": "ਖਰੀਦ ਸਿਗਨਲ ਸਿਰਫ਼ ਪੁਰਾਣੀਆਂ ਕੀਮਤਾਂ ਨਾਲ ਮੁਕਾਬਲਾ ਹਨ ਅਤੇ ਫੋਰਕਾਸਟ ਇੱਕ ਸੰਭਵ ਰੇਂਜ ਵਿਖਾਉਂਦਾ ਹੈ। ਕੋਈ ਵੀ ਪੱਕੀ ਭਵਿੱਖਬਾਣੀ ਨਹੀਂ।",
+    "ai": "AI ਓਵਰਵਿਊ ਸਿਰਫ਼ ਅੰਕੜਿਆਂ ਦਾ ਸਾਰ ਦਿੰਦਾ ਹੈ। ਇਸਦੀ ਸਹੀਤਾ ਚੁਣੇ ਮਾਡਲ ਤੇ ਨਿਰਭਰ ਹੈ, ਇਸ ਲਈ ਅੰਕੜਿਆਂ ਨਾਲ ਮਿਲਾ ਕੇ ਵੇਖੋ।",
+    "news": "ਖ਼ਬਰਾਂ ਦੀਆਂ ਸੁਰਖੀਆਂ ਗਲਤ ਹੋ ਸਕਦੀਆਂ ਹਨ ਅਤੇ ਕੀਮਤ ਹਰਕਤ ਦਾ ਕਾਰਨ ਸਾਬਤ ਨਹੀਂ ਕਰਦੀਆਂ। ਸੁਰਖੀਆਂ ਅਤੇ AI ਓਵਰਵਿਊ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ ਹੁੰਦਾ।",
+    "privacy": "ਅਸੀਂ ਕੂਕੀਜ਼ ਨਹੀਂ ਵਰਤਦੇ ਅਤੇ ਕੋਈ ਟ੍ਰੈਕਿੰਗ ਡਾਟਾ ਨਹੀਂ ਲੈਂਦੇ। ਤੁਹਾਡੀਆਂ ਲਿਖੀਆਂ ਕੀਮਤਾਂ ਤੁਹਾਡੇ IP ਪਤੇ ਤੋਂ ਬਿਨਾਂ ਸਰਵਰ ਤੇ ਲੌਗ ਹੁੰਦੀਆਂ ਹਨ। ਡਿਸਪਲੇ ਸੈਟਿੰਗਾਂ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ।",
+    "accept": "ਮੈਂ ਸਮਝ ਗਿਆ"
+  },
+  "metrics": {
+    "m0": "ਜਮ੍ਹਾਂ ਰਕਮ",
+    "m1": "RD ਨੂੰ ਲੋੜੀਂਦਾ ਰੇਟ",
+    "m2": "RD ਮੁਕਾਬਲੇ ਸੋਨੇ ਦਾ ਵਾਧਾ",
+    "m3": "ਮਹੀਨੇ ਜਦੋਂ ਸੋਨਾ RD ਤੋਂ ਅੱਗੇ",
+    "m4": "ਦਿਨ ਜਦੋਂ ਸੋਨਾ ਅੱਗੇ ਸੀ",
+    "m5": "ਸਭ ਤੋਂ ਸਸਤੀ ਖਰੀਦ",
+    "m6": "ਸਭ ਤੋਂ ਮਹਿੰਗੀ ਖਰੀਦ",
+    "m7": "ਤਾਜ਼ਾ ਅਸਲ",
+    "m8": "ਸਭ ਤੋਂ ਉੱਚਾ ਫੋਰਕਾਸਟ ਪੁਆਇੰਟ",
+    "m9": "ਸਭ ਤੋਂ ਨੀਵਾਂ ਫੋਰਕਾਸਟ ਪੁਆਇੰਟ",
+    "m10": "ਫੋਰਕਾਸਟ ਦੀ ਲੰਬਾਈ",
+    "m11": "ਟ੍ਰੇਨਿੰਗ ਡਾਟਾ",
+    "m12": "1 ਸੈਸ਼ਨ ਦਾ ਬਦਲਾਅ",
+    "m13": "7-ਦਿਨ ਬਦਲਾਅ",
+    "m14": "30-ਦਿਨ ਬਦਲਾਅ",
+    "m15": "ਪਿਛਲੀ ਕੀਮਤ",
+    "m16": "ਪੁਰਾਣੀ ਉਚਾਈ ਤੋਂ ਹੇਠਾਂ",
+    "m17": "ਪੁਰਾਣੇ ਹੇਠਲੇ ਪੱਧਰ ਤੋਂ ਉੱਪਰ",
+    "m18": "ਰੇਂਜ ਵਿੱਚ ਬਦਲਾਅ",
+    "m19": "ਸਭ ਤੋਂ ਡੂੰਘਾ ਡ੍ਰਾਡਾਊਨ",
+    "m20": "ਵਧਣ ਵਾਲੇ ਦਿਨ",
+    "m21": "ਸਭ ਤੋਂ ਵਧੀਆ ਦਿਨ",
+    "m22": "ਸਭ ਤੋਂ ਮਾੜਾ ਦਿਨ",
+    "m23": "ਦਿੱਤਾ ਰਿਟੇਲ ਚਾਰਜ",
+    "m24": "ਸੋਨੇ ਦੀ ਵੋਲੈਟਿਲਿਟੀ",
+    "m25": "ਮਿਲਿਆ ਵਿਆਜ",
+    "m26": "ਸੋਨੇ ਦੀ ਸਭ ਤੋਂ ਉੱਚੀ ਕੀਮਤ",
+    "m27": "ਸੋਨੇ ਦੀ ਸਭ ਤੋਂ ਨੀਵੀਂ ਕੀਮਤ",
+    "m28": "ਉਮੀਦੀ ਬਦਲਾਅ",
+    "m29": "ਰੇਂਜ ਦੀ ਚੌੜਾਈ",
+    "m30": "ਚੋਟੀ ਤੋਂ ਹੇਠਾਂ",
+    "m31": "ਔਸਤ ਬਦਲਾਅ",
+    "extra0": "ਸੋਨੇ ਦੀ ਸਭ ਤੋਂ ਵੱਡੀ ਲੀਡ",
+    "extra1": "ਸੋਨੇ ਦੀ ਸਭ ਤੋਂ ਵੱਡੀ ਕਮੀ",
+    "extra2": "ਸਸਤੇ ਦਿਨ ਦਾ ਫਾਇਦਾ",
+    "extra3": "RD ਤੋਂ ਮਿਲਿਆ ਵਿਆਜ",
+    "extra4": "ਬੱਚਤ ਨੂੰ ਲੋੜੀਂਦਾ ਰੇਟ",
+    "extra5": "ਸੋਨੇ ਵਿੱਚ ਬੱਚਤ",
+    "extra6": "ਸੋਨਾ's ਸਭ ਤੋਂ ਮਾੜਾ ਗਿਰਾਵਟ",
+    "extra7": "ਬੱਚਤ ਮੁਕਾਬਲੇ ਸੋਨੇ ਦਾ ਵਾਧਾ",
+    "extra8": "ਸੋਨਾ ਬਨਾਮ ਬੱਚਤ"
+  },
+  "fallback": {
+    "error": "ਇਸ ਕਦਮ ਵਿੱਚ ਕੁਝ ਗਲਤ ਹੋਇਆ। ਵੇਰਵੇ ਸਰਵਰ ਲੌਗ ਵਿੱਚ ਹਨ।",
+    "step": "ਇੱਕ ਕਦਮ ਤੇ ਕੰਮ ਜਾਰੀ"
+  },
+  "theme": {
+    "label": "ਥੀਮ",
+    "light": "ਲਾਈਟ",
+    "dark": "ਡਾਰਕ"
+  },
+  "words": {
+    "w0": "ਸ਼ੁਰੂ",
+    "w1": "ਕਦਮ",
+    "w2": "ਸਫ਼ਲ",
+    "w3": "ਫਾਈਲ",
+    "w4": "ਮਾਡਲ",
+    "w5": "ਚੇਤਾਵਨੀ",
+    "w6": "ਜਾਣਕਾਰੀ",
+    "w7": "ਗਲਤੀ",
+    "w8": "MAX",
+    "w9": "ਵਧਿਆ",
+    "w10": "ਉਛਾਲ",
+    "w11": "ਗਿਰਾਵਟ",
+    "w12": "ਮਹੀਨਾ",
+    "w13": "ਸਾਲ",
+    "w14": "ਸਾਲ",
+    "w15": "ਹਫ਼ਤਾ",
+    "w16": "ਰੋਜ਼ਾਨਾ",
+    "w17": "ਹਫ਼ਤਾਵਾਰ",
+    "w18": "ਮਹੀਨਾਵਾਰ",
+    "w19": "ਛਿਮਾਹੀ",
+    "w20": "ਸਾਲਾਨਾ",
+    "w21": "ਸਾਰਾ ਲਿਆ ਡਾਟਾ",
+    "w22": "24K ਸੋਨਾ",
+    "w23": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ",
+    "w24": "{0}, ਸਾਰਾ ਲਿਆ ਡਾਟਾ",
+    "w25": "{0} ਫਾਈਲਾਂ",
+    "w26": "{0} ਫਾਈਲ",
+    "w27": "{0} ਕਤਾਰਾਂ,",
+    "x0": "ਫਾਈਲਾਂ",
+    "x1": "ਫਾਈਲ",
+    "x3": "ਸਭ ਤੋਂ ਪੁਰਾਣੀ ਉਪਲਬਧ ਤਾਰੀਖ",
+    "x4": "ਤਾਜ਼ਾ ਉਪਲਬਧ ਤਾਰੀਖ",
+    "x5": "ਤਿਮਾਹੀ",
+    "x6": "ਛਿਮਾਹੀ",
+    "x7": "ਸਾਲਾਨਾ",
+    "x8": "ਕਮਜ਼ੋਰ ਹੋਇਆ",
+    "x9": "ਮਜ਼ਬੂਤ ਹੋਇਆ",
+    "x10": "ਹੋਰ ਕਮਜ਼ੋਰ",
+    "x11": "ਹੋਰ ਮਜ਼ਬੂਤ",
+    "x12": "ਵਿੰਡੋ ਵਿੱਚ ਸਭ ਤੋਂ ਘੱਟ",
+    "x13": "ਵਿੰਡੋ ਦੀ ਸਭ ਤੋਂ ਘੱਟ ਕੀਮਤ",
+    "x14": "ਪਹਿਲਾ ਵਪਾਰ ਦਿਨ",
+    "x15": "24K ਸੋਨਾ, {0} g",
+    "x16": "ਏਜੰਟ ਦੇ ਕੰਮ ਨਾਲ ਹੋਰ ਫਾਈਲਾਂ ਆਉਂਦੀਆਂ ਹਨ।",
+    "lowest_in_window": "ਵਿੰਡੋ ਵਿੱਚ ਸਭ ਤੋਂ ਘੱਟ",
+    "first_in_window": "ਵਿੰਡੋ ਵਿੱਚ ਪਹਿਲਾ"
+  },
+  "files": {
+    "gold_usd_per_ounce": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਔਂਸ (USD)",
+    "gold_usd_per_gram": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਗ੍ਰਾਮ (USD)",
+    "usd_inr": "ਡਾਟਾ ਫਾਈਲ: USD/INR ਰੇਟ",
+    "gold_inr_per_ounce": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਔਂਸ (INR)",
+    "gold_inr_per_gram": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਗ੍ਰਾਮ (INR)",
+    "gold_inr_per_ounce_retail": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਔਂਸ (INR, ਰਿਟੇਲ)",
+    "gold_inr_per_gram_retail": "ਡਾਟਾ ਫਾਈਲ: ਸੋਨਾ ਪ੍ਰਤੀ ਗ੍ਰਾਮ (INR, ਰਿਟੇਲ)",
+    "analysis": "ਡਾਟਾ ਫਾਈਲ: ਐਨਾਲਿਸਿਸ ਰਿਪੋਰਟ",
+    "trend_spikes": "ਡਾਟਾ ਫਾਈਲ: ਉਛਾਲ",
+    "trend_falls": "ਡਾਟਾ ਫਾਈਲ: ਗਿਰਾਵਟ",
+    "trend_spike_articles": "ਡਾਟਾ ਫਾਈਲ: ਉਛਾਲ ਦੀਆਂ ਖ਼ਬਰਾਂ",
+    "trend_fall_articles": "ਡਾਟਾ ਫਾਈਲ: ਗਿਰਾਵਟ ਦੀਆਂ ਖ਼ਬਰਾਂ",
+    "other": "ਡਾਟਾ ਫਾਈਲ: ਹੋਰ"
+  },
+  "menu": {
+    "open": "ਮੀਨੂ ਖੋਲ੍ਹੋ",
+    "title": "ਸੈਟਿੰਗਾਂ",
+    "close": "ਮੀਨੂ ਬੰਦ ਕਰੋ"
+  },
+  "agentSteps": {
+    "s0": "{0} ਤਿਆਰ ({1} ਕਤਾਰਾਂ)",
+    "s1": "{0} ਤਿਆਰ",
+    "s2": "ਅੰਕੜੇ ਤਿਆਰ ਹਨ। ਵੇਖ ਰਹੇ ਹਾਂ ਕਿ AI ਮਾਡਲ ਉਪਲਬਧ ਹੈ ਜਾਂ ਨਹੀਂ।",
+    "s3": "'{0}' ਤੋਂ ਆਖ਼ਰੀ ਅੰਕੜਿਆਂ ਦਾ ਸਾਰ ਮੰਗਿਆ ਜਾ ਰਿਹਾ ਹੈ (ਅਸਲ ਅਤੇ ਰਿਟੇਲ ਵਿਊ ਇੱਕ ਰਿਕਵੈਸਟ ਵਿੱਚ)।",
+    "s4": "'{0}' ਤੋਂ ਆਖ਼ਰੀ ਅੰਕੜਿਆਂ ਦਾ ਸਾਰ ਮੰਗਿਆ ਜਾ ਰਿਹਾ ਹੈ (ਇੱਕ ਰਿਕਵੈਸਟ)।",
+    "s5": "'{0}' ਨੇ {1}s ਵਿੱਚ AI ਓਵਰਵਿਊ ਲਿਖਿਆ।",
+    "s6": "AI ਓਵਰਵਿਊ ਬੰਦ ਹੈ। ਮਾਡਲ ਚੈੱਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਰਿਹਾ।",
+    "s7": "AI ਓਵਰਵਿਊ ਛੱਡਿਆ ਗਿਆ। {0} ਅੰਕੜੇ ਫਿਰ ਵੀ ਪੂਰੇ ਹਨ।",
+    "s8": "AI ਓਵਰਵਿਊ ਨਹੀਂ ਲਿਖਿਆ ਜਾ ਸਕਿਆ। {0} ਅੰਕੜੇ ਫਿਰ ਵੀ ਪੂਰੇ ਹਨ।",
+    "s9": "AI ਓਵਰਵਿਊ ਨਹੀਂ ਲਿਖਿਆ ਜਾ ਸਕਿਆ। {0}",
+    "s10": "ਇੱਕ ਅਚਾਨਕ ਸਮੱਸਿਆ ਹੋਈ।",
+    "s11": "ਅਚਾਨਕ ਸਮੱਸਿਆ ਕਾਰਨ AI ਮਾਡਲ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ।",
+    "s12": "Ollama ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਵੇਖੋ ਕਿ ਉਹ ਚੱਲ ਰਿਹਾ ਹੈ।",
+    "s13": "Ollama ਵਿੱਚ ਮਾਡਲ '{0}' ਨਹੀਂ ਹੈ।",
+    "s14": "Ollama ਨੇ ਮਾਡਲ '{0}' ਦੀ ਰਿਕਵੈਸਟ ਰੱਦ ਕੀਤੀ (HTTP {1})।",
+    "s15": "ਮਾਡਲ '{0}' ਨੇ ਜਵਾਬ ਦੇਣ ਵਿੱਚ ਬਹੁਤ ਦੇਰ ਲਾਈ।",
+    "s16": "ਮਾਡਲ '{0}' ਦੀ ਰਿਕਵੈਸਟ ਫੇਲ੍ਹ ਹੋਈ।",
+    "s17": "ਮਾਡਲ '{0}' ਦੇ ਜਵਾਬ ਵਿੱਚ ਸੁਨੇਹਾ ਨਹੀਂ ਸੀ।",
+    "s18": "ਮਾਡਲ '{0}' ਦੇ ਸੁਨੇਹੇ ਵਿੱਚ ਵਰਤਣਯੋਗ ਟੈਕਸਟ ਨਹੀਂ ਸੀ।",
+    "s19": "ਮਾਡਲ '{0}' ਨੇ ਖਾਲੀ ਜਵਾਬ ਦਿੱਤਾ।",
+    "s20": "ਮਾਡਲ '{0}' ਨੇ {1} ਵਿਊ ਲਈ ਪੜ੍ਹਨਯੋਗ ਟੈਕਸਟ ਨਹੀਂ ਦਿੱਤਾ।",
+    "s21": "ਮਾਡਲ '{0}' ਨੇ ਇੱਕ ਜਵਾਬ ਵਿੱਚ ਸਾਰੇ ਹਿੱਸੇ ਨਹੀਂ ਦਿੱਤੇ। ਹਰ ਵਿਊ ਵੱਖਰਾ ਮੰਗ ਰਹੇ ਹਾਂ।",
+    "s22": "ਮਾਡਲ ਦਾ ਨਾਮ ਸਹੀ ਨਹੀਂ। ਮਾਡਲ ਲਿਸਟ ਵਾਲਾ ਨਾਮ ਵਰਤੋ।",
+    "s23": "ਮਾਡਲ '{0}' Ollama ਵਿੱਚ ਇੰਸਟਾਲ ਨਹੀਂ। ਇੰਸਟਾਲ ਕਰੋ: ollama pull {1}",
+    "s24": "Ollama ਮਾਡਲ '{0}' ਦਾ ਵੇਰਵਾ ਨਹੀਂ ਦੇ ਸਕਿਆ (HTTP {1})।",
+    "s25": "ਮਾਡਲ '{0}' ਟੈਕਸਟ ਨਹੀਂ ਬਣਾ ਸਕਦਾ, ਇਸ ਲਈ ਓਵਰਵਿਊ ਨਹੀਂ ਲਿਖ ਸਕਦਾ।",
+    "s26": "ਸੋਨੇ ਦੇ ਫਿਊਚਰਜ਼ ਦੀ ਹਿਸਟਰੀ ਲਈ ਜਾ ਰਹੀ ਹੈ (ਸਮਾਂ={0})",
+    "s27": "ਸੋਨੇ ਦੀ ਹਿਸਟਰੀ ਮਿਲੀ: {0} ਐਂਟਰੀਆਂ, ਤਾਜ਼ਾ ਤਾਰੀਖ={1}",
+    "s28": "USD/INR ਰੇਟ ਹਿਸਟਰੀ ਲਈ ਜਾ ਰਹੀ ਹੈ (ਸਮਾਂ={0})",
+    "s29": "USD/INR ਹਿਸਟਰੀ ਮਿਲੀ: {0} ਐਂਟਰੀਆਂ, ਤਾਜ਼ਾ ਤਾਰੀਖ={1}",
+    "s30": "ਸੋਨੇ ਅਤੇ USD/INR ਡਾਟਾ ਬਦਲਿਆ ਤੇ ਮਿਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ",
+    "s31": "ਸੋਨੇ ਅਤੇ USD/INR ਡਾਟਾ ਮਿਲਾ ਦਿੱਤਾ: {0} ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਐਂਟਰੀਆਂ",
+    "s32": "ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਡਾਟਾ ਤੋਂ ਅੰਕੜੇ ਕੱਢੇ ਜਾ ਰਹੇ ਹਨ",
+    "s33": "ਅੱਜ ਦੀ ਕੀਮਤ ਦਾ ਪਿਛਲੇ ਸਮਿਆਂ ਦੀ ਔਸਤ ਨਾਲ ਮੁਕਾਬਲਾ",
+    "s34": "{0} ਸਮੇਂ ਲਈ ਖਰੀਦ ਸਿਗਨਲ ਕੱਢਿਆ",
+    "s35": "{0} ਸਮੇਂ ਲਈ ਖਰੀਦ ਸਿਗਨਲ ਕੱਢਿਆ; ਪਿਛਲੇ {1} ਵਿੱਚ ਇਹ {2} ਹੈ",
+    "s36": "ਅਸਲ ਅਤੇ ਰਿਟੇਲ (+{0}%) ਵਿਊ ਦੇ ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਅੰਕੜੇ ਕੱਢੇ ਗਏ",
+    "s37": "ਕੀਮਤ ਐਨਾਲਿਸਿਸ ਸ਼ੁਰੂ (ਸਮਾਂ={0}, ਰਿਟੇਲ ਚਾਰਜ +{1}%)",
+    "s38": "ਐਨਾਲਿਸਿਸ ਪੂਰਾ।",
+    "s39": "ਸੋਨੇ ਅਤੇ USD/INR ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਕੀਮਤ ਹਿਸਟਰੀ ਲਈ ਜਾ ਰਹੀ ਹੈ",
+    "s40": "ਕੀਮਤ ਹਿਸਟਰੀ ਮਿਲੀ: {0} ਸੋਨਾ ਅਤੇ {1} USD/INR ਐਂਟਰੀਆਂ",
+    "s41": "{0} ਰੋਜ਼ਾਨਾ ਐਂਟਰੀਆਂ ਮਿਲਾਈਆਂ",
+    "s42": "{0} ਟ੍ਰੇਨਿੰਗ ਡਾਟਾ ਬਣ ਰਿਹਾ ਹੈ",
+    "s43": "ਟ੍ਰੇਨਿੰਗ ਡਾਟਾ ਤਿਆਰ: {0} {1} ਐਂਟਰੀਆਂ",
+    "s44": "{1} ਐਂਟਰੀਆਂ ਤੇ {0} ਫੋਰਕਾਸਟ ਮਾਡਲ ਟ੍ਰੇਨ ਹੋ ਰਹੇ ਹਨ",
+    "s45": "{0} {1} ਕਦਮਾਂ ਦਾ ਫੋਰਕਾਸਟ ਕੱਢਿਆ",
+    "s46": "ਤਰੀਕੇ ਨੂੰ ਪੁਰਾਣੇ ਡਾਟਾ ਤੇ ਪਰਖ ਰਹੇ ਹਾਂ (ਬੈਕਟੈਸਟ)",
+    "s47": "ਬੈਕਟੈਸਟ ਪੂਰਾ",
+    "s48": "ਇਸ ਵਕਫ਼ੇ ਤੇ ਬੈਕਟੈਸਟ ਲਈ ਹਿਸਟਰੀ ਕਾਫ਼ੀ ਨਹੀਂ",
+    "s49": "ਬੈਕਟੈਸਟ ਫੇਲ੍ਹ ਹੋਇਆ। ਫੋਰਕਾਸਟ ਇਸ ਤੋਂ ਬਿਨਾਂ ਵਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।",
+    "s50": "ਸਾਰੇ ਅੰਕੜੇ ਤਿਆਰ ਹਨ",
+    "s51": "ਫੋਰਕਾਸਟ ਪੂਰਾ।",
+    "s52": "ਫੋਰਕਾਸਟ ਸ਼ੁਰੂ ({0} ਹਫ਼ਤੇ, {1} ਕਦਮ, ਰਿਟੇਲ ਚਾਰਜ +{2}%)",
+    "s53": "ਸੋਨੇ ਅਤੇ USD/INR ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਕੀਮਤ ਹਿਸਟਰੀ ਲੋਡ ਹੋ ਰਹੀ ਹੈ",
+    "s54": "ਕੀਮਤ ਹਿਸਟਰੀ ਤਿਆਰ: {1} ਤੋਂ {2} ਤੱਕ {0} ਰੋਜ਼ਾਨਾ ਐਂਟਰੀਆਂ",
+    "s55": "ਕੀਮਤ ਹਿਸਟਰੀ ਤਿਆਰ: {1} ਤੋਂ {2} ਤੱਕ {0} ਰੋਜ਼ਾਨਾ ਐਂਟਰੀਆਂ (ਸੇਵ ਕਾਪੀ, ਤਾਜ਼ਾ ਕਰਨਾ ਫੇਲ੍ਹ ਹੋਇਆ)",
+    "s56": "{0} ਤੋਂ ਸੋਨੇ ਅਤੇ ਬੱਚਤ ਖਾਤੇ ਨੂੰ ਦਿਨ-ਬ-ਦਿਨ ਗਿਣਿਆ ਜਾ ਰਿਹਾ ਹੈ (ਅਸਲ ਅਤੇ ਰਿਟੇਲ ਵਿਊ)",
+    "s57": "{0} ਸਾਲ ਦਾ ਮੁਕਾਬਲਾ ਕੱਢਿਆ",
+    "s58": "ਬੱਚਤ ਮੁਕਾਬਲਾ ਪੂਰਾ।",
+    "s59": "ਬੱਚਤ ਮੁਕਾਬਲਾ ਸ਼ੁਰੂ (ਸ਼ੁਰੂ {0}, ਰਿਟੇਲ ਚਾਰਜ +{1}%)",
+    "s60": "ਮਹੀਨਾਵਾਰ ਖਰੀਦ ਦੇ ਦਿਨ ਚੁਣੇ ਜਾ ਰਹੇ ਹਨ ({0})",
+    "s61": "{0} ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤਾਂ ਤੈਅ ਹੋਈਆਂ",
+    "s62": "{0} ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤਾਂ ਤੈਅ ਹੋਈਆਂ, {1} ਮਹੀਨੇ ਛੱਡੇ",
+    "s63": "ਸੋਨੇ ਅਤੇ ਰਿਕਰਿੰਗ ਡਿਪਾਜ਼ਿਟ ਨੂੰ ਗਿਣਿਆ ਜਾ ਰਿਹਾ ਹੈ (ਅਸਲ ਅਤੇ ਰਿਟੇਲ ਵਿਊ)",
+    "s64": "ਮੁਕਾਬਲਾ ਕੱਢਿਆ",
+    "s65": "ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਮੁਕਾਬਲਾ ਪੂਰਾ।",
+    "s66": "ਮਹੀਨਾਵਾਰ ਬੱਚਤ ਮੁਕਾਬਲਾ ਸ਼ੁਰੂ (ਸ਼ੁਰੂ {0}, ਰਿਟੇਲ ਚਾਰਜ +{1}%)",
+    "s67": "ਸੋਨੇ ਅਤੇ USD/INR ਦੀ ਹਿਸਟਰੀ ਲਈ ਜਾ ਰਹੀ ਹੈ ({0})",
+    "s68": "{0} ਪ੍ਰਤੀ ਗ੍ਰਾਮ ਰੁਪਏ ਐਂਟਰੀਆਂ ਤਿਆਰ",
+    "s69": "ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਸ਼ੁਰੂ ({0}, ਉਛਾਲ {1}%, ਗਿਰਾਵਟ {2}%)",
+    "s70": "{0} ਉਛਾਲ ਅਤੇ {1} ਗਿਰਾਵਟ ਮਿਲੀ; {2} ਵਰਤ ਰਹੇ ਹਾਂ",
+    "s71": "ਟ੍ਰੈਂਡ ਐਨਾਲਿਸਿਸ ਪੂਰਾ।",
+    "s72": "{0} ਟ੍ਰੈਂਡ ਸਮਿਆਂ ਲਈ ਖ਼ਬਰਾਂ ਖੋਜੀਆਂ ਤੇ ਸੁਰਖੀਆਂ ਸਕੋਰ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ",
+    "s73": "{0} ਟ੍ਰੈਂਡ ਸਮਿਆਂ ਦੀਆਂ ਖ਼ਬਰਾਂ ਨਹੀਂ ਮਿਲ ਸਕੀਆਂ",
+    "s74": "{0} ਤੋਂ {1}",
+    "s75": "ਸਮਾਂ={0}",
+    "s76": "ਸਭ ਤੋਂ ਪੁਰਾਣਾ",
+    "s77": "ਤਾਜ਼ਾ",
+    "s78": "ਐਡਮਿਨ ਨੇ AI ਓਵਰਵਿਊ ਬੰਦ ਕੀਤਾ ਹੈ।"
+  }
+}

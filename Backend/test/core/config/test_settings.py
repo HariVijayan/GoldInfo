@@ -239,7 +239,6 @@ def test_public_server_protections_are_on_by_default():
     settings = load_settings()
 
     assert settings.ai_overview_enabled is True and settings.api_docs_enabled is False
-    assert settings.trusted_proxy_ips == ()
     assert (
         settings.rate_limit_runs_per_minute,
         settings.rate_limit_lookups_per_minute,
@@ -250,10 +249,18 @@ def test_public_server_protections_are_on_by_default():
 def test_protection_settings_come_from_the_environment(monkeypatch):
     monkeypatch.setenv("APP_AI_OVERVIEW_ENABLED", "false")
     monkeypatch.setenv("APP_MAX_CONCURRENT_RUNS", "0.5")
-    monkeypatch.setenv("APP_TRUSTED_PROXY_IPS", "10.0.0.2, 10.0.0.3")
 
     settings = load_settings()
 
     assert settings.ai_overview_enabled is False
     assert settings.maximum_concurrent_runs == 4  # not a whole number
-    assert settings.trusted_proxy_ips == ("10.0.0.2", "10.0.0.3")
+
+
+@pytest.mark.parametrize("value, enabled", [
+    ("", True), ("true", True), ("ON", True), ("1", True),
+    ("false", False), ("False", False), ("0", False), ("off", False), ("fasle", False), ("disabled", False),
+])
+def test_the_kill_switch_stays_on_only_for_a_clear_yes(monkeypatch, value, enabled):
+    monkeypatch.setenv("APP_AI_OVERVIEW_ENABLED", value)
+
+    assert load_settings().ai_overview_enabled is enabled

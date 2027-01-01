@@ -1,31 +1,37 @@
 # Security
 
-## Rate limits
+## 1. Rate limits
 
 | Limit | Default | Answer |
 | --- | --- | --- |
-| POST requests per caller per minute | 30 | 429 `RATE_LIMITED` |
-| Other requests per caller per minute | 120 | 429 `RATE_LIMITED` |
+| POST requests per caller per minute | 30 | 429 `RATE_LIMITED` with `Retry-After` |
+| Other requests per caller per minute | 120 | the same |
 | Runs working at once, all callers | 4 | 429 `SERVER_BUSY` |
 
-Counts are in memory: they reset on restart and are per process. Run one worker, or the limits multiply.
+Sliding one-minute windows, held in memory: they reset on restart and are per process. Run one worker, or the limits multiply. At most 10,000 callers are remembered.
 
-## Behind a proxy
+## 2. Knowing who is calling
 
-By default the caller is the connection's address and `X-Forwarded-For` is ignored. Behind a proxy set `APP_TRUSTED_PROXY_IPS` to the proxy's address, else everyone shares one limit. (Uvicorn also trusts a proxy on `127.0.0.1` by itself.)
+The caller is the address of the connection. Headers such as `X-Forwarded-For` are not used by the app, because anyone can write them.
 
-## Other protections
+## 3. Other protections
 
-- Strict input validation and a 4096 byte body limit.
-- CORS limited to `APP_CORS_ORIGINS`; `*` is refused.
-- `nosniff`, `DENY` framing, `no-referrer` and `no-store` headers.
-- API documentation pages are off unless `APP_API_DOCS_ENABLED=true`.
-- Errors never expose internals.
-- News feeds are size limited, document types are refused and only Google News links are kept.
+| Area | Protection |
+| --- | --- |
+| Input | Strict validation, 4096 byte bodies |
+| Browser | Only the web addresses in `APP_CORS_ORIGINS`; `*` is refused |
+| Headers | `nosniff`, framing denied, `no-referrer`, `no-store` |
+| Errors | No internal details reach the caller |
+| API pages | `/docs`, `/redoc`, `/openapi.json` off by default |
+| News feed | Size limit, XML document types refused, only Google News links |
+| Files | Fixed paths, no symbolic links, checksums |
+| Secrets | None are needed or stored |
 
-## Known limits
+## 4. Known gaps
 
-- There is no authentication: anyone who can reach the server can use it.
-- There is no TLS. Traffic is readable on the network unless a proxy or load balancer adds HTTPS.
-- CORS protects browser users; it does not stop scripts. The rate limits do that work.
-- The limits slow down abuse from one address, not a distributed attack.
+| Gap | Meaning |
+| --- | --- |
+| No login | Anyone who can reach the server can use it |
+| No TLS | Traffic is plain HTTP |
+| Limits are per address | They slow one noisy caller, not many |
+| Any caller can choose any installed model | Install only models you accept |
