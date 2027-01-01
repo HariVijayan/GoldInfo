@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "വില വിശകലനം",
+    "trendAnalysis": "ട്രെൻഡ് വിശകലനം",
+    "savingsLumpsum": "സമ്പാദ്യം (ഒറ്റത്തവണ)",
+    "savingsMonthly": "സമ്പാദ്യം (മാസംതോറും)",
+    "forecast": "പ്രവചനം"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ വിശകലനം ഉണ്ടായിരുന്നില്ല.",
+    "theAnalysis": "വിശകലനം"
+  },
+  "common": {
+    "theServerResponseWasNot": "സെർവർ പ്രതികരണം ശരിയായ രൂപത്തിലായിരുന്നില്ല.",
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ താരതമ്യം ഉണ്ടായിരുന്നില്ല.",
+    "theComparison": "താരതമ്യം",
+    "historyPeriod": "ചരിത്ര കാലയളവ്",
+    "analyzing": "വിശകലനം ചെയ്യുന്നു…",
+    "okay": "ശരി",
+    "buyingSignal": "വാങ്ങാനുള്ള സിഗ്നൽ",
+    "show": "കാണിക്കുക",
+    "rose": "ഉയർന്നു",
+    "fell": "കുറഞ്ഞു",
+    "weekly": "ആഴ്ചതോറും",
+    "monthly": "മാസംതോറും",
+    "yearly": "വാർഷികം",
+    "original": "യഥാർത്ഥ",
+    "retail": "റീട്ടെയിൽ",
+    "aiOverview": "AI അവലോകനം",
+    "notAvailable": "ലഭ്യമല്ല",
+    "tryAgain": "വീണ്ടും ശ്രമിക്കുക",
+    "detail": "വിവരം",
+    "daily": "ദിവസേന",
+    "usdInr": "USD/INR ({0})",
+    "best": "ബെസ്റ്റ്",
+    "startDate": "തുടങ്ങുന്ന തീയതി",
+    "emptyUsesTheOldestDate": "ഒഴിച്ചിട്ടാൽ പഴയ തീയതി, {0}.",
+    "emptyUsesTheOldestDate2": "ഒഴിച്ചിട്ടാൽ ഡാറ്റയുള്ള പഴയ തീയതി.",
+    "oneFlatRateForThe": "മുഴുവൻ കാലയളവിനും ഒരേ നിരക്ക്.",
+    "comparing": "താരതമ്യം ചെയ്യുന്നു…",
+    "valueOverTime": "കാലക്രമേണയുള്ള മൂല്യം",
+    "tooFewObservationsToDraw": "ചാർട്ട് വരയ്ക്കാൻ ഡാറ്റ കുറവാണ്.",
+    "inrSavings": "INR സമ്പാദ്യം",
+    "aYear": "(വർഷത്തിൽ {0})",
+    "result": "ഫലം",
+    "retail2": " (റീട്ടെയിൽ, +{0}%)",
+    "keyStatistics": "പ്രധാന സ്ഥിതിവിവരക്കണക്കുകൾ",
+    "days": "{0} ദിവസങ്ങൾ",
+    "aYearToMatchGold": "സ്വർണ്ണത്തിന് തുല്യമാകാൻ, വർഷത്തിൽ",
+    "year": "വർഷം",
+    "ahead": "മുന്നിൽ",
+    "gold": "സ്വർണ്ണം",
+    "savings": "സമ്പാദ്യം",
+    "goldBoughtOn": "സ്വർണ്ണം വാങ്ങിയ ദിവസം",
+    "paidIn": "അടച്ച തുക",
+    "1Month": "1 മാസം",
+    "3Months": "3 മാസം",
+    "6Months": "6 മാസം",
+    "1Year": "1 വർഷം",
+    "2Years": "2 വർഷം",
+    "5Years": "5 വർഷം",
+    "10Years": "10 വർഷം",
+    "good": "നല്ലത്",
+    "bad": "മോശം",
+    "terrible": "വളരെ മോശം",
+    "3Years": "3 വർഷം",
+    "runId": "റൺ ID",
+    "retailCharge": "റീട്ടെയിൽ ചാർജ്",
+    "generatedAt": "തയ്യാറാക്കിയ സമയം",
+    "chooseAValidDate": "ശരിയായ തീയതി തിരഞ്ഞെടുക്കുക.",
+    "dataBeginsOn": "ഡാറ്റ {0} മുതലാണ് ഉള്ളത്.",
+    "chooseADateBefore": "{0} ന് മുമ്പുള്ള തീയതി തിരഞ്ഞെടുക്കുക.",
+    "enterARateFrom0": "0 മുതൽ {0} വരെ ഒരു നിരക്ക് നൽകുക.",
+    "askedFor": "{0} (ചോദിച്ചത് {1})",
+    "holdingPeriod": "സൂക്ഷിച്ച കാലയളവ്",
+    "marketDataFetched": "മാർക്കറ്റ് ഡാറ്റ എടുത്ത സമയം",
+    "savedCopy": "{0} (സേവ് ചെയ്ത കോപ്പി)",
+    "jan": "ജനു",
+    "feb": "ഫെബ്രു",
+    "mar": "മാർച്ച്",
+    "apr": "ഏപ്രി",
+    "may": "മേയ്",
+    "jun": "ജൂൺ",
+    "jul": "ജൂലൈ",
+    "aug": "ഓഗ",
+    "sep": "സെപ്റ്റം",
+    "oct": "ഒക്ടോ",
+    "nov": "നവം",
+    "dec": "ഡിസം",
+    "theFirstRunDownloadsThe": "ആദ്യ റണ്ണിൽ മുഴുവൻ വില ചരിത്രവും ഡൗൺലോഡ് ആകും, ഇതിന് കുറച്ച് സെക്കൻഡുകൾ എടുത്തേക്കാം. മോഡൽ ലഭ്യമാണെങ്കിൽ തുടർന്ന് AI അവലോകനം തയ്യാറാക്കും.",
+    "theFirstRunDownloadsThe2": "ആദ്യ റണ്ണിൽ മുഴുവൻ വില ചരിത്രവും ഡൗൺലോഡ് ആകും. പിന്നീട് അതാണ് ഉപയോഗിക്കുക.",
+    "comparisonFailed": "താരതമ്യം പരാജയപ്പെട്ടു"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "അപ്രതീക്ഷിതമായ ഒരു പിശക് സംഭവിച്ചു."
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ പ്രവചനം ഉണ്ടായിരുന്നില്ല.",
+    "theForecast": "പ്രവചനം"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} സെർവറിലേക്ക് ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല. ബാക്ക്എൻഡ് പ്രവർത്തിക്കുന്നുണ്ടോ എന്നും വിലാസം ശരിയാണോ എന്നും പരിശോധിക്കുക.",
+    "theServerReturnedAnError": "സെർവർ പിശക് നൽകി (HTTP {0}).",
+    "theServerTookTooLong": "സെർവർ മറുപടി നൽകാൻ കൂടുതൽ സമയമെടുത്തു. വീണ്ടും ശ്രമിക്കുക.",
+    "theServerSentAResponse": "ആപ്പിന് വായിക്കാൻ കഴിയാത്ത മറുപടിയാണ് സെർവർ അയച്ചത്.",
+    "theServerReportedAFailure": "സെർവർ പരാജയം അറിയിച്ചു.",
+    "theServerDidNotReturn": "സെർവർ ലൈവ് സ്ട്രീം നൽകിയില്ല."
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ ലഭ്യമായ തീയതി പരിധി ഉണ്ടായിരുന്നില്ല."
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ മോഡൽ ലിസ്റ്റ് ഉണ്ടായിരുന്നില്ല."
+  },
+  "runStream": {
+    "failed": "{0} പരാജയപ്പെട്ടു.",
+    "theServerSentAnUnreadable": "സെർവർ വായിക്കാൻ കഴിയാത്ത ഫലമാണ് അയച്ചത്.",
+    "endedBeforeAResultWas": "ഫലം ലഭിക്കുന്നതിന് മുമ്പ് {0} അവസാനിച്ചു. വീണ്ടും ശ്രമിക്കുക."
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "സെർവർ വായിക്കാൻ കഴിയാത്ത \"{0}\" ഇവന്റ് അയച്ചു.",
+    "theServerSentMoreData": "ആപ്പ് സ്വീകരിക്കുന്നതിനേക്കാൾ കൂടുതൽ ഡാറ്റ സെർവർ അയച്ചു."
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ ട്രെൻഡ് വിശകലനം ഉണ്ടായിരുന്നില്ല.",
+    "theTrendAnalysis": "ട്രെൻഡ് വിശകലനം"
+  },
+  "App": {
+    "loading": "{0} ലോഡ് ചെയ്യുന്നു",
+    "oneMoment": "ഒരു നിമിഷം."
+  },
+  "AnalysisControls": {
+    "analysisSettings": "വിശകലന സെറ്റിംഗ്സ്",
+    "analyze": "വിശകലനം ചെയ്യുക"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} മുതൽ {2} വരെ {0} രേഖകൾ.",
+    "noPriceHistoryInThis": "ഈ പ്രതികരണത്തിൽ വില ചരിത്രമില്ല.",
+    "charts": "ചാർട്ടുകൾ",
+    "theServerResponseDidNot": "സെർവർ പ്രതികരണത്തിൽ വില ചരിത്രമില്ലാത്തതിനാൽ ചാർട്ടുകൾ ലഭ്യമല്ല.",
+    "thisRangeHoldsFewerThan": "ഈ പരിധിയിൽ രണ്ടിൽ താഴെ രേഖകളേ ഉള്ളൂ. വലിയൊരു പരിധി തിരഞ്ഞെടുക്കുക."
+  },
+  "AnalysisHero": {
+    "latestPrice": "ഏറ്റവും പുതിയ വില",
+    "latestPriceIn": "{1} ലെ ഏറ്റവും പുതിയ {0} വില, {2}",
+    "selectedDataCoversToAcross": "{0} തിരഞ്ഞെടുത്തു. {1} മുതൽ {2} വരെ {3} രേഖകൾ.",
+    "tradingAtOfTheWay": "ഈ കാലയളവിലെ പരിധിയിൽ വില {0} ഉയരത്തിലാണ്.",
+    "positionWithinHistoricalRange": "ചരിത്രപരമായ പരിധിയിലെ സ്ഥാനം",
+    "low": "കുറഞ്ഞത്",
+    "high": "കൂടിയത്"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} ഇതിനിടയിലാണ്.",
+    "theChosenPeriodIsToo": "ഇന്നത്തെ വില പഴയ ശരാശരിയുമായി താരതമ്യം ചെയ്യാൻ ഈ കാലയളവ് വളരെ ചെറുതാണ്. വലിയൊരു കാലയളവ് തിരഞ്ഞെടുക്കുക.",
+    "yourBenchmarks": "നിങ്ങളുടെ അളവുകോലുകൾ",
+    "defaultBenchmarks": "ഡിഫോൾട്ട് അളവുകോലുകൾ",
+    "whatCountsAsBestOr": "ബെസ്റ്റ് അല്ലെങ്കിൽ വളരെ മോശം ആയി എന്തിനെ കണക്കാക്കാം?",
+    "resetToDefaults": "ഡിഫോൾട്ടിലേക്ക് മാറ്റുക",
+    "comparisonWithEachEarlierPeriod": "മുമ്പത്തെ ഓരോ കാലയളവുമായുള്ള താരതമ്യം",
+    "vsAverage": "{0} ശരാശരിയുമായി",
+    "average": "ശരാശരി {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "ചാർട്ട് ഫിൽട്ടറുകൾ",
+    "timeRange": "സമയ പരിധി",
+    "chartRange": "ചാർട്ട് പരിധി: {0}",
+    "notCoveredByThePeriod": "നിങ്ങൾ വിശകലനം ചെയ്ത കാലയളവിൽ ഇതില്ല. ഇതിനായി വലിയ കാലയളവ് റൺ ചെയ്യുക."
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "ദിവസേനയുള്ള മാറ്റങ്ങൾ",
+    "spreadOfDailyChanges": "ദിവസേനയുള്ള മാറ്റങ്ങളുടെ വ്യാപ്തി",
+    "howManyDaysFellInto": "ഓരോ അളവിലുള്ള മാറ്റത്തിലും എത്ര ദിവസങ്ങൾ ഉണ്ടായിരുന്നു. മിക്ക ദിവസങ്ങളും പൂജ്യത്തിനടുത്താണ്.",
+    "histogramOfDailyPercentageChanges": "{0} ദിവസേനയുള്ള % മാറ്റങ്ങളുടെ ഹിസ്റ്റോഗ്രാം",
+    "atLeast30DailyChanges": "ഇത് വരയ്ക്കാൻ കുറഞ്ഞത് 30 ദിവസത്തെ മാറ്റങ്ങൾ വേണം. വലിയ പരിധി തിരഞ്ഞെടുക്കുക.",
+    "upDaysAndDownDays": "ഉയർന്നതും കുറഞ്ഞതുമായ ദിവസങ്ങൾ",
+    "unchanged": "മാറ്റമില്ല",
+    "donutChartDaysRoseFell": "ഡോണട്ട് ചാർട്ട്: {0} ദിവസം ഉയർന്നു, {1} കുറഞ്ഞു, {2} മാറ്റമില്ല"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "പ്രധാന അളവുകൾ",
+    "vs": "{0} ഉമായി",
+    "annualisedTradingDays": "വാർഷിക അടിസ്ഥാനത്തിൽ, {0} വ്യാപാര ദിവസങ്ങൾ",
+    "noDecline": "കുറവൊന്നുമില്ല",
+    "ofDays": "{1} ദിവസങ്ങളിൽ {0}",
+    "statisticsFor": "{0} സ്ഥിതിവിവരക്കണക്കുകൾ"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} വില മാറ്റിയത് എന്താണ്",
+    "everyLineStartsAt100": "ഓരോ വരയും {0} കാലയളവിന്റെ തുടക്കത്തിൽ 100 ൽ ആരംഭിക്കുന്നു.",
+    "lineChartComparingThePercentage": "{0} കാലയളവിൽ രൂപ സ്വർണ്ണം, ഡോളർ സ്വർണ്ണം, വിനിമയ നിരക്ക് എന്നിവയുടെ % മാറ്റം താരതമ്യം ചെയ്യുന്ന ചാർട്ട്"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} മാറ്റം",
+    "greenBarsRoseRedBars": "{0}. പച്ച ഉയർച്ച, ചുവപ്പ് താഴ്ച.",
+    "barChartOfLyChange": "{1} ന്റെ {0} മാറ്റത്തിന്റെ ബാർ ചാർട്ട്",
+    "notEnoughObservationsToCompare": "താരതമ്യം ചെയ്യാൻ ആവശ്യത്തിന് രേഖകളില്ല."
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-ദിവസ ശരാശരി",
+    "dailyClosingPriceOver": "{0} കാലയളവിലെ ദിവസേനയുള്ള ക്ലോസിംഗ് വില.",
+    "lineChartOfFromA": "{0} ലൈൻ ചാർട്ട്, കൂടിയത് {1}, കുറഞ്ഞത് {2}",
+    "high": "കൂടിയത് {0}",
+    "low": "കുറഞ്ഞത് {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "യാത്ര എത്രത്തോളം ചാഞ്ചാട്ടമുള്ളതായിരുന്നു",
+    "bothChartsShareTheSame": "{0}. രണ്ട് ചാർട്ടുകൾക്കും ഒരേ തീയതികളാണ്.",
+    "drawdown": "ഉയരത്തിൽ നിന്നുള്ള താഴ്ച",
+    "howFarThePriceSat": "മുമ്പത്തെ ഏറ്റവും ഉയർന്ന വിലയേക്കാൾ വില എത്ര താഴെയായിരുന്നു. ഏറ്റവും താഴ്ച: {0}.",
+    "areaChartOfDrawdownFrom": "{0} ഉയരത്തിൽ നിന്നുള്ള താഴ്ചയുടെ ചാർട്ട്",
+    "volatility": "ചാഞ്ചാട്ടം",
+    "annualisedMeasuredOverARolling": "വാർഷിക അടിസ്ഥാനത്തിൽ, {0}-ദിവസത്തെ കാലയളവിൽ.",
+    "areaChartOfRollingDay": "{1} ന്റെ {0}-ദിവസ ചാഞ്ചാട്ട ചാർട്ട്",
+    "volatilityNeedsAtLeastObservations": "ചാഞ്ചാട്ടത്തിന് കുറഞ്ഞത് {0} രേഖകൾ വേണം."
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "കലണ്ടർ മാസം അനുസരിച്ചുള്ള ശരാശരി മാറ്റം",
+    "showsWhetherSomeMonthsTend": "{0}. ചില മാസങ്ങൾ കൂടുതൽ ശക്തമാണോ എന്ന് കാണിക്കുന്നു.",
+    "barChartOfAverageChange": "{0} ന്റെ മാസം തിരിച്ചുള്ള ശരാശരി മാറ്റത്തിന്റെ ബാർ ചാർട്ട്",
+    "thisNeedsAtLeast3": "ഇതിന് കുറഞ്ഞത് 3 വർഷത്തെ ചരിത്രം വേണം. 3Y അല്ലെങ്കിൽ അതിൽ കൂടുതൽ തിരഞ്ഞെടുക്കുക."
+  },
+  "AgentProgressPanel": {
+    "inS": "{1} സെക്കൻഡിൽ {0}",
+    "agentProgress": "ഏജന്റ് പുരോഗതി",
+    "working": "പ്രവർത്തിക്കുന്നു",
+    "failed": "പരാജയപ്പെട്ടു",
+    "complete": "പൂർത്തിയായി",
+    "stepCount": "ഘട്ടങ്ങൾ: {0}",
+    "stepsInSeconds": "{0}, {1} സെ",
+    "failedAt": "{0}% ൽ പിശക്"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "ഈ റണ്ണിന് അവലോകനം തയ്യാറാക്കിയിട്ടില്ല.",
+    "theStatisticsBelowAreComplete": "{0} താഴെയുള്ള സ്ഥിതിവിവരക്കണക്കുകൾ പൂർണ്ണമാണ്.",
+    "prices": "{0} വിലകൾ",
+    "aiOverviewCanBeWrong": "AI അവലോകനം തെറ്റായിരിക്കാം. താഴെയുള്ള കണക്കുകളുമായി ഒത്തുനോക്കുക."
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "പ്രധാന കണ്ടെത്തലുകൾ"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ഡൗൺലോഡ് ചെയ്യാവുന്ന {1}",
+    "metadata": "മെറ്റാഡാറ്റ",
+    "soFar": "ഇതുവരെ {0}",
+    "metadataSections": "മെറ്റാഡാറ്റ വിഭാഗങ്ങൾ",
+    "files": "ഫയലുകൾ ({0})",
+    "runDetails": "റൺ വിവരങ്ങൾ",
+    "moreFilesAppearAsThe": " ഏജന്റ് പ്രവർത്തിക്കുമ്പോൾ കൂടുതൽ ഫയലുകൾ വരും.",
+    "theDataBehindTheResults": "ഫലങ്ങൾക്ക് പിന്നിലുള്ള ഡാറ്റ. സ്പ്രെഡ്ഷീറ്റിലോ ടെക്സ്റ്റ് എഡിറ്ററിലോ കാണാൻ ഫയൽ ഡൗൺലോഡ് ചെയ്യുക.{0}",
+    "rows": "{0} വരികൾ, ",
+    "download": "{0} ഡൗൺലോഡ് ചെയ്യുക",
+    "download2": "ഡൗൺലോഡ്"
+  },
+  "ProcedurePanel": {
+    "procedure": "നടപടിക്രമം",
+    "whatGoesIn": "എന്താണ് നൽകേണ്ടത്",
+    "howItWorks": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+    "whatComesOut": "എന്താണ് ലഭിക്കുന്നത്"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "അവസാനത്തോടെ പ്രതീക്ഷിക്കുന്ന മാറ്റം",
+    "forecastChangeByForEach": "ഓരോ വിലയ്ക്കും {0} വരെയുള്ള പ്രവചിച്ച മാറ്റം.",
+    "barChartOfTheExpected": "ഓരോ വിലയുടെയും പ്രതീക്ഷിക്കുന്ന മാറ്റത്തിന്റെ ബാർ ചാർട്ട്"
+  },
+  "ForecastControls": {
+    "forecastSettings": "പ്രവചന സെറ്റിംഗ്സ്",
+    "lookAhead": "മുന്നോട്ടുള്ള കാലയളവ്",
+    "forecasting": "പ്രവചിക്കുന്നു…",
+    "generateForecast": "പ്രവചനം ഉണ്ടാക്കുക"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} പിന്നിലേക്ക്",
+    "historyShown": "കാണിക്കുന്ന ചരിത്രം",
+    "pointsFromToTrainedOn": "{2} മുതൽ {3} വരെ {0} {1} പോയിന്റുകൾ, {4} {5} രേഖകളിൽ പരിശീലനം ({6} മുതൽ).",
+    "forecast": "പ്രവചനം: {0} {1}",
+    "rangeTo": "{0}% പരിധി: {1} മുതൽ {2} വരെ",
+    "actual": "യഥാർത്ഥം: {0} {1}",
+    "lineChartOfActualPrices": "{0} ലൈൻ ചാർട്ട്: യഥാർത്ഥ വിലകളും {1}% പരിധിയിലുള്ള പ്രവചനവും",
+    "latestData": "ഏറ്റവും പുതിയ ഡാറ്റ",
+    "actual2": "യഥാർത്ഥം",
+    "range": "{0}% പരിധി"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "ചാർട്ടിനായി ഒരു വില തിരഞ്ഞെടുക്കുക",
+    "from": "{1} മുതൽ {0}",
+    "rangeTo": "പരിധി {0} മുതൽ {1} വരെ"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "പ്രവചന സംഗ്രഹം",
+    "observationsFrom": "{1} മുതൽ {0} രേഖകൾ",
+    "shadedBandOnTheCharts": "ചാർട്ടിലെ ഷേഡ് ചെയ്ത ഭാഗം"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} പ്രവചന പട്ടിക",
+    "day": "ദിവസം",
+    "week": "ആഴ്ച",
+    "date": "തീയതി",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "ഓരോ {0} ലും പ്രതീക്ഷിക്കുന്ന മാറ്റം",
+    "greenBarsRiseRedBars": "{0}. പച്ച ഉയർച്ച, ചുവപ്പ് താഴ്ച.",
+    "barChartOfTheExpected": "{1} ന് ഓരോ {0} ലെയും പ്രതീക്ഷിക്കുന്ന മാറ്റത്തിന്റെ ബാർ ചാർട്ട്",
+    "theForecastIsTooShort": "കാലയളവുകളായി തിരിക്കാൻ പ്രവചനം വളരെ ചെറുതാണ്."
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "പ്രവചിച്ച വഴികൾ",
+    "everyLineStartsAt100": "ഓരോ വരയും ഏറ്റവും പുതിയ ഡാറ്റയിൽ 100 ൽ തുടങ്ങുന്നു. {1} ലെ {0}, സ്വർണ്ണത്തിന്റെ ഡോളർ വിലയും എക്സ്ചേഞ്ച് റേറ്റും ചേർന്നതാണ്.",
+    "lineChartComparingTheForecast": "രൂപ സ്വർണ്ണം, ഡോളർ സ്വർണ്ണം, വിനിമയ നിരക്ക് എന്നിവയുടെ പ്രവചന വഴി താരതമ്യം ചെയ്യുന്ന ചാർട്ട്"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ഓരോ വിലയും എവിടെയെത്താം",
+    "byAsAChangeFrom": "{0} ഓടെ, ഏറ്റവും പുതിയ വിലയിൽ നിന്നുള്ള മാറ്റം.",
+    "forecastLikelyBetweenAnd": "{0}: പ്രവചനം {1}, സാധ്യത {2} നും {3} നും ഇടയിൽ",
+    "theTickIsTodayS": "വര ഇന്നത്തെ വില, കുത്ത് പ്രവചനം, ഷേഡ് ചെയ്ത ഭാഗം അവസാനത്തെ {0}% പരിധി."
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "പരിധി എങ്ങനെ വികസിക്കുന്നു",
+    "widthOfTheRangeAs": "{0}. {1}% പരിധിയുടെ വീതി: ദൂരം കൂടുന്നതനുസരിച്ച് ഉറപ്പ് കുറയും.",
+    "areaChartOfHowThe": "{0} പ്രവചന പരിധി വികസിക്കുന്നതിന്റെ ചാർട്ട്"
+  },
+  "AppShell": {
+    "trendsInRupees": "രൂപയിൽ {0} ട്രെൻഡുകൾ",
+    "skipToMainContent": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
+    "features": "ഫീച്ചറുകൾ",
+    "inrGoldPricesStatisticsAnd": "INR സ്വർണ്ണ വിലകളിലും സ്ഥിതിവിവരക്കണക്കുകളിലും AI അവലോകനത്തിലും റീട്ടെയിൽ ചാർജ് ഉൾപ്പെടുന്നു.",
+    "trendPricesIncludeTheRetail": "ട്രെൻഡ് വിലകളിൽ റീട്ടെയിൽ ചാർജ് ഉൾപ്പെടുന്നു.",
+    "inrPerGramPricesRanges": "INR പെർ ഗ്രാം വിലകളിൽ റീട്ടെയിൽ ചാർജ് ഉൾപ്പെടുന്നു.",
+    "goldIsBoughtAtThe": "സ്വർണ്ണം റീട്ടെയിൽ വിലയ്ക്ക് വാങ്ങി യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം ചെയ്യുന്നു.",
+    "eachMonthSGoldIs": "ഓരോ മാസത്തെയും സ്വർണ്ണം റീട്ടെയിൽ വിലയ്ക്ക് വാങ്ങി യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം ചെയ്യുന്നു. RD യെ ബാധിക്കില്ല.",
+    "inrGoldPricesAreThe": "റീട്ടെയിൽ ചാർജില്ലാത്ത അന്താരാഷ്ട്ര വിലയാണ് INR സ്വർണ്ണ വില.",
+    "retailPrices": "റീട്ടെയിൽ വിലകൾ (+{0}%)",
+    "originalPrices": "യഥാർത്ഥ വിലകൾ"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "എന്തോ തകരാറ് സംഭവിച്ചു",
+    "theSectionCouldNotBe": "{0} വിഭാഗം കാണിക്കാൻ കഴിഞ്ഞില്ല."
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "കണക്കുകൂട്ടലുകൾക്ക് ശേഷം {0} എല്ലാ ടാബിലും AI അവലോകനം എഴുതുന്നു.",
+    "theAiOverviewIsOff": "AI അവലോകനം ഓഫാണ്. കണക്കുകൾ മാത്രമേ കാണിക്കൂ.",
+    "noModelsInstalledRunOllama": "മോഡലുകളില്ല. റൺ ചെയ്യുക: ollama pull <model>",
+    "aiModel": "AI മോഡൽ",
+    "loadingModels": "മോഡലുകൾ ലോഡ് ചെയ്യുന്നു…",
+    "noModelAvailable": "മോഡലുകൾ ലഭ്യമല്ല",
+    "refreshTheModelList": "മോഡൽ ലിസ്റ്റ് പുതുക്കുക",
+    "adminDisabled": "അഡ്മിൻ ഓഫ് ചെയ്തു"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "റീട്ടെയിൽ വിലനിർണ്ണയം",
+    "retailCharge": "റീട്ടെയിൽ ചാർജ് (%)",
+    "addedToInrGoldPrices": "റീട്ടെയിൽ വ്യൂവിൽ INR സ്വർണ്ണ വിലയിൽ ചേർക്കുന്നു",
+    "pricesShown": "കാണിക്കുന്ന വിലകൾ"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "രൂപയിൽ സ്വർണ്ണ വില ഉയർന്നത് എന്തുകൊണ്ട്",
+    "goldIsPricedInDollars": "സ്വർണ്ണത്തിന്റെ വില ഡോളറിലാണ്. രൂപയിലെ നേട്ടം ഡോളർ മാറ്റവും രൂപയുടെ മാറ്റവും റീട്ടെയിൽ ചാർജും ചേർന്നതാണ്.",
+    "inUsd": "USD ൽ {0}",
+    "toPerOz": "ഔൺസിന് ${0} മുതൽ ${1} വരെ",
+    "rupeeAgainstTheDollar": "ഡോളറിനെതിരെ രൂപ",
+    "toPerRupee": "ഒരു $ ന് {0}{1} മുതൽ {2}{3} വരെ ({4} രൂപ)",
+    "boughtAboveValuedAtThe": "മുകളിൽ വാങ്ങിയത്, യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം",
+    "in": "{1} ൽ {0}",
+    "allOfTheAboveCombined": "മുകളിലുള്ളതെല്ലാം ചേർന്ന്",
+    "theTwoCombined": "രണ്ടും ചേർന്ന്"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: ഉയരത്തിൽ നിന്നുള്ള താഴ്ചകൾ",
+    "howFarTheGoldHolding": "സ്വർണ്ണത്തിന്റെ മൂല്യം മുമ്പത്തെ ഉയരത്തേക്കാൾ എത്ര താഴെയായിരുന്നു.",
+    "fallOfTheGoldHolding": "സ്വർണ്ണത്തിന്റെ ഉയരത്തിൽ നിന്നുള്ള താഴ്ച"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "സമ്പാദ്യത്തേക്കാൾ സ്വർണ്ണത്തിന്റെ മുന്നേറ്റം",
+    "goldSGrowthDividedBy": "സ്വർണ്ണത്തിന്റെ വളർച്ച ÷ സമ്പാദ്യത്തിന്റെ വളർച്ച. 1× ന് മുകളിൽ സ്വർണ്ണം മുന്നിലാണ്.",
+    "goldSGrowthRelativeTo": "സമ്പാദ്യവുമായി താരതമ്യം ചെയ്യുമ്പോൾ സ്വർണ്ണത്തിന്റെ വളർച്ച"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "തുടങ്ങുന്ന തീയതി പ്രധാനമാണോ?",
+    "everyDayInTheChosen": "തിരഞ്ഞെടുത്ത പരിധിയിലെ ഓരോ ദിവസവും വാങ്ങിയ ദിവസമായി കണക്കാക്കി സമ്പാദ്യവുമായി താരതമ്യം ചെയ്യുന്നു.",
+    "theChosenRangeIsShorter": "പരിധി ഒരു വർഷത്തിൽ താഴെയാണ്.",
+    "heldFor": "സൂക്ഷിച്ച കാലയളവ്",
+    "startDates": "തുടങ്ങുന്ന തീയതികൾ",
+    "goldGained": "സ്വർണ്ണത്തിന്റെ നേട്ടം",
+    "goldBeatSavings": "സ്വർണ്ണം സമ്പാദ്യത്തെ മറികടന്നു",
+    "medianGoldAYear": "വർഷത്തിൽ മീഡിയൻ സ്വർണ്ണം",
+    "worst": "ഏറ്റവും മോശം",
+    "windowsOverlapSoTheseShares": "കാലയളവുകൾ പരസ്പരം ചേരുന്നതിനാൽ ഇവ സ്വതന്ത്ര പരീക്ഷണങ്ങളല്ല."
+  },
+  "SavingsControls": {
+    "savingsSettings": "സമ്പാദ്യ സെറ്റിംഗ്സ്",
+    "goldBoughtGrams": "വാങ്ങിയ സ്വർണ്ണം (ഗ്രാം)",
+    "pricedPerGramOnThe": "തുടങ്ങുന്ന തീയതിയിലെ ഗ്രാം വിലയ്ക്ക്.",
+    "inrSavings": "INR സമ്പാദ്യം ({0})",
+    "emptyUsesTheCostOf": "ഒഴിച്ചിട്ടാൽ സ്വർണ്ണത്തിന്റെ വില തന്നെ ഉപയോഗിക്കും.",
+    "sameAsTheGoldS": "സ്വർണ്ണത്തിന്റെ വിലയ്ക്ക് തുല്യം",
+    "interestRateAYear": "പലിശ നിരക്ക് (വർഷത്തിൽ %)",
+    "interestAdded": "പലിശ ചേർക്കൽ",
+    "compareSavings": "സമ്പാദ്യം താരതമ്യം ചെയ്യുക"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "തുടക്കം മുതൽ ഓരോ ദിവസവും ഓരോന്നിന്റെയും മൂല്യം.",
+    "valueOfTheGoldAnd": "സ്വർണ്ണത്തിന്റെയും INR സമ്പാദ്യത്തിന്റെയും മൂല്യം",
+    "logScaleEqualSlopesMean": "{0}Log scale (ഒരേ ചരിവ് = ഒരേ വളർച്ച)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "സ്വർണ്ണവും സമ്പാദ്യവും തുല്യമായി.",
+    "goldFinishedAheadByPercentage": "സ്വർണ്ണം {0} ശതമാനം മുന്നിലാണ്.",
+    "savingsFinishedAheadByPercentage": "സമ്പാദ്യം {0} ശതമാനം മുന്നിലാണ്.",
+    "goldOrSavingsSince": "{0} മുതലുള്ള സ്വർണ്ണമോ സമ്പാദ്യമോ",
+    "to": "{0} മുതൽ {1} വരെ.",
+    "boughtFor": "{0}{1} ന് വാങ്ങി",
+    "valuedAtTheOriginalPrice": "യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം, ഗ്രാമിന് {0}",
+    "inrSavings": "INR സമ്പാദ്യം, {0}",
+    "startedWith": "{0} ൽ തുടങ്ങി"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "തുടക്കം മുതലുള്ള വളർച്ച അനുസരിച്ച്",
+    "gAtTheStart": "തുടക്കത്തിൽ {0} ഗ്രാം",
+    "aYearFromDailyMoves": "വർഷത്തിൽ, ദിവസേനയുള്ള മാറ്റങ്ങളിൽ നിന്ന്",
+    "simpleInterest": "സാധാരണ പലിശ",
+    "effectiveYearlyYield": "{0} വാർഷിക ആദായം",
+    "goldSMultipleDividedBy": "സ്വർണ്ണ ഗുണിതം ÷ സമ്പാദ്യ ഗുണിതം"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "ഓരോ വർഷവും",
+    "changeInEachCalendarYear": "ഓരോ കലണ്ടർ വർഷത്തെയും മാറ്റം.",
+    "yearlyChangeOfTheGold": "സ്വർണ്ണത്തിന്റെയും INR സമ്പാദ്യത്തിന്റെയും വാർഷിക മാറ്റം",
+    "year": "വർഷം {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "വാർഷിക പട്ടിക",
+    "goldAheadInOfYears": "{1} വർഷങ്ങളിൽ {0} വർഷം സ്വർണ്ണം മുന്നിൽ",
+    "covers": "കാലയളവ്",
+    "theDataCoversOnlyPart": "* ഡാറ്റ ഈ വർഷത്തിന്റെ ഒരു ഭാഗം മാത്രമേ ഉൾക്കൊള്ളുന്നുള്ളൂ."
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "ഗ്രാമിന് നിങ്ങളുടെ ശരാശരി ചെലവ്",
+    "buyingEveryMonthAveragesThe": "എല്ലാ മാസവും വാങ്ങുന്നത് വില ശരാശരിയാക്കുന്നു.",
+    "marketPrice": "മാർക്കറ്റ് വില",
+    "yourAverageCost": "നിങ്ങളുടെ ശരാശരി ചെലവ്",
+    "goldMarketPricePerGram": "സ്വർണ്ണത്തിന്റെ മാർക്കറ്റ് വിലയും ശരാശരി ചെലവും"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD യേക്കാൾ സ്വർണ്ണത്തിന്റെ മുന്നേറ്റം",
+    "goldPortfolioMinusRdBalance": "സ്വർണ്ണ മൂല്യം മൈനസ് RD ബാലൻസ്.",
+    "goldPortfolioValueMinusThe": "കാലക്രമേണ സ്വർണ്ണ മൂല്യം മൈനസ് RD ബാലൻസ്"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "ഓരോ തവണയും",
+    "monthsWithTheDayEach": "{0} മാസങ്ങൾ, സ്വർണ്ണം വാങ്ങിയ ദിവസത്തോടൊപ്പം",
+    "month": "മാസം",
+    "rdPaidOn": "RD അടച്ച ദിവസം",
+    "pricePaidAGram": "ഒരു ഗ്രാമിന് നൽകിയ വില",
+    "grams": "ഗ്രാം",
+    "goldWorthNow": "സ്വർണ്ണത്തിന്റെ ഇപ്പോഴത്തെ മൂല്യം",
+    "rdWorthNow": "RD യുടെ ഇപ്പോഴത്തെ മൂല്യം"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "മാസ സമ്പാദ്യ സെറ്റിംഗ്സ്",
+    "monthlyInvestment": "മാസ നിക്ഷേപം ({0})",
+    "theSameAmountGoesTo": "ഓരോ മാസവും ഒരേ തുക സ്വർണ്ണത്തിലും RD യിലും ഇടുന്നു.",
+    "rdInterestRateAYear": "RD പലിശ നിരക്ക് (വർഷത്തിൽ %)",
+    "rdInterestAdded": "RD പലിശ ചേർക്കൽ",
+    "compareMonthlySavings": "മാസ സമ്പാദ്യം താരതമ്യം ചെയ്യുക"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "അടച്ച പണം, RD ബാലൻസ്, സ്വർണ്ണ പോർട്ട്ഫോളിയോ.",
+    "moneyPaidInAndThe": "അടച്ച പണവും സ്വർണ്ണത്തിന്റെയും RD യുടെയും മൂല്യവും"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "സ്വർണ്ണവും RD യും തുല്യമായി.",
+    "goldFinishedAheadBy": "സ്വർണ്ണം {0} മുന്നിലാണ്.",
+    "theRdFinishedAheadBy": "RD {0} മുന്നിലാണ്.",
+    "aMonthSince": "{1} മുതൽ മാസം {0}",
+    "installmentsOverValuedOnTotal": "{1} ൽ {0} തവണകൾ, {2} ന് മൂല്യനിർണ്ണയം. ആകെ അടച്ചത് {3}.",
+    "averageCostAGram": "ശരാശരി ചെലവ് ഗ്രാമിന് {0}",
+    "boughtAtRetailValuedAt": "റീട്ടെയിലിൽ വാങ്ങി (+{0}%), യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം",
+    "rd": "RD, {0}",
+    "interestEarned": "ലഭിച്ച പലിശ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "ആദ്യ പേയ്മെന്റ് മുതൽ അവസാന തീയതി വരെ",
+    "finalGoldValueFinalRd": "അവസാന സ്വർണ്ണ മൂല്യം ÷ അവസാന RD മൂല്യം",
+    "eachInstallmentVsItsRd": "ഓരോ തവണയും അതിന്റെ RD യും",
+    "portfolioVsRdBalance": "പോർട്ട്ഫോളിയോ vs RD ബാലൻസ്",
+    "notUsed": "ഉപയോഗിച്ചിട്ടില്ല",
+    "moreGoldThanBuyingOn": "ആദ്യ ദിവസം വാങ്ങുന്നതിനേക്കാൾ കൂടുതൽ സ്വർണ്ണം",
+    "goldBoughtOnTheFirst": "ആദ്യ വ്യാപാര ദിവസം വാങ്ങിയ സ്വർണ്ണം",
+    "aYearOnTheMoney": "മുടക്കിയ പണത്തിന് വർഷത്തിൽ {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "വർഷാവസാന ചിത്രം",
+    "goldAheadAtOfYear": "{1} വർഷാവസാനങ്ങളിൽ {0} എണ്ണത്തിൽ സ്വർണ്ണം മുന്നിൽ",
+    "asOf": "ഈ തീയതി പ്രകാരം",
+    "rd": "RD",
+    "goldMinusRd": "സ്വർണ്ണം മൈനസ് RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} മുതൽ {1} വരെയുള്ള ഡാറ്റ.",
+    "retry": "വീണ്ടും ശ്രമിക്കുക",
+    "checkingTheAvailableDates": "ലഭ്യമായ തീയതികൾ പരിശോധിക്കുന്നു…",
+    "quickRates": "വേഗത്തിലുള്ള നിരക്കുകൾ"
+  },
+  "ConfidenceInfo": {
+    "confidence": "വിശ്വാസ്യത സ്കോർ",
+    "whatIsTheConfidenceScore": "വിശ്വാസ്യത സ്കോർ എന്നാൽ എന്ത്?",
+    "howLikelyTheHeadlineIs": "ഈ തലക്കെട്ട് സ്വർണ്ണ വില മാറ്റത്തെക്കുറിച്ചാകാനുള്ള സാധ്യത. {0}% ന് താഴെയുള്ള തലക്കെട്ടുകൾ കാണിക്കില്ല."
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ട്രെൻഡ് വിശകലന സെറ്റിംഗ്സ്",
+    "emptyUsesTheOldestDate": "ഒഴിച്ചിട്ടാൽ പഴയ തീയതി.",
+    "endDate": "അവസാന തീയതി",
+    "emptyUsesTheLatestDate": "ഒഴിച്ചിട്ടാൽ ഏറ്റവും പുതിയ തീയതി.",
+    "smallestSpike": "കുറഞ്ഞ ഉയർച്ച (%)",
+    "emptyUsesTheDefault": "ഒഴിച്ചിട്ടാൽ ഡിഫോൾട്ട്.",
+    "smallestFall": "കുറഞ്ഞ താഴ്ച (%)",
+    "howManyOfEach": "ഓരോന്നിലും എത്ര എണ്ണം",
+    "1To25SpikesAnd": "1 മുതൽ 25 വരെ ഉയർച്ചകളും അത്രയും തന്നെ താഴ്ചകളും.",
+    "analyzeTrends": "ട്രെൻഡുകൾ വിശകലനം ചെയ്യുക"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ഈ കാലയളവിൽ പ്രസക്തമായ വിവരങ്ങളൊന്നും കണ്ടെത്താനായില്ല.",
+    "googleNewsCouldNotBe": "ഈ കാലയളവിൽ Google News ലഭ്യമായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "to": "മുതൽ",
+    "overSessionPricesArePer": "{1} സെഷൻ{2} ലൂടെ {0}. വിലകൾ ഒരു ഗ്രാമിനാണ്.",
+    "relevanceConfidence": "പ്രസക്തി വിശ്വാസ്യത"
+  },
+  "TrendResults": {
+    "spikes": "ഉയർച്ചകൾ",
+    "falls": "താഴ്ചകൾ",
+    "trendDirection": "ട്രെൻഡ് ദിശ",
+    "sortBy": "ക്രമീകരിക്കുക",
+    "noCompletedOfOrMore": "ഈ തീയതികളിൽ {1}% അല്ലെങ്കിൽ കൂടുതലുള്ള {0} ഇല്ല.",
+    "showingOfSOfOr": "{3}% അല്ലെങ്കിൽ കൂടുതലുള്ള {1} {2} കളിൽ {0} കാണിക്കുന്നു."
+  },
+  "analysisConfig": {
+    "max": "പരമാവധി"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "ഓരോ ലേബലും ഇന്നത്തെ വിലയെ മുമ്പത്തെ ശരാശരി വിലയുമായി താരതമ്യം ചെയ്യുന്നു. ",
+    "cheaperThanThatAverageBy": "ബെസ്റ്റ്, നല്ലത് എന്നാൽ കുറഞ്ഞത് ആ ശതമാനം വില കുറവാണ്; ",
+    "leastTheBenchmarkOkayIs": "മോശം, വളരെ മോശം എന്നാൽ വില കൂടുതലാണ്; ശരി എന്നാൽ ഇടയിലാണ്. ",
+    "theLabelsUpdateAtOnce": "ഇത് പഴയ വിലകളുമായുള്ള താരതമ്യം മാത്രമാണ്, ഉപദേശമല്ല.",
+    "atLeast": "കുറഞ്ഞത്",
+    "cheaperThanTheAverage": "ശരാശരിയേക്കാൾ കുറവ്",
+    "pricierThanTheAverage": "ശരാശരിയേക്കാൾ കൂടുതൽ",
+    "explanation": "ഓരോ ലേബലും ഇന്നത്തെ വിലയെ മുമ്പത്തെ ശരാശരി വിലയുമായി താരതമ്യം ചെയ്യുന്നു."
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "തിരഞ്ഞെടുത്ത കാലയളവിൽ രൂപയിൽ സ്വർണ്ണ വില എങ്ങനെ മാറിയെന്ന് കാണുക.",
+    "aHistoryPeriodFrom1": "1 മാസം മുതൽ ലഭ്യമായ പരമാവധി കാലയളവ് വരെ.",
+    "theRetailChargeAndThe": "റീട്ടെയിൽ ചാർജും AI മോഡലും ഹെഡറിലുണ്ടാകും.",
+    "downloadGoldFuturesPricesUs": "സ്വർണ്ണ ഫ്യൂച്ചേഴ്സ് വിലയും USD-INR നിരക്കും ഡൗൺലോഡ് ചെയ്യുക.",
+    "lineUpTheDatesThen": "തീയതികൾ ക്രമീകരിച്ച് ഗ്രാം വിലയിലേക്ക് മാറ്റുക.",
+    "calculateTheStatisticsLatestPrice": "യഥാർത്ഥ, റീട്ടെയിൽ വിലകൾക്ക് സ്ഥിതിവിവരക്കണക്കുകൾ കണക്കാക്കുക.",
+    "compareTodaySPriceWith": "ഇന്നത്തെ വില പഴയ ശരാശരിയുമായി താരതമ്യം ചെയ്ത് ലേബൽ നൽകുക.",
+    "onlyAfterAllOfThat": "ഇതിന് ശേഷമേ AI മോഡൽ ലഭ്യമാണെങ്കിൽ അവലോകനം എഴുതൂ.",
+    "anAiOverviewInPlain": "മോഡൽ ലഭ്യമാണെങ്കിൽ ലളിതമായ ഭാഷയിൽ AI അവലോകനം.",
+    "aBuyingSignalWhetherToday": "വാങ്ങാനുള്ള സിഗ്നൽ: ഇന്നത്തെ വില എങ്ങനെയുണ്ട്.",
+    "chartsForPriceWhatMoved": "വില, ചാഞ്ചാട്ടം, താഴ്ച, മാസം തിരിച്ചുള്ള മാറ്റങ്ങൾ എന്നിവയുടെ ചാർട്ടുകൾ.",
+    "keyStatisticsAndDownloadableFiles": "പ്രധാന സ്ഥിതിവിവരക്കണക്കുകളും ഡൗൺലോഡ് ഫയലുകളും.",
+    "findTheSharpRisesAnd": "സ്വർണ്ണ വിലയിലെ പെട്ടെന്നുള്ള ഉയർച്ചയും താഴ്ചയും വാർത്തകളും കാണുക.",
+    "aHistoryPeriodOrYour": "ഒരു കാലയളവ് അല്ലെങ്കിൽ നിങ്ങളുടെ തീയതികൾ.",
+    "optionallySeparatePercentagesForSpikes": "വേണമെങ്കിൽ ഉയർച്ചയ്ക്കും താഴ്ചയ്ക്കും വെവ്വേറെ ശതമാനങ്ങൾ.",
+    "whichTrendsToShowHighest": "ഏത് ട്രെൻഡുകൾ കാണിക്കണം (1-25).",
+    "convertGoldPricesToRupees": "വിലകൾ രൂപ പെർ ഗ്രാമിലേക്ക് മാറ്റുക.",
+    "markTheDayEachRise": "ഓരോ ഉയർച്ചയും താഴ്ചയും തിരിഞ്ഞ ദിവസം അടയാളപ്പെടുത്തുക.",
+    "searchGoogleNewsForEach": "Google News തിരഞ്ഞ് തലക്കെട്ടുകൾ സ്കോർ ചെയ്യുക.",
+    "ifAnAiModelIs": "AI മോഡൽ ഉണ്ടെങ്കിൽ ഒരു അവലോകനം തയ്യാറാക്കും.",
+    "spikesAndFallsOnSeparate": "ഉയർച്ചയും താഴ്ചയും വെവ്വേറെ ടാബുകളിൽ.",
+    "upTo5HeadlinesFor": "ഓരോന്നിനും 5 തലക്കെട്ടുകൾ വരെ.",
+    "lookAtWhereGoldIn": "വരും ആഴ്ചകളിൽ സ്വർണ്ണ വില എങ്ങോട്ട് പോകാമെന്ന് നോക്കുക.",
+    "howFarAheadToLook": "എത്ര ആഴ്ച മുന്നോട്ട് നോക്കണം.",
+    "howDetailedTheForecastIs": "ദിവസേനയുള്ളതോ ആഴ്ചതോറുമുള്ളതോ ആയ പോയിന്റുകൾ.",
+    "theRetailChargeAndOptionally": "റീട്ടെയിൽ ചാർജും AI മോഡലും ഹെഡറിൽ.",
+    "downloadTheFullPriceHistory": "മുഴുവൻ വില ചരിത്രവും ഡൗൺലോഡ് ചെയ്യുക.",
+    "trainAStatisticalModelOn": "ഓരോ സീരീസിലും ഒരു സ്റ്റാറ്റിസ്റ്റിക്കൽ മോഡൽ പരിശീലിപ്പിക്കുക.",
+    "projectEachSeriesForwardAnd": "80% പരിധിയോടെ മുന്നോട്ട് പ്രവചിക്കുക.",
+    "testTheMethodOnPast": "പഴയ ഡാറ്റയിൽ ഈ രീതി പരീക്ഷിക്കുക.",
+    "onlyAfterTheForecastIs": "പ്രവചനത്തിന് ശേഷമേ AI അവലോകനം എഴുതൂ.",
+    "anAiOverviewOfThe": "മോഡൽ ഉണ്ടെങ്കിൽ പ്രവചനത്തിന്റെ AI അവലോകനം.",
+    "forecastCardsAndAChart": "80% പരിധിയുള്ള പ്രവചന കാർഡുകളും ചാർട്ടും.",
+    "sideBySidePathsHow": "വഴികളുടെ താരതമ്യവും പരിധി വികാസവും.",
+    "aTableOfEveryForecast": "ഓരോ പോയിന്റിന്റെയും പട്ടികയും ഡൗൺലോഡ് ഫയലുകളും.",
+    "comparePuttingAOneTime": "ഒറ്റത്തവണ സ്വർണ്ണം വാങ്ങുന്നതും സമ്പാദ്യ അക്കൗണ്ടും താരതമ്യം ചെയ്യുക.",
+    "aStartDateInThe": "പഴയ ഒരു തുടങ്ങുന്ന തീയതി.",
+    "howManyGramsOfGold": "എത്ര ഗ്രാം സ്വർണ്ണം, സമ്പാദ്യ തുക.",
+    "theSavingsInterestRateAnd": "പലിശ നിരക്ക്, റീട്ടെയിൽ ചാർജ്, AI മോഡൽ.",
+    "buyTheGoldOnThe": "തുടങ്ങുന്ന തീയതിയിൽ സ്വർണ്ണം വാങ്ങുക.",
+    "putTheSameMoneyInto": "അതേ പണം സമ്പാദ്യത്തിലിട്ട് പലിശ കൂട്ടുക.",
+    "valueTheGoldAtToday": "ഇന്നത്തെ യഥാർത്ഥ വിലയ്ക്ക് സ്വർണ്ണം കണക്കാക്കുക.",
+    "compareGrowthAndTryEvery": "വളർച്ച താരതമ്യം ചെയ്യുക.",
+    "onlyAfterTheComparisonIs": "താരതമ്യത്തിന് ശേഷമേ AI അവലോകനം എഴുതൂ.",
+    "anAiOverviewOfThe2": "മോഡൽ ഉണ്ടെങ്കിൽ താരതമ്യത്തിന്റെ AI അവലോകനം.",
+    "theValueOfEachSide": "ഇന്നത്തെ മൂല്യവും വാർഷിക നിരക്കും.",
+    "chartsForValueOverTime": "മൂല്യം, മുന്നേറ്റം, വാർഷിക മാറ്റം എന്നിവയുടെ ചാർട്ടുകൾ.",
+    "statisticsSuchAsTheInterest": "തുല്യമാകാൻ വേണ്ട പലിശ നിരക്ക് പോലുള്ള കണക്കുകൾ.",
+    "compareInvestingTheSameAmount": "എല്ലാ മാസവും ഒരേ തുക സ്വർണ്ണത്തിലും RD യിലും ഇടുന്നത് താരതമ്യം ചെയ്യുക.",
+    "theAmountInvestedEachMonth": "മാസ നിക്ഷേപം, RD പലിശ നിരക്ക്.",
+    "whenEachMonthSGold": "എല്ലാ മാസവും സ്വർണ്ണം വാങ്ങുന്ന ദിവസം.",
+    "eachMonthTheRdReceives": "എല്ലാ മാസവും ഒന്നാം തീയതി RD യിൽ തുക എത്തുന്നു.",
+    "eachMonthTheSameAmount": "അതേ തുകയ്ക്ക് സ്വർണ്ണം വാങ്ങുന്നു.",
+    "monthsWhoseBuyingWindowHas": "വാങ്ങൽ സമയം കഴിയാത്ത മാസങ്ങൾ ഒഴിവാക്കുന്നു.",
+    "addUpAllTheGold": "എല്ലാ സ്വർണ്ണവും കൂട്ടി RD ബാലൻസുമായി താരതമ്യം ചെയ്യുക.",
+    "theValueOfEachSide2": "ഇന്നത്തെ മൂല്യവും വാർഷിക ആദായവും.",
+    "chartsForValueOverTime2": "മൂല്യം, മുന്നേറ്റം, ശരാശരി ചെലവ് എന്നിവയുടെ ചാർട്ടുകൾ.",
+    "yearEndSnapshotsATable": "വർഷാവസാന ചിത്രം, തവണകളുടെ പട്ടിക, ഡൗൺലോഡ് ഫയലുകൾ."
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "1 മുതൽ 10 വരെയുള്ള ഏറ്റവും വിലകുറഞ്ഞ ദിവസം",
+    "firstTradingDay": "ആദ്യ വ്യാപാര ദിവസം"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ത്രൈമാസികം",
+    "simpleNoCompounding": "സാധാരണ പലിശ"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI അവലോകനം വേണ്ട (കണക്കുകൾ മാത്രം)"
+  },
+  "chartRangeConfig": {
+    "1Week": "1 ആഴ്ച",
+    "2Weeks": "2 ആഴ്ച",
+    "3Weeks": "3 ആഴ്ച",
+    "2Months": "2 മാസം",
+    "9Months": "9 മാസം",
+    "allFetchedData": "എടുത്ത എല്ലാ ഡാറ്റയും"
+  },
+  "displayLabels": {
+    "24kGold": "24K സ്വർണ്ണം",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} ൽ {0} പെർ ഗ്രാം",
+    "gram": "{0}, {1}/ഗ്രാം",
+    "perGram": "ഒരു ഗ്രാമിന്",
+    "inUsdPerOunce": "ഔൺസിന് USD ൽ {0}",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "ഔൺസിന് USD",
+    "usdInrExchangeRate": "USD/INR ({0}) വിനിമയ നിരക്ക്",
+    "perUsDollar": "ഒരു US ഡോളറിന്"
+  },
+  "projectConfig": {
+    "goldTrends": "സ്വർണ്ണ ട്രെൻഡുകൾ"
+  },
+  "trendConfig": {
+    "custom": "കസ്റ്റം",
+    "highestDifference": "ഏറ്റവും കൂടിയ % വ്യത്യാസം",
+    "lastTrends": "അവസാന ട്രെൻഡുകൾ",
+    "firstTrends": "ആദ്യ ട്രെൻഡുകൾ",
+    "newestFirst": "പുതിയത് ആദ്യം",
+    "oldestFirst": "പഴയത് ആദ്യം",
+    "highest": "കൂടിയ %",
+    "lowest": "കുറഞ്ഞ %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection, ModelCatalogProvider ഉള്ളിൽ ഉപയോഗിക്കണം."
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing, RetailPricingProvider ഉള്ളിൽ ഉപയോഗിക്കണം."
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 ന് മുകളിലുള്ള സംഖ്യ നൽകുക അല്ലെങ്കിൽ ഒഴിച്ചിടുക.",
+    "pickAStartDateAn": "തുടങ്ങുന്ന തീയതി, അവസാന തീയതി അല്ലെങ്കിൽ കാലയളവ് തിരഞ്ഞെടുക്കുക.",
+    "theEndDateMustBe": "അവസാന തീയതി തുടങ്ങുന്ന തീയതിക്ക് ശേഷമായിരിക്കണം.",
+    "enterAWholeNumberFrom": "1 മുതൽ {0} വരെയുള്ള പൂർണ്ണസംഖ്യ നൽകുക."
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "ചോദിച്ച കാലയളവ്",
+    "againstThePrevious": "{0} (മുമ്പത്തെ {1} ഉമായി)",
+    "notEnoughHistory": "ആവശ്യത്തിന് ചരിത്രമില്ല",
+    "unit": "യൂണിറ്റ്",
+    "goldTicker": "സ്വർണ്ണ ടിക്കർ",
+    "exchangeRateTicker": "വിനിമയ നിരക്ക് ടിക്കർ",
+    "interval": "ഇടവേള",
+    "alignedObservations": "ക്രമീകരിച്ച രേഖകൾ"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "മുഴുവൻ കാലയളവ്",
+    "aboutTheSameAs": "ഏതാണ്ട് തുല്യം",
+    "cheaperComparedTo": "{0}% കുറവ്",
+    "pricierComparedTo": "{0}% കൂടുതൽ",
+    "comparedToTheFullPeriod": "മുഴുവൻ കാലയളവുമായി",
+    "comparedToThePrevious": "മുമ്പത്തെ {0} ഉമായി",
+    "todaySPriceIsFor": "{0}: ഇന്ന് സ്വർണ്ണം വാങ്ങാൻ വില \"{1}\" ആണ്. ശരാശരിയേക്കാൾ {2}.",
+    "enterANumberAbove0": "എല്ലാ ബോക്സിലും 0 ന് മുകളിലുള്ള സംഖ്യ നൽകുക.",
+    "goodCannotBeMoreThan": "നല്ലത്, ബെസ്റ്റിനേക്കാൾ കൂടരുത്.",
+    "badCannotBeMoreThan": "മോശം, വളരെ മോശത്തേക്കാൾ കൂടരുത്."
+  },
+  "priceChartLayout": {
+    "price": "വില",
+    "dayAverage": "{0}-ദിവസ ശരാശരി",
+    "left": "ഇടത്",
+    "right": "വലത്"
+  },
+  "forecastRunDetails": {
+    "horizon": "പരിധി",
+    "weeks": "{0} ആഴ്ചകൾ",
+    "rangeLevel": "പരിധി നില",
+    "trainingObservations": "പരിശീലന രേഖകൾ",
+    "alignedDailyObservations": "ക്രമീകരിച്ച ദിവസേന രേഖകൾ",
+    "historyUsed": "ഉപയോഗിച്ച ചരിത്രം",
+    "forecastMethod": "പ്രവചന രീതി"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 ന് മുകളിലും {0} വരെയും ഗ്രാം നൽകുക.",
+    "enterAnAmountAbove0": "0 ന് മുകളിലുള്ള തുക നൽകുക അല്ലെങ്കിൽ ഒഴിച്ചിടുക."
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "വാങ്ങിയ തീയതി",
+    "comparedUpTo": "താരതമ്യം ചെയ്ത തീയതി വരെ",
+    "savingsAmount": "സമ്പാദ്യ തുക",
+    "matchedToTheGoldS": "സ്വർണ്ണ വിലയ്ക്ക് തുല്യം",
+    "enteredByYou": "നിങ്ങൾ നൽകിയത്",
+    "interest": "പലിശ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} ന് {4} ന് വാങ്ങിയ {0} ഗ്രാം {1}, {6}{7} ന് {5} ആയിരുന്നു: {8}, വർഷത്തിൽ {9}.",
+    "atTheRetailPrice": " റീട്ടെയിൽ വിലയ്ക്ക് (+{0}%)",
+    "valuedAtTheOriginalPrice": ", യഥാർത്ഥ വിലയ്ക്ക് മൂല്യനിർണ്ണയം",
+    "theRetailChargeAloneCosts": "റീട്ടെയിൽ ചാർജ് കാരണം ആദ്യ ദിവസം തന്നെ {0} നഷ്ടം.",
+    "inSavingsAtGrewTo": "{1} ൽ {0} സമ്പാദ്യം {2} ആയി: {3}, വർഷത്തിൽ {4}.",
+    "comparedByPercentageGrowthBecause": " (തുടക്ക തുക വ്യത്യസ്തമായതിനാൽ % വളർച്ചയിൽ താരതമ്യം)",
+    "goldAndSavingsEndedLevel": "സ്വർണ്ണവും സമ്പാദ്യവും തുല്യമായി{0}.",
+    "finishedAheadByPercentagePoints": "{0} {1} ശതമാനം മുന്നിൽ{2}.",
+    "toMatchGoldTheSavings": "സ്വർണ്ണത്തിന് തുല്യമാകാൻ സമ്പാദ്യത്തിന് വർഷത്തിൽ ഏകദേശം {0} വേണ്ടിയിരുന്നു.",
+    "measuredInGoldTheSavings": "സ്വർണ്ണത്തിൽ അളന്നാൽ ഇന്ന് {0} ഗ്രാം വാങ്ങാം, തുടക്കത്തിൽ {1} ഗ്രാം ({2}).",
+    "inUsDollarsGoldMoved": "USD ൽ സ്വർണ്ണം {0}, രൂപ {2}% {1}. ചേർന്ന് {3} വില {4}.",
+    "goldSGrowthWasAhead": "{0}% ദിവസങ്ങളിൽ സ്വർണ്ണ വളർച്ച മുന്നിലായിരുന്നു (അവസാനം {1})."
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "മാസ നിക്ഷേപം",
+    "firstPayment": "ആദ്യ പേയ്മെന്റ്",
+    "valuedOn": "മൂല്യനിർണ്ണയ തീയതി",
+    "installments": "തവണകൾ",
+    "rdInterest": "RD പലിശ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{2} മുതൽ {3} വരെ {1} മാസം, മാസം {0}; ഓരോന്നിലും {4}.",
+    "boughtGAtAnAverage": "{0}: {1} ഗ്രാം, ശരാശരി {2}{3}. {5}{6} ന് {4} വിലയ്ക്ക് {7}: ആകെ {8}, വർഷത്തിൽ {9}.",
+    "theOriginalPrice": " (യഥാർത്ഥ വില)",
+    "theRdAtGrewTo": "{0} നിരക്കിലെ RD {1} ആയി: ആകെ {2}, വർഷത്തിൽ {3}.",
+    "goldAndTheRdEnded": "സ്വർണ്ണവും RD യും തുല്യമായി.",
+    "finishedAheadByOfThe": "{0} {1} മുന്നിലാണ് (അടച്ച പണത്തിന്റെ {2}%).",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "സ്വർണ്ണത്തിന് തുല്യമാകാൻ RD ക്ക് വർഷത്തിൽ ഏകദേശം {0} വേണ്ടിയിരുന്നു.",
+    "eachMonthSGoldBeat": "{0}% മാസങ്ങളിൽ സ്വർണ്ണം RD യെ മറികടന്നു. {1}% ദിവസങ്ങളിൽ സ്വർണ്ണം മുന്നിലായിരുന്നു.",
+    "buyingOnTheCheapestDay": "വിലകുറഞ്ഞ ദിവസം വാങ്ങിയാൽ {0} കൂടുതൽ സ്വർണ്ണം കിട്ടുമായിരുന്നു.",
+    "goldWasFurthestAheadOn": "സ്വർണ്ണം {0} ന് ഏറ്റവും മുന്നിലായിരുന്നു ({1}), {2} ന് ഏറ്റവും പിന്നിലായിരുന്നു ({3})."
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 ന് മുകളിലുള്ള മാസ തുക നൽകുക."
+  },
+  "savingsFormatters": {
+    "years": "{0} വർഷങ്ങൾ",
+    "simpleInterest": "{0}% സാധാരണ പലിശ",
+    "compounded": "{0}% കൂട്ടുപലിശ {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "ഒരു AI മോഡൽ",
+    "writtenBy": "{0}{1}{2} എഴുതിയത്",
+    "turnedOff": "ഓഫ് ചെയ്തു",
+    "couldNotBeWritten": "എഴുതാൻ കഴിഞ്ഞില്ല"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "അവസാന {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) പെർ ഗ്രാം"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} മുതൽ {1} വരെ ഒരു സംഖ്യ നൽകുക."
+  },
+  "distribution": {
+    "to": "{0}% മുതൽ {1}% വരെ"
+  },
+  "periodReturns": {
+    "upTo": "{0} വരെ"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} വർഷങ്ങളിൽ {0} വർഷം ഉയർന്നു"
+  },
+  "AnalysisView": {
+    "analysisFailed": "വിശകലനം പരാജയപ്പെട്ടു"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "പ്രവചനം തയ്യാറാക്കുന്നു",
+    "trainingTheModelsOnThe": "മുഴുവൻ ചരിത്രത്തിലും മോഡലുകൾ പരിശീലിപ്പിക്കുന്നു, തുടർന്ന് AI അവലോകനം.",
+    "trainingTheModelsOnThe2": "മുഴുവൻ ചരിത്രത്തിലും മോഡലുകൾ പരിശീലിപ്പിക്കുന്നു.",
+    "forecastFailed": "പ്രവചനം പരാജയപ്പെട്ടു"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "മാസ സ്വർണ്ണവും RD യും താരതമ്യം ചെയ്യുന്നു"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "സ്വർണ്ണവും സമ്പാദ്യവും താരതമ്യം ചെയ്യുന്നു"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ട്രെൻഡ് വിശകലനം പരാജയപ്പെട്ടു",
+    "run": "റൺ",
+    "data": "ഡാറ്റ",
+    "headlineThreshold": "തലക്കെട്ട് പരിധി"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} സംഖ്യയായി ഫോർമാറ്റ് ചെയ്യാൻ കഴിയില്ല.",
+    "isNotAList": "'{0}' ഒരു ലിസ്റ്റല്ല.",
+    "theTemplateRefersToWhich": "ടെംപ്ലേറ്റ് '{0}' എന്നതിനെ സൂചിപ്പിക്കുന്നു, അതില്ല.",
+    "unknownFormat": "അറിയാത്ത ഫോർമാറ്റ് '{0}'.",
+    "aBuyingSignalNeedsAt": "വാങ്ങൽ സിഗ്നലിന് കുറഞ്ഞത് ഒരു വിലയെങ്കിലും വേണം.",
+    "returnedNoUsableObservations": "{0} ഉപയോഗപ്രദമായ രേഖകളൊന്നും നൽകിയില്ല.",
+    "periodMustBeOneOf": "period ഇവയിലൊന്നായിരിക്കണം: {0}.",
+    "goldMarketDataCouldNot": "സ്വർണ്ണ മാർക്കറ്റ് ഡാറ്റ ലഭിച്ചില്ല. {0}",
+    "usdInrExchangeRateData": "USD/INR ഡാറ്റ ലഭിച്ചില്ല. {0}",
+    "goldAndUsdInrData": "സ്വർണ്ണവും USD/INR ഡാറ്റയും INR പെർ ഗ്രാമിലേക്ക് മാറ്റാൻ കഴിഞ്ഞില്ല. {0}",
+    "theInrPerGramStatistics": "INR പെർ ഗ്രാം കണക്കുകൾ കൂട്ടാൻ കഴിഞ്ഞില്ല. {0}",
+    "theBuyingSignalCouldNot": "വാങ്ങൽ സിഗ്നൽ കണക്കാക്കാൻ കഴിഞ്ഞില്ല. {0}",
+    "theAnalysisCouldNotBe": "ആന്തരിക പിശക് കാരണം വിശകലനം പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.",
+    "cannotAnalyzeAnEmptyInr": "ശൂന്യമായ INR-per-gram ഡാറ്റ വിശകലനം ചെയ്യാൻ കഴിയില്ല.",
+    "onlyObservationsAreAvailableAt": "{0} {1} രേഖകൾ മാത്രമേയുള്ളൂ; കുറഞ്ഞത് {2} വേണം.",
+    "residualEstimationFailed": "Residual estimation പരാജയപ്പെട്ടു.",
+    "horizonWeeksMustBeBetween": "horizon_weeks 1 നും {0} നും ഇടയിലായിരിക്കണം.",
+    "frequencyMustBeOneOf": "frequency ഇവയിലൊന്നായിരിക്കണം: {0}.",
+    "theModelProducedNonFinite": "{0} ന് മോഡൽ തെറ്റായ മൂല്യങ്ങൾ നൽകി.",
+    "marketDataRetrievalFailed": "മാർക്കറ്റ് ഡാറ്റ ലഭിക്കുന്നത് പരാജയപ്പെട്ടു: {0}",
+    "dataConversionFailed": "ഡാറ്റ മാറ്റം പരാജയപ്പെട്ടു: {0}",
+    "theForecastCouldNotBe": "ആന്തരിക പിശക് കാരണം പ്രവചനം പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.",
+    "notEnoughHistoryToBuild": "ഫീച്ചറുകൾ ഉണ്ടാക്കാൻ ആവശ്യത്തിന് ചരിത്രമില്ല.",
+    "goldGramsMustBeGreater": "gold_grams 0 ന് മുകളിലും പരമാവധി {0} ഉം ആയിരിക്കണം.",
+    "inrSavingsAmountMustBe": "inr_savings_amount 0 ന് മുകളിലും പരമാവധി {0} ഉം ആയിരിക്കണം.",
+    "annualInterestRatePctMust": "annual_interest_rate_pct 0 നും {0} നും ഇടയിലായിരിക്കണം.",
+    "compoundingMustBeOneOf": "compounding ഇവയിലൊന്നായിരിക്കണം: {0}.",
+    "startDateIsAfterThe": "start_date {0} ഏറ്റവും പുതിയ ഡാറ്റയ്ക്ക് ({1}) ശേഷമാണ്.",
+    "theCalculationProducedNonFinite": "കണക്കുകൂട്ടൽ തെറ്റായ മൂല്യങ്ങൾ നൽകി.",
+    "theStartDateIsToo": "തുടങ്ങുന്ന തീയതി വളരെ അടുത്താണ്.",
+    "theComparisonCouldNotBe": "ആന്തരിക പിശക് കാരണം താരതമ്യം പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr 0 ന് മുകളിലും പരമാവധി {0} ഉം ആയിരിക്കണം.",
+    "buyRuleMustBeOne": "buy_rule ഇവയിലൊന്നായിരിക്കണം: {0}.",
+    "theDailyTimelineDoesNot": "ദിവസേന ടൈംലൈൻ അവസാന മൂല്യങ്ങളിൽ എത്തുന്നില്ല.",
+    "noMonthInTheChosen": "തിരഞ്ഞെടുത്ത പരിധിയിൽ ഒരു മാസത്തിന്റെയും വാങ്ങൽ സമയം (1 മുതൽ {0} വരെ) പൂർത്തിയായിട്ടില്ല. നേരത്തെയുള്ള തുടക്ക തീയതി തിരഞ്ഞെടുക്കുക.",
+    "containsNoObservations": "{0} ൽ രേഖകളൊന്നുമില്ല.",
+    "observationsAreNotSortedChronologically": "{0} രേഖകൾ കാലക്രമത്തിലല്ല.",
+    "containsDuplicateObservationDates": "{0} ൽ ഇരട്ടിച്ച തീയതികളുണ്ട്.",
+    "goldAndUsdInrHistories": "സ്വർണ്ണത്തിനും USD/INR നും ഒരേ തീയതികളില്ല.",
+    "cannotBuildMetadataForEmpty": "ശൂന്യമായ ഡാറ്റാസെറ്റിന് മെറ്റാഡാറ്റ ഉണ്ടാക്കാൻ കഴിയില്ല: {0}",
+    "inrOunceAndInrGram": "INR/ounce, INR/gram ഡാറ്റാസെറ്റുകളുടെ തീയതികൾ വ്യത്യസ്തമാണ്.",
+    "containsAnObservationWithAn": "{0} ൽ തെറ്റായ തീയതിയുണ്ട്.",
+    "containsAnObservationWithNo": "{0} ൽ {1} ന് ക്ലോസിംഗ് മൂല്യമില്ല.",
+    "invalidGoldClosingPriceOn": "{0} ന് തെറ്റായ സ്വർണ്ണ ക്ലോസിംഗ് വില: {1}",
+    "invalidUsdInrExchangeRate": "{0} ന് തെറ്റായ USD/INR വിനിമയ നിരക്ക്: {1}",
+    "noHistoricalDataReturnedFor": "ടിക്കർ {0} ന് പഴയ ഡാറ്റ ലഭിച്ചില്ല.",
+    "historicalDataForDoesNot": "{0} ഡാറ്റയിൽ Close വില കോളമില്ല.",
+    "noUsableClosingPriceObservations": "{0} ന് ഉപയോഗപ്രദമായ ക്ലോസിംഗ് വില രേഖകളില്ല.",
+    "failedToRetrieveData": "{0} ഡാറ്റ ലഭിക്കുന്നത് പരാജയപ്പെട്ടു: {1}",
+    "historicalDataForContainsMultiple": "{0} ഡാറ്റയിൽ ഒന്നിലധികം ക്ലോസിംഗ് വില കോളങ്ങളുണ്ട്.",
+    "retailChargePctMustBe": "retail_charge_pct ഒരു സംഖ്യയായിരിക്കണം.",
+    "retailChargePctMustBe2": "retail_charge_pct {0} നും {1} നും ഇടയിലായിരിക്കണം.",
+    "theNewsFeedContainedA": "ന്യൂസ് ഫീഡിൽ DTD ഉണ്ടായിരുന്നു.",
+    "theNewsFeedWasLarger": "ന്യൂസ് ഫീഡ് പ്രതീക്ഷിച്ചതിലും വലുതായിരുന്നു.",
+    "theNewsFeedWasNot": "ന്യൂസ് ഫീഡ് ശരിയായ XML ആയിരുന്നില്ല.",
+    "googleNewsCouldNotBe": "Google News ലഭ്യമായില്ല.",
+    "thereAreNoPricesBetween": "ആ തീയതികൾക്കിടയിൽ വിലകളില്ല.",
+    "chooseEitherAPeriodOr": "ഒരു കാലയളവോ തീയതി പരിധിയോ തിരഞ്ഞെടുക്കുക.",
+    "theStartDateMustBe": "തുടങ്ങുന്ന തീയതി അവസാന തീയതിക്ക് മുമ്പായിരിക്കണം.",
+    "selectionMustBeOneOf": "selection ഇവയിലൊന്നായിരിക്കണം: {0}.",
+    "limitMustBeFrom1": "limit 1 മുതൽ {0} വരെ ആയിരിക്കണം.",
+    "marketDataCouldNotBe": "മാർക്കറ്റ് ഡാറ്റ ലഭിച്ചില്ല. {0}",
+    "thePricesCouldNotBe": "വിലകൾ INR പെർ ഗ്രാമിലേക്ക് മാറ്റാൻ കഴിഞ്ഞില്ല. {0}",
+    "mustBeBetweenAnd": "{0}, {1} നും {2} നും ഇടയിലായിരിക്കണം.",
+    "theTrendAnalysisCouldNot": "ആന്തരിക പിശക് കാരണം ട്രെൻഡ് വിശകലനം പൂർത്തിയാക്കാൻ കഴിഞ്ഞില്ല.",
+    "tooManyRequests": "നിരവധി അഭ്യർത്ഥനകൾ വന്നിട്ടുണ്ട്. ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
+    "serverIsBusy": "സെർവർ തിരക്കിലാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
+  },
+  "language": {
+    "label": "ഭാഷ"
+  },
+  "disclaimer": {
+    "title": "നിരാകരണം",
+    "lead": "തുടങ്ങുന്നതിന് മുമ്പ് ഇത് വായിക്കുക. ഇത് എല്ലാ സ്ക്രീനുകൾക്കും ബാധകമാണ്.",
+    "purpose": "സ്വർണ്ണ വില ട്രെൻഡുകൾ മനസ്സിലാക്കാൻ ഈ ആപ്പ് സഹായിക്കുന്നു. ഇത് സാമ്പത്തിക ഉപദേശമല്ല.",
+    "accuracy": "ഇവിടെ കാണിക്കുന്ന ഒരു വിലയ്ക്കും ഞങ്ങൾ ഉറപ്പ് നൽകുന്നില്ല.",
+    "original": "യഥാർത്ഥ വില: റീട്ടെയിൽ ചാർജില്ലാതെ USD സ്വർണ്ണ വില രൂപ പെർ ഗ്രാമിലേക്ക് മാറ്റിയത്.",
+    "retail": "റീട്ടെയിൽ വില: യഥാർത്ഥ വില + നിങ്ങൾക്ക് മാറ്റാവുന്ന നിശ്ചിത ശതമാനം.",
+    "views": "റീട്ടെയിൽ വ്യൂവിൽ രൂപ സ്വർണ്ണ വിലകളിൽ മാത്രമേ ചാർജ് ചേർക്കൂ. RD യെ ബാധിക്കില്ല.",
+    "estimates": "വാങ്ങൽ സിഗ്നലുകൾ പഴയ വിലകളുമായുള്ള താരതമ്യം മാത്രമാണ്.",
+    "ai": "AI അവലോകനം സ്ഥിതിവിവരക്കണക്കുകൾ ചുരുക്കി പറയുക മാത്രമാണ് ചെയ്യുന്നത്.",
+    "news": "വാർത്താ തലക്കെട്ടുകൾ തെറ്റായിരിക്കാം. അവ വിവർത്തനം ചെയ്യപ്പെടില്ല.",
+    "privacy": "ഞങ്ങൾ കുക്കികൾ ഉപയോഗിക്കുന്നില്ല, ട്രാക്കിംഗ് ഡാറ്റ ശേഖരിക്കുന്നില്ല.",
+    "accept": "എനിക്ക് മനസ്സിലായി"
+  },
+  "metrics": {
+    "m0": "അടച്ച പണം",
+    "m1": "RD ക്ക് വേണ്ട നിരക്ക്",
+    "m2": "സ്വർണ്ണ വളർച്ച vs RD",
+    "m3": "RD യെ സ്വർണ്ണം മറികടന്ന മാസങ്ങൾ",
+    "m4": "സ്വർണ്ണം മുന്നിൽ നിന്ന ദിവസങ്ങൾ",
+    "m5": "വിലകുറഞ്ഞ വാങ്ങൽ",
+    "m6": "വിലകൂടിയ വാങ്ങൽ",
+    "m7": "ഏറ്റവും പുതിയ യഥാർത്ഥ വില",
+    "m8": "ഏറ്റവും ഉയർന്ന പ്രവചനം",
+    "m9": "ഏറ്റവും കുറഞ്ഞ പ്രവചനം",
+    "m10": "പ്രവചന ദൈർഘ്യം",
+    "m11": "പരിശീലന ഡാറ്റ",
+    "m12": "1-സെഷൻ മാറ്റം",
+    "m13": "7-ദിവസ മാറ്റം",
+    "m14": "30-ദിവസ മാറ്റം",
+    "m15": "മുമ്പത്തെ വില",
+    "m16": "ചരിത്രപരമായ ഉയരത്തിന് താഴെ",
+    "m17": "ചരിത്രപരമായ താഴ്ചയ്ക്ക് മുകളിൽ",
+    "m18": "പരിധിയിലെ മാറ്റം",
+    "m19": "ഏറ്റവും ആഴത്തിലുള്ള താഴ്ച",
+    "m20": "ഉയർന്ന ദിവസങ്ങൾ",
+    "m21": "മികച്ച ദിവസം",
+    "m22": "മോശം ദിവസം",
+    "m23": "അടച്ച റീട്ടെയിൽ ചാർജ്",
+    "m24": "സ്വർണ്ണ ചാഞ്ചാട്ടം",
+    "m25": "ലഭിച്ച പലിശ",
+    "m26": "സ്വർണ്ണത്തിന്റെ ഉയർന്ന മൂല്യം",
+    "m27": "സ്വർണ്ണത്തിന്റെ കുറഞ്ഞ മൂല്യം",
+    "m28": "പ്രതീക്ഷിക്കുന്ന മാറ്റം",
+    "m29": "പരിധി വീതി",
+    "m30": "ഉയരത്തിന് താഴെ",
+    "m31": "ശരാശരി മാറ്റം",
+    "extra0": "സ്വർണ്ണത്തിന്റെ വലിയ മുന്നേറ്റം",
+    "extra1": "സ്വർണ്ണത്തിന്റെ വലിയ കുറവ്",
+    "extra2": "വിലകുറഞ്ഞ ദിവസത്തെ നേട്ടം",
+    "extra3": "RD ലഭിച്ച പലിശ",
+    "extra4": "സമ്പാദ്യത്തിന് വേണ്ട നിരക്ക്",
+    "extra5": "സ്വർണ്ണ കണക്കിൽ സമ്പാദ്യം",
+    "extra6": "സ്വർണ്ണത്തിന്റെ വലിയ താഴ്ച",
+    "extra7": "സ്വർണ്ണ വളർച്ച vs സമ്പാദ്യം",
+    "extra8": "സ്വർണ്ണം vs സമ്പാദ്യം"
+  },
+  "fallback": {
+    "error": "ഈ ഘട്ടത്തിൽ എന്തോ തകരാറ് സംഭവിച്ചു. വിവരങ്ങൾ സെർവർ ലോഗിലുണ്ട്.",
+    "step": "ഒരു ഘട്ടത്തിൽ പ്രവർത്തിക്കുന്നു"
+  },
+  "theme": {
+    "label": "തീം",
+    "light": "ലൈറ്റ്",
+    "dark": "ഡാർക്ക്"
+  },
+  "words": {
+    "w0": "ആരംഭം",
+    "w1": "ഘട്ടം",
+    "w2": "വിജയം",
+    "w3": "ഫയൽ",
+    "w4": "മോഡൽ",
+    "w5": "മുന്നറിയിപ്പ്",
+    "w6": "വിവരം",
+    "w7": "പിശക്",
+    "w8": "പരമാവധി",
+    "w9": "ഉയർന്നു",
+    "w10": "ഉയർച്ച",
+    "w11": "താഴ്ച",
+    "w12": "മാസം",
+    "w13": "വർഷം",
+    "w14": "വർഷങ്ങൾ",
+    "w15": "ആഴ്ച",
+    "w16": "ദിവസേന",
+    "w17": "ആഴ്ചതോറും",
+    "w18": "മാസംതോറും",
+    "w19": "അർദ്ധവാർഷികം",
+    "w20": "വാർഷികം",
+    "w21": "എടുത്ത എല്ലാ ഡാറ്റയും",
+    "w22": "24K സ്വർണ്ണം",
+    "w23": "ഒരു ഗ്രാമിന്",
+    "w24": "{0}, എല്ലാ ഡാറ്റയും",
+    "w25": "{0} ഫയലുകൾ",
+    "w26": "{0} ഫയൽ",
+    "w27": "{0} വരികൾ,",
+    "x0": "ഫയലുകൾ",
+    "x1": "ഫയൽ",
+    "x3": "ലഭ്യമായ പഴയ തീയതി",
+    "x4": "ഏറ്റവും പുതിയ തീയതി",
+    "x5": "ത്രൈമാസികം",
+    "x6": "അർദ്ധവാർഷികം",
+    "x7": "വാർഷികം",
+    "x8": "ദുർബലമായി",
+    "x9": "ശക്തമായി",
+    "x10": "ദുർബലം",
+    "x11": "ശക്തം",
+    "x12": "വിൻഡോയിലെ കുറഞ്ഞ ദിവസം",
+    "x13": "വിൻഡോയിലെ കുറഞ്ഞ വില",
+    "x14": "ആദ്യ വ്യാപാര ദിവസം",
+    "x15": "24K സ്വർണ്ണം, {0} ഗ്രാം",
+    "x16": "ഏജന്റ് പ്രവർത്തിക്കുമ്പോൾ കൂടുതൽ ഫയലുകൾ വരും.",
+    "lowest_in_window": "വിൻഡോയിലെ കുറഞ്ഞത്",
+    "first_in_window": "വിൻഡോയിലെ ആദ്യത്തേത്"
+  },
+  "files": {
+    "gold_usd_per_ounce": "ഡാറ്റ ഫയൽ: gold_usd_per_ounce",
+    "gold_usd_per_gram": "ഡാറ്റ ഫയൽ: gold_usd_per_gram",
+    "usd_inr": "ഡാറ്റ ഫയൽ: usd_inr",
+    "gold_inr_per_ounce": "ഡാറ്റ ഫയൽ: gold_inr_per_ounce",
+    "gold_inr_per_gram": "ഡാറ്റ ഫയൽ: gold_inr_per_gram",
+    "gold_inr_per_ounce_retail": "ഡാറ്റ ഫയൽ: gold_inr_per_ounce_retail",
+    "gold_inr_per_gram_retail": "ഡാറ്റ ഫയൽ: gold_inr_per_gram_retail",
+    "analysis": "ഡാറ്റ ഫയൽ: analysis",
+    "trend_spikes": "ഡാറ്റ ഫയൽ: trend_spikes",
+    "trend_falls": "ഡാറ്റ ഫയൽ: trend_falls",
+    "trend_spike_articles": "ഡാറ്റ ഫയൽ: trend_spike_articles",
+    "trend_fall_articles": "ഡാറ്റ ഫയൽ: trend_fall_articles",
+    "other": "ഡാറ്റ ഫയൽ: other"
+  },
+  "menu": {
+    "open": "മെനു തുറക്കുക",
+    "title": "സെറ്റിംഗ്സ്",
+    "close": "മെനു അടയ്ക്കുക"
+  },
+  "agentSteps": {
+    "s0": "{0} ({1} വരികൾ) തയ്യാറാക്കി",
+    "s1": "{0} തയ്യാറാക്കി",
+    "s2": "കണക്കുകൾ പൂർത്തിയായി. AI മോഡൽ ലഭ്യമാണോ എന്ന് പരിശോധിക്കുന്നു.",
+    "s3": "'{0}' നോട് സംഗ്രഹം ആവശ്യപ്പെടുന്നു.",
+    "s4": "'{0}' നോട് സംഗ്രഹം ആവശ്യപ്പെടുന്നു.",
+    "s5": "'{0}' {1} സെക്കൻഡിൽ AI അവലോകനം എഴുതി.",
+    "s6": "AI അവലോകനം ഓഫാണ്.",
+    "s7": "AI അവലോകനം ഒഴിവാക്കി. {0} കണക്കുകൾ പൂർണ്ണമാണ്.",
+    "s8": "AI അവലോകനം എഴുതാൻ കഴിഞ്ഞില്ല. {0} കണക്കുകൾ പൂർണ്ണമാണ്.",
+    "s9": "AI അവലോകനം എഴുതാൻ കഴിഞ്ഞില്ല. {0}",
+    "s10": "അപ്രതീക്ഷിതമായ ഒരു പ്രശ്നം സംഭവിച്ചു.",
+    "s11": "AI മോഡൽ ലഭ്യമായില്ല.",
+    "s12": "Ollama ലഭ്യമായില്ല. അത് പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.",
+    "s13": "Ollama ൽ '{0}' മോഡൽ ഇല്ല.",
+    "s14": "Ollama '{0}' അഭ്യർത്ഥന നിരസിച്ചു (HTTP {1}).",
+    "s15": "മോഡൽ '{0}' മറുപടി നൽകാൻ കൂടുതൽ സമയമെടുത്തു.",
+    "s16": "മോഡൽ '{0}' അഭ്യർത്ഥന പരാജയപ്പെട്ടു.",
+    "s17": "മോഡൽ '{0}' സന്ദേശമില്ലാത്ത മറുപടി നൽകി.",
+    "s18": "മോഡൽ '{0}' ഉപയോഗപ്രദമായ ടെക്സ്റ്റ് നൽകിയില്ല.",
+    "s19": "മോഡൽ '{0}' ശൂന്യമായ മറുപടി നൽകി.",
+    "s20": "മോഡൽ '{0}' {1} വ്യൂവിന് ടെക്സ്റ്റ് നൽകിയില്ല.",
+    "s21": "മോഡൽ '{0}' എല്ലാം ഒറ്റ മറുപടിയിൽ നൽകിയില്ല.",
+    "s22": "മോഡൽ പേര് ശരിയല്ല.",
+    "s23": "മോഡൽ '{0}' Ollama ൽ ഇല്ല. ഇൻസ്റ്റാൾ ചെയ്യുക: ollama pull {1}",
+    "s24": "Ollama ക്ക് '{0}' മോഡൽ വിവരിക്കാൻ കഴിഞ്ഞില്ല (HTTP {1}).",
+    "s25": "മോഡൽ '{0}' ന് ടെക്സ്റ്റ് ഉണ്ടാക്കാൻ കഴിയില്ല.",
+    "s26": "സ്വർണ്ണ ഫ്യൂച്ചേഴ്സ് ചരിത്രം എടുക്കുന്നു (period={0})",
+    "s27": "സ്വർണ്ണ ചരിത്രം ലഭിച്ചു: {0} രേഖകൾ, പുതിയ തീയതി={1}",
+    "s28": "USD/INR ചരിത്രം എടുക്കുന്നു (period={0})",
+    "s29": "USD/INR ചരിത്രം ലഭിച്ചു: {0} രേഖകൾ, പുതിയ തീയതി={1}",
+    "s30": "സ്വർണ്ണവും USD/INR ഡാറ്റയും ക്രമീകരിക്കുന്നു",
+    "s31": "ഡാറ്റ ക്രമീകരിച്ചു: {0} INR-per-gram രേഖകൾ",
+    "s32": "കണക്കുകൾ കൂട്ടുന്നു",
+    "s33": "ഇന്നത്തെ വില പഴയ ശരാശരിയുമായി താരതമ്യം ചെയ്യുന്നു",
+    "s34": "{0} കാലയളവിലേക്ക് വാങ്ങൽ സിഗ്നൽ കണക്കാക്കി",
+    "s35": "{0} കാലയളവിലേക്ക് വാങ്ങൽ സിഗ്നൽ കണക്കാക്കി; മുമ്പത്തെ {1}: {2}",
+    "s36": "യഥാർത്ഥ, റീട്ടെയിൽ (+{0}%) കണക്കുകൾ തയ്യാർ",
+    "s37": "വില വിശകലനം ആരംഭിച്ചു (period={0}, റീട്ടെയിൽ +{1}%)",
+    "s38": "വിശകലനം പൂർത്തിയായി.",
+    "s39": "പരമാവധി ചരിത്രം എടുക്കുന്നു",
+    "s40": "വില ചരിത്രം ലഭിച്ചു: {0} സ്വർണ്ണം, {1} USD/INR",
+    "s41": "{0} ദിവസേന രേഖകൾ ക്രമീകരിച്ചു",
+    "s42": "{0} പരിശീലന ഡാറ്റ ഉണ്ടാക്കുന്നു",
+    "s43": "പരിശീലന ഡാറ്റ തയ്യാർ: {0} {1} രേഖകൾ",
+    "s44": "{1} രേഖകളിൽ {0} മോഡലുകൾ പരിശീലിപ്പിക്കുന്നു",
+    "s45": "{0} {1} ഘട്ടങ്ങളിലേക്ക് പ്രവചനം തയ്യാർ",
+    "s46": "പഴയ ഡാറ്റയിൽ പരീക്ഷിക്കുന്നു",
+    "s47": "ബാക്ക്ടെസ്റ്റ് പൂർത്തിയായി",
+    "s48": "ബാക്ക്ടെസ്റ്റിന് ചരിത്രം പോരാ",
+    "s49": "ബാക്ക്ടെസ്റ്റ് പരാജയപ്പെട്ടു.",
+    "s50": "എല്ലാ കണക്കുകളും തയ്യാർ",
+    "s51": "പ്രവചനം പൂർത്തിയായി.",
+    "s52": "പ്രവചനം ആരംഭിച്ചു ({0} ആഴ്ചകൾ, {1} ഘട്ടങ്ങൾ, റീട്ടെയിൽ +{2}%)",
+    "s53": "മുഴുവൻ വില ചരിത്രവും ലോഡ് ചെയ്യുന്നു",
+    "s54": "വില ചരിത്രം തയ്യാർ: {1} മുതൽ {2} വരെ {0} രേഖകൾ",
+    "s55": "വില ചരിത്രം തയ്യാർ: {1} മുതൽ {2} വരെ {0} രേഖകൾ (സേവ് ചെയ്ത കോപ്പി)",
+    "s56": "{0} മുതൽ സ്വർണ്ണവും സമ്പാദ്യവും മൂല്യനിർണ്ണയം ചെയ്യുന്നു",
+    "s57": "{0} വർഷത്തെ താരതമ്യം തയ്യാർ",
+    "s58": "സമ്പാദ്യ താരതമ്യം പൂർത്തിയായി.",
+    "s59": "സമ്പാദ്യ താരതമ്യം ആരംഭിച്ചു (തുടക്കം {0}, റീട്ടെയിൽ +{1}%)",
+    "s60": "മാസ വാങ്ങൽ ദിവസങ്ങൾ തിരഞ്ഞെടുക്കുന്നു ({0})",
+    "s61": "{0} മാസ തവണകൾ ക്രമീകരിച്ചു",
+    "s62": "{0} മാസ തവണകൾ ക്രമീകരിച്ചു, {1} മാസം ഒഴിവാക്കി",
+    "s63": "സ്വർണ്ണവും RD യും മൂല്യനിർണ്ണയം ചെയ്യുന്നു",
+    "s64": "താരതമ്യം തയ്യാർ",
+    "s65": "മാസ സമ്പാദ്യ താരതമ്യം പൂർത്തിയായി.",
+    "s66": "മാസ സമ്പാദ്യ താരതമ്യം ആരംഭിച്ചു (തുടക്കം {0}, റീട്ടെയിൽ +{1}%)",
+    "s67": "സ്വർണ്ണവും USD/INR ചരിത്രവും എടുക്കുന്നു ({0})",
+    "s68": "{0} INR-per-gram രേഖകൾ തയ്യാർ",
+    "s69": "ട്രെൻഡ് വിശകലനം ആരംഭിച്ചു ({0}, ഉയർച്ച {1}%, താഴ്ച {2}%)",
+    "s70": "{0} ഉയർച്ചയും {1} താഴ്ചയും കണ്ടെത്തി; {2} ഉപയോഗിക്കുന്നു",
+    "s71": "ട്രെൻഡ് വിശകലനം പൂർത്തിയായി.",
+    "s72": "{0} ട്രെൻഡ് കാലയളവുകളിലേക്ക് വാർത്തകൾ തിരയുന്നു",
+    "s73": "{0} ട്രെൻഡ് കാലയളവുകളിലേക്ക് വാർത്തകൾ ലഭിച്ചില്ല",
+    "s74": "{0} മുതൽ {1} വരെ",
+    "s75": "period={0}",
+    "s76": "ഏറ്റവും പഴയത്",
+    "s77": "ഏറ്റവും പുതിയത്",
+    "s78": "അഡ്മിൻ AI അവലോകനം ഓഫ് ചെയ്തു."
+  }
+}

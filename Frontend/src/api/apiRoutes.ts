@@ -1,14 +1,11 @@
 /**
  * The single place that says where the backend lives and which paths it
- * offers. Every request in the app is built from this file.
- *
- * To point the whole frontend at another server, change DEFAULT_API_BASE_URL
- * below, or set VITE_API_BASE_URL in a .env file (see .env.example). Nothing
- * else needs to change. Keep the paths identical to Backend/main/api/api_routes.py.
+ * offers. Every request in the app is built from this file. Keep the paths
+ * identical to Backend/main/api/api_routes.py.
  */
 const DEFAULT_API_BASE_URL = "http://127.0.0.1:8000";
 
-/** Reads the base URL and refuses anything that is not a plain http(s) origin. */
+/** Reads the base URL, accepting only a plain http(s) address. */
 function resolveApiBaseUrl(configuredBaseUrl: string | undefined): string {
   const candidate = (configuredBaseUrl ?? "").trim() || DEFAULT_API_BASE_URL;
 

@@ -96,7 +96,6 @@ ENV_API_DOCS_ENABLED = "APP_API_DOCS_ENABLED"
 ENV_RATE_LIMIT_RUNS_PER_MINUTE = "APP_RATE_LIMIT_RUNS_PER_MINUTE"
 ENV_RATE_LIMIT_LOOKUPS_PER_MINUTE = "APP_RATE_LIMIT_LOOKUPS_PER_MINUTE"
 ENV_MAXIMUM_CONCURRENT_RUNS = "APP_MAX_CONCURRENT_RUNS"
-ENV_TRUSTED_PROXY_IPS = "APP_TRUSTED_PROXY_IPS"
 ENV_MARKET_ARTIFACT_MAX_AGE_SECONDS = "APP_MARKET_ARTIFACT_MAX_AGE_SECONDS"
 ENV_ARTIFACT_CLEANUP_INTERVAL_SECONDS = "APP_ARTIFACT_CLEANUP_INTERVAL_SECONDS"
 ENV_ARTIFACTS_DIRECTORY = "APP_ARTIFACTS_DIRECTORY"
@@ -179,7 +178,6 @@ class Settings:
     rate_limit_runs_per_minute: int
     rate_limit_lookups_per_minute: int
     maximum_concurrent_runs: int
-    trusted_proxy_ips: tuple[str, ...]
     configured_default_model_id: str | None
     model_timeout_seconds: float
     model_context_tokens: int
@@ -425,6 +423,17 @@ def _read_switch(variable_name: str, default_value: bool) -> bool:
     return default_value
 
 
+def _read_kill_switch(variable_name: str) -> bool:
+    """On when unset; otherwise only a clear yes keeps it on, so a typo switches it off."""
+
+    raw_value = os.environ.get(variable_name, "").strip().lower()
+    if not raw_value or raw_value in ("true", "1", "yes", "on"):
+        return True
+    if raw_value not in ("false", "0", "no", "off"):
+        logger.warning("Unrecognised %s value %r: treating it as false", variable_name, raw_value)
+    return False
+
+
 def _read_project_name() -> str:
     """Read the project name shown in titles and reports."""
     raw_value = os.environ.get(ENV_PROJECT_NAME, "").strip()
@@ -481,7 +490,7 @@ def load_settings() -> Settings:
                 ENV_LOG_BACKUP_COUNT, DEFAULT_LOG_FILE_BACKUP_COUNT, as_integer=True
             )
         ),
-        ai_overview_enabled=_read_switch(ENV_AI_OVERVIEW_ENABLED, True),
+        ai_overview_enabled=_read_kill_switch(ENV_AI_OVERVIEW_ENABLED),
         api_docs_enabled=_read_switch(ENV_API_DOCS_ENABLED, False),
         rate_limit_runs_per_minute=_read_count(
             ENV_RATE_LIMIT_RUNS_PER_MINUTE, DEFAULT_RATE_LIMIT_RUNS_PER_MINUTE
@@ -491,11 +500,6 @@ def load_settings() -> Settings:
         ),
         maximum_concurrent_runs=_read_count(
             ENV_MAXIMUM_CONCURRENT_RUNS, DEFAULT_MAXIMUM_CONCURRENT_RUNS
-        ),
-        trusted_proxy_ips=tuple(
-            address.strip()
-            for address in os.environ.get(ENV_TRUSTED_PROXY_IPS, "").split(",")
-            if address.strip()
         ),
         configured_default_model_id=(
             configured_model_id.strip() if configured_model_id else None

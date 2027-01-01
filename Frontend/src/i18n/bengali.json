@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "দাম বিশ্লেষণ",
+    "trendAnalysis": "ট্রেন্ড বিশ্লেষণ",
+    "savingsLumpsum": "সঞ্চয় (এককালীন)",
+    "savingsMonthly": "সঞ্চয় (মাসিক)",
+    "forecast": "পূর্বাভাস"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "সার্ভারের উত্তরে কোনো বিশ্লেষণ ছিল না।",
+    "theAnalysis": "বিশ্লেষণ"
+  },
+  "common": {
+    "theServerResponseWasNot": "সার্ভারের উত্তর প্রত্যাশিত ফর্মে ছিল না।",
+    "theServerResponseDidNot": "সার্ভারের উত্তরে কোনো তুলনা ছিল না।",
+    "theComparison": "তুলনা",
+    "historyPeriod": "সময়কাল",
+    "analyzing": "বিশ্লেষণ হচ্ছে…",
+    "okay": "ঠিক আছে",
+    "buyingSignal": "কেনার সিগন্যাল",
+    "show": "দেখাও",
+    "rose": "বেড়েছে",
+    "fell": "কমেছে",
+    "weekly": "সাপ্তাহিক",
+    "monthly": "মাসিক",
+    "yearly": "বার্ষিক",
+    "original": "আসল",
+    "retail": "রিটেইল",
+    "aiOverview": "AI ওভারভিউ",
+    "notAvailable": "পাওয়া যায়নি",
+    "tryAgain": "আবার চেষ্টা করুন",
+    "detail": "বিস্তারিত",
+    "daily": "দৈনিক",
+    "usdInr": "USD/INR ({0})",
+    "best": "সেরা",
+    "startDate": "শুরুর তারিখ",
+    "emptyUsesTheOldestDate": "খালি রাখলে সবচেয়ে পুরোনো তারিখ, {0}।",
+    "emptyUsesTheOldestDate2": "খালি রাখলে ডেটা থাকা সবচেয়ে পুরোনো তারিখ।",
+    "oneFlatRateForThe": "পুরো সময়ের জন্য এক রেট।",
+    "comparing": "তুলনা হচ্ছে…",
+    "valueOverTime": "সময়ের সাথে মূল্য",
+    "tooFewObservationsToDraw": "চার্ট আঁকার মতো পর্যাপ্ত ডেটা নেই।",
+    "inrSavings": "টাকায় সঞ্চয়",
+    "aYear": "(বছরে {0})",
+    "result": "ফলাফল",
+    "retail2": " (রিটেইল, +{0}%)",
+    "keyStatistics": "মূল পরিসংখ্যান",
+    "days": "{0} দিন",
+    "aYearToMatchGold": "বছরে, সোনার সমান হতে",
+    "year": "বছর",
+    "ahead": "এগিয়ে",
+    "gold": "সোনা",
+    "savings": "সঞ্চয়",
+    "goldBoughtOn": "সোনা কেনার দিন",
+    "paidIn": "জমা দেওয়া",
+    "1Month": "১ মাস",
+    "3Months": "৩ মাস",
+    "6Months": "৬ মাস",
+    "1Year": "১ বছর",
+    "2Years": "২ বছর",
+    "5Years": "৫ বছর",
+    "10Years": "১০ বছর",
+    "good": "ভালো",
+    "bad": "খারাপ",
+    "terrible": "খুব খারাপ",
+    "3Years": "৩ বছর",
+    "runId": "রান ID",
+    "retailCharge": "রিটেইল চার্জ",
+    "generatedAt": "তৈরি হয়েছে",
+    "chooseAValidDate": "সঠিক তারিখ বেছে নিন।",
+    "dataBeginsOn": "ডেটা শুরু {0} থেকে।",
+    "chooseADateBefore": "{0}-এর আগের তারিখ বেছে নিন।",
+    "enterARateFrom0": "0 থেকে {0}-এর মধ্যে রেট দিন।",
+    "askedFor": "{0} (চাওয়া হয়েছিল {1})",
+    "holdingPeriod": "ধরে রাখার সময়",
+    "marketDataFetched": "মার্কেট ডেটা আনা হয়েছে",
+    "savedCopy": "{0} (সেভ করা কপি)",
+    "jan": "জানু",
+    "feb": "ফেব্রু",
+    "mar": "মার্চ",
+    "apr": "এপ্রিল",
+    "may": "মে",
+    "jun": "জুন",
+    "jul": "জুলাই",
+    "aug": "আগস্ট",
+    "sep": "সেপ্ট",
+    "oct": "অক্টো",
+    "nov": "নভে",
+    "dec": "ডিসে",
+    "theFirstRunDownloadsThe": "প্রথম রানে পুরো দামের ইতিহাস ডাউনলোড হয়, এতে কয়েক সেকেন্ড লাগতে পারে। মডেল থাকলে এরপর AI ওভারভিউ লেখা হবে।",
+    "theFirstRunDownloadsThe2": "প্রথম রানে পুরো দামের ইতিহাস ডাউনলোড হয়, এতে কয়েক সেকেন্ড লাগতে পারে। পরে এটাই আবার ব্যবহার হবে।",
+    "comparisonFailed": "তুলনা ব্যর্থ"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "একটি অপ্রত্যাশিত এরর হয়েছে।"
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "সার্ভারের উত্তরে কোনো পূর্বাভাস ছিল না।",
+    "theForecast": "পূর্বাভাস"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} সার্ভারে পৌঁছানো যায়নি। ব্যাকএন্ড চলছে কিনা এবং অ্যাড্রেস ঠিক আছে কিনা চেক করুন।",
+    "theServerReturnedAnError": "সার্ভার এরর পাঠিয়েছে (HTTP {0})।",
+    "theServerTookTooLong": "সার্ভার উত্তর দিতে বেশি সময় নিয়েছে। আবার চেষ্টা করুন।",
+    "theServerSentAResponse": "সার্ভার এমন উত্তর পাঠিয়েছে যা অ্যাপ পড়তে পারছে না।",
+    "theServerReportedAFailure": "সার্ভার ব্যর্থতার রিপোর্ট দিয়েছে।",
+    "theServerDidNotReturn": "সার্ভার লাইভ স্ট্রিম পাঠায়নি।"
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "সার্ভারের উত্তরে তারিখের রেঞ্জ ছিল না।"
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "সার্ভারের উত্তরে মডেল লিস্ট ছিল না।"
+  },
+  "runStream": {
+    "failed": "{0} ব্যর্থ।",
+    "theServerSentAnUnreadable": "সার্ভার এমন রেজাল্ট পাঠিয়েছে যা পড়া যাচ্ছে না।",
+    "endedBeforeAResultWas": "রেজাল্ট আসার আগেই {0} বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।"
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "সার্ভার পড়ার অযোগ্য \"{0}\" ইভেন্ট পাঠিয়েছে।",
+    "theServerSentMoreData": "সার্ভার অ্যাপের সীমার চেয়ে বেশি ডেটা পাঠিয়েছে।"
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "সার্ভারের উত্তরে ট্রেন্ড বিশ্লেষণ ছিল না।",
+    "theTrendAnalysis": "ট্রেন্ড বিশ্লেষণ"
+  },
+  "App": {
+    "loading": "{0} লোড হচ্ছে",
+    "oneMoment": "একটু অপেক্ষা করুন।"
+  },
+  "AnalysisControls": {
+    "analysisSettings": "বিশ্লেষণ সেটিংস",
+    "analyze": "বিশ্লেষণ করুন"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1} থেকে {2} পর্যন্ত {0} টি ডেটা।",
+    "noPriceHistoryInThis": "এই উত্তরে দামের ইতিহাস নেই।",
+    "charts": "চার্ট",
+    "theServerResponseDidNot": "দামের ইতিহাস না থাকায় চার্ট দেখা যাচ্ছে না।",
+    "thisRangeHoldsFewerThan": "এই রেঞ্জে দুটির কম ডেটা আছে। আরও বড় রেঞ্জ বেছে নিন।"
+  },
+  "AnalysisHero": {
+    "latestPrice": "সর্বশেষ দাম",
+    "latestPriceIn": "{1}-এ সর্বশেষ {0} দাম, {2}",
+    "selectedDataCoversToAcross": "{0} বেছে নেওয়া হয়েছে। {1} থেকে {2} পর্যন্ত {3} টি ডেটা।",
+    "tradingAtOfTheWay": "এই সময়ের রেঞ্জের {0} উচ্চতায় ট্রেড হচ্ছে।",
+    "positionWithinHistoricalRange": "পুরোনো রেঞ্জের মধ্যে অবস্থান",
+    "low": "কম",
+    "high": "বেশি"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} মাঝের সবকিছু।",
+    "theChosenPeriodIsToo": "আজকের দামের সাথে আগের গড় তুলনা করার জন্য এই সময়কাল খুব ছোট। বড় সময়কাল নিন।",
+    "yourBenchmarks": "আপনার বেঞ্চমার্ক",
+    "defaultBenchmarks": "ডিফল্ট বেঞ্চমার্ক",
+    "whatCountsAsBestOr": "সেরা বা খুব খারাপ বলতে কী বোঝায়?",
+    "resetToDefaults": "ডিফল্টে রিসেট করুন",
+    "comparisonWithEachEarlierPeriod": "আগের প্রতিটি সময়ের সাথে তুলনা",
+    "vsAverage": "গড়ের সাথে {0}",
+    "average": "গড় {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "চার্ট ফিল্টার",
+    "timeRange": "সময়ের রেঞ্জ",
+    "chartRange": "চার্ট রেঞ্জ: {0}",
+    "notCoveredByThePeriod": "আপনার নেওয়া সময়ের মধ্যে নেই। এটি ব্যবহার করতে বড় সময়কাল রান করুন।"
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "দৈনিক পরিবর্তন",
+    "spreadOfDailyChanges": "দৈনিক পরিবর্তনের ছড়ানো রূপ",
+    "howManyDaysFellInto": "প্রতিটি পরিবর্তনের আকারে কত দিন পড়েছে। বেশিরভাগ দিন শূন্যের কাছাকাছি থাকে।",
+    "histogramOfDailyPercentageChanges": "{0}-এর দৈনিক % পরিবর্তনের হিস্টোগ্রাম",
+    "atLeast30DailyChanges": "ছড়ানো রূপ আঁকতে অন্তত ৩০ দিনের ডেটা দরকার। বড় রেঞ্জ নিন।",
+    "upDaysAndDownDays": "ওঠা ও নামার দিন",
+    "unchanged": "অপরিবর্তিত",
+    "donutChartDaysRoseFell": "ডোনাট চার্ট: {0} দিন বেড়েছে, {1} দিন কমেছে, {2} দিন অপরিবর্তিত"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "মূল মেট্রিক্স",
+    "vs": "বনাম {0}",
+    "annualisedTradingDays": "বার্ষিক, {0} ট্রেডিং দিন",
+    "noDecline": "কোনো পতন নেই",
+    "ofDays": "{1} দিনের মধ্যে {0}",
+    "statisticsFor": "{0}-এর পরিসংখ্যান"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} দাম কেন বদলাল",
+    "everyLineStartsAt100": "প্রতিটি লাইন রেঞ্জের শুরুতে 100 থেকে শুরু হয় ({0})। টাকায় সোনার দাম ডলারের দাম এবং এক্সচেঞ্জ রেটকে অনুসরণ করে।",
+    "lineChartComparingThePercentage": "{0}-এ টাকায় সোনা, ডলারে সোনা ও এক্সচেঞ্জ রেটের % পরিবর্তনের লাইন চার্ট"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} পরিবর্তন",
+    "greenBarsRoseRedBars": "{0}। সবুজ মানে বেড়েছে, লাল মানে কমেছে।",
+    "barChartOfLyChange": "{1}-এর {0} পরিবর্তনের বার চার্ট",
+    "notEnoughObservationsToCompare": "সময়কাল তুলনা করার মতো পর্যাপ্ত ডেটা নেই।"
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-দিনের গড়",
+    "dailyClosingPriceOver": "{0}-এ দৈনিক ক্লোজিং দাম।",
+    "lineChartOfFromA": "{0}-এর লাইন চার্ট, সর্বোচ্চ {1} থেকে সর্বনিম্ন {2}",
+    "high": "সর্বোচ্চ {0}",
+    "low": "সর্বনিম্ন {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "যাত্রাটা কতটা ওঠানামার ছিল",
+    "bothChartsShareTheSame": "{0}। দুটি চার্টেই একই তারিখ আছে।",
+    "drawdown": "ড্রডাউন",
+    "howFarThePriceSat": "আগের সর্বোচ্চ পয়েন্ট থেকে দাম কতটা নিচে ছিল। সবচেয়ে গভীর: {0}।",
+    "areaChartOfDrawdownFrom": "{0}-এর সর্বোচ্চ পয়েন্ট থেকে ড্রডাউন চার্ট",
+    "volatility": "ওঠানামা (ভোলাটিলিটি)",
+    "annualisedMeasuredOverARolling": "বার্ষিক, রোলিং {0}-দিনের উইন্ডোতে মাপা।",
+    "areaChartOfRollingDay": "{1}-এর রোলিং {0}-দিনের ভোলাটিলিটি চার্ট",
+    "volatilityNeedsAtLeastObservations": "ভোলাটিলিটির জন্য মোট অন্তত {0} টি ডেটা দরকার।"
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "মাস অনুযায়ী গড় পরিবর্তন",
+    "showsWhetherSomeMonthsTend": "{0}। কিছু মাস বেশি ভালো কিনা তা দেখায়।",
+    "barChartOfAverageChange": "{0}-এর মাস অনুযায়ী গড় পরিবর্তনের বার চার্ট",
+    "thisNeedsAtLeast3": "এর জন্য অন্তত ৩ বছরের ইতিহাস দরকার। 3Y বা তার বেশি সময় নিন।"
+  },
+  "AgentProgressPanel": {
+    "inS": "{1} সেকেন্ডে {0}",
+    "agentProgress": "এজেন্টের অগ্রগতি",
+    "working": "কাজ চলছে",
+    "failed": "ব্যর্থ",
+    "complete": "সম্পন্ন",
+    "stepCount": "ধাপ: {0}",
+    "stepsInSeconds": "{0}, {1} সে.",
+    "failedAt": "{0}%-এ এরর"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "এই রানের জন্য কোনো ওভারভিউ লেখা হয়নি।",
+    "theStatisticsBelowAreComplete": "{0} নিচের পরিসংখ্যানগুলো সম্পূর্ণ এবং এর ওপর নির্ভরশীল নয়।",
+    "prices": "{0} দাম",
+    "aiOverviewCanBeWrong": "AI ওভারভিউ ভুল হতে পারে। নিচের পরিসংখ্যানের সাথে মিলিয়ে নিন।"
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "মূল তথ্য"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ডাউনলোডযোগ্য {1}",
+    "metadata": "মেটাডেটা",
+    "soFar": "এখন পর্যন্ত {0}",
+    "metadataSections": "মেটাডেটা বিভাগ",
+    "files": "ফাইল ({0})",
+    "runDetails": "রানের বিস্তারিত",
+    "moreFilesAppearAsThe": " এজেন্ট কাজ করার সাথে সাথে আরও ফাইল আসবে।",
+    "theDataBehindTheResults": "ফলাফলের পেছনের ডেটা। স্প্রেডশিট বা টেক্সট এডিটরে দেখতে যেকোনো ফাইল ডাউনলোড করুন।{0}",
+    "rows": "{0} সারি, ",
+    "download": "{0} ডাউনলোড করুন",
+    "download2": "ডাউনলোড"
+  },
+  "ProcedurePanel": {
+    "procedure": "পদ্ধতি",
+    "whatGoesIn": "কী দিতে হবে",
+    "howItWorks": "কীভাবে কাজ করে",
+    "whatComesOut": "কী পাওয়া যাবে"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "শেষে সম্ভাব্য পরিবর্তন",
+    "forecastChangeByForEach": "প্রতিটি দামের জন্য {0}-এর মধ্যে সম্ভাব্য পরিবর্তন।",
+    "barChartOfTheExpected": "প্রতিটি দামের শেষে সম্ভাব্য পরিবর্তনের বার চার্ট"
+  },
+  "ForecastControls": {
+    "forecastSettings": "পূর্বাভাস সেটিংস",
+    "lookAhead": "কতটা সামনে দেখবেন",
+    "forecasting": "পূর্বাভাস তৈরি হচ্ছে…",
+    "generateForecast": "পূর্বাভাস তৈরি করুন"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} পেছনে",
+    "historyShown": "দেখানো ইতিহাস",
+    "pointsFromToTrainedOn": "{2} থেকে {3} পর্যন্ত {0} {1} পয়েন্ট, {4} {5} ডেটাতে ট্রেইন করা ({6} থেকে)।",
+    "forecast": "পূর্বাভাস: {0} {1}",
+    "rangeTo": "{0}% রেঞ্জ: {1} থেকে {2}",
+    "actual": "আসল: {0} {1}",
+    "lineChartOfActualPrices": "{0}-এর লাইন চার্ট: আসল দাম ও {1}% রেঞ্জসহ পূর্বাভাস",
+    "latestData": "সর্বশেষ ডেটা",
+    "actual2": "আসল",
+    "range": "{0}% রেঞ্জ"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "চার্টের জন্য একটি দাম বেছে নিন",
+    "from": "{1} থেকে {0}",
+    "rangeTo": "রেঞ্জ {0} থেকে {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "পূর্বাভাসের সারসংক্ষেপ",
+    "observationsFrom": "{1} থেকে {0} টি ডেটা",
+    "shadedBandOnTheCharts": "চার্টের ছায়াযুক্ত ব্যান্ড"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} পূর্বাভাস টেবিল",
+    "day": "দিন",
+    "week": "সপ্তাহ",
+    "date": "তারিখ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "প্রতি {0}-এ সম্ভাব্য পরিবর্তন",
+    "greenBarsRiseRedBars": "{0}। সবুজ মানে বেড়েছে, লাল মানে কমেছে।",
+    "barChartOfTheExpected": "{1}-এর প্রতি {0}-এ সম্ভাব্য পরিবর্তনের বার চার্ট",
+    "theForecastIsTooShort": "সময়ে ভাগ করার জন্য পূর্বাভাস খুব ছোট।"
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "পূর্বাভাসের পথ, পাশাপাশি",
+    "everyLineStartsAt100": "প্রতিটি লাইন সর্বশেষ ডেটায় 100 থেকে শুরু হয়। {1}-এ {0} হলো ডলারের সোনার দাম ও এক্সচেঞ্জ রেটের সমন্বয়।",
+    "lineChartComparingTheForecast": "টাকায় সোনা, ডলারে সোনা ও এক্সচেঞ্জ রেটের পূর্বাভাসের তুলনা"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "প্রতিটি দাম কোথায় যেতে পারে",
+    "byAsAChangeFrom": "{0}-এর মধ্যে, সর্বশেষ মান থেকে পরিবর্তন হিসেবে।",
+    "forecastLikelyBetweenAnd": "{0}: পূর্বাভাস {1}, সম্ভবত {2} এবং {3}-এর মধ্যে",
+    "theTickIsTodayS": "দাগটি আজকের সর্বশেষ মান, ডটটি পূর্বাভাস, এবং ছায়াযুক্ত ব্যান্ড হলো শেষে {0}% রেঞ্জ।"
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "রেঞ্জ কীভাবে চওড়া হয়",
+    "widthOfTheRangeAs": "{0}। পূর্বাভাসের অংশ হিসেবে {1}% রেঞ্জের চওড়া: যত দূরে, তত অনিশ্চিত।",
+    "areaChartOfHowThe": "{0}-এর জন্য সময়ের সাথে পূর্বাভাসের রেঞ্জ চওড়া হওয়ার চার্ট"
+  },
+  "AppShell": {
+    "trendsInRupees": "টাকায় {0} ট্রেন্ড",
+    "skipToMainContent": "মূল কন্টেন্টে যান",
+    "features": "ফিচার",
+    "inrGoldPricesStatisticsAnd": "টাকায় সোনার দাম, পরিসংখ্যান ও AI ওভারভিউতে রিটেইল চার্জ যুক্ত থাকে। USD দাম এবং USD/INR অপরিবর্তিত।",
+    "trendPricesIncludeTheRetail": "ট্রেন্ডের দামে রিটেইল চার্জ যুক্ত থাকে। ট্রেন্ডের তারিখ, % পরিবর্তন এবং হেডলাইন দুটি ভিউতেই এক।",
+    "inrPerGramPricesRanges": "টাকায় প্রতি গ্রামের দাম, রেঞ্জ এবং ইতিহাসে রিটেইল চার্জ যুক্ত থাকে। % পরিবর্তন, USD দাম ও USD/INR অপরিবর্তিত।",
+    "goldIsBoughtAtThe": "সোনা রিটেইল দামে কেনা হয় এবং আসল দামে মূল্যায়ন করা হয়।",
+    "eachMonthSGoldIs": "প্রতি মাসের সোনা রিটেইল দামে কেনা হয় এবং আসল দামে মূল্যায়ন করা হয়। RD-তে প্রভাব পড়ে না।",
+    "inrGoldPricesAreThe": "টাকায় সোনার দাম হলো আন্তর্জাতিক দামের রূপান্তর, কোনো রিটেইল চার্জ ছাড়া।",
+    "retailPrices": "রিটেইল দাম (+{0}%)",
+    "originalPrices": "আসল দাম"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "কিছু একটা সমস্যা হয়েছে",
+    "theSectionCouldNotBe": "{0} সেকশনটি দেখানো যায়নি।"
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "পরিসংখ্যান হিসাবের পর প্রতিটি ট্যাবে {0} AI ওভারভিউ লেখে। এটি নিজে কোনো হিসাব করে না।",
+    "theAiOverviewIsOff": "AI ওভারভিউ বন্ধ আছে। কোনো মডেল ব্যবহার হবে না, শুধু পরিসংখ্যান দেখা যাবে।",
+    "noModelsInstalledRunOllama": "কোনো মডেল ইনস্টল করা নেই। রান করুন: ollama pull <model>",
+    "aiModel": "AI মডেল",
+    "loadingModels": "মডেল লোড হচ্ছে…",
+    "noModelAvailable": "কোনো মডেল নেই",
+    "refreshTheModelList": "মডেল লিস্ট রিফ্রেশ করুন",
+    "adminDisabled": "অ্যাডমিন বন্ধ করে রেখেছেন"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "রিটেইল দাম",
+    "retailCharge": "রিটেইল চার্জ (%)",
+    "addedToInrGoldPrices": "রিটেইল ভিউতে টাকায় সোনার দামে যুক্ত হয়",
+    "pricesShown": "দেখানো দাম"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "টাকায় সোনার দাম কেন বেড়েছে",
+    "goldIsPricedInDollars": "সোনার দাম ডলারে ঠিক হয়। টাকার রিটার্নে ডলারের পরিবর্তন, টাকার মান এবং রিটেইল চার্জ যুক্ত থাকে।",
+    "inUsd": "USD-তে {0}",
+    "toPerOz": "প্রতি আউন্স ${0} থেকে ${1}",
+    "rupeeAgainstTheDollar": "ডলারের বিপরীতে টাকা",
+    "toPerRupee": "প্রতি ডলারে {0}{1} থেকে {2}{3} ({4} টাকা)",
+    "boughtAboveValuedAtThe": "বেশি দামে কেনা, আসল দামে মূল্যায়ন",
+    "in": "{1}-এ {0}",
+    "allOfTheAboveCombined": "ওপরের সবকিছু মিলিয়ে",
+    "theTwoCombined": "দুটি মিলিয়ে"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: সর্বোচ্চ থেকে পতন",
+    "howFarTheGoldHolding": "সর্বোচ্চ মূল্য থেকে সোনা কতটা নিচে নেমেছিল। সুদসহ সঞ্চয় কখনো কমে না।",
+    "fallOfTheGoldHolding": "সর্বোচ্চ থেকে সোনার পতন"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "সঞ্চয়ের চেয়ে সোনার এগিয়ে থাকা",
+    "goldSGrowthDividedBy": "সোনার বৃদ্ধি ÷ সঞ্চয়ের বৃদ্ধি। 1×-এর ওপরে সোনা এগিয়ে, নিচে সঞ্চয়।",
+    "goldSGrowthRelativeTo": "সময়ের সাথে সঞ্চয়ের তুলনায় সোনার বৃদ্ধি"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "শুরুর তারিখ কি গুরুত্বপূর্ণ?",
+    "everyDayInTheChosen": "বেছে নেওয়া রেঞ্জের প্রতিটি দিনকে কেনার দিন ধরে একই রেটে সঞ্চয়ের সাথে তুলনা করা হয়েছে।",
+    "theChosenRangeIsShorter": "বেছে নেওয়া রেঞ্জ ১ বছরের কম, তাই পূর্ণ সময়কাল নেই।",
+    "heldFor": "ধরে রাখার সময়",
+    "startDates": "শুরুর তারিখ",
+    "goldGained": "সোনায় লাভ",
+    "goldBeatSavings": "সোনা সঞ্চয়কে হারিয়েছে",
+    "medianGoldAYear": "বছরে গড় সোনা",
+    "worst": "সবচেয়ে খারাপ",
+    "windowsOverlapSoTheseShares": "উইন্ডোগুলো ওভারল্যাপ করে, তাই এগুলো সময়ের পার্থক্য দেখায়।"
+  },
+  "SavingsControls": {
+    "savingsSettings": "সঞ্চয় সেটিংস",
+    "goldBoughtGrams": "কেনা সোনা (গ্রাম)",
+    "pricedPerGramOnThe": "শুরুর তারিখে প্রতি গ্রামের দাম।",
+    "inrSavings": "টাকায় সঞ্চয় ({0})",
+    "emptyUsesTheCostOf": "খালি রাখলে সোনার দামই ধরা হবে।",
+    "sameAsTheGoldS": "সোনার দামের সমান",
+    "interestRateAYear": "সুদের হার (বছরে %)",
+    "interestAdded": "সুদ যোগ হওয়ার নিয়ম",
+    "compareSavings": "সঞ্চয় তুলনা করুন"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "শুরু থেকে প্রতিদিন প্রতিটির মূল্য কত হতো।",
+    "valueOfTheGoldAnd": "সময়ের সাথে সোনা ও সঞ্চয়ের মূল্য",
+    "logScaleEqualSlopesMean": "{0}লগ স্কেল (সমান ঢাল মানে সমান বৃদ্ধির হার)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "সোনা ও সঞ্চয় সমানে শেষ হয়েছে।",
+    "goldFinishedAheadByPercentage": "সোনা {0} শতাংশ পয়েন্ট এগিয়ে আছে।",
+    "savingsFinishedAheadByPercentage": "সঞ্চয় {0} শতাংশ পয়েন্ট এগিয়ে আছে।",
+    "goldOrSavingsSince": "{0} থেকে সোনা নাকি সঞ্চয়",
+    "to": "{0} থেকে {1}।",
+    "boughtFor": "{0}{1}-এ কেনা",
+    "valuedAtTheOriginalPrice": "আসল দামে মূল্যায়ন, প্রতি গ্রাম {0}",
+    "inrSavings": "টাকায় সঞ্চয়, {0}",
+    "startedWith": "শুরু হয়েছিল {0} দিয়ে"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "শুরু থেকে বৃদ্ধি অনুযায়ী",
+    "gAtTheStart": "শুরুতে {0} গ্রাম",
+    "aYearFromDailyMoves": "বছরে, দৈনিক পরিবর্তন থেকে",
+    "simpleInterest": "সরল সুদ",
+    "effectiveYearlyYield": "{0} কার্যকর বার্ষিক রিটার্ন",
+    "goldSMultipleDividedBy": "সোনার গুণিতক ÷ সঞ্চয়ের গুণিতক"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "বছর অনুযায়ী",
+    "changeInEachCalendarYear": "প্রতিটি বছরের পরিবর্তন। সঞ্চয়ে প্রায় একই আয় হয়; সোনা ওঠানামা করে।",
+    "yearlyChangeOfTheGold": "সোনা ও সঞ্চয়ের বার্ষিক পরিবর্তন",
+    "year": "বছর {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "বছর অনুযায়ী টেবিল",
+    "goldAheadInOfYears": "{1} বছরের মধ্যে {0} বছর সোনা এগিয়ে",
+    "covers": "সময়কাল",
+    "theDataCoversOnlyPart": "* এই বছরের শুধু কিছু অংশের ডেটা আছে।"
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "প্রতি গ্রামে আপনার গড় খরচ",
+    "buyingEveryMonthAveragesThe": "প্রতি মাসে কিনলে দামের গড় হয়। বাজার দামের সাথে পার্থক্যই লাভ বা লোকসান।",
+    "marketPrice": "বাজার দাম",
+    "yourAverageCost": "আপনার গড় খরচ",
+    "goldMarketPricePerGram": "প্রতি গ্রাম সোনার বাজার দাম ও গড় খরচ"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD-এর চেয়ে সোনার এগিয়ে থাকা",
+    "goldPortfolioMinusRdBalance": "সোনার মূল্য বিয়োগ RD ব্যালেন্স। শূন্যের ওপরে সোনা এগিয়ে।",
+    "goldPortfolioValueMinusThe": "সময়ের সাথে সোনা – RD"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "প্রতিটি কিস্তি",
+    "monthsWithTheDayEach": "{0} মাস, প্রতি মাসে সোনা কেনার দিনসহ",
+    "month": "মাস",
+    "rdPaidOn": "RD জমার দিন",
+    "pricePaidAGram": "প্রতি গ্রামে দাম",
+    "grams": "গ্রাম",
+    "goldWorthNow": "সোনার এখনকার মূল্য",
+    "rdWorthNow": "RD-এর এখনকার মূল্য"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "মাসিক সঞ্চয় সেটিংস",
+    "monthlyInvestment": "মাসিক বিনিয়োগ ({0})",
+    "theSameAmountGoesTo": "প্রতি মাসে একই টাকা সোনা ও RD-তে যায়।",
+    "rdInterestRateAYear": "RD সুদের হার (বছরে %)",
+    "rdInterestAdded": "RD সুদ যোগের নিয়ম",
+    "compareMonthlySavings": "মাসিক সঞ্চয় তুলনা করুন"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "জমা টাকা, RD ব্যালেন্স এবং সোনার পোর্টফোলিও।",
+    "moneyPaidInAndThe": "সময়ের সাথে জমা টাকা, সোনা ও RD-এর মূল্য"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "সোনা ও RD সমানে শেষ হয়েছে।",
+    "goldFinishedAheadBy": "সোনা {0} এগিয়ে আছে।",
+    "theRdFinishedAheadBy": "RD {0} এগিয়ে আছে।",
+    "aMonthSince": "{1} থেকে মাসে {0}",
+    "installmentsOverValuedOnTotal": "{1}-এ {0} কিস্তি, {2} তারিখে মূল্যায়ন। মোট জমা {3}।",
+    "averageCostAGram": "গড় খরচ প্রতি গ্রাম {0}",
+    "boughtAtRetailValuedAt": "রিটেইলে কেনা (+{0}%), আসল দামে মূল্যায়ন",
+    "rd": "RD, {0}",
+    "interestEarned": "সুদ আয় {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "প্রথম পেমেন্ট থেকে শেষ তারিখ",
+    "finalGoldValueFinalRd": "শেষ সোনার মূল্য ÷ শেষ RD মূল্য",
+    "eachInstallmentVsItsRd": "প্রতিটি কিস্তি বনাম তার RD",
+    "portfolioVsRdBalance": "পোর্টফোলিও বনাম RD ব্যালেন্স",
+    "notUsed": "ব্যবহার হয়নি",
+    "moreGoldThanBuyingOn": "প্রথম দিনে কেনার চেয়ে বেশি সোনা",
+    "goldBoughtOnTheFirst": "প্রথম ট্রেডিং দিনে কেনা সোনা",
+    "aYearOnTheMoney": "জমা টাকার ওপর বছরে {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "বছর শেষের হিসাব",
+    "goldAheadAtOfYear": "{1} বছর শেষের মধ্যে {0}-টিতে সোনা এগিয়ে",
+    "asOf": "তারিখ অনুযায়ী",
+    "rd": "RD",
+    "goldMinusRd": "সোনা বিয়োগ RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} থেকে {1} পর্যন্ত ডেটা।",
+    "retry": "আবার চেষ্টা করুন",
+    "checkingTheAvailableDates": "উপলব্ধ তারিখ চেক হচ্ছে…",
+    "quickRates": "দ্রুত রেট"
+  },
+  "ConfidenceInfo": {
+    "confidence": "নির্ভরযোগ্যতা",
+    "whatIsTheConfidenceScore": "কনফিডেন্স স্কোর কী?",
+    "howLikelyTheHeadlineIs": "হেডলাইনটি এই দিকের সোনার দামের সাথে কতটা মেলে। {0}%-এর নিচের হেডলাইন দেখানো হয় না।"
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "ট্রেন্ড বিশ্লেষণ সেটিংস",
+    "emptyUsesTheOldestDate": "খালি রাখলে সবচেয়ে পুরোনো তারিখ।",
+    "endDate": "শেষের তারিখ",
+    "emptyUsesTheLatestDate": "খালি রাখলে সর্বশেষ তারিখ।",
+    "smallestSpike": "সর্বনিম্ন বৃদ্ধি (%)",
+    "emptyUsesTheDefault": "খালি রাখলে ডিফল্ট।",
+    "smallestFall": "সর্বনিম্ন পতন (%)",
+    "howManyOfEach": "প্রতিটি কয়টি",
+    "1To25SpikesAnd": "১ থেকে ২৫ টি বৃদ্ধি ও সমসংখ্যক পতন।",
+    "analyzeTrends": "ট্রেন্ড বিশ্লেষণ করুন"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "এই সময়ের জন্য কোনো প্রাসঙ্গিক তথ্য পাওয়া যায়নি।",
+    "googleNewsCouldNotBe": "এই সময়ের জন্য Google News-এ পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
+    "to": "থেকে",
+    "overSessionPricesArePer": "{1} সেশনে {0}{2}। দাম প্রতি গ্রামে।",
+    "relevanceConfidence": "প্রাসঙ্গিকতা স্কোর"
+  },
+  "TrendResults": {
+    "spikes": "বৃদ্ধি",
+    "falls": "পতন",
+    "trendDirection": "ট্রেন্ডের দিক",
+    "sortBy": "সাজান",
+    "noCompletedOfOrMore": "এই তারিখে {1}% বা বেশি কোনো {0} নেই। ছোট % বা বড় রেঞ্জ নিন।",
+    "showingOfSOfOr": "{3}% বা বেশি {1} টি {2}-এর মধ্যে {0} টি দেখানো হচ্ছে।"
+  },
+  "analysisConfig": {
+    "max": "সর্বোচ্চ"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "প্রতিটি লেবেল আজকের দামকে আগের গড় দামের সাথে তুলনা করে। সেরা ও ভালো মানে আজকের দাম ",
+    "cheaperThanThatAverageBy": "ওই গড়ের চেয়ে অন্তত বেঞ্চমার্ক % সস্তা; খারাপ ও খুব খারাপ মানে ",
+    "leastTheBenchmarkOkayIs": "অন্তত বেঞ্চমার্ক % বেশি দামি; ঠিক আছে মানে মাঝামাঝি। বেঞ্চমার্ক বদলালে ",
+    "theLabelsUpdateAtOnce": "লেবেল সাথে সাথে আপডেট হবে। এটি কোনো পরামর্শ নয়।",
+    "atLeast": "অন্তত",
+    "cheaperThanTheAverage": "গড়ের চেয়ে সস্তা",
+    "pricierThanTheAverage": "গড়ের চেয়ে দামি",
+    "explanation": "প্রতিটি লেবেল আজকের দামকে আগের গড় দামের সাথে তুলনা করে। সেরা ও ভালো মানে সস্তা; খারাপ ও খুব খারাপ মানে দামি; মাঝামাঝি মানে ঠিক আছে।"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "আপনার বেছে নেওয়া সময়ে টাকায় প্রতি গ্রাম সোনার দাম কীভাবে বদলেছে দেখুন; মডেল থাকলে AI সারসংক্ষেপও পাবেন।",
+    "aHistoryPeriodFrom1": "১ মাস থেকে সবচেয়ে পুরোনো উপলব্ধ সময়কাল।",
+    "theRetailChargeAndThe": "রিটেইল চার্জ এবং AI মডেল হেডারে থাকে।",
+    "downloadGoldFuturesPricesUs": "গোল্ড ফিউচার্স দাম এবং USD-INR এক্সচেঞ্জ রেট ডাউনলোড করুন।",
+    "lineUpTheDatesThen": "তারিখ মিলিয়ে প্রতি গ্রামে টাকায় রূপান্তর করুন।",
+    "calculateTheStatisticsLatestPrice": "সর্বশেষ দাম, পরিবর্তন, সর্বোচ্চ ও সর্বনিম্ন হিসাব করুন।",
+    "compareTodaySPriceWith": "আজকের দামকে আগের গড় দামের সাথে তুলনা করে সেরা থেকে খুব খারাপ লেবেল দিন।",
+    "onlyAfterAllOfThat": "এর পরেই AI মডেল থাকলে ওভারভিউ লেখা হয়। মডেল না থাকলেও সব পরিসংখ্যান পাবেন।",
+    "anAiOverviewInPlain": "মডেল থাকলে সহজ ভাষায় AI ওভারভিউ।",
+    "aBuyingSignalWhetherToday": "আজকের দাম কেনার জন্য কেমন তার সিগন্যাল।",
+    "chartsForPriceWhatMoved": "দাম, পরিবর্তন, ড্রডাউন, ভোলাটিলিটি ও সিজনালিটির চার্ট।",
+    "keyStatisticsAndDownloadableFiles": "মূল পরিসংখ্যান ও ডাউনলোডযোগ্য ফাইল।",
+    "findTheSharpRisesAnd": "বেছে নেওয়া সময়ে সোনার দামের বড় ওঠানামা এবং তখনকার খবর দেখুন।",
+    "aHistoryPeriodOrYour": "একটি সময়কাল অথবা আপনার শুরুর ও শেষের তারিখ।",
+    "optionallySeparatePercentagesForSpikes": "চাইলে বৃদ্ধি ও পতনের জন্য আলাদা % দিন।",
+    "whichTrendsToShowHighest": "কোন ট্রেন্ড ও কয়টি দেখাবে (১ থেকে ২৫)।",
+    "convertGoldPricesToRupees": "দাম প্রতি গ্রামে টাকায় রূপান্তর করে স্মুথ করুন।",
+    "markTheDayEachRise": "প্রতিটি বৃদ্ধি বা পতনের দিন চিহ্নিত করুন।",
+    "searchGoogleNewsForEach": "প্রতিটি সময়ের জন্য Google News খুঁজে হেডলাইন স্কোর করুন।",
+    "ifAnAiModelIs": "AI মডেল থাকলে একটি ওভারভিউ লিখুন।",
+    "spikesAndFallsOnSeparate": "বৃদ্ধি ও পতন আলাদা ট্যাবে, তারিখ বা % অনুযায়ী সাজানো।",
+    "upTo5HeadlinesFor": "প্রতিটির জন্য ৫টি পর্যন্ত হেডলাইন।",
+    "lookAtWhereGoldIn": "সামনের সপ্তাহগুলোতে সোনার দাম কোথায় যেতে পারে তা দেখুন। এটি কোনো নিশ্চয়তা নয়।",
+    "howFarAheadToLook": "কত সপ্তাহ সামনে দেখবেন।",
+    "howDetailedTheForecastIs": "দৈনিক নাকি সাপ্তাহিক পয়েন্ট।",
+    "theRetailChargeAndOptionally": "হেডারে রিটেইল চার্জ ও চাইলে AI মডেল।",
+    "downloadTheFullPriceHistory": "সোনা ও এক্সচেঞ্জ রেটের পুরো ইতিহাস ডাউনলোড করুন।",
+    "trainAStatisticalModelOn": "প্রতিটি সিরিজের ওপর মডেল ট্রেইন করুন।",
+    "projectEachSeriesForwardAnd": "প্রতিটি সিরিজকে সামনে প্রজেক্ট করে ৮০% রেঞ্জ দেখান।",
+    "testTheMethodOnPast": "পুরোনো ডেটাতে পদ্ধতিটি পরীক্ষা করুন।",
+    "onlyAfterTheForecastIs": "পূর্বাভাস শেষেই AI মডেল থাকলে সারসংক্ষেপ লিখবে।",
+    "anAiOverviewOfThe": "মডেল থাকলে পূর্বাভাসের AI ওভারভিউ।",
+    "forecastCardsAndAChart": "৮০% রেঞ্জসহ পূর্বাভাস কার্ড ও চার্ট।",
+    "sideBySidePathsHow": "পাশাপাশি পথ, রেঞ্জ চওড়া হওয়া ও সম্ভাব্য পরিবর্তন।",
+    "aTableOfEveryForecast": "প্রতিটি পয়েন্টের টেবিল ও ডাউনলোডযোগ্য ফাইল।",
+    "comparePuttingAOneTime": "এককালীন সোনা কেনা বনাম সুদসহ সঞ্চয় অ্যাকাউন্টের তুলনা করুন।",
+    "aStartDateInThe": "অতীতের একটি শুরুর তারিখ।",
+    "howManyGramsOfGold": "কত গ্রাম সোনা ও চাইলে সঞ্চয়ের পরিমাণ।",
+    "theSavingsInterestRateAnd": "সুদের হার, যোগের নিয়ম, রিটেইল চার্জ ও AI মডেল।",
+    "buyTheGoldOnThe": "শুরুর তারিখে সোনা কিনুন।",
+    "putTheSameMoneyInto": "একই টাকা সঞ্চয়ে রেখে সুদ যোগ করুন।",
+    "valueTheGoldAtToday": "আজকের আসল দামে সোনার মূল্যায়ন করুন।",
+    "compareGrowthAndTryEvery": "বৃদ্ধি তুলনা করুন ও অন্যান্য তারিখ পরীক্ষা করুন।",
+    "onlyAfterTheComparisonIs": "তুলনা শেষেই AI মডেল থাকলে সারসংক্ষেপ লিখবে।",
+    "anAiOverviewOfThe2": "মডেল থাকলে তুলনার AI ওভারভিউ।",
+    "theValueOfEachSide": "আজকে প্রতিটির মূল্য, লাভ ও বার্ষিক হার।",
+    "chartsForValueOverTime": "মূল্য, এগিয়ে থাকা, বার্ষিক পরিবর্তন ও পতনের চার্ট।",
+    "statisticsSuchAsTheInterest": "সোনার সমান হতে প্রয়োজনীয় সুদ ও অন্যান্য পরিসংখ্যান।",
+    "compareInvestingTheSameAmount": "প্রতি মাসে একই টাকা সোনায় বনাম RD-তে রাখার তুলনা করুন।",
+    "theAmountInvestedEachMonth": "মাসিক পরিমাণ, RD সুদের হার ও কম্পাউন্ডিং।",
+    "whenEachMonthSGold": "মাসের কোন দিনে সোনা কেনা হবে।",
+    "eachMonthTheRdReceives": "প্রতি মাসের ১ তারিখে RD-তে টাকা জমা হয়।",
+    "eachMonthTheSameAmount": "একই টাকা দিয়ে নিয়ম অনুযায়ী সোনা কেনা হয়।",
+    "monthsWhoseBuyingWindowHas": "অসম্পূর্ণ মাসগুলো বাদ দেওয়া হয়।",
+    "addUpAllTheGold": "সব সোনা যোগ করে আজকের দামে RD-এর সাথে তুলনা করুন।",
+    "theValueOfEachSide2": "আজকের মূল্য ও বার্ষিক রিটার্ন।",
+    "chartsForValueOverTime2": "মূল্য, RD-এর চেয়ে এগিয়ে থাকা ও গড় খরচের চার্ট।",
+    "yearEndSnapshotsATable": "বছর শেষের হিসাব, কিস্তির টেবিল ও ডাউনলোডযোগ্য ফাইল।"
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "সবচেয়ে সস্তা দিন, ১ থেকে ১০ তারিখ",
+    "firstTradingDay": "প্রথম ট্রেডিং দিন"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ত্রৈমাসিক",
+    "simpleNoCompounding": "সরল (কম্পাউন্ডিং ছাড়া)"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI ওভারভিউ নেই (শুধু পরিসংখ্যান)"
+  },
+  "chartRangeConfig": {
+    "1Week": "১ সপ্তাহ",
+    "2Weeks": "২ সপ্তাহ",
+    "3Weeks": "৩ সপ্তাহ",
+    "2Months": "২ মাস",
+    "9Months": "৯ মাস",
+    "allFetchedData": "সব আনা ডেটা"
+  },
+  "displayLabels": {
+    "24kGold": "24K সোনা",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1}-এ প্রতি গ্রামে {0}",
+    "gram": "{0}, {1}/গ্রাম",
+    "perGram": "প্রতি গ্রাম",
+    "inUsdPerOunce": "প্রতি আউন্স USD-তে {0}",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "প্রতি আউন্স USD",
+    "usdInrExchangeRate": "USD/INR ({0}) এক্সচেঞ্জ রেট",
+    "perUsDollar": "প্রতি US ডলারে"
+  },
+  "projectConfig": {
+    "goldTrends": "গোল্ড ট্রেন্ডস"
+  },
+  "trendConfig": {
+    "custom": "কাস্টম",
+    "highestDifference": "সর্বোচ্চ % পার্থক্য",
+    "lastTrends": "শেষ ট্রেন্ডগুলো",
+    "firstTrends": "প্রথম ট্রেন্ডগুলো",
+    "newestFirst": "নতুন আগে",
+    "oldestFirst": "পুরোনো আগে",
+    "highest": "সর্বোচ্চ %",
+    "lowest": "সর্বনিম্ন %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection অবশ্যই ModelCatalogProvider-এর ভেতরে ব্যবহার করতে হবে।"
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing অবশ্যই RetailPricingProvider-এর ভেতরে ব্যবহার করতে হবে।"
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0-এর বেশি সংখ্যা দিন, বা খালি রাখুন।",
+    "pickAStartDateAn": "শুরুর তারিখ, শেষের তারিখ বা সময়কাল বেছে নিন।",
+    "theEndDateMustBe": "শেষের তারিখ শুরুর তারিখের পরে হতে হবে।",
+    "enterAWholeNumberFrom": "১ থেকে {0}-এর মধ্যে পূর্ণসংখ্যা দিন।"
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "চাওয়া সময়কাল",
+    "againstThePrevious": "{0} (আগের {1}-এর বিপরীতে)",
+    "notEnoughHistory": "পর্যাপ্ত ইতিহাস নেই",
+    "unit": "একক",
+    "goldTicker": "গোল্ড টিকার",
+    "exchangeRateTicker": "এক্সচেঞ্জ রেট টিকার",
+    "interval": "ব্যবধান",
+    "alignedObservations": "মিলানো ডেটা"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "পুরো সময়কাল",
+    "aboutTheSameAs": "প্রায় সমান",
+    "cheaperComparedTo": "{0}% সস্তা, তুলনায়",
+    "pricierComparedTo": "{0}% দামি, তুলনায়",
+    "comparedToTheFullPeriod": "পুরো সময়ের সাথে তুলনা",
+    "comparedToThePrevious": "আগের {0}-এর সাথে তুলনা",
+    "todaySPriceIsFor": "{0}, আজকের দাম সোনা কেনার জন্য {1} কারণ এটি ওই সময়ের গড়ের চেয়ে {2}।",
+    "enterANumberAbove0": "প্রতিটি বক্সে 0-এর বেশি সংখ্যা দিন।",
+    "goodCannotBeMoreThan": "ভালো কখনো সেরার চেয়ে বেশি হতে পারে না।",
+    "badCannotBeMoreThan": "খারাপ কখনো খুব খারাপের চেয়ে বেশি হতে পারে না।"
+  },
+  "priceChartLayout": {
+    "price": "দাম",
+    "dayAverage": "{0}-দিনের গড়",
+    "left": "বাম",
+    "right": "ডান"
+  },
+  "forecastRunDetails": {
+    "horizon": "সময়সীমা",
+    "weeks": "{0} সপ্তাহ",
+    "rangeLevel": "রেঞ্জের মাত্রা",
+    "trainingObservations": "ট্রেইনিং ডেটা",
+    "alignedDailyObservations": "মিলানো দৈনিক ডেটা",
+    "historyUsed": "ব্যবহৃত ইতিহাস",
+    "forecastMethod": "পূর্বাভাস পদ্ধতি"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0-এর বেশি এবং {0} পর্যন্ত গ্রাম দিন।",
+    "enterAnAmountAbove0": "0-এর বেশি পরিমাণ দিন, বা খালি রাখুন।"
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "কেনার তারিখ",
+    "comparedUpTo": "তুলনা করা হয়েছে",
+    "savingsAmount": "সঞ্চয়ের পরিমাণ",
+    "matchedToTheGoldS": "সোনার দামের সমান",
+    "enteredByYou": "আপনার দেওয়া",
+    "interest": "সুদ"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} তারিখে {4}-এ কেনা {0} গ্রাম {1}, {6}{7} তারিখে {5} হয়েছে: {8}, বা বছরে {9}।",
+    "atTheRetailPrice": " রিটেইল দামে (+{0}%)",
+    "valuedAtTheOriginalPrice": ", আসল দামে মূল্যায়ন",
+    "theRetailChargeAloneCosts": "রিটেইল চার্জের জন্য প্রথম দিনেই {0} খরচ হয়।",
+    "inSavingsAtGrewTo": "সঞ্চয়ে {0}, {1} হারে বেড়ে {2} হয়েছে: {3}, বা বছরে {4}।",
+    "comparedByPercentageGrowthBecause": " (% বৃদ্ধি দিয়ে তুলনা করা হয়েছে)",
+    "goldAndSavingsEndedLevel": "সোনা ও সঞ্চয় সমানে শেষ হয়েছে{0}।",
+    "finishedAheadByPercentagePoints": "{0} {1} শতাংশ পয়েন্ট এগিয়ে শেষ করেছে{2}।",
+    "toMatchGoldTheSavings": "সোনার সমান হতে সঞ্চয়ে বছরে প্রায় {0} দরকার হতো।",
+    "measuredInGoldTheSavings": "সোনার হিসাবে সঞ্চয়ে আজ {0} গ্রাম পাওয়া যাবে, শুরুতে {1} গ্রাম ({2})।",
+    "inUsDollarsGoldMoved": "US ডলারে সোনা {0} বদলেছে আর টাকা ডলারের বিপরীতে {2}% {1}। দুটো মিলে {3} দামে {4} হয়েছে।",
+    "goldSGrowthWasAhead": "{0}% দিন সোনার বৃদ্ধি এগিয়ে ছিল (শেষে {1})।"
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "মাসিক বিনিয়োগ",
+    "firstPayment": "প্রথম পেমেন্ট",
+    "valuedOn": "মূল্যায়নের তারিখ",
+    "installments": "কিস্তি",
+    "rdInterest": "RD সুদ"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{2} থেকে {3} পর্যন্ত {1} মাস মাসে {0} করে প্রতিটি অপশনে {4} রাখা হয়েছে।",
+    "boughtGAtAnAverage": "{0} গড় {2} দামে {1} গ্রাম কিনেছে{3}। {5}{6} তারিখে {4} দামে তা {7}: মোট {8}, বছরে {9}।",
+    "theOriginalPrice": " (আসল দাম)",
+    "theRdAtGrewTo": "{0} হারে RD বেড়ে {1} হয়েছে: মোট {2}, বছরে {3}।",
+    "goldAndTheRdEnded": "সোনা ও RD সমানে শেষ হয়েছে।",
+    "finishedAheadByOfThe": "{0} {1} এগিয়ে শেষ করেছে (জমা টাকার {2}%)।",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "সোনার সমান হতে RD-তে বছরে প্রায় {0} দরকার হতো।",
+    "eachMonthSGoldBeat": "{0}% মাসে সোনা RD-কে হারিয়েছে। {1}% দিন সোনার পোর্টফোলিও এগিয়ে ছিল।",
+    "buyingOnTheCheapestDay": "সবচেয়ে সস্তা দিনে কেনায় {0} বেশি সোনা পাওয়া গেছে।",
+    "goldWasFurthestAheadOn": "সোনা সবচেয়ে এগিয়ে ছিল {0} ({1}) এবং পেছনে ছিল {2} ({3})।"
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0-এর বেশি মাসিক পরিমাণ দিন।"
+  },
+  "savingsFormatters": {
+    "years": "{0} বছর",
+    "simpleInterest": "{0}% সরল সুদ",
+    "compounded": "{0}% কম্পাউন্ডেড {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "একটি AI মডেল",
+    "writtenBy": "লিখেছে {0}{1}{2}",
+    "turnedOff": "বন্ধ করা হয়েছে",
+    "couldNotBeWritten": "লেখা যায়নি"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "শেষ {0}"
+  },
+  "formatters": {
+    "inrPerGram": "প্রতি গ্রামে INR (₹)"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} থেকে {1}-এর মধ্যে একটি সংখ্যা দিন।"
+  },
+  "distribution": {
+    "to": "{0}% থেকে {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} পর্যন্ত"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} বছরের মধ্যে {0} বছর বেড়েছে"
+  },
+  "AnalysisView": {
+    "analysisFailed": "বিশ্লেষণ ব্যর্থ"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "পূর্বাভাস তৈরি হচ্ছে",
+    "trainingTheModelsOnThe": "পুরো ইতিহাসের ওপর মডেল ট্রেইন হচ্ছে, এরপর AI ওভারভিউ লেখা হবে।",
+    "trainingTheModelsOnThe2": "পুরো ইতিহাসের ওপর মডেল ট্রেইন হচ্ছে। কয়েক সেকেন্ড লাগবে।",
+    "forecastFailed": "পূর্বাভাস ব্যর্থ"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "মাসিক সোনা ও RD তুলনা হচ্ছে"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "সোনা ও সঞ্চয় তুলনা হচ্ছে"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "ট্রেন্ড বিশ্লেষণ ব্যর্থ",
+    "run": "রান",
+    "data": "ডেটা",
+    "headlineThreshold": "হেডলাইন সীমা"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0}-কে সংখ্যা হিসেবে ফরম্যাট করা যাচ্ছে না।",
+    "isNotAList": "'{0}' কোনো লিস্ট নয়।",
+    "theTemplateRefersToWhich": "টেমপ্লেট '{0}' উল্লেখ করছে, যা নেই।",
+    "unknownFormat": "অজানা ফরম্যাট '{0}'।",
+    "aBuyingSignalNeedsAt": "কেনার সিগন্যালের জন্য অন্তত একটি দাম দরকার।",
+    "returnedNoUsableObservations": "{0} কোনো ব্যবহারযোগ্য ডেটা দেয়নি।",
+    "periodMustBeOneOf": "period অবশ্যই {0}-এর একটি হতে হবে।",
+    "goldMarketDataCouldNot": "সোনার মার্কেট ডেটা আনা যায়নি। {0}",
+    "usdInrExchangeRateData": "USD/INR ডেটা আনা যায়নি। {0}",
+    "goldAndUsdInrData": "সোনা ও USD/INR ডেটা প্রতি গ্রামে টাকায় রূপান্তর করা যায়নি। {0}",
+    "theInrPerGramStatistics": "প্রতি গ্রাম টাকার পরিসংখ্যান হিসাব করা যায়নি। {0}",
+    "theBuyingSignalCouldNot": "কেনার সিগন্যাল হিসাব করা যায়নি। {0}",
+    "theAnalysisCouldNotBe": "অভ্যন্তরীণ এররের কারণে বিশ্লেষণ শেষ হয়নি।",
+    "cannotAnalyzeAnEmptyInr": "খালি ডেটা সেট বিশ্লেষণ করা যায় না।",
+    "onlyObservationsAreAvailableAt": "মাত্র {0} টি {1} ডেটা আছে; অন্তত {2} টি দরকার।",
+    "residualEstimationFailed": "হিসাব ব্যর্থ হয়েছে।",
+    "horizonWeeksMustBeBetween": "horizon_weeks অবশ্যই ১ থেকে {0}-এর মধ্যে হতে হবে।",
+    "frequencyMustBeOneOf": "frequency অবশ্যই {0}-এর একটি হতে হবে।",
+    "theModelProducedNonFinite": "মডেল {0}-এর জন্য অসংজ্ঞায়িত মান দিয়েছে।",
+    "marketDataRetrievalFailed": "মার্কেট ডেটা আনতে ব্যর্থ: {0}",
+    "dataConversionFailed": "ডেটা রূপান্তর ব্যর্থ: {0}",
+    "theForecastCouldNotBe": "অভ্যন্তরীণ এররের কারণে পূর্বাভাস শেষ হয়নি।",
+    "notEnoughHistoryToBuild": "ফিচার তৈরির মতো পর্যাপ্ত ইতিহাস নেই।",
+    "goldGramsMustBeGreater": "gold_grams অবশ্যই 0-এর বেশি এবং সর্বোচ্চ {0} হতে হবে।",
+    "inrSavingsAmountMustBe": "inr_savings_amount অবশ্যই 0-এর বেশি এবং সর্বোচ্চ {0} হতে হবে।",
+    "annualInterestRatePctMust": "annual_interest_rate_pct অবশ্যই 0 থেকে {0}-এর মধ্যে হতে হবে।",
+    "compoundingMustBeOneOf": "compounding অবশ্যই {0}-এর একটি হতে হবে।",
+    "startDateIsAfterThe": "start_date {0} সর্বশেষ ডেটা ({1})-এর পরে।",
+    "theCalculationProducedNonFinite": "হিসাবে অসংজ্ঞায়িত মান এসেছে।",
+    "theStartDateIsToo": "শুরুর তারিখ খুব সাম্প্রতিক: অন্তত একটি ট্রেডিং দিন পার হতে হবে।",
+    "theComparisonCouldNotBe": "অভ্যন্তরীণ এররের কারণে তুলনা শেষ হয়নি।",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr অবশ্যই 0-এর বেশি এবং সর্বোচ্চ {0} হতে হবে।",
+    "buyRuleMustBeOne": "buy_rule অবশ্যই {0}-এর একটি হতে হবে।",
+    "theDailyTimelineDoesNot": "দৈনিক টাইমলাইন শেষ মানে মিলছে না।",
+    "noMonthInTheChosen": "বেছে নেওয়া রেঞ্জে কোনো মাসের কেনার উইন্ডো (১ থেকে {0} তারিখ) শেষ হয়নি। আগের শুরুর তারিখ বেছে নিন।",
+    "containsNoObservations": "{0}-এ কোনো ডেটা নেই।",
+    "observationsAreNotSortedChronologically": "{0} ডেটা তারিখ অনুযায়ী সাজানো নেই।",
+    "containsDuplicateObservationDates": "{0}-এ ডুপ্লিকেট তারিখ আছে।",
+    "goldAndUsdInrHistories": "সোনা ও USD/INR ইতিহাসে কোনো মেলানো তারিখ নেই।",
+    "cannotBuildMetadataForEmpty": "খালি ডেটাসেটের মেটাডেটা তৈরি করা যায় না: {0}",
+    "inrOunceAndInrGram": "INR/ounce ও INR/gram ডেটাসেটে আলাদা তারিখ আছে।",
+    "containsAnObservationWithAn": "{0}-এ একটি ভুল তারিখ আছে।",
+    "containsAnObservationWithNo": "{0}-এ {1} তারিখে ক্লোজিং মান নেই।",
+    "invalidGoldClosingPriceOn": "{0}-এ ভুল সোনার ক্লোজিং দাম: {1}",
+    "invalidUsdInrExchangeRate": "{0}-এ ভুল USD/INR রেট: {1}",
+    "noHistoricalDataReturnedFor": "টিকার {0}-এর জন্য কোনো পুরোনো ডেটা পাওয়া যায়নি।",
+    "historicalDataForDoesNot": "{0}-এর ডেটাতে Close কলাম নেই।",
+    "noUsableClosingPriceObservations": "{0}-এর জন্য কোনো ব্যবহারযোগ্য ডেটা নেই।",
+    "failedToRetrieveData": "{0} ডেটা আনতে ব্যর্থ: {1}",
+    "historicalDataForContainsMultiple": "{0}-এর ডেটাতে একাধিক ক্লোজিং কলাম আছে।",
+    "retailChargePctMustBe": "retail_charge_pct একটি সংখ্যা হতে হবে।",
+    "retailChargePctMustBe2": "retail_charge_pct অবশ্যই {0} থেকে {1}-এর মধ্যে হতে হবে।",
+    "theNewsFeedContainedA": "নিউজ ফিডে DTD ছিল।",
+    "theNewsFeedWasLarger": "নিউজ ফিড প্রত্যাশার চেয়ে বড় ছিল।",
+    "theNewsFeedWasNot": "নিউজ ফিড সঠিক XML ছিল না।",
+    "googleNewsCouldNotBe": "Google News-এ পৌঁছানো যায়নি।",
+    "thereAreNoPricesBetween": "এই তারিখগুলোর মধ্যে কোনো দাম নেই।",
+    "chooseEitherAPeriodOr": "একটি সময়কাল অথবা তারিখের রেঞ্জ বেছে নিন।",
+    "theStartDateMustBe": "শুরুর তারিখ শেষের তারিখের আগে হতে হবে।",
+    "selectionMustBeOneOf": "selection অবশ্যই {0}-এর একটি হতে হবে।",
+    "limitMustBeFrom1": "limit অবশ্যই ১ থেকে {0}-এর মধ্যে হতে হবে।",
+    "marketDataCouldNotBe": "মার্কেট ডেটা আনা যায়নি। {0}",
+    "thePricesCouldNotBe": "দাম প্রতি গ্রামে টাকায় রূপান্তর করা যায়নি। {0}",
+    "mustBeBetweenAnd": "{0} অবশ্যই {1} এবং {2}-এর মধ্যে হতে হবে।",
+    "theTrendAnalysisCouldNot": "অভ্যন্তরীণ এররের কারণে ট্রেন্ড বিশ্লেষণ শেষ হয়নি।",
+    "tooManyRequests": "অনেক বেশি রিকোয়েস্ট। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।",
+    "serverIsBusy": "সার্ভার ব্যস্ত। একটু পরে আবার চেষ্টা করুন।"
+  },
+  "language": {
+    "label": "ভাষা"
+  },
+  "disclaimer": {
+    "title": "ডিসক্লেমার",
+    "lead": "শুরু করার আগে এটি পড়ুন। এটি সব স্ক্রিনের জন্য প্রযোজ্য।",
+    "purpose": "এই অ্যাপটি সোনার দামের ট্রেন্ড বুঝতে সাহায্য করে। এটি কোনো আর্থিক পরামর্শ নয়।",
+    "accuracy": "দেখানো কোনো দামের গ্যারান্টি আমরা দিই না। এগুলো আন্তর্জাতিক ডেটা থেকে অনুমান মাত্র।",
+    "original": "আসল দাম: ডলারে সোনার দামকে প্রতি গ্রামে টাকায় রূপান্তর, কোনো রিটেইল চার্জ ছাড়া।",
+    "retail": "রিটেইল দাম: আসল দামের সাথে একটি নির্দিষ্ট % যোগ।",
+    "views": "রিটেইল ভিউতে শুধু টাকার সোনার দামে চার্জ যোগ হয়।",
+    "estimates": "কেনার সিগন্যাল শুধু পুরোনো দামের সাথে তুলনা করে; পূর্বাভাস কোনো নিশ্চয়তা নয়।",
+    "ai": "AI ওভারভিউ শুধু পরিসংখ্যানের সারসংক্ষেপ করে। সংখ্যার সাথে মিলিয়ে নিন।",
+    "news": "খবরের হেডলাইন ভুল হতে পারে। হেডলাইন ও AI ওভারভিউ অনুবাদ করা হয় না।",
+    "privacy": "আমরা কোনো কুকি বা ট্র্যাকিং ডেটা নিই না। সেটিংস আপনার ব্রাউজারেই থাকে।",
+    "accept": "আমি বুঝেছি"
+  },
+  "metrics": {
+    "m0": "জমা টাকা",
+    "m1": "RD-এর প্রয়োজনীয় রেট",
+    "m2": "সোনার বৃদ্ধি বনাম RD",
+    "m3": "সোনা RD-কে হারিয়েছে (মাস)",
+    "m4": "সোনা এগিয়ে ছিল (দিন)",
+    "m5": "সবচেয়ে সস্তা কেনা",
+    "m6": "সবচেয়ে দামি কেনা",
+    "m7": "সর্বশেষ আসল দাম",
+    "m8": "সর্বোচ্চ পূর্বাভাস",
+    "m9": "সর্বনিম্ন পূর্বাভাস",
+    "m10": "পূর্বাভাসের দৈর্ঘ্য",
+    "m11": "ট্রেইনিং ডেটা",
+    "m12": "১-সেশন পরিবর্তন",
+    "m13": "৭-দিনের পরিবর্তন",
+    "m14": "৩০-দিনের পরিবর্তন",
+    "m15": "আগের দাম",
+    "m16": "সর্বোচ্চের নিচে",
+    "m17": "সর্বনিম্নের ওপরে",
+    "m18": "রেঞ্জ জুড়ে পরিবর্তন",
+    "m19": "সবচেয়ে গভীর পতন",
+    "m20": "বাড়ার দিন",
+    "m21": "সেরা দিন",
+    "m22": "সবচেয়ে খারাপ দিন",
+    "m23": "প্রদত্ত রিটেইল চার্জ",
+    "m24": "সোনার ভোলাটিলিটি",
+    "m25": "অর্জিত সুদ",
+    "m26": "সোনার সর্বোচ্চ মূল্য",
+    "m27": "সোনার সর্বনিম্ন মূল্য",
+    "m28": "সম্ভাব্য পরিবর্তন",
+    "m29": "রেঞ্জের চওড়া",
+    "m30": "সর্বোচ্চের নিচে",
+    "m31": "গড় পরিবর্তন",
+    "extra0": "সোনার সবচেয়ে বড় লিড",
+    "extra1": "সোনার সবচেয়ে বড় ঘাটতি",
+    "extra2": "সস্তা দিনের সুবিধা",
+    "extra3": "RD সুদ আয়",
+    "extra4": "সঞ্চয়ের প্রয়োজনীয় রেট",
+    "extra5": "সোনার হিসাবে সঞ্চয়",
+    "extra6": "সোনার সবচেয়ে বড় পতন",
+    "extra7": "সোনার বৃদ্ধি বনাম সঞ্চয়",
+    "extra8": "সোনা বনাম সঞ্চয়"
+  },
+  "fallback": {
+    "error": "এই ধাপে কিছু সমস্যা হয়েছে। বিস্তারিত সার্ভার লগে আছে।",
+    "step": "একটি ধাপে কাজ চলছে"
+  },
+  "theme": {
+    "label": "থিম",
+    "light": "লাইট",
+    "dark": "ডার্ক"
+  },
+  "words": {
+    "w0": "শুরু",
+    "w1": "ধাপ",
+    "w2": "সফল",
+    "w3": "আর্টিফ্যাক্ট",
+    "w4": "মডেল",
+    "w5": "সতর্কতা",
+    "w6": "তথ্য",
+    "w7": "এরর",
+    "w8": "সর্বোচ্চ",
+    "w9": "বেড়েছে",
+    "w10": "বৃদ্ধি",
+    "w11": "পতন",
+    "w12": "মাস",
+    "w13": "বছর",
+    "w14": "বছর",
+    "w15": "সপ্তাহ",
+    "w16": "দৈনিক",
+    "w17": "সাপ্তাহিক",
+    "w18": "মাসিক",
+    "w19": "অর্ধবার্ষিক",
+    "w20": "বার্ষিক",
+    "w21": "সব আনা ডেটা",
+    "w22": "24K সোনা",
+    "w23": "প্রতি গ্রাম",
+    "w24": "{0}, সব আনা ডেটা",
+    "w25": "{0} ফাইল",
+    "w26": "{0} ফাইল",
+    "w27": "{0} সারি,",
+    "x0": "ফাইল",
+    "x1": "ফাইল",
+    "x3": "সবচেয়ে পুরোনো তারিখ",
+    "x4": "সর্বশেষ তারিখ",
+    "x5": "ত্রৈমাসিক",
+    "x6": "অর্ধবার্ষিক",
+    "x7": "বার্ষিক",
+    "x8": "দুর্বল হয়েছে",
+    "x9": "শক্তিশালী হয়েছে",
+    "x10": "দুর্বল",
+    "x11": "শক্তিশালী",
+    "x12": "উইন্ডোতে সর্বনিম্ন",
+    "x13": "উইন্ডোতে সর্বনিম্ন দাম",
+    "x14": "প্রথম ট্রেডিং দিন",
+    "x15": "24K সোনা, {0} গ্রাম",
+    "x16": "এজেন্ট কাজ করার সাথে সাথে আরও ফাইল আসবে।",
+    "lowest_in_window": "উইন্ডোতে সর্বনিম্ন",
+    "first_in_window": "উইন্ডোতে প্রথম"
+  },
+  "files": {
+    "gold_usd_per_ounce": "ডেটা ফাইল: gold_usd_per_ounce",
+    "gold_usd_per_gram": "ডেটা ফাইল: gold_usd_per_gram",
+    "usd_inr": "ডেটা ফাইল: usd_inr",
+    "gold_inr_per_ounce": "ডেটা ফাইল: gold_inr_per_ounce",
+    "gold_inr_per_gram": "ডেটা ফাইল: gold_inr_per_gram",
+    "gold_inr_per_ounce_retail": "ডেটা ফাইল: gold_inr_per_ounce_retail",
+    "gold_inr_per_gram_retail": "ডেটা ফাইল: gold_inr_per_gram_retail",
+    "analysis": "ডেটা ফাইল: analysis",
+    "trend_spikes": "ডেটা ফাইল: trend_spikes",
+    "trend_falls": "ডেটা ফাইল: trend_falls",
+    "trend_spike_articles": "ডেটা ফাইল: trend_spike_articles",
+    "trend_fall_articles": "ডেটা ফাইল: trend_fall_articles",
+    "other": "ডেটা ফাইল: other"
+  },
+  "menu": {
+    "open": "মেনু খুলুন",
+    "title": "সেটিংস",
+    "close": "মেনু বন্ধ করুন"
+  },
+  "agentSteps": {
+    "s0": "{0} ({1} সারি) তৈরি হয়েছে",
+    "s1": "{0} তৈরি হয়েছে",
+    "s2": "পরিসংখ্যান প্রস্তুত। AI মডেল চেক করা হচ্ছে।",
+    "s3": "'{0}'-কে সারসংক্ষেপ লিখতে বলা হচ্ছে (আসল ও রিটেইল ভিউ)।",
+    "s4": "'{0}'-কে সারসংক্ষেপ লিখতে বলা হচ্ছে।",
+    "s5": "{1} সেকেন্ডে '{0}' AI ওভারভিউ লিখেছে।",
+    "s6": "AI ওভারভিউ বন্ধ আছে। মডেল চেক বাদ দেওয়া হলো।",
+    "s7": "AI ওভারভিউ বাদ দেওয়া হয়েছে। {0} পরিসংখ্যান সম্পূর্ণ আছে।",
+    "s8": "AI ওভারভিউ লেখা যায়নি। {0} পরিসংখ্যান সম্পূর্ণ আছে।",
+    "s9": "AI ওভারভিউ লেখা যায়নি। {0}",
+    "s10": "অপ্রত্যাশিত সমস্যা হয়েছে।",
+    "s11": "অপ্রত্যাশিত সমস্যার কারণে AI মডেলে পৌঁছানো যায়নি।",
+    "s12": "Ollama-তে পৌঁছানো যায়নি। এটি চলছে কিনা দেখুন।",
+    "s13": "Ollama-তে '{0}' মডেল নেই।",
+    "s14": "'{0}' মডেলের রিকোয়েস্ট Ollama বাতিল করেছে (HTTP {1})।",
+    "s15": "'{0}' মডেল উত্তর দিতে বেশি সময় নিয়েছে।",
+    "s16": "'{0}' মডেলের রিকোয়েস্ট ব্যর্থ হয়েছে।",
+    "s17": "'{0}' মডেল মেসেজ ছাড়া উত্তর দিয়েছে।",
+    "s18": "'{0}' মডেল ব্যবহারযোগ্য টেক্সট দেয়নি।",
+    "s19": "'{0}' মডেল খালি উত্তর দিয়েছে।",
+    "s20": "'{0}' মডেল {1} ভিউয়ের জন্য কোনো টেক্সট দেয়নি।",
+    "s21": "'{0}' এক উত্তরে সব সেকশন দেয়নি। আলাদাভাবে চাওয়া হচ্ছে।",
+    "s22": "মডেলের নাম সঠিক নয়।",
+    "s23": "'{0}' মডেল Ollama-তে ইনস্টল করা নেই। ইনস্টল করুন: ollama pull {1}",
+    "s24": "Ollama '{0}' মডেলের বর্ণনা দিতে পারেনি (HTTP {1})।",
+    "s25": "'{0}' মডেল টেক্সট তৈরি করতে পারে না।",
+    "s26": "গোল্ড ফিউচার্স ইতিহাস আনা হচ্ছে (period={0})",
+    "s27": "সোনার ইতিহাস পাওয়া গেছে: {0} ডেটা, শেষ তারিখ={1}",
+    "s28": "USD/INR ইতিহাস আনা হচ্ছে (period={0})",
+    "s29": "USD/INR ইতিহাস পাওয়া গেছে: {0} ডেটা, শেষ তারিখ={1}",
+    "s30": "সোনা ও USD/INR ডেটা মেলানো হচ্ছে",
+    "s31": "ডেটা সফলভাবে মেলানো হয়েছে: {0} প্রতি গ্রাম টাকার ডেটা",
+    "s32": "প্রতি গ্রাম টাকার ডেটা থেকে পরিসংখ্যান হিসাব হচ্ছে",
+    "s33": "আজকের দাম আগের গড়ের সাথে তুলনা করা হচ্ছে",
+    "s34": "{0} সময়কালের জন্য কেনার সিগন্যাল তৈরি হয়েছে",
+    "s35": "{0} সময়কালের কেনার সিগন্যাল তৈরি; আগের {1}-এ এটি {2}",
+    "s36": "আসল ও রিটেইল (+{0}%) ভিউয়ের পরিসংখ্যান তৈরি",
+    "s37": "দাম বিশ্লেষণ শুরু (period={0}, রিটেইল চার্জ +{1}%)",
+    "s38": "বিশ্লেষণ শেষ হয়েছে।",
+    "s39": "সর্বোচ্চ সোনা ও USD/INR ইতিহাস আনা হচ্ছে",
+    "s40": "ইতিহাস পাওয়া গেছে: {0} সোনা ও {1} USD/INR ডেটা",
+    "s41": "{0} দৈনিক ডেটা মেলানো হয়েছে",
+    "s42": "{0} ট্রেইনিং ডেটা তৈরি হচ্ছে",
+    "s43": "ট্রেইনিং ডেটা প্রস্তুত: {0} {1} ডেটা",
+    "s44": "{1} ডেটার ওপর {0} মডেল ট্রেইন হচ্ছে",
+    "s45": "{0} {1} ধাপের পূর্বাভাস হিসাব হয়েছে",
+    "s46": "পুরোনো ডেটাতে পরীক্ষা করা হচ্ছে (ব্যাকটেস্ট)",
+    "s47": "ব্যাকটেস্ট শেষ",
+    "s48": "ব্যাকটেস্টের জন্য পর্যাপ্ত ইতিহাস নেই",
+    "s49": "ব্যাকটেস্ট ব্যর্থ হয়েছে।",
+    "s50": "সব পরিসংখ্যান চূড়ান্ত",
+    "s51": "পূর্বাভাস শেষ হয়েছে।",
+    "s52": "পূর্বাভাস শুরু ({0} সপ্তাহ, {1} ধাপ, রিটেইল চার্জ +{2}%)",
+    "s53": "সর্বোচ্চ সোনা ও USD/INR ইতিহাস লোড হচ্ছে",
+    "s54": "ইতিহাস প্রস্তুত: {1} থেকে {2} পর্যন্ত {0} দৈনিক ডেটা",
+    "s55": "ইতিহাস প্রস্তুত: {1} থেকে {2} পর্যন্ত {0} দৈনিক ডেটা (সেভ করা কপি)",
+    "s56": "{0} থেকে প্রতিদিন সোনা ও সঞ্চয় মূল্যায়ন হচ্ছে",
+    "s57": "{0} বছরের তুলনা হিসাব হয়েছে",
+    "s58": "সঞ্চয় তুলনা শেষ হয়েছে।",
+    "s59": "সঞ্চয় তুলনা শুরু (শুরু {0}, রিটেইল চার্জ +{1}%)",
+    "s60": "মাসিক কেনার দিন বাছাই হচ্ছে ({0})",
+    "s61": "{0} মাসিক কিস্তি নির্ধারিত",
+    "s62": "{0} মাসিক কিস্তি নির্ধারিত, {1} মাস বাদ পড়েছে",
+    "s63": "সোনা ও RD মূল্যায়ন হচ্ছে",
+    "s64": "তুলনা হিসাব হয়েছে",
+    "s65": "মাসিক সঞ্চয় তুলনা শেষ হয়েছে।",
+    "s66": "মাসিক সঞ্চয় তুলনা শুরু (শুরু {0}, রিটেইল চার্জ +{1}%)",
+    "s67": "সোনা ও USD/INR ইতিহাস আনা হচ্ছে ({0})",
+    "s68": "{0} প্রতি গ্রাম টাকার ডেটা প্রস্তুত",
+    "s69": "ট্রেন্ড বিশ্লেষণ শুরু ({0}, বৃদ্ধি {1}%, পতন {2}%)",
+    "s70": "{0} টি বৃদ্ধি এবং {1} টি পতন পাওয়া গেছে; {2} ব্যবহার হচ্ছে",
+    "s71": "ট্রেন্ড বিশ্লেষণ শেষ হয়েছে।",
+    "s72": "{0} ট্রেন্ড সময়ের জন্য খবর খোঁজা ও স্কোর করা হচ্ছে",
+    "s73": "{0} ট্রেন্ড সময়ের জন্য খবর আনা যায়নি",
+    "s74": "{0} থেকে {1}",
+    "s75": "period={0}",
+    "s76": "সবচেয়ে পুরোনো",
+    "s77": "সর্বশেষ",
+    "s78": "অ্যাডমিন AI ওভারভিউ বন্ধ করে দিয়েছেন।"
+  }
+}

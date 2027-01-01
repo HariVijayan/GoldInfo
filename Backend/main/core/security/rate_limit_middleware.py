@@ -5,8 +5,7 @@ Each caller has two one-minute sliding windows: one for runs (POST requests,
 which do the heavy work) and one for lookups (everything else). Counts live in
 memory only, so they reset on restart and are not shared between processes.
 
-The caller is the address of the connection. X-Forwarded-For is read only when
-that address is a configured trusted proxy, because anyone can send the header.
+The caller is the address of the connection.
 """
 
 from __future__ import annotations
@@ -16,7 +15,6 @@ import math
 import time
 from collections import OrderedDict, deque
 
-from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from main.core.responses.api_response import build_error_json_response
@@ -37,14 +35,12 @@ class RateLimitMiddleware:
         app: ASGIApp,
         runs_per_minute: int,
         lookups_per_minute: int,
-        trusted_proxy_ips: tuple[str, ...] = (),
     ) -> None:
         """Keep the limits and start with no history."""
 
         self.app = app
         self._runs_per_minute = runs_per_minute
         self._lookups_per_minute = lookups_per_minute
-        self._trusted_proxy_ips = frozenset(trusted_proxy_ips)
         self._request_times: OrderedDict[tuple[str, bool], deque[float]] = OrderedDict()
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
@@ -70,17 +66,9 @@ class RateLimitMiddleware:
         await response(scope, receive, send)
 
     def _identify_caller(self, scope: Scope) -> str:
-        """The connection's address, or the forwarded one behind a trusted proxy."""
+        """The address the request came from."""
 
-        peer_address = (scope.get("client") or ("unknown", 0))[0]
-        if peer_address not in self._trusted_proxy_ips:
-            return peer_address
-        forwarded = Headers(scope=scope).get("x-forwarded-for", "")
-        # Read from the right: entries further left were written by the caller.
-        for address in reversed([part.strip() for part in forwarded.split(",")]):
-            if address and address not in self._trusted_proxy_ips:
-                return address[:64]
-        return peer_address
+        return (scope.get("client") or ("unknown", 0))[0]
 
     def _register_request(self, caller: str, is_run: bool) -> int | None:
         """Count the request. Returns the seconds to wait when it is over the limit."""

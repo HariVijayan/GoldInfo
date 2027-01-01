@@ -1,0 +1,1098 @@
+{
+  "tabs": {
+    "priceAnalysis": "ꯃꯃꯜ ꯅꯩꯅꯕ",
+    "trendAnalysis": "ꯇ꯭ꯔꯦꯟ꯭ꯗ ꯅꯩꯅꯕ",
+    "savingsLumpsum": "ꯁꯦꯡꯕ (ꯑꯃꯇꯥꯡꯗ)",
+    "savingsMonthly": "ꯁꯦꯡꯕ (ꯊꯥꯒꯤ)",
+    "forecast": "ꯃꯃꯥꯡꯂꯪꯗ ꯎꯕ"
+  },
+  "analysisApi": {
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯅꯩꯅꯕ ꯌꯥꯎꯗꯦ।",
+    "theAnalysis": "ꯅꯩꯅꯕ ꯑꯗꯨ"
+  },
+  "common": {
+    "theServerResponseWasNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝ ꯑꯁꯤ ꯊꯥꯖꯕ ꯃꯑꯣꯡꯗ ꯂꯩꯇꯦ।",
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯆꯥꯡꯗꯝꯅꯕ ꯌꯥꯎꯗꯦ।",
+    "theComparison": "ꯆꯥꯡꯗꯝꯅꯕ ꯑꯗꯨ",
+    "historyPeriod": "ꯄꯨꯋꯥꯔꯤꯒꯤ ꯃꯇꯝ",
+    "analyzing": "ꯅꯩꯅꯔꯤ…",
+    "okay": "ꯌꯥꯔꯦ",
+    "buyingSignal": "ꯂꯩꯕꯒꯤ ꯈꯨꯗꯝ",
+    "show": "ꯎꯠꯂꯨ",
+    "rose": "ꯍꯦꯟꯒꯠꯂꯦ",
+    "fell": "ꯍꯟꯊꯔꯦ",
+    "weekly": "ꯆꯌꯣꯜꯒꯤ",
+    "monthly": "ꯊꯥꯒꯤ",
+    "yearly": "ꯆꯍꯤꯒꯤ",
+    "original": "ꯑꯁꯦꯡꯕ",
+    "retail": "ꯔꯤꯇꯦꯜ",
+    "aiOverview": "AI Overview",
+    "notAvailable": "ꯐꯪꯗꯦ",
+    "tryAgain": "ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ",
+    "detail": "ꯑꯀꯨꯞꯄ ꯋꯥꯔꯣꯜ",
+    "daily": "ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ",
+    "usdInr": "USD/INR ({0})",
+    "best": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯕ",
+    "startDate": "ꯍꯧꯕꯒꯤ ꯅꯨꯃꯤꯠ",
+    "emptyUsesTheOldestDate": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯔꯤꯕ ꯅꯨꯃꯤꯠ {0} ꯂꯧꯒꯅꯤ।",
+    "emptyUsesTheOldestDate2": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯗꯦꯇꯥ ꯂꯩꯕ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯔꯤꯕ ꯅꯨꯃꯤꯠ ꯂꯧꯒꯅꯤ।",
+    "oneFlatRateForThe": "ꯃꯇꯝ ꯄꯨꯝꯕꯒꯤ ꯑꯃꯇꯥꯡ ꯔꯦꯠ।",
+    "comparing": "ꯆꯥꯡꯗꯝꯅꯔꯤ…",
+    "valueOverTime": "ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ ꯃꯃꯜ",
+    "tooFewObservationsToDraw": "ꯆꯥꯔꯠ ꯌꯥꯡꯅꯕ ꯗꯦꯇꯥ ꯌꯥꯝ ꯇꯤꯟꯂꯤ।",
+    "inrSavings": "INR ꯁꯦꯡꯕ",
+    "aYear": "(ꯆꯍꯤꯗ {0})",
+    "result": "ꯐꯂ",
+    "retail2": " (ꯔꯤꯇꯦꯜ, +{0}%)",
+    "keyStatistics": "ꯃꯔꯨꯑꯣꯏꯕ ꯃꯁꯤꯡ",
+    "days": "{0} ꯅꯨꯃꯤꯠ",
+    "aYearToMatchGold": "ꯆꯍꯤꯗ, ꯁꯅꯥꯒꯥ ꯃꯥꯟꯅꯅꯕ",
+    "year": "ꯆꯍꯤ",
+    "ahead": "ꯃꯃꯥꯡꯗ",
+    "gold": "ꯁꯅꯥ",
+    "savings": "ꯁꯦꯡꯕ",
+    "goldBoughtOn": "ꯁꯅꯥ ꯂꯩꯕ ꯅꯨꯃꯤꯠ",
+    "paidIn": "ꯄꯤꯁꯤꯟꯕ",
+    "1Month": "꯱ ꯊꯥ",
+    "3Months": "꯳ ꯊꯥ",
+    "6Months": "꯶ ꯊꯥ",
+    "1Year": "꯱ ꯆꯍꯤ",
+    "2Years": "꯲ ꯆꯍꯤ",
+    "5Years": "꯵ ꯆꯍꯤ",
+    "10Years": "꯱꯰ ꯆꯍꯤ",
+    "good": "ꯐꯕ",
+    "bad": "ꯐꯠꯇꯕ",
+    "terrible": "ꯌꯥꯝꯅ ꯐꯠꯇꯕ",
+    "3Years": "꯳ ꯆꯍꯤ",
+    "runId": "Run ID",
+    "retailCharge": "ꯔꯤꯇꯦꯜ ꯆꯥꯔꯖ",
+    "generatedAt": "ꯁꯦꯝꯕ ꯃꯇꯝ",
+    "chooseAValidDate": "ꯆꯨꯝꯕ ꯅꯨꯃꯤꯠ ꯈꯟꯕꯤꯌꯨ।",
+    "dataBeginsOn": "ꯗꯦꯇꯥ {0}ꯗꯒꯤ ꯍꯧꯏ।",
+    "chooseADateBefore": "{0}ꯒꯤ ꯃꯃꯥꯡꯒꯤ ꯅꯨꯃꯤꯠ ꯈꯟꯕꯤꯌꯨ।",
+    "enterARateFrom0": "0ꯗꯒꯤ {0} ꯐꯥꯎꯕ ꯔꯦꯠ ꯌꯥꯎꯍꯜꯂꯨ।",
+    "askedFor": "{0} ({1} ꯍꯪꯈꯤ)",
+    "holdingPeriod": "ꯊꯝꯕꯒꯤ ꯃꯇꯝ",
+    "marketDataFetched": "ꯀꯩꯊꯦꯜꯒꯤ ꯗꯦꯇꯥ ꯂꯧꯔꯦ",
+    "savedCopy": "{0} (ꯀꯣꯄꯤ ꯊꯝꯂꯦ)",
+    "jan": "ꯖꯥꯟ",
+    "feb": "ꯐꯦꯕ",
+    "mar": "ꯃꯥꯔ",
+    "apr": "ꯑꯦꯄ",
+    "may": "ꯃꯦ",
+    "jun": "ꯖꯨꯟ",
+    "jul": "ꯖꯨꯂ",
+    "aug": "ꯑꯣꯒ",
+    "sep": "ꯁꯦꯞ",
+    "oct": "ꯑꯣꯛ",
+    "nov": "ꯅꯣꯚ",
+    "dec": "ꯗꯤꯁ",
+    "theFirstRunDownloadsThe": "ꯑꯍꯥꯟꯕ runꯗ ꯃꯃꯜꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯏ। ꯃꯣꯗꯦꯜ ꯂꯩꯔꯕꯗꯤ AI Overview ꯏꯒꯅꯤ।",
+    "theFirstRunDownloadsThe2": "ꯑꯍꯥꯟꯕ runꯗ ꯃꯃꯜꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯏ। ꯃꯇꯨꯡꯗ ꯃꯗꯨ ꯑꯃꯨꯛ ꯁꯤꯖꯤꯟꯅꯩ।",
+    "comparisonFailed": "ꯆꯥꯡꯗꯝꯅꯕ ꯃꯥꯏꯄꯥꯛꯇꯦ"
+  },
+  "apiErrors": {
+    "anUnexpectedErrorOccurred": "ꯊꯥꯖꯗꯕ ꯑꯁꯣꯏꯕ ꯑꯃ ꯊꯣꯛꯂꯦ।"
+  },
+  "forecastApi": {
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯃꯃꯥꯡꯂꯪ ꯌꯥꯎꯗꯦ।",
+    "theForecast": "ꯃꯃꯥꯡꯂꯪ ꯑꯗꯨ"
+  },
+  "httpClient": {
+    "couldNotReachTheServer": "{0} ꯁꯥꯔꯚꯔ ꯐꯪꯗꯦ। backend ꯆꯠꯂꯤꯕ꯭ꯔꯥ ꯌꯦꯡꯉꯨ।",
+    "theServerReturnedAnError": "ꯁꯥꯔꯚꯔꯅ ꯑꯁꯣꯏꯕ ꯄꯤꯔꯛꯂꯦ (HTTP {0})।",
+    "theServerTookTooLong": "ꯁꯥꯔꯚꯔꯅ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯕꯗ ꯃꯇꯝ ꯌꯥꯝ ꯆꯪꯂꯦ। ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ।",
+    "theServerSentAResponse": "ꯁꯥꯔꯚꯔꯅ appꯅ ꯄꯥꯕ ꯉꯝꯗꯕ ꯄꯥꯎꯈꯨꯝ ꯊꯥꯔꯛꯂꯦ।",
+    "theServerReportedAFailure": "ꯁꯥꯔꯚꯔꯅ ꯃꯥꯏꯄꯥꯛꯇꯕ ꯍꯥꯏꯔꯛꯂꯦ।",
+    "theServerDidNotReturn": "ꯁꯥꯔꯚꯔꯅ stream ꯄꯤꯔꯛꯇꯦ।"
+  },
+  "savingsDataRangeApi": {
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯅꯨꯃꯤꯠ ꯌꯥꯎꯗꯦ।"
+  },
+  "modelCatalogApi": {
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯃꯣꯗꯦꯜ ꯂꯤꯁ꯭ꯠ ꯌꯥꯎꯗꯦ।"
+  },
+  "runStream": {
+    "failed": "{0} ꯃꯥꯏꯄꯥꯛꯇꯦ।",
+    "theServerSentAnUnreadable": "ꯁꯥꯔꯚꯔꯅ ꯄꯥꯕ ꯉꯝꯗꯕ ꯐꯂ ꯊꯥꯔꯛꯂꯦ।",
+    "endedBeforeAResultWas": "ꯐꯂ ꯂꯥꯛꯇ꯭ꯔꯤꯉꯩꯗ {0} ꯂꯣꯏꯁꯤꯜꯂꯦ। ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ।"
+  },
+  "serverSentEvents": {
+    "theServerSentAnUnreadable": "ꯁꯥꯔꯚꯔꯅ \"{0}\" event ꯊꯥꯔꯛꯂꯦ।",
+    "theServerSentMoreData": "ꯁꯥꯔꯚꯔꯅ ꯗꯦꯇꯥ ꯍꯦꯟꯅ ꯊꯥꯔꯛꯂꯦ।"
+  },
+  "trendApi": {
+    "theServerResponseDidNot": "ꯁꯥꯔꯚꯔꯒꯤ ꯄꯥꯎꯈꯨꯝꯗ ꯇ꯭ꯔꯦꯟ꯭ꯗ ꯅꯩꯅꯕ ꯌꯥꯎꯗꯦ।",
+    "theTrendAnalysis": "ꯇ꯭ꯔꯦꯟ꯭ꯗ ꯅꯩꯅꯕ ꯑꯗꯨ"
+  },
+  "App": {
+    "loading": "{0} ꯂꯣꯗ ꯇꯧꯔꯤ",
+    "oneMoment": "ꯃꯤꯠꯀꯨꯞ ꯑꯃ।"
+  },
+  "AnalysisControls": {
+    "analysisSettings": "ꯅꯩꯅꯕꯒꯤ ꯁꯦꯇꯤꯡꯁ",
+    "analyze": "ꯅꯩꯅꯧ"
+  },
+  "AnalysisDashboard": {
+    "observationsFromTo": "{1}ꯗꯒꯤ {2} ꯐꯥꯎꯕ {0} ꯗꯦꯇꯥ।",
+    "noPriceHistoryInThis": "ꯄꯥꯎꯈꯨꯝ ꯑꯁꯤꯗ ꯃꯃꯜꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯂꯩꯇꯦ।",
+    "charts": "ꯆꯥꯔꯠꯁꯤꯡ",
+    "theServerResponseDidNot": "ꯃꯃꯜꯒꯤ ꯄꯨꯋꯥꯔꯤ ꯌꯥꯎꯗꯕꯅ ꯆꯥꯔꯠ ꯂꯩꯇꯦ।",
+    "thisRangeHoldsFewerThan": "ꯗꯦꯇꯥ ꯲ꯗꯒꯤ ꯇꯤꯟꯂꯤ। ꯁꯥꯡꯕ ꯈꯟꯕꯤꯌꯨ।"
+  },
+  "AnalysisHero": {
+    "latestPrice": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ ꯃꯃꯜ",
+    "latestPriceIn": "{1}ꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ {0} ꯃꯃꯜ, {2}",
+    "selectedDataCoversToAcross": "{0} ꯈꯜꯂꯦ। {1}ꯗꯒꯤ {2} ꯐꯥꯎꯕ {3} ꯗꯦꯇꯥ।",
+    "tradingAtOfTheWay": "ꯃꯇꯝ ꯑꯁꯤꯒꯤ {0}ꯗ ꯇ꯭ꯔꯦꯗ ꯇꯧꯔꯤ।",
+    "positionWithinHistoricalRange": "ꯄꯨꯋꯥꯔꯤꯒꯤ ꯃꯐꯝ",
+    "low": "ꯅꯦꯝꯕ",
+    "high": "ꯋꯥꯡꯕ"
+  },
+  "BuyingSignalPanel": {
+    "everythingInBetween": "{0} ꯑꯇꯩ ꯄꯨꯝꯅꯃꯛ।",
+    "theChosenPeriodIsToo": "ꯃꯇꯝ ꯑꯁꯤ ꯌꯥꯝ ꯇꯦꯟꯂꯤ। ꯁꯥꯡꯕ ꯈꯟꯕꯤꯌꯨ।",
+    "yourBenchmarks": "ꯅꯍꯥꯛꯀꯤ ꯆꯥꯡ",
+    "defaultBenchmarks": "ꯗꯤꯐꯣꯜꯠ ꯆꯥꯡ",
+    "whatCountsAsBestOr": "Best ꯅꯠꯇ꯭ꯔꯒ Terrible ꯍꯥꯏꯕꯗꯣ ꯀꯔꯤꯅꯣ?",
+    "resetToDefaults": "ꯗꯤꯐꯣꯜꯠꯇ ꯍꯜꯂꯛꯍꯜꯂꯨ",
+    "comparisonWithEachEarlierPeriod": "ꯃꯃꯥꯡꯒꯤ ꯃꯇꯝꯁꯤꯡꯒꯥ ꯆꯥꯡꯗꯝꯅꯕ",
+    "vsAverage": "{0} vs ꯆꯥꯡꯆꯠ",
+    "average": "ꯆꯥꯡꯆꯠ {0}"
+  },
+  "ChartControlsBar": {
+    "chartFilters": "ꯆꯥꯔꯠ ꯐꯤꯜꯇꯔ",
+    "timeRange": "ꯃꯇꯝꯒꯤ ꯆꯥꯡ",
+    "chartRange": "ꯆꯥꯔꯠ ꯆꯥꯡ: {0}",
+    "notCoveredByThePeriod": "ꯅꯩꯅꯕ ꯃꯇꯝꯗ ꯌꯥꯎꯗꯦ।"
+  },
+  "DailyMovesPanel": {
+    "dailyMoves": "ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯍꯣꯡꯕ",
+    "spreadOfDailyChanges": "ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯍꯣꯡꯕꯒꯤ ꯆꯥꯡ",
+    "howManyDaysFellInto": "ꯍꯣꯡꯕ ꯈꯨꯗꯤꯡꯗ ꯅꯨꯃꯤꯠ ꯀꯌꯥ ꯇꯥꯈꯤ। ꯑꯌꯥꯝꯕ ꯅꯨꯃꯤꯠ ꯰ ꯃꯅꯥꯛꯇ ꯂꯩ।",
+    "histogramOfDailyPercentageChanges": "{0}ꯒꯤ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ % ꯍꯣꯡꯕ Histogram",
+    "atLeast30DailyChanges": "ꯆꯥꯔꯠ ꯁꯦꯝꯅꯕ ꯌꯥꯝꯗ꯭ꯔꯕꯗ ꯅꯨꯃꯤꯠ ꯳꯰ ꯆꯪꯏ। ꯁꯥꯡꯕ ꯈꯟꯕꯤꯌꯨ।",
+    "upDaysAndDownDays": "ꯍꯦꯟꯒꯠꯄ ꯑꯃꯁꯨꯡ ꯍꯟꯊꯕ ꯅꯨꯃꯤꯠ",
+    "unchanged": "ꯍꯣꯡꯗꯕ",
+    "donutChartDaysRoseFell": "Donut chart: {0} ꯅꯨꯃꯤꯠ ꯍꯦꯟꯒꯠꯂꯦ, {1} ꯍꯟꯊꯔꯦ, {2} ꯍꯣꯡꯗꯦ"
+  },
+  "FetchedDataStatistics": {
+    "keyMetrics": "ꯃꯔꯨꯑꯣꯏꯕ ꯆꯥꯡ",
+    "vs": "{0}ꯒꯥ",
+    "annualisedTradingDays": "ꯆꯍꯤꯒꯤ, {0} ꯇ꯭ꯔꯦꯗꯤꯡ ꯅꯨꯃꯤꯠ",
+    "noDecline": "ꯍꯟꯊꯕ ꯂꯩꯇꯦ",
+    "ofDays": "{1} ꯅꯨꯃꯤꯠꯀꯤ {0}",
+    "statisticsFor": "{0}ꯒꯤ ꯃꯁꯤꯡ"
+  },
+  "IndexedComparisonPanel": {
+    "whatMovedThePrice": "{0} ꯃꯃꯜ ꯀꯔꯤꯅ ꯍꯣꯡꯍꯟꯈꯤ",
+    "everyLineStartsAt100": "ꯂꯥꯏꯟ ꯈꯨꯗꯤꯡ ꯍꯧꯕꯗ {0}ꯗ ꯱꯰꯰ꯗꯒꯤ ꯍꯧꯏ। ꯂꯨꯄꯥ ꯁꯅꯥ ꯃꯃꯜ ꯑꯁꯤ dollar ꯃꯃꯜ ꯑꯃꯁꯨꯡ exchange rate ꯃꯇꯨꯡ ꯏꯜꯂꯤ।",
+    "lineChartComparingThePercentage": "{0}ꯗ ꯂꯨꯄꯥ ꯁꯅꯥ, dollar ꯁꯅꯥ ꯑꯃꯁꯨꯡ exchange rate % ꯆꯥꯡꯗꯝꯅꯕ line chart"
+  },
+  "PeriodChangePanel": {
+    "change": "{0} ꯍꯣꯡꯕ",
+    "greenBarsRoseRedBars": "{0}। ꯑꯁꯪꯕ bar ꯍꯦꯟꯒꯠꯂꯦ, ꯑꯉꯥꯡꯕ bar ꯍꯟꯊꯔꯦ।",
+    "barChartOfLyChange": "{1}ꯒꯤ {0}ly ꯍꯣꯡꯕ bar chart",
+    "notEnoughObservationsToCompare": "ꯃꯇꯝ ꯆꯥꯡꯗꯝꯅꯅꯕ ꯗꯦꯇꯥ ꯌꯥꯝ ꯇꯤꯟꯂꯤ।"
+  },
+  "PriceHistoryPanel": {
+    "dayAverage": "{0}{1}-ꯅꯨꯃꯤꯠ ꯆꯥꯡꯆꯠ",
+    "dailyClosingPriceOver": "{0}ꯗ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯂꯣꯏꯕ ꯃꯃꯜ।",
+    "lineChartOfFromA": "{0} line chart, ꯋꯥꯡꯕ {1} ꯑꯃꯁꯨꯡ ꯅꯦꯝꯕ {2}",
+    "high": "ꯋꯥꯡꯕ {0}",
+    "low": "ꯅꯦꯝꯕ {0}"
+  },
+  "RoughRidePanel": {
+    "howRoughTheRideWas": "ꯃꯃꯜ ꯀꯌꯥ ꯌꯥꯝꯅ ꯍꯣꯡꯈꯤ",
+    "bothChartsShareTheSame": "{0}। ꯆꯥꯔꯠ ꯑꯅꯤꯃꯛ ꯅꯨꯃꯤꯠ ꯆꯞ ꯃꯥꯟꯅꯩ।",
+    "drawdown": "Drawdown (ꯍꯟꯊꯕ)",
+    "howFarThePriceSat": "ꯃꯃꯥꯡꯒꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕꯗꯒꯤ ꯀꯌꯥ ꯅꯦꯝꯈꯤ। ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ: {0}।",
+    "areaChartOfDrawdownFrom": "{0}ꯒꯤ drawdown area chart",
+    "volatility": "Volatility (ꯍꯣꯡꯕꯒꯤ ꯆꯥꯡ)",
+    "annualisedMeasuredOverARolling": "ꯆꯍꯤꯒꯤ, {0}-ꯅꯨꯃꯤꯠ rolling windowꯗ ꯆꯥꯡ ꯌꯦꯡꯕ।",
+    "areaChartOfRollingDay": "{1}ꯒꯤ rolling {0}-ꯅꯨꯃꯤꯠ volatility area chart",
+    "volatilityNeedsAtLeastObservations": "Volatilityꯒꯤꯗꯃꯛ ꯌꯥꯝꯗ꯭ꯔꯕꯗ {0} ꯗꯦꯇꯥ ꯆꯪꯏ।"
+  },
+  "SeasonalityPanel": {
+    "averageChangeByCalendarMonth": "ꯊꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯍꯣꯡꯕ",
+    "showsWhetherSomeMonthsTend": "{0}। ꯀꯔꯝꯕ ꯊꯥ ꯍꯦꯟꯅ ꯐꯕꯒꯦ ꯎꯠꯂꯤ।",
+    "barChartOfAverageChange": "{0}ꯒꯤ ꯊꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯍꯣꯡꯕ bar chart",
+    "thisNeedsAtLeast3": "ꯃꯁꯤꯒꯤꯗꯃꯛ ꯌꯥꯝꯗ꯭ꯔꯕꯗ ꯆꯍꯤ ꯳ ꯗꯦꯇꯥ ꯆꯪꯏ। 3Y ꯅꯠꯇ꯭ꯔꯒ ꯁꯥꯡꯕ ꯈꯟꯕꯤꯌꯨ।"
+  },
+  "AgentProgressPanel": {
+    "inS": "{1}s ꯗ {0}",
+    "agentProgress": "Agent ꯊꯕꯛ ꯆꯠꯊꯕ",
+    "working": "ꯊꯕꯛ ꯇꯧꯔꯤ",
+    "failed": "ꯃꯥꯏꯄꯥꯛꯇꯦ",
+    "complete": "ꯂꯣꯏꯔꯦ",
+    "stepCount": "ꯈꯣꯡꯊꯥꯡ: {0}",
+    "stepsInSeconds": "{0}, {1} s",
+    "failedAt": "{0}% ꯗ Error"
+  },
+  "AiOverviewPanel": {
+    "noOverviewWasWrittenFor": "run ꯑꯁꯤꯒꯤ overview ꯏꯗꯦ।",
+    "theStatisticsBelowAreComplete": "{0} ꯃꯈꯥꯒꯤ ꯃꯁꯤꯡꯁꯤꯡ ꯃꯄꯨꯡ ꯐꯥꯏ, ꯃꯁꯤꯗ ꯃꯤꯄꯥꯜ ꯇꯥꯡꯗꯦ।",
+    "prices": "{0} ꯃꯃꯜꯁꯤꯡ",
+    "aiOverviewCanBeWrong": "AI Overview ꯂꯥꯟꯕ ꯌꯥꯏ। ꯃꯈꯥꯒꯤ ꯃꯁꯤꯡꯁꯤꯡꯒꯥ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ।"
+  },
+  "ChartParts": {
+    "panelChartPanelSpanBoth": "panel chart-panel span-both",
+    "panelChartPanel": "panel chart-panel"
+  },
+  "DashboardLayout": {
+    "keyFindings": "ꯃꯔꯨꯑꯣꯏꯕ ꯐꯪꯐꯝ"
+  },
+  "MetadataPanel": {
+    "downloadable": "{0} ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧꯕ ꯌꯥꯕ {1}",
+    "metadata": "Metadata",
+    "soFar": "ꯍꯧꯖꯤꯛ ꯐꯥꯎꯕ {0}",
+    "metadataSections": "Metadata ꯁꯔꯨꯛꯁꯤꯡ",
+    "files": "ꯐꯥꯏꯜꯁꯤꯡ ({0})",
+    "runDetails": "Run ꯋꯥꯔꯣꯜ",
+    "moreFilesAppearAsThe": " Agent ꯊꯕꯛ ꯇꯧꯔꯛꯄꯗ ꯐꯥꯏꯜ ꯍꯦꯟꯒꯠꯂꯛꯀꯅꯤ।",
+    "theDataBehindTheResults": "ꯐꯂꯒꯤ ꯃꯅꯨꯡꯗ ꯂꯩꯕ ꯗꯦꯇꯥ। spreadsheet ꯅꯠꯇ꯭ꯔꯒ text editorꯗ ꯌꯦꯡꯅꯕ ꯐꯥꯏꯜ ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧ।{0}",
+    "rows": "{0} rows, ",
+    "download": "{0} ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧ",
+    "download2": "ꯗꯥꯎꯟꯂꯣꯗ"
+  },
+  "ProcedurePanel": {
+    "procedure": "ꯊꯧꯑꯣꯡ",
+    "whatGoesIn": "ꯀꯔꯤ ꯆꯪꯒꯅꯤ",
+    "howItWorks": "ꯀꯔꯝꯅ ꯊꯕꯛ ꯇꯧꯕꯒꯦ",
+    "whatComesOut": "ꯀꯔꯤ ꯊꯣꯛꯀꯅꯤ"
+  },
+  "EndOfHorizonPanel": {
+    "expectedChangeByTheEnd": "ꯂꯣꯏꯔꯛꯄꯗ ꯊꯥꯖꯕ ꯍꯣꯡꯕ",
+    "forecastChangeByForEach": "ꯃꯃꯜ ꯈꯨꯗꯤꯡꯒꯤ {0} ꯐꯥꯎꯕ ꯃꯃꯥꯡꯂꯪ ꯍꯣꯡꯕ।",
+    "barChartOfTheExpected": "ꯃꯃꯜ ꯈꯨꯗꯤꯡꯒꯤ ꯃꯃꯥꯡꯂꯪ ꯍꯣꯡꯕ bar chart"
+  },
+  "ForecastControls": {
+    "forecastSettings": "ꯃꯃꯥꯡꯂꯪ ꯁꯦꯇꯤꯡꯁ",
+    "lookAhead": "ꯃꯃꯥꯡꯗ ꯌꯦꯡꯕ",
+    "forecasting": "ꯃꯃꯥꯡꯂꯪ ꯁꯦꯝꯔꯤ…",
+    "generateForecast": "ꯃꯃꯥꯡꯂꯪ ꯁꯦꯝꯃꯨ"
+  },
+  "ForecastMainChartPanel": {
+    "back": "{0} ꯃꯃꯥꯡ",
+    "historyShown": "ꯎꯠꯂꯤꯕ ꯄꯨꯋꯥꯔꯤ",
+    "pointsFromToTrainedOn": "{2}ꯗꯒꯤ {3} ꯐꯥꯎꯕ {0} {1} point, {4} {5} ꯗꯦꯇꯥꯗ train ꯇꯧꯕ ({6} ꯗꯒꯤ)।",
+    "forecast": "Forecast: {0} {1}",
+    "rangeTo": "{0}% range: {1} ꯗꯒꯤ {2}",
+    "actual": "ꯑꯁꯦꯡꯕ: {0} {1}",
+    "lineChartOfActualPrices": "{0} line chart: ꯑꯁꯦꯡꯕ ꯃꯃꯜ ꯑꯃꯁꯨꯡ {1}% range ꯒꯥ ꯂꯣꯏꯅꯅ forecast",
+    "latestData": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ ꯗꯦꯇꯥ",
+    "actual2": "ꯑꯁꯦꯡꯕ",
+    "range": "{0}% range"
+  },
+  "ForecastSeriesCards": {
+    "chooseAPriceToChart": "ꯆꯥꯔꯠ ꯌꯦꯡꯅꯕ ꯃꯃꯜ ꯑꯃ ꯈꯟꯕꯤꯌꯨ",
+    "from": "{1} ꯗꯒꯤ {0}",
+    "rangeTo": "Range {0} ꯗꯒꯤ {1}"
+  },
+  "ForecastSummaryPanel": {
+    "forecastSummary": "ꯃꯃꯥꯡꯂꯪ ꯁꯝꯂꯞꯄ",
+    "observationsFrom": "{1} ꯗꯒꯤ {0} ꯗꯦꯇꯥ",
+    "shadedBandOnTheCharts": "ꯆꯥꯔꯠꯇ ꯃꯃꯤ ꯇꯥꯕ band"
+  },
+  "ForecastTable": {
+    "forecastTable": "{0} forecast table",
+    "day": "ꯅꯨꯃꯤꯠ",
+    "week": "ꯆꯌꯣꯜ",
+    "date": "ꯅꯨꯃꯤꯠ",
+    "usdOz": "{0} (USD/oz)"
+  },
+  "PeriodChangesPanel": {
+    "expectedChangeEach": "{0} ꯈꯨꯗꯤꯡꯗ ꯊꯥꯖꯕ ꯍꯣꯡꯕ",
+    "greenBarsRoseRedBars": "{0}। ꯑꯁꯪꯕ bar ꯍꯦꯟꯒꯠꯂꯦ, ꯑꯉꯥꯡꯕ bar ꯍꯟꯊꯔꯦ।",
+    "barChartOfTheExpected": "{1}ꯒꯤ {0} ꯈꯨꯗꯤꯡꯒꯤ ꯍꯣꯡꯕ bar chart",
+    "theForecastIsTooShort": "ꯃꯇꯝ ꯈꯥꯏꯗꯣꯛꯅꯕ forecast ꯌꯥꯝ ꯇꯦꯟꯂꯤ।"
+  },
+  "ProjectedPathsPanel": {
+    "projectedPathsSideBySide": "ꯃꯃꯥꯡꯂꯪꯒꯤ ꯂꯝꯕꯤ, ꯅꯥꯀꯟ ꯅꯥꯀꯟ",
+    "everyLineStartsAt100": "ꯂꯥꯏꯟ ꯈꯨꯗꯤꯡ ꯅꯧꯕ ꯗꯦꯇꯥꯗ ꯱꯰꯰ꯗꯒꯤ ꯍꯧꯏ। {1}ꯗ {0} ꯍꯥꯏꯕꯁꯤ dollar ꯁꯅꯥ ꯃꯃꯜ ꯑꯃꯁꯨꯡ exchange rate ꯄꯨꯜꯂꯄꯅꯤ।",
+    "lineChartComparingTheForecast": "ꯂꯨꯄꯥ ꯁꯅꯥ, dollar ꯁꯅꯥ ꯑꯃꯁꯨꯡ exchange rate ꯒꯤ forecast path line chart"
+  },
+  "RangeLandingPanel": {
+    "whereEachPriceCouldLand": "ꯃꯃꯜ ꯈꯨꯗꯤꯡ ꯀꯗꯥꯏꯗ ꯌꯧꯕ ꯌꯥꯕꯒꯦ",
+    "byAsAChangeFrom": "{0} ꯐꯥꯎꯕ, ꯅꯧꯕ ꯃꯃꯜꯗꯒꯤ ꯍꯣꯡꯕ।",
+    "forecastLikelyBetweenAnd": "{0}: forecast {1}, {2} ꯑꯃꯁꯨꯡ {3} ꯃꯔꯛꯇ ꯑꯣꯏꯕ ꯌꯥꯏ",
+    "theTickIsTodayS": "Tick ꯑꯁꯤ ꯉꯁꯤꯒꯤ ꯃꯃꯜ, dot ꯑꯁꯤ forecast, ꯑꯃꯁꯨꯡ band ꯑꯁꯤ {0}% range ꯅꯤ।"
+  },
+  "RangeWidthPanel": {
+    "howTheRangeWidens": "Range ꯀꯔꯝꯅ ꯄꯥꯛꯊꯣꯛꯄꯒꯦ",
+    "widthOfTheRangeAs": "{0}। Forecast ꯀꯤ ꯁꯔꯨꯛ ꯑꯣꯏꯅ {1}% range ꯒꯤ ꯄꯥꯛꯄ: ꯃꯃꯥꯡꯗ ꯆꯠꯂꯤꯕꯃꯈꯩ ꯊꯥꯖꯕ ꯍꯟꯊꯩ।",
+    "areaChartOfHowThe": "{0}ꯒꯤ forecast range ꯄꯥꯛꯊꯣꯛꯄ area chart"
+  },
+  "AppShell": {
+    "trendsInRupees": "ꯂꯨꯄꯥꯗ {0} ꯇ꯭ꯔꯦꯟ꯭ꯗ",
+    "skipToMainContent": "ꯃꯔꯨꯑꯣꯏꯕ ꯁꯔꯨꯛꯇ ꯆꯠꯂꯨ",
+    "features": "ꯐꯤꯆꯔꯁꯤꯡ",
+    "inrGoldPricesStatisticsAnd": "INR ꯁꯅꯥ ꯃꯃꯜ, ꯃꯁꯤꯡ ꯑꯃꯁꯨꯡ AI overview ꯗ retail charge ꯌꯥꯎꯏ। USD ꯃꯃꯜ ꯑꯃꯁꯨꯡ USD/INR ꯍꯣꯡꯗꯦ।",
+    "trendPricesIncludeTheRetail": "Trend ꯃꯃꯜꯗ retail charge ꯌꯥꯎꯏ। ꯅꯨꯃꯤꯠ, % ꯍꯣꯡꯕ ꯑꯃꯁꯨꯡ headline ꯑꯅꯤꯃꯛꯇ ꯆꯞ ꯃꯥꯟꯅꯩ।",
+    "inrPerGramPricesRanges": "INR per gram ꯃꯃꯜ, range ꯑꯃꯁꯨꯡ ꯄꯨꯋꯥꯔꯤꯗ retail charge ꯌꯥꯎꯏ। % ꯍꯣꯡꯕ, USD ꯃꯃꯜ ꯑꯃꯁꯨꯡ USD/INR ꯍꯣꯡꯗꯦ।",
+    "goldIsBoughtAtThe": "ꯁꯅꯥ retail ꯃꯃꯜꯗ ꯂꯩꯔꯒ ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ ꯆꯥꯡ ꯌꯦꯡꯏ।",
+    "eachMonthSGoldIs": "ꯊꯥ ꯈꯨꯗꯤꯡꯒꯤ ꯁꯅꯥ retail ꯃꯃꯜꯗ ꯂꯩꯔꯒ ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ ꯆꯥꯡ ꯌꯦꯡꯏ। RD ꯍꯣꯡꯗꯦ।",
+    "inrGoldPricesAreThe": "INR ꯁꯅꯥ ꯃꯃꯜ ꯑꯁꯤ retail charge ꯌꯥꯎꯗꯕ international ꯃꯃꯜ (gold USD × USD/INR) ꯅꯤ।",
+    "retailPrices": "ꯔꯤꯇꯦꯜ ꯃꯃꯜ (+{0}%)",
+    "originalPrices": "ꯑꯁꯦꯡꯕ ꯃꯃꯜ"
+  },
+  "ErrorBoundary": {
+    "somethingWentWrong": "ꯑꯁꯣꯏꯕ ꯑꯃ ꯊꯣꯛꯂꯦ",
+    "theSectionCouldNotBe": "{0} ꯎꯠꯄ ꯉꯝꯗꯦ।"
+  },
+  "ModelSelector": {
+    "writesTheAiOverviewOn": "ꯃꯁꯤꯡ ꯍꯤꯁꯥꯞ ꯇꯧꯔꯕ ꯃꯇꯨꯡ {0} ꯅ tab ꯈꯨꯗꯤꯡꯗ AI Overview ꯏ। ꯃꯍꯥꯛ ꯍꯤꯁꯥꯞ ꯇꯧꯗꯦ।",
+    "theAiOverviewIsOff": "AI Overview ꯊꯤꯡꯂꯦ। ꯃꯣꯗꯦꯜ ꯁꯤꯖꯤꯟꯅꯗꯦ, ꯃꯁꯤꯡ ꯈꯛꯇ ꯎꯠꯂꯤ।",
+    "noModelsInstalledRunOllama": "ꯃꯣꯗꯦꯜ install ꯇꯧꯗꯦ। Run: ollama pull <model>",
+    "aiModel": "AI ꯃꯣꯗꯦꯜ",
+    "loadingModels": "ꯃꯣꯗꯦꯜ ꯂꯣꯗ ꯇꯧꯔꯤ…",
+    "noModelAvailable": "ꯃꯣꯗꯦꯜ ꯂꯩꯇꯦ",
+    "refreshTheModelList": "ꯃꯣꯗꯦꯜ ꯂꯤꯁ꯭ꯠ ꯔꯤꯐ꯭ꯔꯦꯁ ꯇꯧ",
+    "adminDisabled": "Adminꯅ ꯊꯤꯡꯂꯦ"
+  },
+  "RetailPricingControls": {
+    "retailPricing": "ꯔꯤꯇꯦꯜ ꯃꯃꯜ",
+    "retailCharge": "ꯔꯤꯇꯦꯜ ꯆꯥꯔꯖ (%)",
+    "addedToInrGoldPrices": "Retail view ꯗ INR ꯁꯅꯥ ꯃꯃꯜꯗ ꯍꯥꯞꯆꯤꯜꯂꯤ",
+    "pricesShown": "ꯎꯠꯂꯤꯕ ꯃꯃꯜ"
+  },
+  "CurrencyEffectPanel": {
+    "whyGoldRoseInRupees": "ꯂꯨꯄꯥꯗ ꯁꯅꯥ ꯀꯔꯤꯒꯤ ꯍꯦꯟꯒꯠꯈꯤ",
+    "goldIsPricedInDollars": "ꯁꯅꯥ dollar ꯗ ꯃꯃꯜ ꯂꯦꯞꯄꯤ। ꯂꯨꯄꯥ return ꯗ dollar ꯍꯣꯡꯕ, rupee-dollar ꯍꯣꯡꯕ ꯑꯃꯁꯨꯡ retail charge ꯌꯥꯎꯏ।",
+    "inUsd": "USD ꯗ {0}",
+    "toPerOz": "oz ꯑꯃꯗ ${0} ꯗꯒꯤ ${1}",
+    "rupeeAgainstTheDollar": "Dollar ꯒꯤ ꯃꯥꯌꯣꯛꯇ ꯂꯨꯄꯥ",
+    "toPerRupee": "$ ꯑꯃꯗ {0}{1} ꯗꯒꯤ {2}{3} ({4} ꯂꯨꯄꯥ)",
+    "boughtAboveValuedAtThe": "ꯃꯊꯛꯇ ꯂꯩꯕ, ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ ꯆꯥꯡ ꯌꯦꯡꯕ",
+    "in": "{1} ꯗ {0}",
+    "allOfTheAboveCombined": "ꯃꯊꯛꯀꯤ ꯄꯨꯝꯅꯃꯛ ꯄꯨꯜꯂꯄ",
+    "theTwoCombined": "ꯑꯅꯤꯃꯛ ꯄꯨꯜꯂꯄ"
+  },
+  "GoldDrawdownPanel": {
+    "fallsFromItsPeak": "{0}: ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕꯗꯒꯤ ꯍꯟꯊꯕ",
+    "howFarTheGoldHolding": "ꯁꯅꯥ ꯑꯁꯤ ꯃꯃꯥꯡꯒꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕꯗꯒꯤ ꯀꯌꯥ ꯅꯦꯝꯈꯤ। interest ꯂꯩꯕ savings ꯍꯟꯊꯗꯦ।",
+    "fallOfTheGoldHolding": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕꯗꯒꯤ ꯍꯟꯊꯕ"
+  },
+  "GoldLeadPanel": {
+    "goldSLeadOverSavings": "Savings ꯗꯒꯤ ꯁꯅꯥ ꯃꯃꯥꯡꯗ",
+    "goldSGrowthDividedBy": "ꯁꯅꯥ growth ÷ savings growth। 1× ꯃꯊꯛꯇ ꯁꯅꯥ ꯃꯃꯥꯡꯗ, ꯃꯈꯥꯗ savings ꯃꯃꯥꯡꯗ।",
+    "goldSGrowthRelativeTo": "ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ savings ꯒꯥ ꯆꯥꯡꯗꯝꯅꯕ ꯁꯅꯥ growth"
+  },
+  "HoldingPeriodTable": {
+    "doesTheStartDateMatter": "ꯍꯧꯕꯒꯤ ꯅꯨꯃꯤꯠ ꯃꯔꯨꯑꯣꯏꯕ꯭ꯔꯥ?",
+    "everyDayInTheChosen": "range ꯑꯁꯤꯒꯤ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡ ꯂꯩꯕ ꯅꯨꯃꯤꯠ ꯑꯣꯏꯅ ꯂꯧꯔꯒ savings ꯒꯥ ꯆꯥꯡꯗꯝꯅꯩ।",
+    "theChosenRangeIsShorter": "range ꯑꯁꯤ ꯆꯍꯤ ꯱ꯗꯒꯤ ꯇꯦꯟꯂꯤ, holding period ꯆꯥꯗꯦ।",
+    "heldFor": "ꯊꯝꯕ ꯃꯇꯝ",
+    "startDates": "ꯍꯧꯕ ꯅꯨꯃꯤꯠꯁꯤꯡ",
+    "goldGained": "ꯁꯅꯥ ꯀꯥꯟꯅꯕ",
+    "goldBeatSavings": "ꯁꯅꯥ savings ꯍꯦꯜꯂꯦ",
+    "medianGoldAYear": "ꯆꯍꯤꯗ median ꯁꯅꯥ",
+    "worst": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯠꯇꯕ",
+    "windowsOverlapSoTheseShares": "Window overlap ꯇꯧꯕꯅ ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ ꯐꯂ ꯍꯣꯡꯕ ꯎꯠꯂꯤ।"
+  },
+  "SavingsControls": {
+    "savingsSettings": "ꯁꯦꯡꯕ ꯁꯦꯇꯤꯡꯁ",
+    "goldBoughtGrams": "ꯂꯩꯕ ꯁꯅꯥ (gram)",
+    "pricedPerGramOnThe": "ꯍꯧꯕ ꯅꯨꯃꯤꯠꯀꯤ per gram ꯃꯃꯜ।",
+    "inrSavings": "INR ꯁꯦꯡꯕ ({0})",
+    "emptyUsesTheCostOf": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯁꯅꯥꯒꯤ ꯃꯃꯜ ꯂꯧꯒꯅꯤ।",
+    "sameAsTheGoldS": "ꯁꯅꯥꯒꯤ ꯃꯃꯜꯒꯥ ꯃꯥꯟꯅꯩ",
+    "interestRateAYear": "Interest rate (ꯆꯍꯤꯗ %)",
+    "interestAdded": "Interest ꯍꯥꯞꯆꯤꯟꯕ",
+    "compareSavings": "Savings ꯆꯥꯡꯗꯝꯅꯧ"
+  },
+  "SavingsGrowthPanel": {
+    "whatEachHoldingWouldHave": "ꯍꯧꯕꯗꯒꯤ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯗ ꯃꯃꯜ ꯀꯌꯥ ꯑꯣꯏꯔꯝꯒꯅꯤ।",
+    "valueOfTheGoldAnd": "ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ ꯁꯅꯥ ꯑꯃꯁꯨꯡ INR savings ꯃꯃꯜ",
+    "logScaleEqualSlopesMean": "{0}Log scale (slope ꯃꯥꯟꯅꯕ ꯍꯥꯏꯕꯁꯤ growth rate ꯃꯥꯟꯅꯕ)"
+  },
+  "SavingsHero": {
+    "goldAndSavingsFinishedLevel": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ savings ꯆꯞ ꯃꯥꯟꯅꯅ ꯂꯣꯏꯔꯦ।",
+    "goldFinishedAheadByPercentage": "ꯁꯅꯥ {0} percentage point ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ।",
+    "savingsFinishedAheadByPercentage": "Savings {0} percentage point ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ।",
+    "goldOrSavingsSince": "{0} ꯗꯒꯤ ꯁꯅꯥ ꯅꯠꯇ꯭ꯔꯒ savings",
+    "to": "{0} ꯗꯒꯤ {1}।",
+    "boughtFor": "{0}{1} ꯗ ꯂꯩꯕ",
+    "valuedAtTheOriginalPrice": "ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ, gram ꯑꯃꯗ {0}",
+    "inrSavings": "INR savings, {0}",
+    "startedWith": "{0} ꯗꯒꯤ ꯍꯧꯕ"
+  },
+  "SavingsStatsGrid": {
+    "byGrowthSinceTheStart": "ꯍꯧꯕꯗꯒꯤ growth ꯀꯤ ꯃꯇꯨꯡ ꯏꯟꯅ",
+    "gAtTheStart": "ꯍꯧꯕꯗ {0} g",
+    "aYearFromDailyMoves": "ꯆꯍꯤꯗ, ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯍꯣꯡꯕꯗꯒꯤ",
+    "simpleInterest": "simple interest",
+    "effectiveYearlyYield": "{0} ꯆꯍꯤꯒꯤ effective yield",
+    "goldSMultipleDividedBy": "ꯁꯅꯥ multiple ÷ savings multiple"
+  },
+  "YearlyReturnsPanel": {
+    "yearByYear": "ꯆꯍꯤ ꯈꯨꯗꯤꯡꯒꯤ",
+    "changeInEachCalendarYear": "ꯆꯍꯤ ꯈꯨꯗꯤꯡꯒꯤ ꯍꯣꯡꯕ। Savings ꯆꯍꯤ ꯈꯨꯗꯤꯡ ꯃꯥꯟꯅꯩ, ꯁꯅꯥ ꯍꯣꯡꯏ।",
+    "yearlyChangeOfTheGold": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ INR savings ꯆꯍꯤꯒꯤ ꯍꯣꯡꯕ",
+    "year": "ꯆꯍꯤ {0}"
+  },
+  "YearlyReturnsTable": {
+    "yearByYearTable": "ꯆꯍꯤ ꯈꯨꯗꯤꯡꯒꯤ table",
+    "goldAheadInOfYears": "{1} ꯆꯍꯤꯒꯤ {0} ꯗ ꯁꯅꯥ ꯃꯃꯥꯡꯗ",
+    "covers": "Covers",
+    "theDataCoversOnlyPart": "* ꯗꯦꯇꯥ ꯑꯁꯤ ꯆꯍꯤ ꯑꯁꯤꯒꯤ ꯁꯔꯨꯛ ꯈꯔ ꯈꯛꯇ ꯌꯥꯎꯏ।"
+  },
+  "CostComparisonPanel": {
+    "yourAverageCostPerGram": "gram ꯑꯃꯗ ꯅꯍꯥꯛꯀꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜ",
+    "buyingEveryMonthAveragesThe": "ꯊꯥ ꯈꯨꯗꯤꯡ ꯂꯩꯕꯅ ꯃꯃꯜ average ꯑꯣꯏ। market ꯃꯃꯜꯒꯥ ꯈꯦꯠꯅꯕ ꯑꯗꯨ profit ꯅꯠꯇ꯭ꯔꯒ loss ꯅꯤ।",
+    "marketPrice": "Market ꯃꯃꯜ",
+    "yourAverageCost": "ꯅꯍꯥꯛꯀꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜ",
+    "goldMarketPricePerGram": "gram ꯑꯃꯗ market ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯆꯥꯡꯆꯠ ꯃꯃꯜ"
+  },
+  "GoldLeadOverRdPanel": {
+    "goldSLeadOverThe": "RD ꯗꯒꯤ ꯁꯅꯥ ꯃꯃꯥꯡꯗ",
+    "goldPortfolioMinusRdBalance": "ꯁꯅꯥ portfolio − RD balance, ꯂꯨꯄꯥꯗ। ꯰ ꯃꯊꯛꯇ ꯁꯅꯥ ꯃꯃꯥꯡꯗ।",
+    "goldPortfolioValueMinusThe": "ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ ꯁꯅꯥ portfolio − RD balance"
+  },
+  "InstallmentsTable": {
+    "everyInstallment": "Installment ꯈꯨꯗꯤꯡ",
+    "monthsWithTheDayEach": "{0} ꯊꯥ, ꯁꯅꯥ ꯂꯩꯕ ꯅꯨꯃꯤꯠꯀꯥ ꯂꯣꯏꯅꯅ",
+    "month": "ꯊꯥ",
+    "rdPaidOn": "RD ꯄꯤꯕ ꯅꯨꯃꯤꯠ",
+    "pricePaidAGram": "gram ꯑꯃꯗ ꯄꯤꯕ ꯃꯃꯜ",
+    "grams": "Gram",
+    "goldWorthNow": "ꯍꯧꯖꯤꯛ ꯁꯅꯥ ꯃꯃꯜ",
+    "rdWorthNow": "ꯍꯧꯖꯤꯛ RD ꯃꯃꯜ"
+  },
+  "MonthlyControls": {
+    "monthlySavingsSettings": "ꯊꯥꯒꯤ savings ꯁꯦꯇꯤꯡꯁ",
+    "monthlyInvestment": "ꯊꯥꯒꯤ investment ({0})",
+    "theSameAmountGoesTo": "ꯊꯥ ꯈꯨꯗꯤꯡ ꯁꯦꯜ ꯃꯥꯟꯅꯅ ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯗ ꯆꯪꯏ।",
+    "rdInterestRateAYear": "RD interest rate (ꯆꯍꯤꯗ %)",
+    "rdInterestAdded": "RD interest ꯍꯥꯞꯆꯤꯟꯕ",
+    "compareMonthlySavings": "ꯊꯥꯒꯤ savings ꯆꯥꯡꯗꯝꯅꯧ"
+  },
+  "MonthlyGrowthPanel": {
+    "moneyPaidInTheRd": "ꯄꯤꯁꯤꯟꯕ ꯁꯦꯜ, RD balance, ꯑꯃꯁꯨꯡ ꯁꯅꯥ portfolio।",
+    "moneyPaidInAndThe": "ꯃꯇꯝꯒꯤ ꯃꯇꯨꯡ ꯏꯟꯅ ꯄꯤꯁꯤꯟꯕ ꯁꯦꯜ, ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯃꯃꯜ"
+  },
+  "MonthlyHero": {
+    "goldAndTheRdFinished": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯆꯞ ꯃꯥꯟꯅꯅ ꯂꯣꯏꯔꯦ।",
+    "goldFinishedAheadBy": "ꯁꯅꯥ {0} ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ।",
+    "theRdFinishedAheadBy": "RD {0} ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ।",
+    "aMonthSince": "{1} ꯗꯒꯤ ꯊꯥꯗ {0}",
+    "installmentsOverValuedOnTotal": "{1} ꯗ {0} installment, {2} ꯗ ꯃꯃꯜ। ꯄꯨꯝꯅꯃꯛ ꯄꯤꯁꯤꯟꯕ {3}।",
+    "averageCostAGram": "gram ꯑꯃꯗ ꯆꯥꯡꯆꯠ ꯃꯃꯜ {0}",
+    "boughtAtRetailValuedAt": "Retail (+{0}%) ꯗ ꯂꯩꯕ, ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ ꯆꯥꯡ ꯌꯦꯡꯕ",
+    "rd": "RD, {0}",
+    "interestEarned": "Interest ꯐꯪꯕ {0}"
+  },
+  "MonthlyStatsGrid": {
+    "firstPaymentToLastDate": "ꯑꯍꯥꯟꯕ ꯄꯤꯕꯗꯒꯤ ꯑꯔꯣꯏꯕ ꯅꯨꯃꯤꯠ",
+    "finalGoldValueFinalRd": "ꯑꯔꯣꯏꯕ ꯁꯅꯥ ꯃꯃꯜ ÷ ꯑꯔꯣꯏꯕ RD ꯃꯃꯜ",
+    "eachInstallmentVsItsRd": "installment ꯈꯨꯗꯤꯡ vs RD twin",
+    "portfolioVsRdBalance": "portfolio vs RD balance",
+    "notUsed": "ꯁꯤꯖꯤꯟꯅꯗꯦ",
+    "moreGoldThanBuyingOn": "ꯑꯍꯥꯟꯕ ꯅꯨꯃꯤꯠꯇ ꯂꯩꯕꯗꯒꯤ ꯁꯅꯥ ꯍꯦꯟꯅ",
+    "goldBoughtOnTheFirst": "ꯑꯍꯥꯟꯕ trading ꯅꯨꯃꯤꯠꯇ ꯂꯩꯕ ꯁꯅꯥ",
+    "aYearOnTheMoney": "ꯄꯤꯁꯤꯟꯕ ꯁꯦꯜꯗ ꯆꯍꯤꯗ {0}"
+  },
+  "YearEndTable": {
+    "yearEndSnapshots": "ꯆꯍꯤ ꯂꯣꯏꯕ ꯃꯃꯜ",
+    "goldAheadAtOfYear": "{1} ꯆꯍꯤ ꯂꯣꯏꯕꯒꯤ {0} ꯗ ꯁꯅꯥ ꯃꯃꯥꯡꯗ",
+    "asOf": "ꯅꯨꯃꯤꯠ",
+    "rd": "RD",
+    "goldMinusRd": "ꯁꯅꯥ − RD"
+  },
+  "SavingsFormParts": {
+    "dataFromTo": "{0} ꯗꯒꯤ {1} ꯐꯥꯎꯕ ꯗꯦꯇꯥ।",
+    "retry": "ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ",
+    "checkingTheAvailableDates": "ꯅꯨꯃꯤꯠ ꯌꯦꯡꯂꯤ…",
+    "quickRates": "Quick rates"
+  },
+  "ConfidenceInfo": {
+    "confidence": "Confidence (ꯊꯥꯖꯕ)",
+    "whatIsTheConfidenceScore": "Confidence score ꯍꯥꯏꯕꯁꯤ ꯀꯔꯤꯅꯣ?",
+    "howLikelyTheHeadlineIs": "headline ꯑꯁꯤ ꯁꯅꯥ ꯃꯃꯜ ꯍꯣꯡꯕꯒꯤ ꯃꯇꯥꯡꯗ ꯑꯣꯏꯕ ꯌꯥꯕ ꯆꯥꯡ। {0}% ꯃꯈꯥꯒꯤ headline ꯎꯠꯇꯦ।"
+  },
+  "TrendControls": {
+    "trendAnalysisSettings": "Trend ꯅꯩꯅꯕ ꯁꯦꯇꯤꯡꯁ",
+    "emptyUsesTheOldestDate": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯔꯤꯕ ꯅꯨꯃꯤꯠ ꯂꯧꯒꯅꯤ।",
+    "endDate": "ꯂꯣꯏꯕꯒꯤ ꯅꯨꯃꯤꯠ",
+    "emptyUsesTheLatestDate": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ ꯅꯨꯃꯤꯠ ꯂꯧꯒꯅꯤ।",
+    "smallestSpike": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯄꯤꯛꯄ spike (%)",
+    "emptyUsesTheDefault": "ꯍꯥꯡꯗꯣꯛꯂꯕꯗꯤ default ꯂꯧꯒꯅꯤ।",
+    "smallestFall": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯄꯤꯛꯄ fall (%)",
+    "howManyOfEach": "ꯑꯃꯃꯝꯗ ꯀꯌꯥ",
+    "1To25SpikesAnd": "spike 1–25 ꯑꯃꯁꯨꯡ fall ꯃꯥꯟꯅꯅ।",
+    "analyzeTrends": "Trend ꯅꯩꯅꯧ"
+  },
+  "TrendPeriodCard": {
+    "weCouldnTFindAny": "ꯃꯇꯝ ꯑꯁꯤꯒꯤ ꯄꯥꯎ ꯐꯪꯗꯦ।",
+    "googleNewsCouldNotBe": "Google News ꯐꯪꯗꯦ। ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ।",
+    "to": "ꯗꯒꯤ",
+    "overSessionPricesArePer": "{1} session{2} ꯗ {0}। ꯃꯃꯜ per gram ꯅꯤ।",
+    "relevanceConfidence": "Relevance confidence"
+  },
+  "TrendResults": {
+    "spikes": "Spikes (ꯍꯦꯟꯒꯠꯄ)",
+    "falls": "Falls (ꯍꯟꯊꯕ)",
+    "trendDirection": "Trend direction",
+    "sortBy": "Sort ꯇꯧ",
+    "noCompletedOfOrMore": "ꯅꯨꯃꯤꯠ ꯑꯁꯤꯗ {1}% ꯅꯠꯇ꯭ꯔꯒ ꯍꯦꯟꯕ {0} ꯂꯩꯇꯦ।",
+    "showingOfSOfOr": "{3}% ꯅꯠꯇ꯭ꯔꯒ ꯍꯦꯟꯕ {1} {2}s ꯒꯤ {0} ꯎꯠꯂꯤ।"
+  },
+  "analysisConfig": {
+    "max": "Max"
+  },
+  "buyingSignalConfig": {
+    "eachLabelComparesTodayS": "label ꯈꯨꯗꯤꯡ ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯑꯁꯤ ꯃꯃꯥꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜꯒꯥ ꯆꯥꯡꯗꯝꯅꯩ। Best ꯑꯃꯁꯨꯡ Good ꯍꯥꯏꯕꯁꯤ ꯉꯁꯤꯒꯤ ꯃꯃꯜ ",
+    "cheaperThanThatAverageBy": "ꯆꯥꯡꯆꯠꯇꯒꯤ ꯍꯦꯟꯅ ꯍꯣꯡꯏ; Bad ꯑꯃꯁꯨꯡ Terrible ꯍꯥꯏꯕꯁꯤ ",
+    "leastTheBenchmarkOkayIs": "ꯍꯦꯟꯅ ꯇꯥꯡꯏ; Okay ꯍꯥꯏꯕꯁꯤ ꯃꯔꯛꯇ ꯂꯩꯕ। benchmark ꯍꯣꯡꯂꯕꯗꯤ ",
+    "theLabelsUpdateAtOnce": "label ꯈꯨꯗꯛꯇ ꯍꯣꯡꯒꯅꯤ। ꯃꯁꯤ advice ꯅꯠꯇꯦ।",
+    "atLeast": "ꯌꯥꯝꯗ꯭ꯔꯕꯗ",
+    "cheaperThanTheAverage": "ꯆꯥꯡꯆꯠꯇꯒꯤ ꯍꯣꯡꯕ",
+    "pricierThanTheAverage": "ꯆꯥꯡꯆꯠꯇꯒꯤ ꯇꯥꯡꯕ",
+    "explanation": "label ꯈꯨꯗꯤꯡ ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯑꯁꯤ ꯃꯃꯥꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜꯒꯥ ꯆꯥꯡꯗꯝꯅꯩ। Best/Good = ꯍꯣꯡꯏ, Bad/Terrible = ꯇꯥꯡꯏ, Okay = ꯃꯔꯛꯇ। benchmark ꯍꯣꯡꯂꯕꯗꯤ label ꯍꯣꯡꯒꯅꯤ।"
+  },
+  "procedureContent": {
+    "seeHowThePriceOf": "ꯅꯍꯥꯛꯅ ꯈꯟꯕ ꯃꯇꯝꯗ ꯂꯨꯄꯥ per gram ꯁꯅꯥ ꯃꯃꯜ ꯀꯔꯝꯅ ꯍꯣꯡꯈꯤ ꯌꯦꯡꯉꯨ।",
+    "aHistoryPeriodFrom1": "ꯊꯥ ꯱ ꯗꯒꯤ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯁꯥꯡꯕ ꯐꯥꯎꯕ ꯃꯇꯝ।",
+    "theRetailChargeAndThe": "header ꯗ retail charge ꯑꯃꯁꯨꯡ AI model।",
+    "downloadGoldFuturesPricesUs": "gold futures (USD/oz) ꯑꯃꯁꯨꯡ USD/INR rate download ꯇꯧ।",
+    "lineUpTheDatesThen": "ꯅꯨꯃꯤꯠ ꯃꯥꯟꯅꯍꯟꯂꯒ ꯂꯨꯄꯥ per gram ꯗ ꯍꯣꯡꯗꯣꯛ।",
+    "calculateTheStatisticsLatestPrice": "original ꯑꯃꯁꯨꯡ retail ꯃꯃꯜꯒꯤ ꯃꯁꯤꯡ ꯍꯤꯁꯥꯞ ꯇꯧ।",
+    "compareTodaySPriceWith": "ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯃꯃꯥꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜꯒꯥ ꯆꯥꯡꯗꯝꯅꯔꯒ Best ꯗꯒꯤ Terrible ꯐꯥꯎꯕ label ꯄꯤ।",
+    "onlyAfterAllOfThat": "ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ AI model ꯂꯩꯔꯕꯗꯤ AI Overview ꯏ।",
+    "anAiOverviewInPlain": "model ꯂꯩꯔꯕꯗꯤ ꯂꯥꯏꯕ ꯂꯣꯟꯗ AI Overview।",
+    "aBuyingSignalWhetherToday": "buying signal: Best, Good, Okay, Bad ꯅꯠꯇ꯭ꯔꯒ Terrible।",
+    "chartsForPriceWhatMoved": "ꯃꯃꯜ, drawdown, volatility ꯑꯃꯁꯨꯡ seasonality ꯆꯥꯔꯠ।",
+    "keyStatisticsAndDownloadableFiles": "ꯃꯔꯨꯑꯣꯏꯕ ꯃꯁꯤꯡ ꯑꯃꯁꯨꯡ download ꯐꯥꯏꯜ।",
+    "findTheSharpRisesAnd": "ꯂꯨꯄꯥ ꯁꯅꯥ ꯃꯃꯜ ꯌꯥꯝ ꯍꯦꯟꯒꯠꯄ ꯑꯃꯁꯨꯡ ꯍꯟꯊꯕ ꯊꯤꯔꯒ news ꯌꯦꯡꯉꯨ।",
+    "aHistoryPeriodOrYour": "history period ꯅꯠꯇ꯭ꯔꯒ start/end date।",
+    "optionallySeparatePercentagesForSpikes": "spike ꯑꯃꯁꯨꯡ fall ꯒꯤ % ꯇꯣꯉꯥꯟꯅ ꯍꯥꯞꯄ ꯌꯥꯏ।",
+    "whichTrendsToShowHighest": "ꯀꯔꯝꯕ trend ꯎꯠꯀꯅꯤ ꯑꯃꯁꯨꯡ 1–25।",
+    "convertGoldPricesToRupees": "ꯁꯅꯥ ꯃꯃꯜ ꯂꯨꯄꯥ per gram ꯗ ꯍꯣꯡꯗꯣꯛ।",
+    "markTheDayEachRise": "ꯍꯦꯟꯒꯠꯄ ꯑꯃꯁꯨꯡ ꯍꯟꯊꯕ ꯍꯣꯡꯕ ꯅꯨꯃꯤꯠ mark ꯇꯧ।",
+    "searchGoogleNewsForEach": "Google News ꯊꯤꯔꯒ headline score ꯇꯧ।",
+    "ifAnAiModelIs": "AI model ꯂꯩꯔꯕꯗꯤ overview ꯏ।",
+    "spikesAndFallsOnSeparate": "spike ꯑꯃꯁꯨꯡ fall ꯇꯣꯉꯥꯟꯕ tab ꯗ।",
+    "upTo5HeadlinesFor": "headline ꯵ ꯐꯥꯎꯕ, link ꯒꯥ ꯂꯣꯏꯅꯅ।",
+    "lookAtWhereGoldIn": "ꯃꯃꯥꯡꯒꯤ ꯆꯌꯣꯜꯁꯤꯡꯗ ꯁꯅꯥ ꯃꯃꯜ ꯀꯗꯥꯏꯗ ꯆꯠꯄ ꯌꯥꯕꯒꯦ ꯌꯦꯡꯉꯨ।",
+    "howFarAheadToLook": "ꯆꯌꯣꯜ ꯀꯌꯥ ꯃꯃꯥꯡꯗ ꯌꯦꯡꯒꯅꯤ।",
+    "howDetailedTheForecastIs": "daily ꯅꯠꯇ꯭ꯔꯒ weekly points।",
+    "theRetailChargeAndOptionally": "header ꯗ retail charge ꯑꯃꯁꯨꯡ AI model।",
+    "downloadTheFullPriceHistory": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ exchange rate ꯄꯨꯋꯥꯔꯤ download ꯇꯧ।",
+    "trainAStatisticalModelOn": "series ꯈꯨꯗꯤꯡꯗ statistical model train ꯇꯧ।",
+    "projectEachSeriesForwardAnd": "80% range ꯒꯥ ꯂꯣꯏꯅꯅ forecast ꯇꯧ।",
+    "testTheMethodOnPast": "ꯃꯃꯥꯡꯒꯤ ꯗꯦꯇꯥꯗ method ꯆꯥꯡ ꯌꯦꯡ।",
+    "onlyAfterTheForecastIs": "forecast ꯂꯣꯏꯔꯕ ꯃꯇꯨꯡ AI Overview ꯏ।",
+    "anAiOverviewOfThe": "model ꯂꯩꯔꯕꯗꯤ forecast AI Overview।",
+    "forecastCardsAndAChart": "80% range ꯒꯥ ꯂꯣꯏꯅꯅ forecast cards ꯑꯃꯁꯨꯡ chart।",
+    "sideBySidePathsHow": "side-by-side paths ꯑꯃꯁꯨꯡ range width।",
+    "aTableOfEveryForecast": "forecast point table ꯑꯃꯁꯨꯡ download ꯐꯥꯏꯜ।",
+    "comparePuttingAOneTime": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ savings account ꯆꯥꯡꯗꯝꯅꯧ।",
+    "aStartDateInThe": "ꯃꯃꯥꯡꯒꯤ start date।",
+    "howManyGramsOfGold": "gram ꯀꯌꯥ ꯂꯩꯒꯅꯤ ꯑꯃꯁꯨꯡ savings amount।",
+    "theSavingsInterestRateAnd": "interest rate, compounding ꯑꯃꯁꯨꯡ retail charge।",
+    "buyTheGoldOnThe": "start date ꯗ ꯁꯅꯥ ꯂꯩ।",
+    "putTheSameMoneyInto": "ꯁꯦꯜ ꯃꯥꯟꯅꯅ savings ꯗ ꯍꯥꯞ।",
+    "valueTheGoldAtToday": "ꯉꯁꯤꯒꯤ ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ ꯁꯅꯥ ꯆꯥꯡ ꯌꯦꯡ।",
+    "compareGrowthAndTryEvery": "growth ꯆꯥꯡꯗꯝꯅꯧ।",
+    "onlyAfterTheComparisonIs": "ꯆꯥꯡꯗꯝꯅꯕ ꯂꯣꯏꯔꯕ ꯃꯇꯨꯡ AI Overview ꯏ।",
+    "anAiOverviewOfThe2": "model ꯂꯩꯔꯕꯗꯤ comparison AI Overview।",
+    "theValueOfEachSide": "ꯉꯁꯤꯒꯤ ꯃꯃꯜ, gain ꯑꯃꯁꯨꯡ yearly rate।",
+    "chartsForValueOverTime": "value over time, lead ꯑꯃꯁꯨꯡ drawdown chart।",
+    "statisticsSuchAsTheInterest": "interest rate needed ꯑꯃꯁꯨꯡ holding periods।",
+    "compareInvestingTheSameAmount": "ꯊꯥ ꯈꯨꯗꯤꯡ ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯆꯥꯡꯗꯝꯅꯧ।",
+    "theAmountInvestedEachMonth": "ꯊꯥꯒꯤ amount, RD interest rate ꯑꯃꯁꯨꯡ compounding।",
+    "whenEachMonthSGold": "ꯊꯥ ꯈꯨꯗꯤꯡ ꯁꯅꯥ ꯀꯗꯥꯏ ꯅꯨꯃꯤꯠꯇ ꯂꯩꯒꯅꯤ।",
+    "eachMonthTheRdReceives": "ꯊꯥ ꯈꯨꯗꯤꯡ 1st ꯗ RD ꯗ ꯁꯦꯜ ꯆꯪꯏ।",
+    "eachMonthTheSameAmount": "ꯁꯦꯜ ꯃꯥꯟꯅꯅ ꯁꯅꯥ ꯂꯩ।",
+    "monthsWhoseBuyingWindowHas": "window ꯂꯣꯏꯗ꯭ꯔꯤꯕ ꯊꯥ ꯊꯥꯗꯣꯛꯏ।",
+    "addUpAllTheGold": "ꯁꯅꯥ ꯄꯨꯝꯅꯃꯛ ꯉꯁꯤꯒꯤ ꯃꯃꯜꯗ RD ꯒꯥ ꯆꯥꯡꯗꯝꯅꯩ।",
+    "theValueOfEachSide2": "ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯑꯃꯁꯨꯡ yearly return।",
+    "chartsForValueOverTime2": "value over time, lead over RD ꯑꯃꯁꯨꯡ average cost chart।",
+    "yearEndSnapshotsATable": "year-end snapshots, installment table ꯑꯃꯁꯨꯡ download ꯐꯥꯏꯜ।"
+  },
+  "savingsMonthlyConfig": {
+    "cheapestDay1stTo10th": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯣꯡꯕ ꯅꯨꯃꯤꯠ, 1st–10th",
+    "firstTradingDay": "ꯑꯍꯥꯟꯕ ꯇ꯭ꯔꯦꯗꯤꯡ ꯅꯨꯃꯤꯠ"
+  },
+  "savingsSharedConfig": {
+    "quarterly": "ꯊꯥ ꯳ꯒꯤ",
+    "simpleNoCompounding": "Simple (compounding ꯌꯥꯎꯗꯦ)"
+  },
+  "aiOverviewConfig": {
+    "noAiOverviewStatisticsOnly": "AI Overview ꯌꯥꯎꯗꯦ (ꯃꯁꯤꯡ ꯈꯛꯇ)"
+  },
+  "chartRangeConfig": {
+    "1Week": "꯱ ꯆꯌꯣꯜ",
+    "2Weeks": "꯲ ꯆꯌꯣꯜ",
+    "3Weeks": "꯳ ꯆꯌꯣꯜ",
+    "2Months": "꯲ ꯊꯥ",
+    "9Months": "꯹ ꯊꯥ",
+    "allFetchedData": "ꯂꯧꯔꯕ ꯗꯦꯇꯥ ꯄꯨꯝꯅꯃꯛ"
+  },
+  "displayLabels": {
+    "24kGold": "24K ꯁꯅꯥ",
+    "inr": "INR ({0})"
+  },
+  "priceSeriesConfig": {
+    "inPerGram": "{1} ꯗ {0} per gram",
+    "gram": "{0}, {1}/gram",
+    "perGram": "per gram",
+    "inUsdPerOunce": "USD per ounce ꯗ {0}",
+    "usdOz": "{0}, USD/oz",
+    "usdPerOunce": "USD per ounce",
+    "usdInrExchangeRate": "USD/INR ({0}) exchange rate",
+    "perUsDollar": "US dollar ꯑꯃꯗ"
+  },
+  "projectConfig": {
+    "goldTrends": "Gold Trends"
+  },
+  "trendConfig": {
+    "custom": "Custom",
+    "highestDifference": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ % ꯈꯦꯠꯅꯕ",
+    "lastTrends": "ꯑꯔꯣꯏꯕ trend",
+    "firstTrends": "ꯑꯍꯥꯟꯕ trend",
+    "newestFirst": "ꯅꯧꯕ ꯍꯥꯟꯅ",
+    "oldestFirst": "ꯑꯔꯤꯕ ꯍꯥꯟꯅ",
+    "highest": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ %",
+    "lowest": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ %"
+  },
+  "useModelSelection": {
+    "usemodelselectionMustBeUsedInside": "useModelSelection ꯑꯁꯤ ModelCatalogProvider ꯃꯅꯨꯡꯗ ꯁꯤꯖꯤꯟꯅꯒꯗꯕꯅꯤ।"
+  },
+  "useRetailPricing": {
+    "useretailpricingMustBeUsedInside": "useRetailPricing ꯑꯁꯤ RetailPricingProvider ꯃꯅꯨꯡꯗ ꯁꯤꯖꯤꯟꯅꯒꯗꯕꯅꯤ।"
+  },
+  "useTrendRun": {
+    "enterANumberAbove0": "0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯄꯨ, ꯅꯠꯇ꯭ꯔꯒ ꯍꯥꯡꯗꯣꯛ।",
+    "pickAStartDateAn": "start date, end date ꯅꯠꯇ꯭ꯔꯒ period ꯈꯟꯕꯤꯌꯨ।",
+    "theEndDateMustBe": "end date ꯑꯁꯤ start date ꯃꯇꯨꯡꯗ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "enterAWholeNumberFrom": "1 ꯗꯒꯤ {0} ꯐꯥꯎꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯄꯨ।"
+  },
+  "analysisRunDetails": {
+    "requestedPeriod": "ꯍꯪꯈꯤꯕ ꯃꯇꯝ",
+    "againstThePrevious": "{0} (ꯃꯃꯥꯡꯒꯤ {1} ꯒꯥ)",
+    "notEnoughHistory": "ꯄꯨꯋꯥꯔꯤ ꯌꯥꯝ ꯇꯤꯟꯂꯤ",
+    "unit": "Unit",
+    "goldTicker": "Gold ticker",
+    "exchangeRateTicker": "Exchange rate ticker",
+    "interval": "Interval",
+    "alignedObservations": "Aligned observations"
+  },
+  "buyingSignalBenchmarks": {
+    "fullPeriod": "ꯃꯇꯝ ꯄꯨꯝꯕ",
+    "aboutTheSameAs": "ꯆꯥꯎꯔꯥꯛꯅ ꯃꯥꯟꯅꯩ",
+    "cheaperComparedTo": "{0}% ꯍꯣꯡꯕ",
+    "pricierComparedTo": "{0}% ꯇꯥꯡꯕ",
+    "comparedToTheFullPeriod": "ꯃꯇꯝ ꯄꯨꯝꯕꯒꯥ ꯆꯥꯡꯗꯝꯅꯕ",
+    "comparedToThePrevious": "ꯃꯃꯥꯡꯒꯤ {0} ꯒꯥ ꯆꯥꯡꯗꯝꯅꯕ",
+    "todaySPriceIsFor": "{0}, ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯑꯁꯤ {1} ꯅꯤ ({2})।",
+    "enterANumberAbove0": "box ꯈꯨꯗꯤꯡꯗ 0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯄꯨ।",
+    "goodCannotBeMoreThan": "Good ꯑꯁꯤ Best ꯗꯒꯤ ꯍꯦꯟꯕ ꯌꯥꯗꯦ।",
+    "badCannotBeMoreThan": "Bad ꯑꯁꯤ Terrible ꯗꯒꯤ ꯍꯦꯟꯕ ꯌꯥꯗꯦ।"
+  },
+  "priceChartLayout": {
+    "price": "ꯃꯃꯜ",
+    "dayAverage": "{0}-ꯅꯨꯃꯤꯠ ꯆꯥꯡꯆꯠ",
+    "left": "ꯑꯣꯏ",
+    "right": "ꯌꯦꯠ"
+  },
+  "forecastRunDetails": {
+    "horizon": "Horizon",
+    "weeks": "{0} ꯆꯌꯣꯜ",
+    "rangeLevel": "Range level",
+    "trainingObservations": "Training observations",
+    "alignedDailyObservations": "Aligned daily observations",
+    "historyUsed": "ꯁꯤꯖꯤꯟꯅꯕ ꯄꯨꯋꯥꯔꯤ",
+    "forecastMethod": "Forecast method"
+  },
+  "savingsInputValidation": {
+    "enterGramsAbove0And": "0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯃꯁꯨꯡ {0} ꯐꯥꯎꯕ gram ꯍꯥꯞꯄꯨ।",
+    "enterAnAmountAbove0": "0 ꯗꯒꯤ ꯍꯦꯟꯕ amount ꯍꯥꯞꯄꯨ, ꯅꯠꯇ꯭ꯔꯒ ꯍꯥꯡꯗꯣꯛ।"
+  },
+  "savingsRunDetails": {
+    "purchaseDate": "ꯂꯩꯕ ꯅꯨꯃꯤꯠ",
+    "comparedUpTo": "ꯆꯥꯡꯗꯝꯅꯕ ꯅꯨꯃꯤꯠ",
+    "savingsAmount": "Savings amount",
+    "matchedToTheGoldS": "ꯁꯅꯥꯒꯤ ꯃꯃꯜꯒꯥ ꯃꯥꯟꯅꯍꯟꯕ",
+    "enteredByYou": "ꯅꯍꯥꯛꯅ ꯍꯥꯞꯄ",
+    "interest": "Interest"
+  },
+  "savingsTakeaways": {
+    "gOfBoughtOnFor": "{2}{3} ꯗ {4} ꯗ ꯂꯩꯕ {0} g {1}, {6}{7} ꯗ {5} ꯑꯣꯏꯔꯦ: {8}, ꯆꯍꯤꯗ {9}।",
+    "atTheRetailPrice": " retail ꯃꯃꯜꯗ (+{0}%)",
+    "valuedAtTheOriginalPrice": ", ꯑꯁꯦꯡꯕ ꯃꯃꯜꯗ",
+    "theRetailChargeAloneCosts": "Retail charge ꯈꯛꯇꯅ ꯑꯍꯥꯟꯕ ꯅꯨꯃꯤꯠꯇ {0} ꯆꯪꯏ।",
+    "inSavingsAtGrewTo": "{1} ꯗ savings {0} ꯑꯁꯤ {2} ꯑꯣꯏꯔꯦ: {3}, ꯆꯍꯤꯗ {4}।",
+    "comparedByPercentageGrowthBecause": " (% growth ꯗ ꯆꯥꯡꯗꯝꯅꯕ)",
+    "goldAndSavingsEndedLevel": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ savings ꯆꯞ ꯃꯥꯟꯅꯅ ꯂꯣꯏꯔꯦ{0}।",
+    "finishedAheadByPercentagePoints": "{0} {1} percentage point ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ{2}।",
+    "toMatchGoldTheSavings": "ꯁꯅꯥꯒꯥ ꯃꯥꯟꯅꯅꯕ savings ꯗ ꯆꯍꯤꯗ {0} ꯆꯪꯒꯅꯤ।",
+    "measuredInGoldTheSavings": "ꯁꯅꯥꯗ ꯆꯥꯡ ꯌꯦꯡꯕꯗ savings ꯅ ꯉꯁꯤ {0} g ꯂꯩꯕ ꯉꯝꯒꯅꯤ (ꯍꯧꯕꯗ {1} g, {2})।",
+    "inUsDollarsGoldMoved": "USD ꯗ ꯁꯅꯥ {0} ꯍꯣꯡꯈꯤ, ꯂꯨꯄꯥ {2}% {1}।",
+    "goldSGrowthWasAhead": "ꯅꯨꯃꯤꯠ {0}% ꯗ ꯁꯅꯥ growth ꯃꯃꯥꯡꯗ ꯂꯩꯈꯤ ({1})।"
+  },
+  "monthlyRunDetails": {
+    "monthlyInvestment": "ꯊꯥꯒꯤ investment",
+    "firstPayment": "ꯑꯍꯥꯟꯕ payment",
+    "valuedOn": "ꯆꯥꯡ ꯌꯦꯡꯕ ꯅꯨꯃꯤꯠ",
+    "installments": "Installments",
+    "rdInterest": "RD interest"
+  },
+  "monthlyTakeaways": {
+    "aMonthForMonthsTo": "{1} ꯊꯥ ({2} ꯗꯒꯤ {3}) ꯊꯥꯗ {0} ꯍꯥꯞꯄꯗ ꯄꯨꯝꯅꯃꯛ {4}।",
+    "boughtGAtAnAverage": "{0} ꯅ {1} g ꯂꯩꯈꯤ (ꯆꯥꯡꯆꯠ {2}{3})। {5}{6} ꯗ {4} ꯃꯃꯜꯗ {7}: ꯄꯨꯝꯅꯃꯛ {8}, ꯆꯍꯤꯗ {9}।",
+    "theOriginalPrice": " (ꯑꯁꯦꯡꯕ ꯃꯃꯜ)",
+    "theRdAtGrewTo": "{0} ꯗ RD {1} ꯑꯣꯏꯔꯦ: ꯄꯨꯝꯅꯃꯛ {2}, ꯆꯍꯤꯗ {3}।",
+    "goldAndTheRdEnded": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯆꯞ ꯃꯥꯟꯅꯅ ꯂꯣꯏꯔꯦ।",
+    "finishedAheadByOfThe": "{0} {1} ꯃꯃꯥꯡꯗ ꯂꯣꯏꯔꯦ ({2}%)।",
+    "theRd": "RD",
+    "toMatchGoldTheRd": "ꯁꯅꯥꯒꯥ ꯃꯥꯟꯅꯅꯕ RD ꯗ ꯆꯍꯤꯗ {0} ꯆꯪꯒꯅꯤ।",
+    "eachMonthSGoldBeat": "ꯊꯥ {0}% ꯗ ꯁꯅꯥ RD ꯍꯦꯜꯂꯦ। ꯅꯨꯃꯤꯠ {1}% ꯗ ꯁꯅꯥ ꯃꯃꯥꯡꯗ।",
+    "buyingOnTheCheapestDay": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯣꯡꯕ ꯅꯨꯃꯤꯠꯇ ꯂꯩꯕꯅ {0} ꯁꯅꯥ ꯍꯦꯟꯅ ꯐꯪꯈꯤ।",
+    "goldWasFurthestAheadOn": "{0} ꯗ ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯃꯃꯥꯡꯗ ({1}) ꯑꯃꯁꯨꯡ {2} ꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯃꯇꯨꯡꯗ ({3})।"
+  },
+  "savingsMonthlyInputValidation": {
+    "enterAMonthlyAmountAbove": "0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯊꯥꯒꯤ amount ꯍꯥꯞꯄꯨ।"
+  },
+  "savingsFormatters": {
+    "years": "{0} ꯆꯍꯤ",
+    "simpleInterest": "{0}% simple interest",
+    "compounded": "{0}% compounded {1}"
+  },
+  "aiOverviewDescription": {
+    "anAiModel": "AI model ꯑꯃ",
+    "writtenBy": "{0}{1}{2} ꯅ ꯏꯕ",
+    "turnedOff": "ꯊꯤꯡꯂꯦ",
+    "couldNotBeWritten": "ꯏꯕ ꯉꯝꯗꯦ"
+  },
+  "artifactFiles": {
+    "kb": "{0} KB"
+  },
+  "chartRange": {
+    "theLast": "ꯑꯔꯣꯏꯕ {0}"
+  },
+  "formatters": {
+    "inrPerGram": "INR (₹) per gram"
+  },
+  "retailChargeInput": {
+    "enterANumberFromTo": "{0} ꯗꯒꯤ {1} ꯐꯥꯎꯕ ꯃꯁꯤꯡ ꯍꯥꯞꯄꯨ।"
+  },
+  "distribution": {
+    "to": "{0}% ꯗꯒꯤ {1}%"
+  },
+  "periodReturns": {
+    "upTo": "{0} ꯐꯥꯎꯕ"
+  },
+  "seasonality": {
+    "roseInOfYears": "{1} ꯆꯍꯤꯒꯤ {0} ꯗ ꯍꯦꯟꯒꯠꯂꯦ"
+  },
+  "AnalysisView": {
+    "analysisFailed": "ꯅꯩꯅꯕ ꯃꯥꯏꯄꯥꯛꯇꯦ"
+  },
+  "ForecastView": {
+    "buildingTheForecast": "Forecast ꯁꯦꯝꯔꯤ",
+    "trainingTheModelsOnThe": "ꯃꯃꯜ ꯄꯨꯋꯥꯔꯤꯗ model train ꯇꯧꯔꯤ, ꯃꯇꯨꯡꯗ AI Overview ꯏꯒꯅꯤ।",
+    "trainingTheModelsOnThe2": "ꯃꯃꯜ ꯄꯨꯋꯥꯔꯤꯗ model train ꯇꯧꯔꯤ।",
+    "forecastFailed": "Forecast ꯃꯥꯏꯄꯥꯛꯇꯦ"
+  },
+  "SavingsMonthlyView": {
+    "comparingMonthlyGoldAndRd": "ꯊꯥꯒꯤ ꯁꯅꯥ ꯑꯃꯁꯨꯡ RD ꯆꯥꯡꯗꯝꯅꯔꯤ"
+  },
+  "SavingsView": {
+    "comparingGoldAndSavings": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ savings ꯆꯥꯡꯗꯝꯅꯔꯤ"
+  },
+  "TrendView": {
+    "trendAnalysisFailed": "Trend ꯅꯩꯅꯕ ꯃꯥꯏꯄꯥꯛꯇꯦ",
+    "run": "Run",
+    "data": "Data",
+    "headlineThreshold": "Headline threshold"
+  },
+  "progress": {},
+  "errors": {
+    "cannotFormatAsANumber": "{0} ꯑꯁꯤ ꯃꯁꯤꯡ ꯑꯣꯏꯅ format ꯇꯧꯕ ꯉꯝꯗꯦ।",
+    "isNotAList": "'{0}' ꯑꯁꯤ list ꯅꯠꯇꯦ।",
+    "theTemplateRefersToWhich": "template ꯅ '{0}' ꯍꯥꯏ, ꯃꯗꯨ ꯂꯩꯇꯦ।",
+    "unknownFormat": "ꯈꯪꯗꯕ format '{0}'।",
+    "aBuyingSignalNeedsAt": "buying signal ꯒꯤꯗꯃꯛ ꯌꯥꯝꯗ꯭ꯔꯕꯗ ꯃꯃꯜ ꯑꯃ ꯆꯪꯏ।",
+    "returnedNoUsableObservations": "{0} ꯗꯒꯤ ꯗꯦꯇꯥ ꯐꯪꯗꯦ।",
+    "periodMustBeOneOf": "period ꯑꯁꯤ {0} ꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯃ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "goldMarketDataCouldNot": "Gold market data ꯐꯪꯗꯦ। {0}",
+    "usdInrExchangeRateData": "USD/INR exchange rate data ꯐꯪꯗꯦ। {0}",
+    "goldAndUsdInrData": "Gold ꯑꯃꯁꯨꯡ USD/INR data INR per gram ꯗ ꯍꯣꯡꯗꯣꯛꯄ ꯉꯝꯗꯦ। {0}",
+    "theInrPerGramStatistics": "INR-per-gram statistics ꯍꯤꯁꯥꯞ ꯇꯧꯕ ꯉꯝꯗꯦ। {0}",
+    "theBuyingSignalCouldNot": "buying signal ꯍꯤꯁꯥꯞ ꯇꯧꯕ ꯉꯝꯗꯦ। {0}",
+    "theAnalysisCouldNotBe": "internal error ꯅ ꯅꯩꯅꯕ ꯂꯣꯏꯕ ꯉꯝꯗꯦ।",
+    "cannotAnalyzeAnEmptyInr": "ꯍꯥꯡꯕ INR-per-gram data ꯅꯩꯅꯕ ꯉꯝꯗꯦ।",
+    "onlyObservationsAreAvailableAt": "{0} {1} data ꯈꯛꯇ ꯂꯩ; ꯌꯥꯝꯗ꯭ꯔꯕꯗ {2} ꯆꯪꯏ।",
+    "residualEstimationFailed": "Residual estimation ꯃꯥꯏꯄꯥꯛꯇꯦ।",
+    "horizonWeeksMustBeBetween": "horizon_weeks ꯑꯁꯤ 1 ꯗꯒꯤ {0} ꯃꯔꯛꯇ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "frequencyMustBeOneOf": "frequency ꯑꯁꯤ {0} ꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯃ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "theModelProducedNonFinite": "model ꯅ {0} ꯒꯤ non-finite value ꯄꯤꯔꯛꯂꯦ।",
+    "marketDataRetrievalFailed": "Market data ꯐꯪꯗꯦ: {0}",
+    "dataConversionFailed": "Data conversion ꯃꯥꯏꯄꯥꯛꯇꯦ: {0}",
+    "theForecastCouldNotBe": "internal error ꯅ forecast ꯂꯣꯏꯕ ꯉꯝꯗꯦ।",
+    "notEnoughHistoryToBuild": "features ꯁꯦꯝꯅꯕ ꯄꯨꯋꯥꯔꯤ ꯌꯥꯝ ꯇꯤꯟꯂꯤ।",
+    "goldGramsMustBeGreater": "gold_grams ꯑꯁꯤ 0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯃꯁꯨꯡ {0} ꯐꯥꯎꯕ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "inrSavingsAmountMustBe": "inr_savings_amount ꯑꯁꯤ 0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯃꯁꯨꯡ {0} ꯐꯥꯎꯕ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "annualInterestRatePctMust": "annual_interest_rate_pct ꯑꯁꯤ 0 ꯗꯒꯤ {0} ꯃꯔꯛꯇ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "compoundingMustBeOneOf": "compounding ꯑꯁꯤ {0} ꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯃ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "startDateIsAfterThe": "start_date {0} ꯑꯁꯤ ꯅꯧꯕ data ({1}) ꯃꯇꯨꯡꯗ ꯂꯩ।",
+    "theCalculationProducedNonFinite": "calculation ꯅ non-finite value ꯄꯤꯔꯛꯂꯦ।",
+    "theStartDateIsToo": "start date ꯌꯥꯝ ꯅꯧꯏ: ꯌꯥꯝꯗ꯭ꯔꯕꯗ trading day ꯱ ꯆꯪꯏ।",
+    "theComparisonCouldNotBe": "internal error ꯅ ꯆꯥꯡꯗꯝꯅꯕ ꯂꯣꯏꯕ ꯉꯝꯗꯦ।",
+    "monthlyInvestmentInrMustBe": "monthly_investment_inr ꯑꯁꯤ 0 ꯗꯒꯤ ꯍꯦꯟꯕ ꯑꯃꯁꯨꯡ {0} ꯐꯥꯎꯕ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "buyRuleMustBeOne": "buy_rule ꯑꯁꯤ {0} ꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯃ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "theDailyTimelineDoesNot": "daily timeline ꯑꯔꯣꯏꯕ value ꯗ ꯂꯣꯏꯗꯦ।",
+    "noMonthInTheChosen": "range ꯑꯁꯤꯗ buying window (1st–{0}th) ꯂꯣꯏꯕ ꯊꯥ ꯂꯩꯇꯦ।",
+    "containsNoObservations": "{0} ꯗ data ꯂꯩꯇꯦ।",
+    "observationsAreNotSortedChronologically": "{0} data ꯅꯨꯃꯤꯠ ꯃꯇꯨꯡ ꯏꯟꯅ sort ꯇꯧꯗꯦ।",
+    "containsDuplicateObservationDates": "{0} ꯗ duplicate date ꯌꯥꯎꯏ।",
+    "goldAndUsdInrHistories": "Gold ꯑꯃꯁꯨꯡ USD/INR history ꯗ ꯃꯥꯟꯅꯕ date ꯂꯩꯇꯦ।",
+    "cannotBuildMetadataForEmpty": "ꯍꯥꯡꯕ dataset ꯀꯤ metadata ꯁꯦꯝꯕ ꯉꯝꯗꯦ: {0}",
+    "inrOunceAndInrGram": "INR/ounce ꯑꯃꯁꯨꯡ INR/gram dataset ꯅꯨꯃꯤꯠ ꯈꯦꯠꯅꯩ।",
+    "containsAnObservationWithAn": "{0} ꯗ invalid date ꯌꯥꯎꯏ।",
+    "containsAnObservationWithNo": "{0} ꯗ {1} ꯒꯤ closing value ꯂꯩꯇꯦ।",
+    "invalidGoldClosingPriceOn": "{0} ꯗ invalid gold closing price: {1}",
+    "invalidUsdInrExchangeRate": "{0} ꯗ invalid USD/INR exchange rate: {1}",
+    "noHistoricalDataReturnedFor": "ticker {0} ꯒꯤ data ꯐꯪꯗꯦ।",
+    "historicalDataForDoesNot": "{0} data ꯗ Close price column ꯂꯩꯇꯦ।",
+    "noUsableClosingPriceObservations": "{0} ꯒꯤ usable closing price ꯐꯪꯗꯦ।",
+    "failedToRetrieveData": "{0} data ꯐꯪꯗꯦ: {1}",
+    "historicalDataForContainsMultiple": "{0} data ꯗ closing-price column ꯀꯌꯥ ꯌꯥꯎꯏ।",
+    "retailChargePctMustBe": "retail_charge_pct ꯑꯁꯤ ꯃꯁꯤꯡ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "retailChargePctMustBe2": "retail_charge_pct ꯑꯁꯤ {0} ꯗꯒꯤ {1} ꯃꯔꯛꯇ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "theNewsFeedContainedA": "news feed ꯗ document type declaration ꯌꯥꯎꯏ।",
+    "theNewsFeedWasLarger": "news feed ꯊꯥꯖꯕꯗꯒꯤ ꯆꯥꯎꯏ।",
+    "theNewsFeedWasNot": "news feed valid XML ꯅꯠꯇꯦ।",
+    "googleNewsCouldNotBe": "Google News ꯐꯪꯗꯦ।",
+    "thereAreNoPricesBetween": "ꯅꯨꯃꯤꯠ ꯑꯁꯤꯒꯤ ꯃꯔꯛꯇ ꯃꯃꯜ ꯂꯩꯇꯦ।",
+    "chooseEitherAPeriodOr": "period ꯅꯠꯇ꯭ꯔꯒ date range ꯈꯟꯕꯤꯌꯨ।",
+    "theStartDateMustBe": "start date ꯑꯁꯤ end date ꯃꯃꯥꯡꯗ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "selectionMustBeOneOf": "selection ꯑꯁꯤ {0} ꯒꯤ ꯃꯅꯨꯡꯗ ꯑꯃ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "limitMustBeFrom1": "limit ꯑꯁꯤ 1 ꯗꯒꯤ {0} ꯐꯥꯎꯕ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "marketDataCouldNotBe": "Market data ꯐꯪꯗꯦ। {0}",
+    "thePricesCouldNotBe": "ꯃꯃꯜ INR per gram ꯗ ꯍꯣꯡꯗꯣꯛꯄ ꯉꯝꯗꯦ। {0}",
+    "mustBeBetweenAnd": "{0} ꯑꯁꯤ {1} ꯗꯒꯤ {2} ꯃꯔꯛꯇ ꯑꯣꯏꯒꯗꯕꯅꯤ।",
+    "theTrendAnalysisCouldNot": "internal error ꯅ trend analysis ꯂꯣꯏꯕ ꯉꯝꯗꯦ।",
+    "tooManyRequests": "request ꯌꯥꯝ ꯍꯦꯟꯂꯦ। minute ꯑꯃ ꯉꯥꯏꯔꯒ ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ।",
+    "serverIsBusy": "server busy ꯑꯣꯏ। ꯃꯤꯠꯀꯨꯞ ꯑꯃ ꯉꯥꯏꯔꯒ ꯑꯃꯨꯛ ꯍꯣꯠꯅꯧ।"
+  },
+  "language": {
+    "label": "ꯂꯣꯟ"
+  },
+  "disclaimer": {
+    "title": "ꯋꯥꯐꯝ ꯊꯝꯕ",
+    "lead": "ꯍꯧꯗ꯭ꯔꯤꯉꯩꯗ ꯃꯁꯤ ꯄꯥꯕꯤꯌꯨ। screen ꯈꯨꯗꯤꯡꯗ ꯆꯠꯅꯩ।",
+    "purpose": "app ꯑꯁꯤꯅ ꯁꯅꯥ ꯃꯃꯜ ꯇ꯭ꯔꯦꯟ꯭ꯗ ꯈꯪꯅꯕ ꯃꯇꯦꯡ ꯄꯥꯡꯏ। ꯃꯁꯤ financial advice ꯅꯠꯇꯦ।",
+    "accuracy": "ꯎꯠꯂꯤꯕ ꯃꯃꯜ ꯑꯃꯠꯇꯒꯤ guarantee ꯄꯤꯗꯦ।",
+    "original": "Original price: retail charge ꯌꯥꯎꯗꯕ USD ꯗꯒꯤ INR per gram ꯍꯣꯡꯗꯣꯛꯄ ꯃꯃꯜ।",
+    "retail": "Retail price: original price ꯗ ꯅꯍꯥꯛꯅ ꯍꯣꯡꯕ ꯌꯥꯕ fixed % ꯍꯥꯞꯆꯤꯟꯕ ꯃꯃꯜ।",
+    "views": "Retail view ꯗ ꯂꯨꯄꯥ ꯁꯅꯥ ꯃꯃꯜꯗ ꯈꯛꯇ charge ꯌꯥꯎꯏ। Savings ꯅꯠꯇ꯭ꯔꯒ RD ꯍꯣꯡꯗꯦ।",
+    "estimates": "Buying signals ꯑꯃꯁꯨꯡ forecast ꯑꯁꯤ ꯃꯄꯨꯡ ꯐꯥꯕ prediction ꯅꯠꯇꯦ।",
+    "ai": "AI Overview ꯅ ꯃꯁꯤꯡ ꯈꯛꯇ ꯁꯝꯂꯞꯅ ꯏ। ꯃꯁꯤꯡꯒꯥ ꯌꯦꯡꯁꯤꯟꯕꯤꯌꯨ।",
+    "news": "News headlines ꯂꯥꯟꯕ ꯌꯥꯏ। Headlines ꯑꯃꯁꯨꯡ AI Overviews translate ꯇꯧꯗꯦ।",
+    "privacy": "cookies ꯅꯠꯇ꯭ꯔꯒ tracking data ꯁꯤꯖꯤꯟꯅꯗꯦ। display settings ꯅꯍꯥꯛꯀꯤ browser ꯗ ꯂꯩ।",
+    "accept": "ꯑꯩ ꯈꯪꯂꯦ"
+  },
+  "metrics": {
+    "m0": "ꯄꯤꯁꯤꯟꯕ ꯁꯦꯜ",
+    "m1": "RD ꯗ ꯆꯪꯕ rate",
+    "m2": "ꯁꯅꯥ growth vs RD",
+    "m3": "ꯁꯅꯥ RD ꯍꯦꯜꯂꯤꯕ ꯊꯥ",
+    "m4": "ꯁꯅꯥ ꯃꯃꯥꯡꯗ ꯂꯩꯕ ꯅꯨꯃꯤꯠ",
+    "m5": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯣꯡꯕ ꯂꯩꯕ",
+    "m6": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯇꯥꯡꯕ ꯂꯩꯕ",
+    "m7": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ ꯑꯁꯦꯡꯕ",
+    "m8": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ forecast",
+    "m9": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ forecast",
+    "m10": "Forecast ꯃꯇꯝ",
+    "m11": "Training data",
+    "m12": "1-session ꯍꯣꯡꯕ",
+    "m13": "7-ꯅꯨꯃꯤꯠ ꯍꯣꯡꯕ",
+    "m14": "30-ꯅꯨꯃꯤꯠ ꯍꯣꯡꯕ",
+    "m15": "ꯃꯃꯥꯡꯒꯤ ꯃꯃꯜ",
+    "m16": "ꯄꯨꯋꯥꯔꯤꯒꯤ ꯋꯥꯡꯕꯗꯒꯤ ꯅꯦꯝꯕ",
+    "m17": "ꯄꯨꯋꯥꯔꯤꯒꯤ ꯅꯦꯝꯕꯗꯒꯤ ꯋꯥꯡꯕ",
+    "m18": "Range ꯗ ꯍꯣꯡꯕ",
+    "m19": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ drawdown",
+    "m20": "ꯍꯦꯟꯒꯠꯄ ꯅꯨꯃꯤꯠ",
+    "m21": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯕ ꯅꯨꯃꯤꯠ",
+    "m22": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯠꯇꯕ ꯅꯨꯃꯤꯠ",
+    "m23": "ꯄꯤꯕ retail charge",
+    "m24": "ꯁꯅꯥ volatility",
+    "m25": "Interest ꯐꯪꯕ",
+    "m26": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ ꯃꯃꯜ",
+    "m27": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ ꯃꯃꯜ",
+    "m28": "ꯊꯥꯖꯕ ꯍꯣꯡꯕ",
+    "m29": "Range ꯄꯥꯛꯄ",
+    "m30": "Peak ꯃꯈꯥꯗ",
+    "m31": "ꯆꯥꯡꯆꯠ ꯍꯣꯡꯕ",
+    "extra0": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯃꯃꯥꯡꯗ",
+    "extra1": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯃꯇꯨꯡꯗ",
+    "extra2": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯣꯡꯕ ꯅꯨꯃꯤꯠ ꯀꯥꯟꯅꯕ",
+    "extra3": "RD interest ꯐꯪꯕ",
+    "extra4": "Savings ꯗ ꯆꯪꯕ rate",
+    "extra5": "ꯁꯅꯥꯗ savings",
+    "extra6": "ꯁꯅꯥ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯍꯟꯊꯕ",
+    "extra7": "ꯁꯅꯥ growth vs savings",
+    "extra8": "ꯁꯅꯥ vs savings"
+  },
+  "fallback": {
+    "error": "ꯈꯣꯡꯊꯥꯡ ꯑꯁꯤꯗ ꯑꯁꯣꯏꯕ ꯑꯃ ꯊꯣꯛꯂꯦ। Details server log ꯗ ꯂꯩ।",
+    "step": "ꯈꯣꯡꯊꯥꯡ ꯑꯃꯗ ꯊꯕꯛ ꯇꯧꯔꯤ"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "words": {
+    "w0": "ꯍꯧꯕ",
+    "w1": "ꯈꯣꯡꯊꯥꯡ",
+    "w2": "ꯃꯥꯏꯄꯥꯛꯄ",
+    "w3": "ꯐꯥꯏꯜ",
+    "w4": "ꯃꯣꯗꯦꯜ",
+    "w5": "ꯆꯦꯛꯁꯤꯟꯕ",
+    "w6": "ꯄꯥꯎ",
+    "w7": "ꯑꯁꯣꯏꯕ",
+    "w8": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯋꯥꯡꯕ",
+    "w9": "ꯍꯦꯟꯒꯠꯂꯦ",
+    "w10": "spike",
+    "w11": "ꯍꯟꯊꯕ",
+    "w12": "ꯊꯥ",
+    "w13": "ꯆꯍꯤ",
+    "w14": "ꯆꯍꯤ",
+    "w15": "ꯆꯌꯣꯜ",
+    "w16": "ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ",
+    "w17": "ꯆꯌꯣꯜꯒꯤ",
+    "w18": "ꯊꯥꯒꯤ",
+    "w19": "ꯆꯍꯤ ꯇꯥꯡꯈꯥꯏ",
+    "w20": "ꯆꯍꯤꯒꯤ",
+    "w21": "ꯂꯧꯔꯕ ꯗꯦꯇꯥ ꯄꯨꯝꯅꯃꯛ",
+    "w22": "24K ꯁꯅꯥ",
+    "w23": "per gram",
+    "w24": "{0}, ꯂꯧꯔꯕ ꯗꯦꯇꯥ ꯄꯨꯝꯅꯃꯛ",
+    "w25": "{0} ꯐꯥꯏꯜꯁꯤꯡ",
+    "w26": "{0} ꯐꯥꯏꯜ",
+    "w27": "{0} rows,",
+    "x0": "ꯐꯥꯏꯜꯁꯤꯡ",
+    "x1": "ꯐꯥꯏꯜ",
+    "x3": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯔꯤꯕ ꯅꯨꯃꯤꯠ",
+    "x4": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ ꯅꯨꯃꯤꯠ",
+    "x5": "ꯊꯥ ꯳ꯒꯤ",
+    "x6": "ꯆꯍꯤ ꯇꯥꯡꯈꯥꯏ",
+    "x7": "ꯆꯍꯤꯒꯤ",
+    "x8": "ꯁꯣꯟꯊꯔꯦ",
+    "x9": "ꯀꯟꯈꯠꯂꯦ",
+    "x10": "ꯁꯣꯟꯊꯕ",
+    "x11": "ꯀꯟꯕ",
+    "x12": "window ꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ",
+    "x13": "window ꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ ꯃꯃꯜ",
+    "x14": "ꯑꯍꯥꯟꯕ ꯇ꯭ꯔꯦꯗꯤꯡ ꯅꯨꯃꯤꯠ",
+    "x15": "24K ꯁꯅꯥ, {0} g",
+    "x16": "Agent ꯊꯕꯛ ꯇꯧꯔꯛꯄꯗ ꯐꯥꯏꯜ ꯍꯦꯟꯒꯠꯂꯛꯀꯅꯤ।",
+    "lowest_in_window": "windowꯗ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯦꯝꯕ",
+    "first_in_window": "windowꯗ ꯑꯍꯥꯟꯕ"
+  },
+  "files": {
+    "gold_usd_per_ounce": "Data file: gold_usd_per_ounce",
+    "gold_usd_per_gram": "Data file: gold_usd_per_gram",
+    "usd_inr": "Data file: usd_inr",
+    "gold_inr_per_ounce": "Data file: gold_inr_per_ounce",
+    "gold_inr_per_gram": "Data file: gold_inr_per_gram",
+    "gold_inr_per_ounce_retail": "Data file: gold_inr_per_ounce_retail",
+    "gold_inr_per_gram_retail": "Data file: gold_inr_per_gram_retail",
+    "analysis": "Data file: analysis",
+    "trend_spikes": "Data file: trend_spikes",
+    "trend_falls": "Data file: trend_falls",
+    "trend_spike_articles": "Data file: trend_spike_articles",
+    "trend_fall_articles": "Data file: trend_fall_articles",
+    "other": "Data file: other"
+  },
+  "menu": {
+    "open": "Menu ꯍꯥꯡꯗꯣꯛꯂꯨ",
+    "title": "ꯁꯦꯇꯤꯡꯁ",
+    "close": "Menu ꯊꯤꯡꯖꯤꯟꯂꯨ"
+  },
+  "agentSteps": {
+    "s0": "{0} ({1} rows) ꯁꯦꯝ-ꯁꯥꯔꯦ",
+    "s1": "{0} ꯁꯦꯝ-ꯁꯥꯔꯦ",
+    "s2": "ꯃꯁꯤꯡ ꯂꯣꯏꯔꯦ। AI model ꯂꯩꯕ꯭ꯔꯥ ꯌꯦꯡꯂꯤ।",
+    "s3": "'{0}' ꯗ ꯃꯁꯤꯡ ꯁꯝꯂꯞꯅ ꯏꯅꯕ ꯍꯪꯂꯤ (original ꯑꯃꯁꯨꯡ retail)।",
+    "s4": "'{0}' ꯗ ꯃꯁꯤꯡ ꯁꯝꯂꯞꯅ ꯏꯅꯕ ꯍꯪꯂꯤ।",
+    "s5": "'{0}' ꯅ {1}s ꯗ AI Overview ꯏꯔꯦ।",
+    "s6": "AI Overview ꯊꯤꯡꯂꯦ। model check ꯇꯧꯗꯦ।",
+    "s7": "AI Overview ꯊꯥꯗꯣꯛꯂꯦ। {0} ꯃꯁꯤꯡ ꯃꯄꯨꯡ ꯐꯥꯏ।",
+    "s8": "AI Overview ꯏꯕ ꯉꯝꯗꯦ। {0} ꯃꯁꯤꯡ ꯃꯄꯨꯡ ꯐꯥꯏ।",
+    "s9": "AI Overview ꯏꯕ ꯉꯝꯗꯦ। {0}",
+    "s10": "ꯊꯥꯖꯗꯕ ꯑꯁꯣꯏꯕ ꯑꯃ ꯊꯣꯛꯂꯦ।",
+    "s11": "ꯊꯥꯖꯗꯕ ꯑꯁꯣꯏꯕꯅ AI model ꯐꯪꯗꯦ।",
+    "s12": "Ollama ꯐꯪꯗꯦ। ꯆꯠꯂꯤꯕ꯭ꯔꯥ ꯌꯦꯡꯉꯨ।",
+    "s13": "Ollama ꯗ '{0}' model ꯂꯩꯇꯦ।",
+    "s14": "Ollama ꯅ '{0}' request ꯌꯥꯗꯦ (HTTP {1})।",
+    "s15": "'{0}' model ꯄꯥꯎꯈꯨꯝ ꯄꯤꯕꯗ ꯃꯇꯝ ꯌꯥꯝ ꯆꯪꯂꯦ।",
+    "s16": "'{0}' model request ꯃꯥꯏꯄꯥꯛꯇꯦ।",
+    "s17": "'{0}' model ꯄꯥꯎꯈꯨꯝꯗ message ꯌꯥꯎꯗꯦ।",
+    "s18": "'{0}' model message ꯗ usable text ꯌꯥꯎꯗꯦ।",
+    "s19": "'{0}' model ꯍꯥꯡꯕ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯔꯛꯂꯦ।",
+    "s20": "'{0}' model ꯅ {1} view ꯗ text ꯄꯤꯔꯛꯇꯦ।",
+    "s21": "'{0}' model ꯅ ꯄꯨꯝꯅꯃꯛ ꯄꯤꯔꯛꯇꯦ। ꯇꯣꯉꯥꯟꯅ ꯍꯪꯂꯤ।",
+    "s22": "model name ꯆꯨꯝꯗꯦ। model list ꯗ ꯎꯠꯂꯤꯕ ꯃꯃꯤꯡ ꯁꯤꯖꯤꯟꯅꯧ।",
+    "s23": "'{0}' model Ollama ꯗ install ꯇꯧꯗꯦ: ollama pull {1}",
+    "s24": "Ollama ꯅ '{0}' model describe ꯇꯧꯕ ꯉꯝꯗꯦ (HTTP {1})।",
+    "s25": "'{0}' model text ꯏꯕ ꯉꯝꯗꯦ।",
+    "s26": "gold futures history ꯂꯧꯔꯤ (period={0})",
+    "s27": "Gold history ꯐꯪꯂꯦ: {0} observations, latest date={1}",
+    "s28": "USD/INR exchange-rate history ꯂꯧꯔꯤ (period={0})",
+    "s29": "USD/INR history ꯐꯪꯂꯦ: {0} observations, latest date={1}",
+    "s30": "gold ꯑꯃꯁꯨꯡ USD/INR data align ꯇꯧꯔꯤ",
+    "s31": "Gold ꯑꯃꯁꯨꯡ USD/INR data align ꯇꯧꯔꯦ: {0} INR-per-gram observations",
+    "s32": "INR-per-gram data ꯗꯒꯤ statistics ꯍꯤꯁꯥꯞ ꯇꯧꯔꯤ",
+    "s33": "ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯃꯃꯥꯡꯒꯤ ꯆꯥꯡꯆꯠ ꯃꯃꯜꯒꯥ ꯆꯥꯡꯗꯝꯅꯔꯤ",
+    "s34": "{0} period(s) ꯒꯤ buying signal ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ",
+    "s35": "{0} period(s) ꯒꯤ buying signal ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ; {1} ꯗ {2}",
+    "s36": "original ꯑꯃꯁꯨꯡ retail (+{0}%) statistics ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ",
+    "s37": "Price analysis ꯍꯧꯔꯦ (period={0}, retail charge +{1}%)",
+    "s38": "Analysis ꯂꯣꯏꯔꯦ।",
+    "s39": "maximum gold ꯑꯃꯁꯨꯡ USD/INR history ꯂꯧꯔꯤ",
+    "s40": "Price history ꯐꯪꯂꯦ: {0} gold ꯑꯃꯁꯨꯡ {1} USD/INR",
+    "s41": "{0} daily observations align ꯇꯧꯔꯦ",
+    "s42": "{0} training data ꯁꯦꯝꯔꯤ",
+    "s43": "Training data ꯁꯦꯝ-ꯁꯥꯔꯦ: {0} {1} observations",
+    "s44": "{1} observations ꯗ {0} forecasting models train ꯇꯧꯔꯤ",
+    "s45": "{0} {1} steps ꯒꯤ forecast ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ",
+    "s46": "ꯃꯃꯥꯡꯒꯤ data ꯗ method test ꯇꯧꯔꯤ (backtest)",
+    "s47": "Backtest ꯂꯣꯏꯔꯦ",
+    "s48": "frequency ꯑꯁꯤꯗ backtest ꯇꯧꯅꯕ ꯄꯨꯋꯥꯔꯤ ꯌꯥꯝ ꯇꯤꯟꯂꯤ",
+    "s49": "Backtest ꯃꯥꯏꯄꯥꯛꯇꯦ। ꯃꯗꯨ ꯌꯥꯎꯗꯅ forecast ꯎꯠꯂꯤ।",
+    "s50": "statistics ꯄꯨꯝꯅꯃꯛ ꯂꯣꯏꯔꯦ",
+    "s51": "Forecast ꯂꯣꯏꯔꯦ।",
+    "s52": "Forecast ꯍꯧꯔꯦ ({0} weeks, {1} steps, retail charge +{2}%)",
+    "s53": "maximum gold ꯑꯃꯁꯨꯡ USD/INR history load ꯇꯧꯔꯤ",
+    "s54": "Price history ꯁꯦꯝ-ꯁꯥꯔꯦ: {1} ꯗꯒꯤ {2} ꯐꯥꯎꯕ {0} daily observations",
+    "s55": "Price history ꯁꯦꯝ-ꯁꯥꯔꯦ: {1} ꯗꯒꯤ {2} ꯐꯥꯎꯕ {0} daily observations (saved copy)",
+    "s56": "{0} ꯗꯒꯤ ꯁꯅꯥ ꯑꯃꯁꯨꯡ savings account ꯆꯥꯡ ꯌꯦꯡꯂꯤ",
+    "s57": "{0} ꯆꯍꯤꯒꯤ ꯆꯥꯡꯗꯝꯅꯕ ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ",
+    "s58": "Savings comparison ꯂꯣꯏꯔꯦ।",
+    "s59": "Savings comparison ꯍꯧꯔꯦ (start {0}, retail charge +{1}%)",
+    "s60": "monthly buying days ꯈꯜꯂꯤ ({0})",
+    "s61": "{0} monthly installments schedule ꯇꯧꯔꯦ",
+    "s62": "{0} monthly installments schedule ꯇꯧꯔꯦ, {1} ꯊꯥ ꯊꯥꯗꯣꯛꯂꯦ",
+    "s63": "ꯁꯅꯥ ꯑꯃꯁꯨꯡ recurring deposit ꯆꯥꯡ ꯌꯦꯡꯂꯤ",
+    "s64": "Comparison ꯍꯤꯁꯥꯞ ꯇꯧꯔꯦ",
+    "s65": "Monthly savings comparison ꯂꯣꯏꯔꯦ।",
+    "s66": "Monthly savings comparison ꯍꯧꯔꯦ (start {0}, retail charge +{1}%)",
+    "s67": "gold ꯑꯃꯁꯨꯡ USD/INR history ꯂꯧꯔꯤ ({0})",
+    "s68": "{0} INR-per-gram observations ꯁꯦꯝ-ꯁꯥꯔꯦ",
+    "s69": "Trend analysis ꯍꯧꯔꯦ ({0}, spike {1}%, fall {2}%)",
+    "s70": "{0} spike(s) ꯑꯃꯁꯨꯡ {1} fall(s) ꯐꯪꯂꯦ; {2} ꯁꯤꯖꯤꯟꯅꯔꯤ",
+    "s71": "Trend analysis ꯂꯣꯏꯔꯦ।",
+    "s72": "{0} trend period(s) ꯒꯤ news ꯊꯤꯔꯤ",
+    "s73": "{0} trend period(s) ꯒꯤ news ꯐꯪꯗꯦ",
+    "s74": "{0} ꯗꯒꯤ {1}",
+    "s75": "period={0}",
+    "s76": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯑꯔꯤꯕ",
+    "s77": "ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯧꯕ",
+    "s78": "Administrator ꯅ AI Overview ꯊꯤꯡꯂꯦ।"
+  }
+}
